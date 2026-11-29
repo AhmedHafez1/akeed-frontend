@@ -2849,12 +2849,17 @@
       }
     },
     "blockedOrders": {
+      "titleByState": {
+        "sending": "Sending held orders ({count} left)",
+        "waiting": "Orders waiting to be sent ({count})"
+      },
       "title": "Orders waiting to be sent: {count}",
       "remaining": {
         "plan": "Confirmations left this period: {remaining}",
         "credits": "Balance left: {remaining}"
       },
       "body": {
+        "insufficientBalance": "Your balance is too low to send the next confirmation.",
         "upgrade": "Your plan’s confirmations ran out, so these orders weren’t sent. Upgrade to send them now, or they go out automatically when your allowance renews on {date}.",
         "upgradeNoDate": "Your plan’s confirmations ran out, so these orders weren’t sent. Upgrade and Akeed sends them automatically.",
         "recharge": "Your balance ran out, so these orders weren’t sent. Top up and Akeed sends them automatically.",

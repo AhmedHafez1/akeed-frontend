@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest'
-import type { VerificationItem } from '../model/dashboard.model'
+import type {
+  CapacitySummary,
+  VerificationItem,
+} from '../model/dashboard.model'
 import {
   AWAITING_POLL_INTERVAL_MS,
   SHIPPING_REPLY_POLL_INTERVAL_MS,
   confirmationsPollInterval,
+  heldOrdersPollInterval,
 } from './confirmationsPolling'
 
 const NOW = Date.parse('2026-11-27T12:00:00Z')
@@ -30,6 +34,34 @@ function shipped(
 }
 
 describe('confirmationsPollInterval', () => {
+  it('polls for sending even with no loaded rows and stops on the next state', () => {
+    const capacity: CapacitySummary = {
+      held_orders_state: 'sending',
+      blocked_count: 2,
+      action: 'upgrade',
+      mode: 'plan',
+      remaining: 1,
+      reset_at: null,
+    }
+    expect(heldOrdersPollInterval(capacity)).toBe(5_000)
+    expect(confirmationsPollInterval([], NOW, capacity)).toBe(5_000)
+    expect(
+      confirmationsPollInterval([], NOW, { ...capacity, blocked_count: 0 })
+    ).toBe(false)
+    expect(
+      confirmationsPollInterval([], NOW, {
+        ...capacity,
+        held_orders_state: 'waiting',
+      })
+    ).toBe(false)
+    expect(
+      confirmationsPollInterval([row({ status: 'read' })], NOW, {
+        ...capacity,
+        held_orders_state: 'out_of_capacity',
+      })
+    ).toBe(AWAITING_POLL_INTERVAL_MS)
+  })
+
   it('polls every 30 s while a confirmation reply is awaited', () => {
     expect(
       confirmationsPollInterval([row({ status: 'read' }), shipped({})], NOW)

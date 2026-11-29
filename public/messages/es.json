@@ -1631,12 +1631,17 @@
       }
     },
     "blockedOrders": {
+      "titleByState": {
+        "sending": "Enviando pedidos retenidos ({count} por enviar)",
+        "waiting": "Pedidos pendientes de envío ({count})"
+      },
       "title": "Pedidos en espera de envío: {count}",
       "remaining": {
         "plan": "Confirmaciones restantes en este periodo: {remaining}",
         "credits": "Saldo restante: {remaining}"
       },
       "body": {
+        "insufficientBalance": "Tu saldo no alcanza para enviar la próxima confirmación.",
         "upgrade": "Se agotaron las confirmaciones de tu plan, así que estos pedidos no se enviaron. Mejora tu plan para enviarlos ahora, o saldrán automáticamente cuando tu cupo se renueve el {date}.",
         "upgradeNoDate": "Se agotaron las confirmaciones de tu plan, así que estos pedidos no se enviaron. Mejora tu plan y Akeed los enviará automáticamente.",
         "recharge": "Tu saldo se agotó, así que estos pedidos no se enviaron. Recarga y Akeed los envía automáticamente.",

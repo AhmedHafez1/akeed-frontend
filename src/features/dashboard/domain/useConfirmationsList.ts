@@ -75,7 +75,8 @@ export function useConfirmationsList({
     refetchInterval: (current) =>
       confirmationsPollInterval(
         current.state.data?.pages.flatMap((page) => page.data) ?? [],
-        Date.now()
+        Date.now(),
+        current.state.data?.pages[0]?.page_context?.capacity
       ),
   })
 

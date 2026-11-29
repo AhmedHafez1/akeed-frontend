@@ -16,7 +16,8 @@ export type BlockedOrdersCta = Exclude<CapacityAction, 'wait_reset'>
 
 type RenewPlanId = NonNullable<CapacitySummary['renew_plan_id']>
 
-export interface BlockedOrdersBannerView {
+interface CapacityWarning {
+  tone: 'critical'
   title: string
   remaining: string
   body: string
@@ -25,6 +26,8 @@ export interface BlockedOrdersBannerView {
   /** Buying the current paid plan again, which starts a fresh period now. */
   renew: { planId: RenewPlanId; label: string } | null
 }
+
+type BlockedOrdersBannerView = CapacityWarning | { tone: 'info'; title: string }
 
 type BodyKeys = { dated: string; undated: string }
 
@@ -67,6 +70,16 @@ export function useBlockedOrdersBanner(
 
   const formatLocale = getFormatLocale(locale)
   const number = new Intl.NumberFormat(formatLocale)
+  const count = number.format(capacity.blocked_count)
+  if (
+    capacity.held_orders_state === 'sending' ||
+    capacity.held_orders_state === 'waiting'
+  ) {
+    return {
+      tone: 'info',
+      title: t(`titleByState.${capacity.held_orders_state}`, { count }),
+    }
+  }
   const resetAt = capacity.reset_at ? new Date(capacity.reset_at) : null
   const date =
     resetAt && !Number.isNaN(resetAt.getTime())
@@ -80,9 +93,14 @@ export function useBlockedOrdersBanner(
   const bodyKey =
     (renewPlanId && RENEW_BODY_KEYS[capacity.action]) ||
     BODY_KEYS[capacity.action]
+  const insufficientBalance =
+    capacity.held_orders_state === 'out_of_capacity' &&
+    capacity.mode === 'credits' &&
+    capacity.remaining > 0
 
   return {
-    title: t('title', { count: number.format(capacity.blocked_count) }),
+    tone: 'critical',
+    title: t('title', { count }),
     remaining:
       capacity.mode === 'credits'
         ? t('remaining.credits', {
@@ -97,7 +115,11 @@ export function useBlockedOrdersBanner(
         : t('remaining.plan', {
             remaining: number.format(Math.max(capacity.remaining, 0)),
           }),
-    body: date ? t(bodyKey.dated, { date }) : t(bodyKey.undated),
+    body: insufficientBalance
+      ? t('body.insufficientBalance')
+      : date
+        ? t(bodyKey.dated, { date })
+        : t(bodyKey.undated),
     note: t('note'),
     cta:
       capacity.action === 'wait_reset'
