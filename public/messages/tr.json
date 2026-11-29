@@ -1631,12 +1631,17 @@
       }
     },
     "blockedOrders": {
+      "titleByState": {
+        "sending": "Bekletilen siparişler gönderiliyor ({count} kaldı)",
+        "waiting": "Gönderilmeyi bekleyen siparişler ({count})"
+      },
       "title": "Gönderim bekleyen siparişler: {count}",
       "remaining": {
         "plan": "Bu dönem kalan onay: {remaining}",
         "credits": "Kalan bakiye: {remaining}"
       },
       "body": {
+        "insufficientBalance": "Bakiyeniz bir sonraki onayı göndermek için yetersiz.",
         "upgrade": "Planınızın onayları bitti, bu yüzden bu siparişler gönderilmedi. Şimdi göndermek için planınızı yükseltin; aksi halde kotanız {date} tarihinde yenilendiğinde otomatik olarak gönderilir.",
         "upgradeNoDate": "Planınızın onayları bitti, bu yüzden bu siparişler gönderilmedi. Planınızı yükseltin, Akeed bunları otomatik olarak göndersin.",
         "recharge": "Bakiyeniz bittiği için bu siparişler gönderilmedi. Yükleme yapın, Akeed bunları otomatik olarak göndersin.",

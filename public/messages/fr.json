@@ -1631,12 +1631,17 @@
       }
     },
     "blockedOrders": {
+      "titleByState": {
+        "sending": "Envoi des commandes en attente (encore {count})",
+        "waiting": "Commandes en attente d’envoi ({count})"
+      },
       "title": "Commandes en attente d’envoi : {count}",
       "remaining": {
         "plan": "Confirmations restantes sur cette période : {remaining}",
         "credits": "Solde restant : {remaining}"
       },
       "body": {
+        "insufficientBalance": "Votre solde est insuffisant pour envoyer la prochaine confirmation.",
         "upgrade": "Les confirmations de votre forfait sont épuisées, ces commandes n’ont donc pas été envoyées. Passez à un forfait supérieur pour les envoyer maintenant, sinon elles partiront automatiquement au renouvellement de votre quota le {date}.",
         "upgradeNoDate": "Les confirmations de votre forfait sont épuisées, ces commandes n’ont donc pas été envoyées. Passez à un forfait supérieur et Akeed les enverra automatiquement.",
         "recharge": "Votre solde est épuisé, ces commandes n’ont donc pas été envoyées. Rechargez et Akeed les envoie automatiquement.",

@@ -40,6 +40,44 @@ const plan: CapacitySummary = {
 }
 
 describe('BlockedOrdersBanner (standalone)', () => {
+  it.each([
+    ['sending', 'Sending held orders (3 left)'],
+    ['waiting', 'Orders waiting to be sent (3)'],
+  ] as const)(
+    'shows %s without a purchase link',
+    (held_orders_state, title) => {
+      renderStandalone(
+        <BlockedOrdersBanner
+          capacity={{ ...credits, held_orders_state, remaining: 1 }}
+          timeZone="UTC"
+        />,
+        'en'
+      )
+      expect(screen.getByRole('status').textContent).toBe(title)
+      expect(screen.queryByRole('alert')).toBeNull()
+      expect(screen.queryByRole('link')).toBeNull()
+      expect(screen.queryByRole('button')).toBeNull()
+    }
+  )
+
+  it('describes a positive balance that cannot pay for the next send', () => {
+    renderStandalone(
+      <BlockedOrdersBanner
+        capacity={{
+          ...credits,
+          held_orders_state: 'out_of_capacity',
+          remaining: 1,
+        }}
+        timeZone="UTC"
+      />,
+      'en'
+    )
+    expect(screen.getByRole('alert').textContent).toContain(
+      'Your balance is too low to send the next confirmation.'
+    )
+    expect(screen.getByRole('link', { name: 'Top up balance' })).toBeTruthy()
+  })
+
   it('shows nothing while no order is blocked', () => {
     const { container } = renderStandalone(
       <BlockedOrdersBanner
@@ -80,6 +118,33 @@ describe('BlockedOrdersBanner (standalone)', () => {
 })
 
 describe('BlockedOrdersBanner (embedded)', () => {
+  it.each([
+    ['sending', 'Sending held orders (12 left)'],
+    ['waiting', 'Orders waiting to be sent (12)'],
+  ] as const)(
+    'shows %s with neither Upgrade nor Renew',
+    (held_orders_state, title) => {
+      renderEmbedded(
+        <EmbeddedBlockedOrdersBanner
+          capacity={{
+            ...plan,
+            held_orders_state,
+            renew_plan_id: 'basic',
+            remaining: 10,
+          }}
+          timeZone="UTC"
+          hostParam="host-1"
+          onChoosePlan={vi.fn()}
+        />,
+        'en'
+      )
+      expect(screen.getByText(title).closest('[role="status"]')).toBeTruthy()
+      expect(screen.queryByRole('alert')).toBeNull()
+      expect(screen.queryByRole('button')).toBeNull()
+      expect(billingApi.createShopifySubscription).not.toHaveBeenCalled()
+    }
+  )
+
   it('offers an upgrade with the reset date beside it', () => {
     const onChoosePlan = vi.fn()
     renderEmbedded(

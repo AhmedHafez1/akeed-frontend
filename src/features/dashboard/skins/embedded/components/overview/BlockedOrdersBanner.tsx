@@ -5,12 +5,6 @@ import type { SendingAvailability } from '@/shared/types/sendingAvailability'
 import { useBlockedOrdersBanner } from '../../../../domain/useBlockedOrdersBanner'
 import type { CapacitySummary } from '../../../../model/dashboard.model'
 
-/**
- * Orders kept unsent because the plan allowance ran out. Stays while any are
- * waiting; they send themselves once capacity returns. Choosing a bigger plan
- * or renewing the current paid plan (straight to Shopify's approval) is the
- * quickest way there.
- */
 export function BlockedOrdersBanner({
   capacity,
   timeZone,
@@ -97,6 +91,7 @@ export function BlockedOrdersBanner({
     )
   }
   if (!view) return null
+  if (view.tone === 'info') return <Banner tone="info" title={view.title} />
 
   const upgradeAction = view.cta
     ? { content: view.cta.label, onAction: onChoosePlan }

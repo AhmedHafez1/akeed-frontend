@@ -414,6 +414,8 @@ export type CapacityAction = 'upgrade' | 'recharge' | 'wait_reset'
 /** Orders waiting for sending capacity, and what the merchant can do. */
 export type CapacitySummary = {
   blocked_count: number
+  /** Absent on older API versions. */
+  held_orders_state?: 'out_of_capacity' | 'sending' | 'waiting' | null
   mode: 'plan' | 'credits'
   /** Confirmations or credits left. */
   remaining: number
