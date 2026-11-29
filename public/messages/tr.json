@@ -1661,6 +1661,19 @@
     },
     "shipping": {
       "heading": "Kargo",
+      "shopify": {
+        "notAvailable": "Teslimat için müsait değil",
+        "changeAddress": "Adres değişikliği istendi",
+        "replyUnavailable": "Müşteri teslimat için müsait değil",
+        "replyAddress": "Müşteri teslimat adresinin değiştirilmesini istedi",
+        "call": "Ara",
+        "callCustomer": "Müşteriyi ara",
+        "markHandled": "Ele alındı olarak işaretle",
+        "contactHint": "Müşteriyle iletişime geçin, ardından talebi ele alındı olarak işaretleyin.",
+        "noDialableNumber": "Bu müşterinin aranabilecek bir numarası yok.",
+        "whatsappRead": "WhatsApp mesajı okundu",
+        "handledAt": "İşlem zamanı {time}"
+      },
       "replyAt": "{reply} · {time}",
       "badges": {
         "sent": "Gönderildi",

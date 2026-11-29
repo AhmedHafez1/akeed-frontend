@@ -15,7 +15,8 @@ import { formatTooltipDateTime } from './verificationRow'
 export function useShippingTooltip(
   shipping: ShippingSummary | null | undefined,
   view: ShippingCellView | null,
-  timeZone: string
+  timeZone: string,
+  replyLabel?: string
 ): string {
   const t = useTranslations('dashboard.shipping')
   const { locale } = useLocaleInfo()
@@ -28,7 +29,7 @@ export function useShippingTooltip(
   }
   if (shipping.customer_reply) {
     const repliedAt = format(shipping.customer_replied_at)
-    const reply = t(`badges.${view.badge}`)
+    const reply = replyLabel ?? t(`badges.${view.badge}`)
     return repliedAt ? t('replyAt', { reply, time: repliedAt }) : reply
   }
   if (view.badge === 'sent') {

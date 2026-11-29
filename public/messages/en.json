@@ -2879,6 +2879,19 @@
     },
     "shipping": {
       "heading": "Shipping",
+      "shopify": {
+        "notAvailable": "Unavailable for delivery",
+        "changeAddress": "Address change requested",
+        "replyUnavailable": "Customer unavailable for delivery",
+        "replyAddress": "Customer requested a delivery address change",
+        "call": "Call",
+        "callCustomer": "Call customer",
+        "markHandled": "Mark as handled",
+        "contactHint": "Contact the customer, then mark the request as handled.",
+        "noDialableNumber": "No dialable number for this customer.",
+        "whatsappRead": "WhatsApp message read",
+        "handledAt": "Handled at {time}"
+      },
       "replyAt": "{reply} · {time}",
       "badges": {
         "sent": "Sent",

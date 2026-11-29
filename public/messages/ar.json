@@ -2879,6 +2879,19 @@
     },
     "shipping": {
       "heading": "الشحن",
+      "shopify": {
+        "notAvailable": "غير متاح للاستلام",
+        "changeAddress": "طلب تغيير العنوان",
+        "replyUnavailable": "العميل غير متاح لاستلام الطلب",
+        "replyAddress": "طلب العميل تغيير عنوان التوصيل",
+        "call": "اتصال",
+        "callCustomer": "اتصال بالعميل",
+        "markHandled": "تسجيل المعالجة",
+        "contactHint": "تواصل مع العميل، ثم سجّل معالجة الطلب.",
+        "noDialableNumber": "لا يوجد رقم يمكن الاتصال به لهذا العميل.",
+        "whatsappRead": "قرأ العميل رسالة واتساب",
+        "handledAt": "تمت المعالجة في {time}"
+      },
       "replyAt": "{reply} · {time}",
       "badges": {
         "sent": "تم الإرسال",
