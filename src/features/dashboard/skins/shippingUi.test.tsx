@@ -206,9 +206,9 @@ describe('Shipping column, Shopify table', () => {
       'en'
     )
     expect(screen.getAllByText('Confirmed')).toHaveLength(3)
-    const address = screen.getByText('Change address')
+    const address = screen.getByText('Address change requested')
     expect(address.closest('[title]')?.getAttribute('title')).toBe(
-      'Change address · Nov 27, 2026, 11:20 AM'
+      'Address change requested · Nov 27, 2026, 11:20 AM'
     )
     expect(address.closest('.Polaris-Badge')?.className).toContain(
       'toneWarning'
@@ -218,7 +218,7 @@ describe('Shipping column, Shopify table', () => {
       'toneSuccess'
     )
     // Marked done: the reply stays, greyed, with when it was done.
-    const done = screen.getByText('Not available')
+    const done = screen.getByText('Unavailable for delivery')
     expect(done.closest('[title]')?.getAttribute('title')).toBe(
       'Done Nov 27, 2026, 9:30 AM'
     )
@@ -375,19 +375,27 @@ describe('Shipping section in the details', () => {
     const copy = en.dashboard.shipping
     expect(screen.getByText(copy.details.title)).toBeTruthy()
     expect(screen.getByText('Tag “Bosta”')).toBeTruthy()
-    expect(screen.getByText(copy.details.status.read)).toBeTruthy()
+    expect(screen.getByText(copy.shopify.whatsappRead)).toBeTruthy()
     expect(screen.getByText('1Z999AA10123456784')).toBeTruthy()
     expect(
       screen
         .getByRole('link', { name: copy.details.track })
         .getAttribute('href')
     ).toBe('https://track.example/1Z999')
-    expect(screen.getByText(copy.details.replies.address)).toBeTruthy()
+    expect(screen.getAllByText(copy.shopify.replyAddress)).toHaveLength(2)
     expect(
-      screen.getByText(new RegExp(copy.details.requestAddress))
-    ).toBeTruthy()
+      screen
+        .getByText('Nov 25, 2026, 12:30 PM', { selector: 'time' })
+        .getAttribute('datetime')
+    ).toBe('2026-11-25T12:30:00Z')
+    const call = screen.getByRole('link', { name: copy.shopify.callCustomer })
+    expect(call.getAttribute('href')).toBe('tel:+201001234567')
+    fireEvent.click(call)
+    expect(auth.post).not.toHaveBeenCalled()
     await act(async () => {
-      fireEvent.click(screen.getByRole('button', { name: copy.markDone }))
+      fireEvent.click(
+        screen.getByRole('button', { name: copy.shopify.markHandled })
+      )
     })
     expect(auth.post).toHaveBeenCalledWith(
       '/api/verifications/v-1/shipping/resolve',
@@ -396,7 +404,7 @@ describe('Shipping section in the details', () => {
     expect(toast.show).toHaveBeenCalledWith(copy.markedDone)
   })
 
-  it('offers no Mark done to a viewer (Shopify)', () => {
+  it('allows a viewer to call without offering resolution (Shopify)', () => {
     renderEmbeddedWithQueries(
       <ConfirmationDetailsModal
         verification={request}
@@ -405,12 +413,73 @@ describe('Shipping section in the details', () => {
       />,
       'en'
     )
+    const copy = en.dashboard.shipping.shopify
+    expect(screen.getAllByText(copy.replyAddress)).toHaveLength(2)
+    expect(screen.getByRole('link', { name: copy.callCustomer })).toBeTruthy()
+    expect(screen.queryByRole('button', { name: copy.markHandled })).toBeNull()
+  })
+
+  it.each([
+    ['open', '+201001234567', null, true, true],
+    ['no dialable number', '12', null, false, true],
+    ['handled', '+201001234567', '2026-11-25T13:00:00Z', false, false],
+  ])(
+    'shows the appropriate actions for an unavailable customer (%s)',
+    (_state, phone, resolvedAt, canCall, canMarkHandled) => {
+      const copy = ar.dashboard.shipping.shopify
+      renderEmbeddedWithQueries(
+        <ConfirmationDetailsModal
+          verification={{
+            ...request,
+            customer_phone: phone,
+            shipping: shipping({
+              status: 'read',
+              customer_reply: 'reschedule',
+              customer_replied_at: '2026-11-25T12:30:00Z',
+              delivery_request: resolvedAt === null,
+              resolved_at: resolvedAt,
+            }),
+          }}
+          timeZone="UTC"
+          onClose={vi.fn()}
+          canAct
+        />
+      )
+      expect(screen.getAllByText(copy.replyUnavailable)).toHaveLength(
+        resolvedAt ? 1 : 2
+      )
+      expect(
+        Boolean(screen.queryByRole('link', { name: copy.callCustomer }))
+      ).toBe(canCall)
+      expect(
+        Boolean(screen.queryByRole('button', { name: copy.markHandled }))
+      ).toBe(canMarkHandled)
+      expect(Boolean(screen.queryByText(copy.noDialableNumber))).toBe(
+        !canCall && canMarkHandled
+      )
+    }
+  )
+
+  it('keeps an undeliverable WhatsApp message distinct from a customer reply', () => {
+    const copy = en.dashboard.shipping
+    renderEmbeddedWithQueries(
+      <ConfirmationDetailsModal
+        verification={{
+          ...failed('not_on_whatsapp'),
+          action_reason: 'shipping_not_reachable',
+        }}
+        timeZone="UTC"
+        onClose={vi.fn()}
+        canAct
+      />,
+      'en'
+    )
+    expect(screen.getByText(copy.badges.undeliverable)).toBeTruthy()
+    expect(screen.queryByText(copy.shopify.replyUnavailable)).toBeNull()
     expect(
-      screen.getByText(new RegExp(en.dashboard.shipping.details.requestAddress))
-    ).toBeTruthy()
-    expect(
-      screen.queryByRole('button', { name: en.dashboard.shipping.markDone })
+      screen.queryByRole('link', { name: copy.shopify.callCustomer })
     ).toBeNull()
+    expect(screen.getByRole('button', { name: copy.markDone })).toBeTruthy()
   })
 
   it('never links a tracking address that is not https', () => {
@@ -539,7 +608,7 @@ describe('Needs your action after shipping', () => {
       'en'
     )
     const copy = en.dashboard
-    expect(screen.getByText(copy.confirmations.status.reschedule)).toBeTruthy()
+    expect(screen.getByText(copy.shipping.shopify.notAvailable)).toBeTruthy()
     expect(screen.getByText(copy.confirmations.status.noWhatsApp)).toBeTruthy()
     expect(
       screen.getByText(copy.overview.needsAction.reason.shipping_not_reachable)
@@ -567,7 +636,7 @@ describe('Needs your action after shipping', () => {
       'en'
     )
     expect(
-      screen.getByText(en.dashboard.confirmations.status.reschedule)
+      screen.getByText(en.dashboard.shipping.shopify.notAvailable)
     ).toBeTruthy()
     expect(
       screen.queryByRole('button', { name: en.dashboard.shipping.markDone })

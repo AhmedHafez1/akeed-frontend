@@ -1661,6 +1661,19 @@
     },
     "shipping": {
       "heading": "Expédition",
+      "shopify": {
+        "notAvailable": "Indisponible pour la livraison",
+        "changeAddress": "Changement d’adresse demandé",
+        "replyUnavailable": "Le client ne sera pas disponible pour la livraison",
+        "replyAddress": "Le client a demandé de modifier l’adresse de livraison",
+        "call": "Appeler",
+        "callCustomer": "Appeler le client",
+        "markHandled": "Marquer comme traitée",
+        "contactHint": "Contactez le client, puis marquez la demande comme traitée.",
+        "noDialableNumber": "Aucun numéro ne permet d’appeler ce client.",
+        "whatsappRead": "Message WhatsApp lu",
+        "handledAt": "Traitée le {time}"
+      },
       "replyAt": "{reply} · {time}",
       "badges": {
         "sent": "Envoyé",

@@ -56,12 +56,19 @@ interface RowProps {
 
 /** Everything a row and a card show, from one item. */
 function useRowView({ item, timeZone, canConfirm }: RowProps) {
+  const t = useTranslations('dashboard.shipping.shopify')
   const { locale } = useLocaleInfo()
   const row = useNeedsActionRow(item, timeZone, canConfirm)
+  const badgeText =
+    row.status.badge === 'reschedule'
+      ? t('notAvailable')
+      : row.status.badge === 'changeAddress'
+        ? t('changeAddress')
+        : row.badgeText
   const name = customerDisplayName(item.customer_name)
   const phone = formatPhoneInternational(item.customer_phone)
   return {
-    row,
+    row: { ...row, badgeText },
     name,
     phone,
     amount: formatOrderAmount(item.total_price, item.currency, locale),

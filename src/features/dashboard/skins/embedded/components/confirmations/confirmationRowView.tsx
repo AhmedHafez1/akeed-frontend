@@ -270,21 +270,30 @@ export function ShippingCell({
 }) {
   const t = useTranslations('dashboard.shipping')
   const view = shippingCellView(row.shipping)
-  const detail = useShippingTooltip(row.shipping, view, timeZone)
+  const isDeliveryRequest =
+    view?.badge === 'notAvailable' || view?.badge === 'changeAddress'
+  const label = isDeliveryRequest ? t(`shopify.${view.badge}`) : undefined
+  const detail = useShippingTooltip(row.shipping, view, timeZone, label)
   if (!view) return null
-  const label = t(`badges.${view.badge}`)
+  const badgeText = label ?? t(`badges.${view.badge}`)
   return (
     <span
       title={detail || undefined}
-      className="inline-flex items-center gap-1 whitespace-nowrap"
+      className={
+        isDeliveryRequest
+          ? 'inline-flex flex-wrap items-center gap-1 whitespace-normal'
+          : 'inline-flex items-center gap-1 whitespace-nowrap'
+      }
     >
       {withLabel && (
         <Text as="span" variant="bodySm" tone="subdued">
           {t('heading')}
         </Text>
       )}
-      <Badge tone={BADGE_TONES[shippingCellKind(view)]}>{label}</Badge>
-      {detail && detail !== label && <span className="sr-only">{detail}</span>}
+      <Badge tone={BADGE_TONES[shippingCellKind(view)]}>{badgeText}</Badge>
+      {detail && detail !== badgeText && (
+        <span className="sr-only">{detail}</span>
+      )}
     </span>
   )
 }
