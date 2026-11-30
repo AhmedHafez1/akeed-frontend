@@ -7,6 +7,10 @@
 
 // Domain
 export { useDashboard } from './domain/useDashboard'
+export {
+  useShippingMessageStatus,
+  type ShippingMessageState,
+} from './domain/useShippingDetails'
 export { useVerificationsDashboard } from './domain/useVerificationsDashboard'
 export { useStandaloneDashboardUrlState } from './hooks/useStandaloneDashboardUrlState'
 export { useStandaloneFirstRun } from './domain/useStandaloneFirstRun'

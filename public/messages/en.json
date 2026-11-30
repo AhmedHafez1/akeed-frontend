@@ -38,7 +38,11 @@
     "accessErrorBody": "Try again. If the problem continues, share the request ID with the team.",
     "requestId": "Request ID: {id}",
     "messageTexts": "Message texts",
-    "tips": "Tips & updates"
+    "tips": "Tips & updates",
+    "storeDetails": {
+      "shippingNotifications": "Shipping notifications",
+      "shippingReason": "Reason"
+    }
   },
   "adminTemplates": {
     "imageTwins": {

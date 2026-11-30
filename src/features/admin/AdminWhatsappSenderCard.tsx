@@ -112,20 +112,6 @@ export function AdminWhatsappSenderCard({
         </div>
         {connection && (
           <div>
-            <dt className="text-muted-foreground text-xs">
-              Templates ready now
-            </dt>
-            <dd className="text-foreground mt-1 text-sm font-medium tabular-nums">
-              {connection.templates.ready} / {connection.templates.total}
-              {connection.templates.pending > 0 &&
-                ` · ${connection.templates.pending} pending`}
-              {connection.templates.rejected > 0 &&
-                ` · ${connection.templates.rejected} rejected`}
-            </dd>
-          </div>
-        )}
-        {connection && (
-          <div>
             <dt className="text-muted-foreground text-xs">Quality</dt>
             <dd className="text-foreground mt-1 text-sm font-medium">
               {connection.health.qualityRating ?? 'Unknown'}
@@ -143,12 +129,12 @@ export function AdminWhatsappSenderCard({
             `Degraded (${degraded}). Own-number sending is unavailable; confirmations go from Akeed.`}
         </p>
       )}
-      <p className="text-muted-foreground mt-4 text-xs">
-        The last sender is history. Readiness comes from the connection and each
-        template now.
-        {connection?.health.lastCheckedAt &&
-          ` Last health observation: ${formatDateTime(connection.health.lastCheckedAt)}.`}
-      </p>
+      {connection?.health.lastCheckedAt && (
+        <p className="text-muted-foreground mt-4 text-xs">
+          Last health observation:{' '}
+          {formatDateTime(connection.health.lastCheckedAt)}.
+        </p>
+      )}
     </section>
   )
 }

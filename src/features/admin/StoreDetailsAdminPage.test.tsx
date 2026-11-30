@@ -1,20 +1,32 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   fireEvent,
-  render,
+  render as renderComponent,
   screen,
   waitFor,
   within,
 } from '@testing-library/react'
-import type { AdminStoreDetail } from './admin.model'
+import type { ReactElement } from 'react'
+import { NextIntlClientProvider } from 'next-intl'
+import en from '../../../public/messages/en.json'
+import type {
+  AdminStoreDetail,
+  AdminStoreVerification,
+  AdminWhatsappConnection,
+} from './admin.model'
 import { StoreDetailsAdminPage } from './StoreDetailsAdminPage'
 import { AdminApiError } from './adminApi'
 
-const api = vi.hoisted(() => ({ store: vi.fn(), verifications: vi.fn() }))
+const api = vi.hoisted(() => ({
+  store: vi.fn(),
+  verifications: vi.fn(),
+  whatsappConnection: vi.fn(),
+}))
 vi.mock('./adminApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./adminApi')>()),
   getAdminStore: api.store,
   getAdminStoreVerifications: api.verifications,
+  getAdminWhatsappConnection: api.whatsappConnection,
 }))
 vi.mock('@/shared/hooks/useLocaleInfo', () => ({
   useLocaleInfo: () => ({ locale: 'en', isRTL: false }),
@@ -22,6 +34,52 @@ vi.mock('@/shared/hooks/useLocaleInfo', () => ({
 vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }))
+
+function render(page: ReactElement) {
+  return renderComponent(page, {
+    wrapper: ({ children }) => (
+      <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+        {children}
+      </NextIntlClientProvider>
+    ),
+  })
+}
+
+function verification(
+  overrides: Partial<AdminStoreVerification> = {}
+): AdminStoreVerification {
+  return {
+    id: 'ver-1',
+    status: 'confirmed',
+    reason: null,
+    failure_code: null,
+    failure_title: null,
+    order_number: '3141',
+    external_order_id: '6580956037477',
+    is_test: false,
+    customer_name: 'Customer',
+    customer_phone_masked: '+2011•••••410',
+    customer_country: 'EG',
+    total_price: '2300.00',
+    currency: 'EGP',
+    attempts: 0,
+    follow_up_attempts: 0,
+    template_name: null,
+    language_code: null,
+    cancellation_source: null,
+    created_at: '2026-11-09T17:29:00Z',
+    updated_at: null,
+    last_sent_at: null,
+    delivered_at: null,
+    read_at: null,
+    confirmed_at: null,
+    canceled_at: null,
+    expired_at: null,
+    no_reply_at: null,
+    follow_up_sent_at: null,
+    ...overrides,
+  }
+}
 
 function store(
   settings: Partial<AdminStoreDetail['settings']> = {},
@@ -98,6 +156,12 @@ const response = (
 const row = (label: string) =>
   screen.getByText(label, { selector: 'dt' }).parentElement!
 
+beforeEach(() => {
+  api.whatsappConnection
+    .mockReset()
+    .mockRejectedValue(new AdminApiError('Connection not found', 404, null))
+})
+
 describe('admin store automation visibility', () => {
   beforeEach(() => {
     api.store.mockReset()
@@ -116,7 +180,11 @@ describe('admin store automation visibility', () => {
     async (thanks, cancel) => {
       api.store.mockResolvedValue(
         response(
-          store({ acknowledgment_enabled: thanks, auto_cancel_enabled: cancel })
+          store({
+            acknowledgment_enabled: thanks,
+            auto_cancel_enabled: cancel,
+            shipping_notifications_enabled: !thanks,
+          })
         )
       )
       render(<StoreDetailsAdminPage integrationId="store-1" />)
@@ -127,6 +195,9 @@ describe('admin store automation visibility', () => {
       expect(
         within(row('Auto-cancellation')).getByText(cancel ? 'On' : 'Off')
       ).toBeTruthy()
+      const shipping = row('Shipping notifications')
+      expect(shipping.previousElementSibling).toBe(row('Thank-you messages'))
+      expect(within(shipping).getByText(thanks ? 'Off' : 'On')).toBeTruthy()
       const automation = screen
         .getByRole('heading', { name: 'Automation' })
         .closest('section')!
@@ -156,6 +227,36 @@ describe('admin store automation visibility', () => {
     await screen.findByText('Thank-you messages')
     expect(within(row('Thank-you messages')).getByText('Unknown')).toBeTruthy()
     expect(within(row('Auto-cancellation')).getByText('Unknown')).toBeTruthy()
+    expect(
+      within(row('Shipping notifications')).getByText('Unknown')
+    ).toBeTruthy()
+  })
+
+  it('keeps sender health visible after removing the template readiness block', async () => {
+    api.store.mockResolvedValue(response(store()))
+    const connection: AdminWhatsappConnection = {
+      state: 'active',
+      displayPhoneNumber: '+20 100 000 0000',
+      signupPath: 'embedded',
+      health: {
+        stateReason: null,
+        qualityRating: 'High',
+        degradedClass: null,
+        lastCheckedAt: null,
+      },
+      templates: { ready: 42, total: 45, pending: 2, rejected: 1 },
+      templateDetails: [],
+    }
+    api.whatsappConnection.mockResolvedValue(connection)
+    render(<StoreDetailsAdminPage integrationId="store-1" />)
+
+    const sender = (
+      await screen.findByRole('heading', { name: 'WhatsApp sender' })
+    ).closest('section')!
+    expect(await within(sender).findByText('High')).toBeTruthy()
+    expect(within(sender).getByText('+20 100 000 0000')).toBeTruthy()
+    expect(within(sender).queryByText('Templates ready now')).toBeNull()
+    expect(within(sender).queryByText(/42 \/ 45/)).toBeNull()
   })
 
   it('updates the values on refresh and when inspecting a different store', async () => {
@@ -201,41 +302,116 @@ describe('admin store automation visibility', () => {
     expect(screen.queryByText('Thank-you messages')).toBeNull()
   })
 
+  it.each<{
+    shipping: AdminStoreVerification['shipping']
+    status?: string
+    reply?: string
+    reason?: string
+  }>([
+    {
+      shipping: { status: 'sent', reason_code: null, customer_reply: null },
+      status: 'Sent',
+    },
+    {
+      shipping: {
+        status: 'delivered',
+        reason_code: null,
+        customer_reply: 'reschedule',
+      },
+      status: 'Delivered',
+      reply: 'Not available',
+    },
+    {
+      shipping: { status: 'read', reason_code: null, customer_reply: 'home' },
+      status: 'Read',
+      reply: 'I’ll receive it',
+    },
+    {
+      shipping: {
+        status: 'read',
+        reason_code: null,
+        customer_reply: 'address',
+      },
+      status: 'Read',
+      reply: 'Change address',
+    },
+    {
+      shipping: {
+        status: 'failed',
+        reason_code: 'send_failed',
+        customer_reply: null,
+      },
+      status: 'Failed to send',
+      reason: 'WhatsApp couldn’t deliver it',
+    },
+    {
+      shipping: {
+        status: 'failed',
+        reason_code: 'not_on_whatsapp',
+        customer_reply: null,
+      },
+      status: 'WhatsApp undeliverable',
+      reason: 'Number isn’t on WhatsApp',
+    },
+    {
+      shipping: {
+        status: 'failed',
+        reason_code: 'order_too_old',
+        customer_reply: null,
+      },
+      status: 'Not sent',
+      reason: 'Order is older than 30 days',
+    },
+    {
+      shipping: { status: 'pending', reason_code: null, customer_reply: null },
+    },
+    { shipping: null },
+    { shipping: undefined },
+  ])(
+    'shows shipping history with the switch off ($status, $reply)',
+    async ({ shipping, status, reply, reason }) => {
+      api.store.mockResolvedValue(
+        response(store({ shipping_notifications_enabled: false }))
+      )
+      api.verifications.mockResolvedValue({
+        data: [verification({ shipping })],
+        next_cursor: null,
+        total_count: 1,
+      })
+      render(<StoreDetailsAdminPage integrationId="store-1" />)
+
+      const expand = await screen.findByRole('button', {
+        name: 'Show details for order 3141',
+      })
+      expect(
+        screen.queryByRole('heading', { name: 'Shipping message' })
+      ).toBeNull()
+      fireEvent.click(expand)
+
+      const sections = screen.queryAllByRole('heading', {
+        name: 'Shipping message',
+      })
+      expect(sections).toHaveLength(status ? 2 : 0)
+      for (const heading of sections) {
+        const section = within(heading.closest('section')!)
+        expect(section.getByText(status!)).toBeTruthy()
+        if (reply) expect(section.getByText(reply)).toBeTruthy()
+        else expect(section.queryByText('Customer reply')).toBeNull()
+        if (reason) expect(section.getByText(reason)).toBeTruthy()
+        else expect(section.queryByText('Reason')).toBeNull()
+      }
+    }
+  )
+
   it('offers the resend inside an expanded order awaiting review', async () => {
     api.store.mockResolvedValue(response(store()))
     api.verifications.mockResolvedValue({
       data: [
-        {
-          id: 'ver-1',
+        verification({
           status: 'failed',
           reason: 'provider_outcome_unknown',
-          failure_code: null,
-          failure_title: null,
-          order_number: '3141',
-          external_order_id: '6580956037477',
-          is_test: false,
-          customer_name: 'Customer',
-          customer_phone_masked: '+2011•••••410',
-          customer_country: 'EG',
-          total_price: '2300.00',
-          currency: 'EGP',
-          attempts: 0,
-          follow_up_attempts: 0,
           resend_dispatch_id: 'dispatch-1',
-          template_name: null,
-          language_code: null,
-          cancellation_source: null,
-          created_at: '2026-11-09T17:29:00Z',
-          updated_at: null,
-          last_sent_at: null,
-          delivered_at: null,
-          read_at: null,
-          confirmed_at: null,
-          canceled_at: null,
-          expired_at: null,
-          no_reply_at: null,
-          follow_up_sent_at: null,
-        },
+        }),
       ],
       next_cursor: null,
       total_count: 1,

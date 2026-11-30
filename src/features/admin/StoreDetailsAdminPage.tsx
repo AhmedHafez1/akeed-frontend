@@ -3,6 +3,7 @@
 import { Fragment, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 import {
   ArrowLeft,
   CheckCircle2,
@@ -19,9 +20,11 @@ import {
   Wallet,
 } from 'lucide-react'
 import { Badge, Button, Skeleton } from '@/shared/ui'
+import { StatusBadge } from '@/shared/ui/status-badge'
 import { cn } from '@/shared/lib/utils'
 import { countryName } from '@/shared/lib/country'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
+import { useShippingMessageStatus } from '@/features/dashboard'
 import type {
   AdminStoreDetail,
   AdminStoreMilestone,
@@ -587,6 +590,7 @@ function minutesLabel(minutes: number) {
 }
 
 function AutomationCard({ store }: { store: AdminStoreDetail }) {
+  const t = useTranslations('adminCommon.storeDetails')
   const settings = store.settings
   return (
     <DetailCard title="Automation">
@@ -615,6 +619,13 @@ function AutomationCard({ store }: { store: AdminStoreDetail }) {
           [
             'Thank-you messages',
             <OnOff key="thanks" enabled={settings.acknowledgment_enabled} />,
+          ],
+          [
+            t('shippingNotifications'),
+            <OnOff
+              key="shipping"
+              enabled={settings.shipping_notifications_enabled}
+            />,
           ],
           [
             'Quiet hours',
@@ -1364,6 +1375,7 @@ function VerificationDetails({
           ))}
         </dl>
       </div>
+      <VerificationShippingDetails shipping={verification.shipping} />
       {failure && (
         <div className="md:col-span-2">
           <h3 className="text-muted-foreground text-xs font-semibold tracking-wide uppercase">
@@ -1390,5 +1402,36 @@ function VerificationDetails({
         </div>
       )}
     </div>
+  )
+}
+
+function VerificationShippingDetails({
+  shipping,
+}: {
+  shipping: AdminStoreVerification['shipping']
+}) {
+  const t = useTranslations('dashboard.shipping.details')
+  const tAdmin = useTranslations('adminCommon.storeDetails')
+  const message = useShippingMessageStatus(shipping)
+  if (!message?.kind) return null
+
+  const items: Array<[string, React.ReactNode]> = [
+    [
+      t('statusLabel'),
+      <StatusBadge key="status" kind={message.kind} icon={false}>
+        {message.status}
+      </StatusBadge>,
+    ],
+  ]
+  if (message.reply) items.push([t('reply'), message.reply])
+  if (message.reason) items.push([tAdmin('shippingReason'), message.reason])
+
+  return (
+    <section className="border-border border-t pt-3 md:col-span-2">
+      <h3 className="text-foreground mb-2 text-sm font-semibold">
+        {t('title')}
+      </h3>
+      <DetailList items={items} />
+    </section>
   )
 }

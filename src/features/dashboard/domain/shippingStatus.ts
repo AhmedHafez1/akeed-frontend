@@ -68,7 +68,9 @@ export function shippingFailureBadge(
 }
 
 /** Whether the Shipped message went out: accepted, delivered or read. */
-export function isShippingSent(shipping: ShippingSummary | null | undefined) {
+export function isShippingSent(
+  shipping: Pick<ShippingSummary, 'status'> | null | undefined
+) {
   return (
     shipping?.status === 'sent' ||
     shipping?.status === 'delivered' ||
@@ -81,7 +83,7 @@ export function isShippingSent(shipping: ShippingSummary | null | undefined) {
  * due or the message is still pending.
  */
 export function shippingDeliveryView(
-  shipping: ShippingSummary | null | undefined
+  shipping: Pick<ShippingSummary, 'status' | 'reason_code'> | null | undefined
 ): ShippingDeliveryView | null {
   if (!shipping) return null
   if (isShippingSent(shipping)) return { badge: 'sent', reason: null }
