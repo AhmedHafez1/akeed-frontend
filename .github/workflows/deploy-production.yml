@@ -20,18 +20,9 @@ jobs:
   deploy:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    # The public build settings go only to the build step (the tests expect the
+    # switches unset) and the Cloudflare token only to the Wrangler steps.
     env:
-      NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
-      NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
-      NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-      NEXT_PUBLIC_SHOPIFY_API_KEY: ${{ vars.NEXT_PUBLIC_SHOPIFY_API_KEY }}
-      NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: ${{ vars.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED }}
-      NEXT_PUBLIC_EASYORDERS_CONNECT_ENABLED: ${{ vars.NEXT_PUBLIC_EASYORDERS_CONNECT_ENABLED }}
-      NEXT_PUBLIC_WOOCOMMERCE_CONNECT_ENABLED: ${{ vars.NEXT_PUBLIC_WOOCOMMERCE_CONNECT_ENABLED }}
-      NEXT_PUBLIC_OWN_NUMBER_PRICING_ENABLED: ${{ vars.NEXT_PUBLIC_OWN_NUMBER_PRICING_ENABLED }}
-      NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 95a68b1cec05a0ea547afbd6a0c3ae02
       WORKER: akeed-frontend-production
     steps:
@@ -56,11 +47,23 @@ jobs:
 
       - name: Build the Worker
         env:
+          NEXT_PUBLIC_API_URL: ${{ vars.NEXT_PUBLIC_API_URL }}
+          NEXT_PUBLIC_APP_URL: ${{ vars.NEXT_PUBLIC_APP_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SHOPIFY_API_KEY: ${{ vars.NEXT_PUBLIC_SHOPIFY_API_KEY }}
+          NEXT_PUBLIC_GOOGLE_AUTH_ENABLED: ${{ vars.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED }}
+          NEXT_PUBLIC_EASYORDERS_CONNECT_ENABLED: ${{ vars.NEXT_PUBLIC_EASYORDERS_CONNECT_ENABLED }}
+          NEXT_PUBLIC_WOOCOMMERCE_CONNECT_ENABLED: ${{ vars.NEXT_PUBLIC_WOOCOMMERCE_CONNECT_ENABLED }}
+          NEXT_PUBLIC_OWN_NUMBER_PRICING_ENABLED: ${{ vars.NEXT_PUBLIC_OWN_NUMBER_PRICING_ENABLED }}
+          NEXT_PUBLIC_META_PIXEL_ID: ${{ vars.NEXT_PUBLIC_META_PIXEL_ID }}
           NEXT_PUBLIC_GIT_COMMIT_SHA: ${{ github.sha }}
         run: node scripts/build-worker.mjs
 
       - name: Record the live version
         id: live
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           npx wrangler deployments status --name "$WORKER" --json > live.json
           version=$(node -e "
@@ -78,6 +81,7 @@ jobs:
       - name: Upload the new version
         id: upload
         env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-upload.ndjson
         run: |
           message="Akeed ${GITHUB_SHA::7}: $(git log -1 --format=%s | cut -c1-80)"
@@ -92,6 +96,8 @@ jobs:
           echo "Uploaded version: $version"
 
       - name: Deploy the new version
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           npx wrangler versions deploy "${{ steps.upload.outputs.version }}@100%" \
             --name "$WORKER" --yes --message "Release ${GITHUB_SHA::7}"
@@ -102,6 +108,8 @@ jobs:
 
       - name: Roll back
         if: failure() && steps.live.outputs.version != '' && steps.upload.outputs.version != ''
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           echo "Release failed after upload; deploying ${{ steps.live.outputs.version }} again"
           npx wrangler versions deploy "${{ steps.live.outputs.version }}@100%" \
