@@ -1,7 +1,7 @@
 import { act, screen } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderMarketing } from '@/features/marketing/ui/marketingTestUtils'
-import { ConfirmedOrdersCounter } from './ConfirmedOrdersCounter'
+import { ProcessedOrdersCounter } from './ProcessedOrdersCounter'
 
 let reduceMotion = false
 vi.mock('framer-motion', async (importOriginal) => ({
@@ -37,12 +37,21 @@ const shownNumber = (stat: 'orders' | 'stores' = 'orders') =>
 const digits = (stat: 'orders' | 'stores') =>
   Number(shownNumber(stat)?.replace(/\D/g, ''))
 
-describe('ConfirmedOrdersCounter', () => {
+describe('ProcessedOrdersCounter', () => {
   beforeEach(() => {
     observers.length = 0
     reduceMotion = false
     vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver)
-    vi.useFakeTimers({ toFake: ['requestAnimationFrame', 'performance'] })
+    vi.useFakeTimers({
+      toFake: [
+        'requestAnimationFrame',
+        'performance',
+        'Date',
+        'setTimeout',
+        'clearTimeout',
+      ],
+    })
+    vi.setSystemTime(new Date('2026-11-30T10:00:00Z'))
   })
 
   afterEach(() => {
@@ -51,7 +60,7 @@ describe('ConfirmedOrdersCounter', () => {
   })
 
   it('counts both numbers up to the real totals once visible', () => {
-    renderMarketing(<ConfirmedOrdersCounter total={12500} stores={930} />, 'en')
+    renderMarketing(<ProcessedOrdersCounter total={12500} stores={930} />, 'en')
 
     act(() => {
       vi.advanceTimersByTime(600)
@@ -66,12 +75,12 @@ describe('ConfirmedOrdersCounter', () => {
     })
     expect(shownNumber('orders')).toBe('12,500')
     expect(shownNumber('stores')).toBe('930')
-    expect(screen.getByText('orders confirmed through Akeed')).toBeTruthy()
+    expect(screen.getByText('COD orders processed')).toBeTruthy()
     expect(screen.getByText('stores connected to Akeed')).toBeTruthy()
   })
 
   it('puts the stores before the orders', () => {
-    renderMarketing(<ConfirmedOrdersCounter total={12500} stores={93} />, 'en')
+    renderMarketing(<ProcessedOrdersCounter total={12500} stores={93} />, 'en')
 
     const order = Array.from(
       document.querySelectorAll<HTMLElement>('[data-stat]'),
@@ -82,39 +91,66 @@ describe('ConfirmedOrdersCounter', () => {
 
   it('shows only the orders when the stores were not counted', () => {
     renderMarketing(
-      <ConfirmedOrdersCounter total={12500} stores={null} />,
+      <ProcessedOrdersCounter total={12500} stores={null} />,
       'en'
     )
 
     expect(document.querySelector('[data-stat="stores"]')).toBeNull()
     expect(screen.queryByText('stores connected to Akeed')).toBeNull()
-    expect(screen.getByText('orders confirmed through Akeed')).toBeTruthy()
+    expect(screen.getByText('COD orders processed')).toBeTruthy()
   })
 
-  it.each([
-    [1, 'متجر مربوط بأكيد'],
-    [5, 'متاجر مربوطة بأكيد'],
-    [93, 'متجرًا مربوطًا بأكيد'],
-    [100, 'متجر مربوط بأكيد'],
-  ])('words the Arabic label for %i stores', (stores, label) => {
+  it.each([1, 5, 93, 100])(
+    'uses the approved Arabic copy for %i stores',
+    (stores) => {
+      renderMarketing(
+        <ProcessedOrdersCounter total={12500} stores={stores} />,
+        'ar'
+      )
+
+      expect(screen.getByText('متجر متصل بأكيد')).toBeTruthy()
+      expect(screen.getByText('انضم إلى المتاجر التي تستخدم أكيد')).toBeTruthy()
+      expect(screen.getByText('طلب عبر أكيد')).toBeTruthy()
+    }
+  )
+
+  it('stops indicating freshness when the snapshot expires without hiding the total', () => {
+    reduceMotion = true
     renderMarketing(
-      <ConfirmedOrdersCounter total={12500} stores={stores} />,
-      'ar'
+      <ProcessedOrdersCounter total={12500} asOf="2026-11-30T09:45:01Z" />,
+      'en'
     )
+    expect(document.querySelector('[data-stat-fresh]')).toBeTruthy()
 
-    expect(screen.getByText(label)).toBeTruthy()
+    act(() => vi.advanceTimersByTime(1000))
+
+    expect(document.querySelector('[data-stat-fresh]')).toBeNull()
+    expect(shownNumber('orders')).toBe('12,500')
   })
+
+  it.each([null, 'invalid', '2026-11-30T09:44:59Z'])(
+    'keeps the number without a fresh timestamp (%s)',
+    (asOf) => {
+      reduceMotion = true
+      renderMarketing(
+        <ProcessedOrdersCounter total={12500} asOf={asOf} />,
+        'en'
+      )
+      expect(document.querySelector('[data-stat-fresh]')).toBeNull()
+      expect(shownNumber('orders')).toBe('12,500')
+    }
+  )
 
   it('shows the totals at once when motion is reduced', () => {
     reduceMotion = true
-    renderMarketing(<ConfirmedOrdersCounter total={12500} stores={93} />, 'en')
+    renderMarketing(<ProcessedOrdersCounter total={12500} stores={93} />, 'en')
 
     expect(shownNumber('orders')).toBe('12,500')
     expect(shownNumber('stores')).toBe('93')
   })
 
   it('gives assistive tech the real totals, not the moving numbers', () => {
-    renderMarketing(<ConfirmedOrdersCounter total={12500} stores={93} />, 'en')
+    renderMarketing(<ProcessedOrdersCounter total={12500} stores={93} />, 'en')
 
     const spoken = Array.from(
       document.querySelectorAll('.sr-only'),

@@ -1271,13 +1271,12 @@
     "subtitle": "Akeed automatically messages your customers on WhatsApp, records their reply and updates the order status before you ship.",
     "cta_primary": "Get started free",
     "cta_shopify": "Install on Shopify",
-    "microcopy_credits": "{count} free WhatsApp messages",
     "microcopy_no_card": "No credit card required",
     "microcopy_official": "Official WhatsApp Business Platform",
     "mockup_label": "An Akeed WhatsApp confirmation message for a demo order, with Confirm and Cancel buttons",
     "counter": {
-      "lead": "Join the stores that use Akeed to confirm their orders",
-      "label": "orders confirmed through Akeed",
+      "lead": "Join the stores using Akeed",
+      "label": "COD orders processed",
       "stores": "{count, plural, one {store connected to Akeed} other {stores connected to Akeed}}"
     }
   },

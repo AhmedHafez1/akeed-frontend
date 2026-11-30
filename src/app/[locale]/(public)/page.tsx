@@ -118,7 +118,8 @@ export default async function Home({
       ))}
       <EmbeddedAuthGate onboardingGate="landing">
         <HomePage
-          confirmedOrdersTotal={stats?.confirmedOrdersTotal}
+          processedOrdersTotal={stats?.processedOrdersTotal}
+          statsAsOf={stats?.statsAsOf}
           activeStoresTotal={stats?.activeStoresTotal}
         />
       </EmbeddedAuthGate>

@@ -78,7 +78,13 @@ export function StandaloneLayout({ children }: StandaloneLayoutProps) {
       <div className="bg-card flex min-h-screen flex-col">
         <Header />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer
+          className={
+            publicPath === '/'
+              ? 'pb-[calc(4.75rem+env(safe-area-inset-bottom,0px))] md:pb-0'
+              : undefined
+          }
+        />
         <StandaloneToaster />
       </div>
     )

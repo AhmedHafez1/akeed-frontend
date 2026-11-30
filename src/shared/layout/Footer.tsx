@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Instagram, Youtube } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { cn } from '@/shared/lib/utils'
 import { getLocaleFromPathname, withLocale } from '@/shared/lib/locale'
 import {
   facebookProfileUrl,
@@ -55,14 +56,14 @@ function FacebookIcon({ className }: { className?: string }) {
   )
 }
 
-export function Footer() {
+export function Footer({ className }: { className?: string }) {
   const t = useTranslations('footer')
   const pathname = usePathname()
   const locale = getLocaleFromPathname(pathname ?? '')
   const year = new Date().getFullYear()
 
   return (
-    <footer className="bg-ink-panel text-slate-300">
+    <footer className={cn('bg-ink-panel text-slate-300', className)}>
       <div className="mx-auto max-w-410 rounded-3xl px-6 py-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1fr]">
           <div className="flex flex-col items-center justify-center md:items-start md:justify-start md:text-start">

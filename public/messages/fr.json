@@ -49,13 +49,12 @@
     "subtitle": "Akeed envoie automatiquement un message WhatsApp à vos clients, enregistre leur réponse et met à jour le statut de la commande avant l’expédition.",
     "cta_primary": "Commencer gratuitement",
     "cta_shopify": "Installer sur Shopify",
-    "microcopy_credits": "{count} messages WhatsApp gratuits",
     "microcopy_no_card": "Sans carte bancaire",
     "microcopy_official": "Plateforme WhatsApp Business officielle",
     "mockup_label": "Message de confirmation WhatsApp d’Akeed pour une commande de démonstration, avec les boutons Confirmer et Annuler",
     "counter": {
-      "lead": "Rejoignez les boutiques qui confirment leurs commandes avec Akeed",
-      "label": "commandes confirmées via Akeed",
+      "lead": "Rejoignez les boutiques qui utilisent Akeed",
+      "label": "commandes traitées avec paiement à la livraison",
       "stores": "{count, plural, one {boutique connectée à Akeed} other {boutiques connectées à Akeed}}"
     }
   },
