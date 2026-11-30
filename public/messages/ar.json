@@ -38,7 +38,11 @@
     "accessErrorBody": "حاول مرة أخرى. إذا استمرت المشكلة، شارك معرف الطلب مع الفريق.",
     "requestId": "معرف الطلب: {id}",
     "messageTexts": "نصوص الرسائل",
-    "tips": "النصائح والتحديثات"
+    "tips": "النصائح والتحديثات",
+    "storeDetails": {
+      "shippingNotifications": "إشعارات الشحن",
+      "shippingReason": "السبب"
+    }
   },
   "adminTemplates": {
     "imageTwins": {

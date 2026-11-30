@@ -1,3 +1,5 @@
+import type { ShippingMessageState } from '@/features/dashboard'
+
 export type AdminHealthStatus = 'healthy' | 'attention_required' | 'critical'
 
 export type AdminCreditBalanceState = 'none' | 'ok' | 'low' | 'zero' | 'debt'
@@ -214,6 +216,7 @@ export interface AdminStoreDetail extends AdminStore {
     escalation_enabled: boolean
     /** Absent when an older backend does not expose these preferences. */
     acknowledgment_enabled?: boolean
+    shipping_notifications_enabled?: boolean
     auto_cancel_enabled?: boolean
     quiet_hours_enabled: boolean
     quiet_hours_start: string | null
@@ -369,6 +372,7 @@ export interface AdminStoreVerification {
   expired_at: string | null
   no_reply_at: string | null
   follow_up_sent_at: string | null
+  shipping?: ShippingMessageState | null
 }
 
 export interface AdminStoreVerificationsResponse {

@@ -9,6 +9,7 @@ import type {
 import {
   isShippingReason,
   safeTrackingUrl,
+  shippingCellKind,
   shippingDeliveryView,
   shippingRequestKind,
   type ShippingDeliveryBadge,
@@ -38,6 +39,37 @@ export interface ShippingDetailsView {
   resolved: string | null
 }
 
+export type ShippingMessageState = Pick<
+  ShippingSummary,
+  'status' | 'reason_code' | 'customer_reply'
+>
+
+/** Delivery and reply wording shared by merchant and staff details. */
+export function useShippingMessageStatus(
+  shipping: ShippingMessageState | null | undefined
+) {
+  const t = useTranslations('dashboard.shipping')
+  if (!shipping) return null
+
+  const delivery = shippingDeliveryView(shipping)
+  const status =
+    shipping.status === 'delivered' || shipping.status === 'read'
+      ? t(`details.status.${shipping.status}`)
+      : delivery
+        ? t(`badges.${delivery.badge}`)
+        : t('details.status.pending')
+
+  return {
+    status,
+    badge: delivery?.badge ?? null,
+    kind: delivery ? shippingCellKind({ ...delivery, done: false }) : null,
+    reason: delivery?.reason ? t(`reasons.${delivery.reason}`) : null,
+    reply: shipping.customer_reply
+      ? t(`details.replies.${shipping.customer_reply}`)
+      : null,
+  }
+}
+
 /** The details view's Shipping section, worded once for both skins. */
 export function useShippingDetails(
   shipping: ShippingSummary | null | undefined,
@@ -46,17 +78,10 @@ export function useShippingDetails(
 ): ShippingDetailsView | null {
   const t = useTranslations('dashboard.shipping')
   const { locale } = useLocaleInfo()
-  if (!shipping) return null
+  const message = useShippingMessageStatus(shipping)
+  if (!shipping || !message) return null
   const time = (iso: string | null) =>
     formatTooltipDateTime(iso, locale, timeZone)
-  // The details keep how the message went; the reply has its own line.
-  const cell = shippingDeliveryView(shipping)
-  const status =
-    shipping.status === 'delivered' || shipping.status === 'read'
-      ? t(`details.status.${shipping.status}`)
-      : cell
-        ? t(`badges.${cell.badge}`)
-        : t('details.status.pending')
   const request = shippingRequestKind(shipping)
   const isOpen = isShippingReason(actionReason)
   return {
@@ -64,10 +89,10 @@ export function useShippingDetails(
       shipping.trigger === 'tag' && shipping.matched_tag
         ? t('details.triggerTag', { tag: shipping.matched_tag })
         : t('details.triggerFulfillment'),
-    status,
-    badge: cell?.badge ?? null,
+    status: message.status,
+    badge: message.badge,
     time: time(shipping.updated_at),
-    reason: cell?.reason ? t(`reasons.${cell.reason}`) : null,
+    reason: message.reason,
     tracking:
       shipping.tracking_number || shipping.tracking_url
         ? {
@@ -75,9 +100,7 @@ export function useShippingDetails(
             url: safeTrackingUrl(shipping.tracking_url),
           }
         : null,
-    reply: shipping.customer_reply
-      ? t(`details.replies.${shipping.customer_reply}`)
-      : null,
+    reply: message.reply,
     open: !isOpen
       ? null
       : actionReason === 'shipping_not_reachable'
