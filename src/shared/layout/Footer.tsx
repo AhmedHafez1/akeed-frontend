@@ -64,7 +64,7 @@ export function Footer() {
   return (
     <footer className="bg-ink-panel text-slate-300">
       <div className="mx-auto max-w-410 rounded-3xl px-6 py-10">
-        <div className="grid gap-10 md:grid-cols-[1fr_1fr]">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-[1fr_1fr]">
           <div className="flex flex-col items-center justify-center md:items-start md:justify-start md:text-start">
             <Link href={withLocale('/', locale)}>
               <Image
@@ -108,10 +108,13 @@ export function Footer() {
 
           <nav
             aria-label={t('navigationLabel')}
-            className="flex w-full flex-row-reverse justify-center gap-8 md:gap-20 md:text-left lg:justify-start lg:gap-32"
+            className="flex w-full flex-row-reverse justify-center gap-3 sm:gap-8 md:gap-20 md:text-left lg:justify-start lg:gap-32"
           >
             {footerLinkGroups.map((group) => (
-              <div key={group.titleKey}>
+              <div
+                key={group.titleKey}
+                className="max-sm:min-w-0 max-sm:wrap-anywhere"
+              >
                 <p className="md:text-md text-center text-sm font-bold text-white">
                   {t(group.titleKey)}
                 </p>

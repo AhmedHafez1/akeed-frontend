@@ -63,7 +63,10 @@ function Outcomes() {
   }
 
   return (
-    <Section id="outcomes" className="relative px-4 sm:px-6 lg:px-10">
+    <Section
+      id="outcomes"
+      className="relative overflow-x-clip px-4 sm:px-6 lg:px-10"
+    >
       <Container className="relative z-10 max-w-5xl">
         <LandingSectionHeading
           title={t('section_title')}
@@ -71,7 +74,7 @@ function Outcomes() {
           isRTL={isRTL}
         />
 
-        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-0">
+        <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-0">
           <MiniWhatsAppMessage
             className="shadow-card mx-auto w-full max-w-sm"
             text={t('message', { number: DEMO_ORDERS.flow.number })}
@@ -97,7 +100,7 @@ function Outcomes() {
               <motion.li
                 key={key}
                 variants={row}
-                className="bg-card ring-border shadow-card relative flex items-center gap-4 rounded-2xl px-5 py-4 ring-1"
+                className="bg-card ring-border shadow-card relative flex items-center gap-2 rounded-2xl px-3 py-4 ring-1 sm:gap-4 sm:px-5"
               >
                 <span
                   aria-hidden
@@ -111,7 +114,7 @@ function Outcomes() {
                 >
                   <Icon aria-hidden className="h-5 w-5" />
                 </span>
-                <h3 className="text-foreground w-24 shrink-0 font-semibold sm:w-28">
+                <h3 className="text-foreground w-20 shrink-0 font-semibold sm:w-28">
                   {t(`${key}.title`)}
                 </h3>
                 <ArrowRight
