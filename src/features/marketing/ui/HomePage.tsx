@@ -1,5 +1,6 @@
 'use client'
 
+import { useRef } from 'react'
 import { StickyMobileCta } from '@/features/marketing/ui/components/StickyMobileCta'
 import {
   landingSectionBackgroundClass,
@@ -24,9 +25,14 @@ export function HomePage({
   confirmedOrdersTotal = null,
   activeStoresTotal = null,
 }: HomePageProps) {
+  const heroRef = useRef<HTMLElement>(null)
+
   return (
     <main className="flex min-h-screen flex-col gap-0">
-      <section className={`w-full ${landingSectionBackgroundClass}`}>
+      <section
+        ref={heroRef}
+        className={`w-full ${landingSectionBackgroundClass}`}
+      >
         <Hero
           confirmedOrdersTotal={confirmedOrdersTotal}
           activeStoresTotal={activeStoresTotal}
@@ -62,7 +68,7 @@ export function HomePage({
           <FAQ />
         </Reveal>
       </section>
-      <StickyMobileCta />
+      <StickyMobileCta heroRef={heroRef} />
     </main>
   )
 }
