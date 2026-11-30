@@ -12,31 +12,31 @@ automatically_update_urls_on_dev = false
 api_version = "2026-01"
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/customers/data_request"
+  uri = "https://api.getakeed.com/webhooks/shopify/customers/data_request"
   compliance_topics = [ "customers/data_request" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/customers/redact"
+  uri = "https://api.getakeed.com/webhooks/shopify/customers/redact"
   compliance_topics = [ "customers/redact" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/shop/redact"
+  uri = "https://api.getakeed.com/webhooks/shopify/shop/redact"
   compliance_topics = [ "shop/redact" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/uninstalled"
+  uri = "https://api.getakeed.com/webhooks/shopify/uninstalled"
   topics = [ "app/uninstalled" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/orders-create"
+  uri = "https://api.getakeed.com/webhooks/shopify/orders-create"
   topics = [ "orders/create" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/app-subscriptions/update"
+  uri = "https://api.getakeed.com/webhooks/shopify/app-subscriptions/update"
   topics = [ "app_subscriptions/update" ]
 
   [[webhooks.subscriptions]]
-  uri = "https://get-akeed.vercel.app/webhooks/shopify/orders-updated"
+  uri = "https://api.getakeed.com/webhooks/shopify/orders-updated"
   topics = [ "orders/updated" ]
 
 [access_scopes]

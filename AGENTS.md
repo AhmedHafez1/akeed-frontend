@@ -27,6 +27,12 @@ npm run typecheck      # Check the production app and the separate smoke app
 npm run shopify:dev    # Shopify embedded app dev
 ```
 
+### Help guides and production
+
+The help guides in `content/docs/<locale>/*.md` are the source. `npm run docs:content` turns them into `src/features/docs/generated/docs-content.ts` (not committed), because the Cloudflare Worker has no file system. `npm install`, `npm run build` and `npm run dev` run it for you, and the dev server rebuilds it when a guide changes.
+
+Production is the Cloudflare Worker `akeed-frontend-production` at `getakeed.com`. A push to `master` deploys it through `.github/workflows/deploy-production.yml`: checks, OpenNext build (`node scripts/build-worker.mjs`, which needs the ten `NEXT_PUBLIC_` build variables), upload, deploy, then `node scripts/check-live-site.mjs`; a failed check deploys the previous version again. Run the check against any address with `--base <url>`. Monitoring and manual rollback are in the workspace `production-monitoring` skill.
+
 ### Testing
 
 Unit and component tests use Vitest (`vitest.config.mts`, jsdom, setup in
@@ -247,12 +253,10 @@ Optional:
 - `NEXT_PUBLIC_WOOCOMMERCE_CONNECT_ENABLED` — the same for WooCommerce. Turn the backend `WOOCOMMERCE_CONNECT_ENABLED` on first.
 
 - `NEXT_PUBLIC_META_PIXEL_ID` — the Meta Pixel the standalone site reports
-  to (`src/shared/config/metaPixel.ts`). Set the production Pixel on Vercel
-  Production and the dev Pixel on Preview and locally. Unset, only a Vercel
-  production build (`NEXT_PUBLIC_VERCEL_ENV=production`) uses the production
-  Pixel; everything else uses the dev one. The backend's `META_PIXEL_ID` must
-  name the same Pixel, or the browser and server `CompleteRegistration`
-  events are not deduplicated.
+  to (`src/shared/config/metaPixel.ts`). The production build sets the
+  production Pixel (a GitHub repository variable); unset, the dev Pixel is
+  used. The backend's `META_PIXEL_ID` must name the same Pixel, or the
+  browser and server `CompleteRegistration` events are not deduplicated.
 
 Signup is two steps on one route: `/signup` asks where the orders come from
 (`getStartRoutes()` in `src/shared/config/commerceSources.ts`), and

@@ -8,9 +8,16 @@ import {
   startStartupStage,
   markNavigationStart,
   parseServerTiming,
+  resolveBuildLabel,
 } from './startup-performance'
 
 describe('opt-in startup diagnostics', () => {
+  it('labels a release by its commit and anything else as local', () => {
+    expect(resolveBuildLabel('530c83f')).toBe('530c83f')
+    expect(resolveBuildLabel(undefined)).toBe('local')
+    expect(resolveBuildLabel('not a commit')).toBe('local')
+  })
+
   it('accepts only known finite numeric server timings', () => {
     expect(
       parseServerTiming([

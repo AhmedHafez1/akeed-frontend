@@ -1,14 +1,15 @@
 import 'server-only'
 
-import path from 'node:path'
-import { readdir, readFile } from 'node:fs/promises'
-import matter from 'gray-matter'
 import { z } from 'zod'
 import { locales } from '@/i18n'
 import type { Locale } from '@/i18n'
-import type { DocListItem, ParsedDoc } from '@/features/docs/model/docs.model'
+import type {
+  DocListItem,
+  ParsedDoc,
+  RawDoc,
+} from '@/features/docs/model/docs.model'
+import { rawDocs } from '@/features/docs/generated/docs-content'
 
-const DOCS_ROOT = path.join(process.cwd(), 'content', 'docs')
 const DEFAULT_ORDER = 999
 
 const frontmatterSchema = z.object({
@@ -34,14 +35,6 @@ function toSlug(input: string): string {
     .replace(/^-|-$/g, '')
 }
 
-function getDocsDirectory(locale: Locale): string {
-  return path.join(DOCS_ROOT, locale)
-}
-
-function isMarkdownFile(fileName: string): boolean {
-  return fileName.toLowerCase().endsWith('.md')
-}
-
 function sortDocs<T extends { order: number; title: string }>(docs: T[]): T[] {
   return [...docs].sort((a, b) => {
     if (a.order !== b.order) return a.order - b.order
@@ -49,23 +42,15 @@ function sortDocs<T extends { order: number; title: string }>(docs: T[]): T[] {
   })
 }
 
-async function parseDocFile(
-  locale: Locale,
-  absoluteFilePath: string
-): Promise<ParsedDoc> {
-  const raw = await readFile(absoluteFilePath, 'utf8')
-  const { data, content } = matter(raw)
-
-  const parsed = frontmatterSchema.safeParse(data)
+function parseDoc(locale: Locale, raw: RawDoc): ParsedDoc {
+  const parsed = frontmatterSchema.safeParse(raw.data)
   if (!parsed.success) {
-    const fileName = path.basename(absoluteFilePath)
     throw new Error(
-      `Invalid frontmatter in ${locale}/${fileName}: ${parsed.error.message}`
+      `Invalid frontmatter in ${locale}/${raw.fileName}: ${parsed.error.message}`
     )
   }
 
-  const fileNameWithoutExt = path.basename(absoluteFilePath, '.md')
-  const slug = toSlug(parsed.data.slug ?? fileNameWithoutExt)
+  const slug = toSlug(parsed.data.slug ?? raw.fileName)
 
   return {
     locale,
@@ -73,24 +58,17 @@ async function parseDocFile(
     title: parsed.data.title,
     description: parsed.data.description,
     order: parsed.data.order ?? DEFAULT_ORDER,
-    content,
-    filePath: absoluteFilePath,
+    content: raw.content,
   }
 }
 
 export async function getAllDocs(localeInput: string): Promise<ParsedDoc[]> {
   assertLocale(localeInput)
   const locale = localeInput
-  const dir = getDocsDirectory(locale)
 
-  const entries = await readdir(dir, { withFileTypes: true })
-  const markdownEntries = entries.filter(
-    (entry) => entry.isFile() && isMarkdownFile(entry.name)
-  )
-
-  const docs = await Promise.all(
-    markdownEntries.map((entry) => parseDocFile(locale, path.join(dir, entry.name)))
-  )
+  const docs = rawDocs
+    .filter((raw) => raw.locale === locale)
+    .map((raw) => parseDoc(locale, raw))
 
   return sortDocs(docs)
 }
@@ -119,4 +97,3 @@ export async function getDocList(localeInput: string): Promise<DocListItem[]> {
     order: doc.order,
   }))
 }
-

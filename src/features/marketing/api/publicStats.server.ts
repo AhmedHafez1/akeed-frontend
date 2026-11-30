@@ -6,12 +6,14 @@ const STATS_REVALIDATE_SECONDS = 600
 const STATS_TIMEOUT_MS = 3000
 
 interface PublicStatsResponse {
-  confirmed_orders_total?: unknown
+  processed_orders_total?: unknown
+  as_of?: unknown
   active_stores_total?: unknown
 }
 
 export interface PublicStats {
-  confirmedOrdersTotal: number
+  processedOrdersTotal: number
+  statsAsOf: string | null
   /** Null when the backend did not count them. */
   activeStoresTotal: number | null
 }
@@ -22,8 +24,7 @@ const asTotal = (value: unknown): number | null =>
     : null
 
 /**
- * The homepage's live totals, or null when the backend cannot say how many
- * orders were confirmed: the card is then hidden rather than show a guess.
+ * The homepage's order and store totals, or null if the order count is unavailable.
  */
 export async function getPublicStats(): Promise<PublicStats | null> {
   const baseUrl = (
@@ -40,10 +41,11 @@ export async function getPublicStats(): Promise<PublicStats | null> {
       return null
     }
     const body = (await response.json()) as PublicStatsResponse
-    const confirmedOrdersTotal = asTotal(body.confirmed_orders_total)
-    if (confirmedOrdersTotal === null) return null
+    const processedOrdersTotal = asTotal(body.processed_orders_total)
+    if (processedOrdersTotal === null) return null
     return {
-      confirmedOrdersTotal,
+      processedOrdersTotal,
+      statsAsOf: typeof body.as_of === 'string' ? body.as_of : null,
       activeStoresTotal: asTotal(body.active_stores_total),
     }
   } catch (error) {

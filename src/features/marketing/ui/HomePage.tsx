@@ -17,24 +17,25 @@ import Trust from '@/features/marketing/ui/sections/Trust'
 import FAQ from '@/features/marketing/ui/sections/FAQ'
 
 interface HomePageProps {
-  confirmedOrdersTotal?: number | null
+  processedOrdersTotal?: number | null
+  statsAsOf?: string | null
   activeStoresTotal?: number | null
 }
 
 export function HomePage({
-  confirmedOrdersTotal = null,
+  processedOrdersTotal = null,
+  statsAsOf = null,
   activeStoresTotal = null,
 }: HomePageProps) {
-  const heroRef = useRef<HTMLElement>(null)
+  const ctaRef = useRef<HTMLDivElement>(null)
 
   return (
-    <main className="flex min-h-screen flex-col gap-0">
-      <section
-        ref={heroRef}
-        className={`w-full ${landingSectionBackgroundClass}`}
-      >
+    <div className="flex min-h-screen flex-col gap-0">
+      <section className={`w-full ${landingSectionBackgroundClass}`}>
         <Hero
-          confirmedOrdersTotal={confirmedOrdersTotal}
+          ctaRef={ctaRef}
+          processedOrdersTotal={processedOrdersTotal}
+          statsAsOf={statsAsOf}
           activeStoresTotal={activeStoresTotal}
         />
       </section>
@@ -68,7 +69,7 @@ export function HomePage({
           <FAQ />
         </Reveal>
       </section>
-      <StickyMobileCta heroRef={heroRef} />
-    </main>
+      <StickyMobileCta ctaRef={ctaRef} />
+    </div>
   )
 }

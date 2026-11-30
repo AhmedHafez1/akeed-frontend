@@ -7,6 +7,14 @@ export interface DocFrontmatter {
   slug?: string
 }
 
+/** A guide from content/docs as the build embeds it. */
+export interface RawDoc {
+  locale: string
+  fileName: string
+  data: Record<string, unknown>
+  content: string
+}
+
 export interface ParsedDoc {
   locale: Locale
   slug: string
@@ -14,7 +22,6 @@ export interface ParsedDoc {
   description?: string
   order: number
   content: string
-  filePath: string
 }
 
 export interface DocListItem {

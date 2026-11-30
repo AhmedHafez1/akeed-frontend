@@ -3,13 +3,8 @@
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import { createAkeedWhatsAppUrl } from '@/shared/lib/whatsapp'
-import { cn } from '@/shared/lib/utils'
 
-interface WhatsAppButtonProps {
-  docked?: boolean
-}
-
-export function WhatsAppButton({ docked = false }: WhatsAppButtonProps) {
+export function WhatsAppButton() {
   const t = useTranslations('whatsapp_button')
 
   const handleClick = () => {
@@ -24,11 +19,7 @@ export function WhatsAppButton({ docked = false }: WhatsAppButtonProps) {
     <button
       type="button"
       onClick={handleClick}
-      className={cn(
-        'focus-visible:ring-ring flex size-12 touch-manipulation items-center justify-center rounded-full bg-[#087d48] transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none',
-        !docked &&
-          'fixed right-4 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-40 shadow-lg shadow-emerald-900/20 hover:shadow-xl'
-      )}
+      className="focus-visible:ring-ring flex size-12 touch-manipulation items-center justify-center rounded-full bg-[#087d48] shadow-lg shadow-emerald-900/20 transition-shadow duration-300 hover:shadow-xl focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
       aria-label={t('text')}
     >
       <Image

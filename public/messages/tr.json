@@ -49,13 +49,12 @@
     "subtitle": "Akeed müşterilerinize otomatik olarak WhatsApp mesajı gönderir, yanıtlarını kaydeder ve kargodan önce sipariş durumunu günceller.",
     "cta_primary": "Ücretsiz başlayın",
     "cta_shopify": "Shopify’a yükleyin",
-    "microcopy_credits": "{count} ücretsiz WhatsApp mesajı",
     "microcopy_no_card": "Kredi kartı gerekmez",
     "microcopy_official": "Resmî WhatsApp Business Platformu",
     "mockup_label": "Bir demo sipariş için Onayla ve İptal et düğmeleriyle Akeed WhatsApp onay mesajı",
     "counter": {
-      "lead": "Siparişlerini Akeed ile onaylayan mağazalara katılın",
-      "label": "Akeed üzerinden onaylanan sipariş",
+      "lead": "Akeed kullanan mağazalara katılın",
+      "label": "işlenen kapıda ödemeli sipariş",
       "stores": "{count, plural, one {Akeed’e bağlı mağaza} other {Akeed’e bağlı mağaza}}"
     }
   },

@@ -3,7 +3,7 @@
 import { Store } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { getStartRoutes } from '@/shared/config/commerceSources'
 import { cn } from '@/shared/lib/utils'
 
@@ -13,17 +13,6 @@ interface Channel {
   mark: ReactNode
   /** Wide marks need a wider box to read at the same optical size. */
   markClassName?: string
-}
-
-function FacebookMark() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden className="h-full w-full">
-      <path
-        fill="#0866FF"
-        d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"
-      />
-    </svg>
-  )
 }
 
 function PngMark({ src, className }: { src: string; className?: string }) {
@@ -44,6 +33,7 @@ function ChannelItem({ label, mark, markClassName }: Omit<Channel, 'id'>) {
   return (
     <div className="text-foreground/75 flex shrink-0 items-center gap-2.5 rounded-full px-3.5 py-1.5 font-medium whitespace-nowrap">
       <span
+        data-store-mark
         className={cn(
           'flex h-8 w-8 shrink-0 items-center justify-center',
           markClassName
@@ -58,6 +48,8 @@ function ChannelItem({ label, mark, markClassName }: Omit<Channel, 'id'>) {
 
 function Ecosystem() {
   const t = useTranslations('ecosystem')
+  const viewportRef = useRef<HTMLDivElement>(null)
+  const groupRef = useRef<HTMLDivElement>(null)
 
   // A store appears only while its start route is switched on.
   const startRouteIds = new Set(getStartRoutes().map((route) => route.id))
@@ -75,17 +67,6 @@ function Ecosystem() {
         <span className="bg-muted text-foreground/80 flex h-8 w-8 items-center justify-center rounded-full">
           <Store aria-hidden className="h-5 w-5" strokeWidth={2} />
         </span>
-      ),
-    },
-    { id: 'facebook', label: 'Facebook', mark: <FacebookMark /> },
-    {
-      id: 'whatsapp',
-      label: 'WhatsApp',
-      mark: (
-        <PngMark
-          src="/images/landing/logos/wa_icon_1.png"
-          className="scale-[1.35]"
-        />
       ),
     },
     {
@@ -122,61 +103,74 @@ function Ecosystem() {
     (channel) => !channel.requiresStartRoute || startRouteIds.has(channel.id)
   )
 
-  /*
-   * Each group repeats the list twice so one group is always wider than the
-   * viewport; the track holds two identical groups and slides by exactly
-   * -50%, which lands the second group where the first began — no jump.
-   */
+  useEffect(() => {
+    const viewport = viewportRef.current
+    const group = groupRef.current
+    if (!viewport || !group) return
+
+    const fitMarquee = () => {
+      const cycleWidth = group.getBoundingClientRect().width
+      const markWidths = Array.from(
+        group.querySelectorAll('[data-store-mark] > *'),
+        (mark) => mark.getBoundingClientRect().width
+      )
+      // Fit the strip so a mark clears one edge before its copy enters the other.
+      const width = Math.floor(cycleWidth - Math.max(0, ...markWidths))
+      if (width > 0) viewport.style.setProperty('--marquee-width', width + 'px')
+    }
+
+    fitMarquee()
+    if (typeof ResizeObserver === 'undefined') return
+    const observer = new ResizeObserver(fitMarquee)
+    observer.observe(group)
+    return () => observer.disconnect()
+  }, [])
+
+  // The track slides by one complete group, then restarts on its identical copy.
   const group = (duplicate: boolean) => (
     <div
+      ref={duplicate ? undefined : groupRef}
       className={cn(
-        'flex shrink-0 items-center gap-x-6 pe-6 sm:gap-x-10 sm:pe-10',
-        'motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-3 motion-reduce:pe-0',
+        'flex shrink-0 items-center gap-x-5 pe-5 sm:gap-x-8 sm:pe-8',
+        'motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-3 motion-reduce:pe-0',
         duplicate && 'motion-reduce:hidden'
       )}
     >
-      {[0, 1].map((copy) =>
-        channels.map(({ id, label, mark, markClassName }) => (
-          <div
-            key={`${copy}-${id}`}
-            className={cn('contents', copy === 1 && 'motion-reduce:hidden')}
-          >
-            <ChannelItem
-              label={label}
-              mark={mark}
-              markClassName={markClassName}
-            />
-          </div>
-        ))
-      )}
+      {channels.map(({ id, label, mark, markClassName }) => (
+        <ChannelItem
+          key={id}
+          label={label}
+          mark={mark}
+          markClassName={markClassName}
+        />
+      ))}
     </div>
   )
 
   return (
-    <div className="w-full px-4 py-10 sm:px-6 sm:py-12 lg:px-10">
-      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-6">
+    <div className="w-full px-4 py-8 sm:px-6 sm:py-10 lg:px-10">
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-4">
         <h2 className="text-muted-foreground text-sm font-semibold tracking-[0.18em] uppercase rtl:text-lg rtl:tracking-normal">
           {t('eyebrow')}
         </h2>
 
-        {/*
-         * Screen readers get the plain list of order sources; the moving track
-         * is decorative. WhatsApp is the channel, not a source.
-         */}
+        {/* The moving track is decorative. */}
         <ul aria-label={t('sources_label')} className="sr-only">
-          {channels
-            .filter(({ id }) => id !== 'whatsapp')
-            .map(({ id, label }) => (
-              <li key={id}>{label}</li>
-            ))}
+          {channels.map(({ id, label }) => (
+            <li key={id}>{label}</li>
+          ))}
         </ul>
 
         <div
+          ref={viewportRef}
           aria-hidden
           dir="ltr"
-          className="w-full overflow-hidden mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:mask-none"
+          className="w-full max-w-[var(--marquee-width,10rem)] overflow-hidden mask-[linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:max-w-full motion-reduce:mask-none"
         >
-          <div className="animate-marquee flex w-max py-1 hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center">
+          <div
+            className="animate-marquee flex w-max py-1 hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none motion-reduce:justify-center"
+            style={{ animationDuration: channels.length === 2 ? '12s' : '16s' }}
+          >
             {group(false)}
             {group(true)}
           </div>
