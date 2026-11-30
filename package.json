@@ -3,10 +3,12 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "postinstall": "patch-package",
+    "postinstall": "patch-package && npm run docs:content",
     "dev": "node scripts/dev.mjs -p 3001",
     "dev:clean": "node scripts/dev-clean.mjs",
+    "prebuild": "npm run docs:content",
     "build": "next build",
+    "docs:content": "node scripts/generate-docs-content.mjs",
     "start": "next start -p 3001",
     "lint": "eslint",
     "typecheck": "tsc --noEmit && npm run smoke:e02:typecheck",
@@ -55,6 +57,7 @@
     "zod": "^4.1.13"
   },
   "devDependencies": {
+    "@opennextjs/cloudflare": "1.20.19",
     "@playwright/test": "1.63.0",
     "@shopify/cli": "4.7.0",
     "@tailwindcss/postcss": "^4",
@@ -73,7 +76,8 @@
     "prettier-plugin-tailwindcss": "^0.7.2",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "wrangler": "4.169.1"
   },
   "overrides": {
     "@shopify/polaris": {

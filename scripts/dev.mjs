@@ -11,6 +11,10 @@
 import { spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import {
+  generateDocsContent,
+  watchDocsContent,
+} from './generate-docs-content.mjs'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const nextBin = path.join(root, 'node_modules', 'next', 'dist', 'bin', 'next')
@@ -31,6 +35,10 @@ function resolvePort() {
   return Number(process.env.PORT) || 3000
 }
 
+// Help guides are built into the app; rebuild them as content/docs changes.
+generateDocsContent()
+const docsWatcher = watchDocsContent()
+
 const child = spawn(
   process.execPath,
   [`--max-old-space-size=${heapMb}`, nextBin, 'dev', ...args],
@@ -46,6 +54,7 @@ process.on('SIGINT', () => stop('SIGINT'))
 process.on('SIGTERM', () => stop('SIGTERM'))
 child.on('exit', (code, signal) => {
   exiting = true
+  docsWatcher.close()
   process.exit(code ?? (signal ? 1 : 0))
 })
 

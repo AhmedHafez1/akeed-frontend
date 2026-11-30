@@ -107,8 +107,11 @@ const TAGS = new Set([
   'th',
   'button',
 ])
-const build = process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA
-const BUILD = build && /^[a-f0-9]{7,40}$/i.test(build) ? build : 'local'
+/** The release commit (set by the production build), or `local`. */
+export function resolveBuildLabel(commit: string | undefined): string {
+  return commit && /^[a-f0-9]{7,40}$/i.test(commit) ? commit : 'local'
+}
+const BUILD = resolveBuildLabel(process.env.NEXT_PUBLIC_GIT_COMMIT_SHA)
 
 /** This flag is deliberately neither persisted nor sent to a telemetry service. */
 export function isStartupPerformanceEnabled(): boolean {

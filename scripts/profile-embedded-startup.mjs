@@ -95,7 +95,7 @@ async function bundle(before) {
     jsx: 'automatic',
     define: {
       'process.env.NODE_ENV': '"production"',
-      'process.env.NEXT_PUBLIC_VERCEL_GIT_COMMIT_SHA': '"synthetic"',
+      'process.env.NEXT_PUBLIC_GIT_COMMIT_SHA': '"synthetic"',
     },
     plugins: [
       {

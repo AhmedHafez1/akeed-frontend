@@ -4,22 +4,14 @@ export const PRODUCTION_META_PIXEL_ID = '2079384036148209'
 export const DEV_META_PIXEL_ID = '999653349077771'
 
 /**
- * `NEXT_PUBLIC_META_PIXEL_ID` wins. Unset, only a Vercel production build
- * reports to the production Pixel, so a forgotten variable on a preview or a
- * laptop never pollutes the data the ads optimise on.
+ * `NEXT_PUBLIC_META_PIXEL_ID` wins; the production build sets it. Unset, the
+ * dev Pixel is used, so a forgotten variable on a laptop or a test build never
+ * pollutes the data the ads optimise on.
  */
-export function resolveMetaPixelId(
-  configured: string | undefined,
-  vercelEnv: string | undefined
-): string {
-  const trimmed = configured?.trim()
-  if (trimmed) return trimmed
-  return vercelEnv === 'production'
-    ? PRODUCTION_META_PIXEL_ID
-    : DEV_META_PIXEL_ID
+export function resolveMetaPixelId(configured: string | undefined): string {
+  return configured?.trim() || DEV_META_PIXEL_ID
 }
 
 export const META_PIXEL_ID = resolveMetaPixelId(
-  process.env.NEXT_PUBLIC_META_PIXEL_ID,
-  process.env.NEXT_PUBLIC_VERCEL_ENV
+  process.env.NEXT_PUBLIC_META_PIXEL_ID
 )

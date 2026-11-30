@@ -7,20 +7,16 @@ import {
 
 describe('resolveMetaPixelId', () => {
   it('uses the configured Pixel wherever it is set', () => {
-    expect(resolveMetaPixelId(' 123 ', 'preview')).toBe('123')
-    expect(resolveMetaPixelId('123', 'production')).toBe('123')
-  })
-
-  it('falls back to the production Pixel only on a Vercel production build', () => {
-    expect(resolveMetaPixelId(undefined, 'production')).toBe(
+    expect(resolveMetaPixelId(' 123 ')).toBe('123')
+    expect(resolveMetaPixelId(PRODUCTION_META_PIXEL_ID)).toBe(
       PRODUCTION_META_PIXEL_ID
     )
   })
 
-  it.each([undefined, 'preview', 'development'])(
-    'falls back to the dev Pixel for %s',
-    (vercelEnv) => {
-      expect(resolveMetaPixelId('', vercelEnv)).toBe(DEV_META_PIXEL_ID)
+  it.each([undefined, '', '  '])(
+    'falls back to the dev Pixel when it is %j',
+    (configured) => {
+      expect(resolveMetaPixelId(configured)).toBe(DEV_META_PIXEL_ID)
     }
   )
 })
