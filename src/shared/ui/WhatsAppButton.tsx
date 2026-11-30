@@ -22,10 +22,10 @@ export function WhatsAppButton({
     <button
       onClick={handleClick}
       className={cn(
-        'fixed right-4 z-40 flex h-13 w-13 touch-manipulation items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/20 transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl md:hidden',
+        'fixed right-4 z-40 flex h-13 w-13 touch-manipulation items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg shadow-emerald-900/20 transition-[box-shadow,translate] duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl md:hidden',
         offsetForMobileCta
-          ? 'bottom-24 [@media(max-height:900px)]:hidden'
-          : 'bottom-4'
+          ? 'bottom-[calc(6rem+env(safe-area-inset-bottom))]'
+          : 'bottom-[calc(1rem+env(safe-area-inset-bottom))]'
       )}
       aria-label={t('text')}
     >

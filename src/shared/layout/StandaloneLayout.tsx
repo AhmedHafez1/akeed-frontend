@@ -9,7 +9,6 @@ import {
   isPublicRoute,
   isWhatsappConnectRoute,
 } from '@/shared/lib/locale'
-import { WhatsAppButton } from '@/shared/ui/WhatsAppButton'
 import { ManualOrderReconciler } from '@/features/orders'
 import {
   Dialog,
@@ -52,7 +51,6 @@ export function StandaloneLayout({ children }: StandaloneLayoutProps) {
   const publicPath = pathname
     ? `/${pathname.split('/').slice(2).join('/')}`
     : ''
-  const isLandingPage = publicPath === '/'
   const isAdminRoute =
     publicPath === '/admin' || publicPath.startsWith('/admin/')
   const isOnboardingRoute =
@@ -81,7 +79,6 @@ export function StandaloneLayout({ children }: StandaloneLayoutProps) {
         <Header />
         <main className="flex-1">{children}</main>
         <Footer />
-        {isLandingPage && <WhatsAppButton offsetForMobileCta />}
         <StandaloneToaster />
       </div>
     )
