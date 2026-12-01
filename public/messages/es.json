@@ -96,26 +96,21 @@
   },
   "how_it_works": {
     "section_title": "Cómo funciona Akeed",
-    "main_title": "Envía solo los pedidos que tus clientes confirman.",
+    "main_title": "Tres pasos. Del resto nos encargamos.",
+    "description": "Confirmación automática de pedidos, así de simple.",
     "steps": {
       "order": {
-        "title": "Llega un pedido contra entrega",
-        "description": "Desde tu tienda conectada, o agregado manualmente, desde un archivo o mediante la API."
+        "title": "Recibes un pedido nuevo",
+        "description": "Desde tu tienda"
       },
       "confirm": {
-        "title": "El cliente confirma por WhatsApp"
+        "title": "Tu cliente confirma en WhatsApp",
+        "description": "Akeed envía el mensaje automáticamente"
       },
       "ship": {
-        "title": "Envías solo pedidos confirmados"
+        "title": "Envía solo pedidos confirmados",
+        "description": "Más confianza, menos devoluciones"
       }
-    },
-    "card": {
-      "new": "Nuevo",
-      "order": "Pedido #{number}",
-      "cod": "Pago contra entrega",
-      "message": "Por favor, confirma tu pedido #{number} de {store}.",
-      "verified": "Confirmado con Akeed",
-      "ready": "Listo para enviar"
     }
   },
   "outcomes": {

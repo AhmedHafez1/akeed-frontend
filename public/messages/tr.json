@@ -96,26 +96,21 @@
   },
   "how_it_works": {
     "section_title": "Akeed nasıl çalışır",
-    "main_title": "Yalnızca müşterinin onayladığı siparişleri kargoya verin.",
+    "main_title": "Üç adım. Gerisi bizde.",
+    "description": "Otomatik sipariş onayı, bu kadar basit.",
     "steps": {
       "order": {
-        "title": "Kapıda ödemeli sipariş gelir",
-        "description": "Bağlı mağazanızdan gelir ya da elle, dosyadan veya API ile eklenir."
+        "title": "Yeni bir sipariş alırsınız",
+        "description": "Mağazanızdan"
       },
       "confirm": {
-        "title": "Müşteri WhatsApp’tan onaylar"
+        "title": "Müşteriniz WhatsApp’tan onaylar",
+        "description": "Akeed onay mesajını otomatik gönderir"
       },
       "ship": {
-        "title": "Yalnızca onaylı siparişleri kargolarsınız"
+        "title": "Yalnızca onaylananları gönderin",
+        "description": "Güvenle gönderin, iadeleri azaltın"
       }
-    },
-    "card": {
-      "new": "Yeni",
-      "order": "Sipariş #{number}",
-      "cod": "Kapıda ödeme",
-      "message": "{store} üzerinden verdiğiniz #{number} numaralı siparişinizi lütfen onaylayın.",
-      "verified": "Akeed ile onaylandı",
-      "ready": "Kargoya hazır"
     }
   },
   "outcomes": {

@@ -149,6 +149,25 @@
   /* The soft ring around a live step of the Settings automation flow. */
   --ak-halo: #d6efe4;
 
+  /* The How It Works illustrations: paper, message bubble and parcel. */
+  --art-paper: #ffffff;
+  --art-paper-edge: #b8e0cd;
+  --art-paper-fold: #d5efe3;
+  --art-paper-line: #a6dac3;
+  --art-paper-mark: #047857;
+  --art-bubble: #ecfaf3;
+  --art-bubble-edge: #8fd3b4;
+  --art-bubble-line: #9fd8bf;
+  --art-bubble-mark: #047857;
+  --art-box-top: #f4d3aa;
+  --art-box-left: #e9bb88;
+  --art-box-right: #d6a06a;
+  --art-box-label: #fcebd5;
+  --art-box-label-line: #d6a06a;
+  --art-tape: #12916a;
+  --art-tape-side: #0b7556;
+  --art-glow: 11%;
+
   --radius: 0.75rem;
 
   /*
@@ -287,6 +306,24 @@
   --shadow-ak-segment: 0 1px 2px #00000066, 0 0 0 1px #ffffff0f;
   --shadow-ak-float: 0 16px 40px #000000b3;
   --ak-halo: var(--brand-line);
+
+  --art-paper: #e3f6ec;
+  --art-paper-edge: #e3f6ec;
+  --art-paper-fold: #b9e2cf;
+  --art-paper-line: #86c8aa;
+  --art-paper-mark: #0b7a55;
+  --art-bubble: #0f3f2e;
+  --art-bubble-edge: #338e6b;
+  --art-bubble-line: #68c39e;
+  --art-bubble-mark: #eafff5;
+  --art-box-top: #efc998;
+  --art-box-left: #dfae79;
+  --art-box-right: #c18a56;
+  --art-box-label: #f7e1c4;
+  --art-box-label-line: #c18a56;
+  --art-tape: #2fb587;
+  --art-tape-side: #218c67;
+  --art-glow: 20%;
 
   /*
    * Elevation on a dark surface: the light-mode shadows are tinted slate at
@@ -1209,4 +1246,385 @@
 
 [dir='rtl'] .intl-phone .PhoneInputInput {
   text-align: right;
+}
+
+/*
+ * ── How It Works ───────────────────────────────────────────────────────
+ * Three illustrations, the dashed line between them and their one-time
+ * story. `HowItWorksStep` sets `data-play` when a step's art is on screen.
+ */
+@layer components {
+  /* ── Art ────────────────────────────────────────────────────────────── */
+  .hiw-art {
+    position: relative;
+    isolation: isolate;
+    container-type: inline-size;
+  }
+
+  .hiw-art::before {
+    content: '';
+    position: absolute;
+    inset: -22% -14%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--primary) var(--art-glow), transparent),
+      transparent
+    );
+  }
+
+  .hiw-art svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  /* The confirm button is HTML so every language centres itself. */
+  .hiw-confirm {
+    position: absolute;
+    top: 51.4%;
+    height: 20.8%;
+    left: 16.4%;
+    right: 16.4%;
+    /* Long labels shrink so every language stays inside the button. */
+    font-size: min(7cqw, calc(102cqw / var(--hiw-chars, 1)));
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .hiw-confirm > span {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45em;
+    border-radius: 999px;
+  }
+
+  .hiw-confirm-idle {
+    background: var(--primary-subtle);
+    border: 1px solid var(--primary-border);
+    color: var(--primary);
+  }
+
+  .hiw-confirm-done {
+    background: var(--primary);
+    color: var(--primary-foreground);
+  }
+
+  .hiw-confirm svg {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
+  }
+
+  .hiw-confirm-ring {
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--primary);
+    border-radius: 999px;
+    opacity: 0;
+  }
+
+  /* ── Connectors ─────────────────────────────────────────────────────── */
+  .hiw-connector {
+    --hiw-dash: color-mix(in oklab, var(--primary) 55%, transparent);
+    width: 2px;
+    height: 2rem;
+    background: repeating-linear-gradient(
+      to bottom,
+      var(--hiw-dash) 0 6px,
+      transparent 6px 11px
+    );
+  }
+
+  @media (min-width: 64rem) {
+    .hiw-connector {
+      position: absolute;
+      /* Vertical centre of the 10rem art box. */
+      top: calc(5rem - 1px);
+      /* From the previous art box to this one, across the 2rem column gap. */
+      inset-inline-start: calc((100% - 12.5rem) / -2 - 2rem + 0.25rem);
+      width: calc(100% - 12.5rem + 2rem - 0.5rem);
+      height: 2px;
+      background: repeating-linear-gradient(
+        to right,
+        var(--hiw-dash) 0 8px,
+        transparent 8px 14px
+      );
+    }
+  }
+
+  /* ── Motion ─────────────────────────────────────────────────────────── */
+  /*
+   * Resting styles above are the finished picture. Motion exists only when the
+   * visitor allows it and scripts run: each animation sits paused on its first
+   * frame until the step reports data-play="true", then plays once.
+   * --hiw-at is the moment the step's own sequence begins.
+   */
+  @media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .hiw-step {
+      --hiw-at: 0ms;
+    }
+
+    .hiw-step + .hiw-step {
+      --hiw-at: 180ms;
+    }
+
+    :where(.hiw-step)
+      :where(
+        .hiw-connector,
+        .hiw-rise,
+        .hiw-line,
+        .hiw-dot,
+        .hiw-ping,
+        .hiw-bubble,
+        .hiw-confirm,
+        .hiw-confirm-done,
+        .hiw-confirm-ring,
+        .hiw-badge,
+        .hiw-check
+      ) {
+      animation-duration: 0.4s;
+      animation-timing-function: var(--ease-out-quint);
+      animation-fill-mode: both;
+    }
+
+    .hiw-step[data-play='false'] * {
+      animation-play-state: paused;
+    }
+
+    .hiw-connector {
+      animation-name: hiw-draw-down;
+      animation-duration: 0.3s;
+      animation-delay: calc(var(--hiw-at) - 180ms);
+    }
+
+    .hiw-rise {
+      animation-name: hiw-rise;
+      animation-duration: 0.45s;
+      animation-delay: var(--hiw-at);
+    }
+
+    .hiw-line {
+      transform-box: fill-box;
+      transform-origin: left center;
+      animation-name: hiw-grow;
+      animation-duration: 0.3s;
+      animation-delay: calc(var(--hiw-at) + 280ms + var(--hiw-i, 0) * 110ms);
+    }
+
+    .hiw-dot {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: hiw-pop;
+      animation-duration: 0.28s;
+      animation-delay: calc(var(--hiw-at) + 720ms);
+    }
+
+    .hiw-ping {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: hiw-ping;
+      animation-duration: 0.45s;
+      animation-delay: calc(var(--hiw-at) + 760ms);
+    }
+
+    .hiw-bubble {
+      transform-box: fill-box;
+      transform-origin: 10% 100%;
+      animation-name: hiw-bubble;
+      animation-delay: var(--hiw-at);
+    }
+
+    [dir='rtl'] .hiw-bubble {
+      transform-origin: 90% 100%;
+    }
+
+    /* Appears, then is pressed. */
+    .hiw-confirm {
+      animation-name: hiw-press;
+      animation-duration: 0.75s;
+      animation-timing-function: ease-in-out;
+      animation-delay: calc(var(--hiw-at) + 300ms);
+    }
+
+    .hiw-confirm-done {
+      animation-name: hiw-fade;
+      animation-duration: 0.18s;
+      animation-delay: calc(var(--hiw-at) + 800ms);
+    }
+
+    /* Forwards only: the ring stays invisible until its moment. */
+    .hiw-confirm-ring {
+      animation-fill-mode: forwards;
+      animation-name: hiw-ring;
+      animation-duration: 0.4s;
+      animation-delay: calc(var(--hiw-at) + 800ms);
+    }
+
+    .hiw-confirm .hiw-check {
+      animation-delay: calc(var(--hiw-at) + 880ms);
+      animation-duration: 0.3s;
+    }
+
+    .hiw-badge {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation-name: hiw-pop;
+      animation-duration: 0.32s;
+      animation-delay: calc(var(--hiw-at) + 430ms);
+    }
+
+    .hiw-check {
+      animation-name: hiw-stroke;
+      animation-duration: 0.35s;
+      animation-delay: calc(var(--hiw-at) + 700ms);
+    }
+  }
+
+  /* Side by side, the three steps play in order: 1, then 2, then 3. */
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+    .hiw-step + .hiw-step {
+      --hiw-at: 1100ms;
+    }
+
+    .hiw-step + .hiw-step + .hiw-step {
+      --hiw-at: 2200ms;
+    }
+
+    .hiw-connector {
+      animation-name: hiw-draw-right;
+      animation-delay: calc(var(--hiw-at) - 300ms);
+    }
+
+    [dir='rtl'] .hiw-connector {
+      animation-name: hiw-draw-left;
+    }
+  }
+}
+
+@keyframes hiw-rise {
+  from {
+    opacity: 0.18;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes hiw-bubble {
+  from {
+    opacity: 0.18;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes hiw-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes hiw-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@keyframes hiw-ping {
+  0% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  20% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@keyframes hiw-press {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  35% {
+    opacity: 1;
+    transform: none;
+  }
+  60% {
+    transform: none;
+  }
+  76% {
+    transform: scale(0.93);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hiw-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes hiw-ring {
+  0% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.14, 1.5);
+  }
+}
+
+@keyframes hiw-stroke {
+  0% {
+    opacity: 0;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  1% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes hiw-draw-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes hiw-draw-right {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes hiw-draw-left {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
