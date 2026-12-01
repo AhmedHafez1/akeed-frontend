@@ -1317,27 +1317,22 @@
     }
   },
   "how_it_works": {
-    "section_title": "How Akeed Works",
-    "main_title": "Ship only the orders your customers confirm.",
+    "section_title": "How Akeed works",
+    "main_title": "Three steps. We handle the rest.",
+    "description": "Automatic order confirmation, made simple.",
     "steps": {
       "order": {
-        "title": "A COD order comes in",
-        "description": "From your connected store, or added by hand, from a file, or through the API."
+        "title": "Receive a new order",
+        "description": "From your store"
       },
       "confirm": {
-        "title": "The customer confirms on WhatsApp"
+        "title": "Customer confirms on WhatsApp",
+        "description": "Akeed sends the message automatically"
       },
       "ship": {
-        "title": "You ship confirmed orders only"
+        "title": "Ship only confirmed orders",
+        "description": "Ship with confidence and reduce returns"
       }
-    },
-    "card": {
-      "new": "New",
-      "order": "Order #{number}",
-      "cod": "Cash on delivery",
-      "message": "Please confirm your order #{number} from {store}.",
-      "verified": "Confirmed via Akeed",
-      "ready": "Ready to ship"
     }
   },
   "outcomes": {

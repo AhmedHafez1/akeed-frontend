@@ -40,9 +40,8 @@ export function HomePage({
         />
       </section>
       <section className={`w-full ${landingSectionChromeAltClass}`}>
-        <Reveal>
-          <HowItWorks />
-        </Reveal>
+        {/* No Reveal: its steps stage their own entrance. */}
+        <HowItWorks />
       </section>
       <section className={`w-full ${landingSectionChromeClass}`}>
         <Reveal>
