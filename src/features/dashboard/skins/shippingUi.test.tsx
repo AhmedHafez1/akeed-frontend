@@ -255,7 +255,7 @@ describe('Shipping column, Shopify table', () => {
     expect(badge.closest('[title]')?.className).toContain('whitespace-nowrap')
   })
 
-  it('gives the phone card its own labelled Shipping line, kept on one line', () => {
+  it('gives the phone card its own labelled Shipping line, badged when it needs action', () => {
     renderEmbedded(
       <ConfirmationsCardList
         rows={[failed('send_failed')]}
@@ -264,13 +264,26 @@ describe('Shipping column, Shopify table', () => {
       />
     )
     const badge = screen.getByText(ar.dashboard.shipping.badges.failedToSend)
+    expect(badge.closest('.Polaris-Badge')).not.toBeNull()
     const line = badge.closest('[title]') as HTMLElement
-    expect(line.className).toContain('whitespace-nowrap')
     expect(within(line).getByText(ar.dashboard.shipping.heading)).toBeTruthy()
     // Not squeezed beside the status, which keeps its own slot.
     expect(
       within(line).queryByText(ar.dashboard.confirmations.status.confirmed)
     ).toBeNull()
+  })
+
+  it('writes a shipping result with nothing left to do as plain text', () => {
+    renderEmbedded(
+      <ConfirmationsCardList
+        rows={[listRow({ shipping: shipping({ status: 'sent' }) })]}
+        showShipping
+        {...listProps}
+      />
+    )
+    const word = screen.getByText(ar.dashboard.shipping.badges.sent)
+    expect(word.closest('.Polaris-Badge')).toBeNull()
+    expect(screen.getByText(ar.dashboard.shipping.heading)).toBeTruthy()
   })
 
   it('keeps Confirmed on the card and says the customer was unreached in Shipping', () => {

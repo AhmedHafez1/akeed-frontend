@@ -1,9 +1,8 @@
 import type { MouseEvent } from 'react'
-import { Badge, BlockStack, InlineStack, Icon, Text } from '@shopify/polaris'
+import { Badge, InlineStack, Icon, Text } from '@shopify/polaris'
 import {
   AlertTriangleIcon,
   CalendarTimeIcon,
-  NotificationIcon,
   ShieldCheckMarkIcon,
 } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
@@ -130,38 +129,6 @@ export function CardTimes({
 }
 
 /**
- * A phone card's times, "Updated" always under "Ordered". Block wrappers keep
- * each line at the small text's own line height.
- */
-export function StackedCardTimes({
-  orderTime,
-  orderTimeTitle,
-  lastUpdate,
-  lastUpdateTitle,
-}: {
-  orderTime: string
-  orderTimeTitle: string
-  lastUpdate: string
-  lastUpdateTitle: string
-}) {
-  const t = useTranslations('dashboard.confirmations.card')
-  return (
-    <BlockStack gap="050">
-      <div title={orderTimeTitle || undefined}>
-        <Text as="p" variant="bodySm" tone="subdued">
-          {t('ordered', { time: orderTime })}
-        </Text>
-      </div>
-      <div title={lastUpdateTitle || undefined}>
-        <Text as="p" variant="bodySm" tone="subdued">
-          {t('updated', { time: lastUpdate })}
-        </Text>
-      </div>
-    </BlockStack>
-  )
-}
-
-/**
  * Whether a click on a phone card came from one of its own links or buttons,
  * or from its portalled "…" sheet (React bubbles those through the card
  * though they are not on it). Only other clicks open the card.
@@ -177,9 +144,12 @@ export function isCardControlClick(event: MouseEvent<HTMLElement>) {
 export function StatusCell({
   row,
   timeZone,
+  markersFirst = false,
 }: {
   row: VerificationItem
   timeZone: string
+  /** On a card the badge ends the line, with the small marks before it. */
+  markersFirst?: boolean
 }) {
   const t = useTranslations('dashboard.confirmations.status')
   const view = resolveRowStatus(row, { showStoreCancellation: true })
@@ -188,11 +158,14 @@ export function StatusCell({
   })
   const autoCancel = useAutoCancelMarker(row, timeZone)
   const tChange = useTranslations('dashboard.changeRequest')
+  const badge = (
+    <span title={statusTitle}>
+      <Badge tone={BADGE_TONES[view.kind]}>{t(view.badge)}</Badge>
+    </span>
+  )
   return (
     <InlineStack gap="100" blockAlign="center" wrap={false}>
-      <span title={statusTitle}>
-        <Badge tone={BADGE_TONES[view.kind]}>{t(view.badge)}</Badge>
-      </span>
+      {!markersFirst && badge}
       {row.change_request && isAckMissing(row.change_request) && (
         <span
           role="img"
@@ -214,36 +187,23 @@ export function StatusCell({
           />
         </span>
       )}
+      {markersFirst && badge}
     </InlineStack>
   )
 }
 
 /**
- * The customer's track record as one small badge: a repeat buyer, or one who
- * has left orders unconfirmed before (amber). A first-time buyer gets none.
+ * The table's mark for a customer who left orders unconfirmed before: an amber
+ * count with the words in the tooltip. Nobody else is marked.
  */
 export function CustomerRecordBadge({
   history,
-  compact = false,
 }: {
   history: VerificationItem['customer_history']
-  /**
-   * The table's form: only a customer who left orders unconfirmed is marked,
-   * as a count with the words in the tooltip.
-   */
-  compact?: boolean
 }) {
   const view = useCustomerRecordView(history)
-  if (!view?.showInList) return null
+  if (!view?.showInList || !view.compact) return null
   const tone = view.kind === 'risk' ? 'warning' : undefined
-  if (!compact) {
-    return (
-      <span title={view.summary}>
-        <Badge tone={tone}>{view.label}</Badge>
-      </span>
-    )
-  }
-  if (!view.compact) return null
   return (
     <span title={`${view.label} — ${view.summary}`}>
       <Badge tone={tone} toneAndProgressLabelOverride={view.label}>
@@ -261,12 +221,9 @@ export function CustomerRecordBadge({
 export function ShippingCell({
   row,
   timeZone,
-  withLabel = false,
 }: {
   row: VerificationItem
   timeZone: string
-  /** On a card, "Shipping" goes before the badge: there is no heading. */
-  withLabel?: boolean
 }) {
   const t = useTranslations('dashboard.shipping')
   const view = shippingCellView(row.shipping)
@@ -285,11 +242,6 @@ export function ShippingCell({
           : 'inline-flex items-center gap-1 whitespace-nowrap'
       }
     >
-      {withLabel && (
-        <Text as="span" variant="bodySm" tone="subdued">
-          {t('heading')}
-        </Text>
-      )}
       <Badge tone={BADGE_TONES[shippingCellKind(view)]}>{badgeText}</Badge>
       {detail && detail !== badgeText && (
         <span className="sr-only">{detail}</span>
@@ -301,66 +253,23 @@ export function ShippingCell({
 export function FollowUpCell({
   row,
   timeZone,
-  showTime = false,
 }: {
   row: VerificationItem
   timeZone: string
-  showTime?: boolean
 }) {
   const t = useTranslations('dashboard.table.followUp')
   const { locale } = useLocaleInfo()
   if (!row.follow_up_sent_at) return null
 
-  const sentAt = formatDayAndClock(row.follow_up_sent_at, locale, timeZone)
   const sentAtTitle = formatTooltipDateTime(
     row.follow_up_sent_at,
     locale,
     timeZone
   )
-  // On a card a lone "Sent" says nothing; spell out what went out and when.
-  if (showTime) {
-    return (
-      <span title={sentAtTitle || undefined}>
-        <InlineStack gap="100" blockAlign="center" wrap={false}>
-          <span>
-            <Icon source={NotificationIcon} tone="subdued" />
-          </span>
-          <Text as="span" variant="bodySm" tone="subdued">
-            {t('sentAt', { time: sentAt })}
-          </Text>
-        </InlineStack>
-      </span>
-    )
-  }
   return (
     <span title={sentAtTitle || undefined}>
       <Badge tone="info">{t('sent')}</Badge>
     </span>
-  )
-}
-
-/** The name, or the phone standing in for it with "بدون اسم" below. */
-export function CustomerCell({
-  name,
-  phone,
-  history,
-}: {
-  name: string | null
-  phone: string
-  history?: VerificationItem['customer_history']
-}) {
-  const t = useTranslations('dashboard')
-  const phoneText = <bdi dir="ltr">{phone || t('table.noPhone')}</bdi>
-  return (
-    <BlockStack gap="050">
-      <Text as="span" variant="bodyMd" fontWeight="semibold">
-        {name ?? phoneText}
-      </Text>
-      <Text as="span" variant="bodySm" tone="subdued">
-        {name ? phoneText : t('confirmations.noName')}
-      </Text>
-      <CustomerRecordBadge history={history} />
-    </BlockStack>
   )
 }
 
@@ -377,7 +286,7 @@ export function CustomerNameCell({
       <Text as="span" variant="bodyMd" tone="subdued">
         {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
       </Text>
-      <CustomerRecordBadge history={history} compact />
+      <CustomerRecordBadge history={history} />
     </InlineStack>
   )
 }

@@ -1,0 +1,149 @@
+/* The phone order cards of the confirmations list and the overview. */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-200);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.box,
+.card {
+  overflow: hidden;
+  background: var(--p-color-bg-surface);
+  border: var(--p-border-width-025) solid var(--p-color-border);
+  border-radius: var(--p-border-radius-300);
+}
+
+.card {
+  position: relative;
+}
+
+/* An order waiting on the merchant: a bar on the starting edge. */
+.card[data-attention]::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 0.1875rem;
+  background: var(--p-color-icon-warning);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--p-space-150);
+  padding: var(--p-space-300);
+  cursor: pointer;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-200);
+}
+
+.order {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--p-space-200);
+  min-width: 0;
+}
+
+.amount {
+  flex: none;
+  white-space: nowrap;
+}
+
+.who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--p-space-100) var(--p-space-200);
+}
+
+/* Its basis is set inline from the name's length, so a short name stays beside
+   a long status and a long one pushes the status to its own line. */
+.name {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+
+.line {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--p-space-150);
+  min-width: 0;
+}
+
+.line[data-wrap] {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.line :global(.Polaris-Icon),
+.line :global(.Polaris-Icon svg) {
+  width: var(--p-space-400);
+  height: var(--p-space-400);
+  margin: 0;
+}
+
+/* Some status explanations are fragments written to follow a colon. */
+.sentence {
+  display: block;
+}
+
+.sentence::first-letter {
+  text-transform: uppercase;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--p-space-200);
+  min-height: 2.25rem;
+  margin-block: var(--p-space-050) calc(-1 * var(--p-space-200));
+  border-block-start: var(--p-border-width-025) solid
+    var(--p-color-border-secondary);
+}
+
+.time {
+  min-width: 0;
+}
+
+/* The "…" icon lines up with the card's edge; its touch area reaches past. */
+.menu {
+  flex: none;
+  margin-block: calc(-1 * var(--p-space-100));
+  margin-inline-end: calc(-1 * var(--p-space-300));
+}
+
+.menu :global(.Polaris-Button) {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.menu :global(.Polaris-Button:not(.Polaris-Button--disabled) svg) {
+  fill: var(--p-color-icon);
+}

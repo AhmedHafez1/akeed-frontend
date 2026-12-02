@@ -13,12 +13,14 @@ function ShippingRowActions({
   target,
   whatsappLabel,
   isStacked,
+  moreVariant,
   onViewAll,
 }: {
   shipping: NonNullable<NeedsActionRowModel['shipping']>
   target: ManualConfirmationTarget
   whatsappLabel: string
   isStacked: boolean
+  moreVariant?: 'tertiary'
   onViewAll: () => void
 }) {
   const t = useTranslations('dashboard')
@@ -63,6 +65,7 @@ function ShippingRowActions({
         />
       )}
       <Button
+        variant={moreVariant}
         icon={MenuHorizontalIcon}
         accessibilityLabel={tRow('more', { order: target.orderLabel })}
         onClick={() => setIsSheetOpen(true)}
@@ -129,12 +132,14 @@ export function NeedsActionRowActions({
   onViewAll: () => void
   /** Opens the order's change request; used only for such a row. */
   onHandle: () => void
-  layout?: 'inline' | 'stacked'
+  /** `card` is the phone card's footer, where "…" is a bare icon. */
+  layout?: 'inline' | 'stacked' | 'card'
 }) {
   const t = useTranslations('dashboard')
   const tRow = useTranslations('dashboard.standalone.needsAction')
   const [isSheetOpen, setIsSheetOpen] = useState(false)
   const isStacked = layout === 'stacked'
+  const moreVariant = layout === 'card' ? 'tertiary' : undefined
   const confirmLabel = t('overview.needsAction.actions.manualConfirmLabel', {
     order: target.orderLabel,
   })
@@ -154,6 +159,7 @@ export function NeedsActionRowActions({
         target={target}
         whatsappLabel={whatsappLabel}
         isStacked={isStacked}
+        moreVariant={moreVariant}
         onViewAll={onViewAll}
       />
     )
@@ -179,6 +185,7 @@ export function NeedsActionRowActions({
           />
         )}
         <Button
+          variant={moreVariant}
           icon={MenuHorizontalIcon}
           accessibilityLabel={tRow('more', { order: target.orderLabel })}
           onClick={() => setIsSheetOpen(true)}
@@ -247,6 +254,7 @@ export function NeedsActionRowActions({
         </div>
       )}
       <Button
+        variant={moreVariant}
         icon={MenuHorizontalIcon}
         accessibilityLabel={tRow('more', { order: target.orderLabel })}
         onClick={() => setIsSheetOpen(true)}

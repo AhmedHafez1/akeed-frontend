@@ -34,7 +34,7 @@ export function PayAsYouGo({ showOwnNumber }: PayAsYouGoProps) {
 
       <p className="bg-primary-subtle text-primary-subtle-foreground rounded-card mt-5 flex items-center gap-3 px-4 py-3">
         <Gift aria-hidden="true" className="size-7 shrink-0" />
-        <span className="flex flex-wrap items-center gap-x-2.5">
+        <span className="flex min-w-0 items-center gap-x-2.5">
           {t.rich('free_offer', {
             count: formatCredits(CREDIT_FREE_MESSAGES, locale),
             n: (chunks) => (

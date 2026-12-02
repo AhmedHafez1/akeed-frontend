@@ -14,11 +14,14 @@ export function OrderNumberLink({
   platform,
   externalOrderId,
   fallback,
+  variant = 'bodyMd',
 }: {
   orderNumber: string | null
   platform: string | null | undefined
   externalOrderId: string | null | undefined
   fallback: string
+  /** The size of a number with no link; a link takes its surrounding text's. */
+  variant?: 'bodyMd' | 'bodyLg'
 }) {
   const t = useTranslations('dashboard.confirmations')
   const label = formatOrderNumber(orderNumber) ?? fallback
@@ -31,7 +34,7 @@ export function OrderNumberLink({
   )
   if (!url) {
     return (
-      <Text as="span" variant="bodyMd" fontWeight="semibold">
+      <Text as="span" variant={variant} fontWeight="semibold">
         {text}
       </Text>
     )

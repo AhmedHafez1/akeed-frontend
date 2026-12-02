@@ -32,13 +32,18 @@ import type {
 import {
   AmountText,
   BADGE_TONES,
-  CustomerCell,
   CustomerNameCell,
   DateTimeCell,
-  isCardControlClick,
   PhoneCell,
-  StackedCardTimes,
 } from '../confirmations/confirmationRowView'
+import {
+  OrderCard,
+  OrderCardBox,
+  OrderCardFooter,
+  OrderCardHead,
+  OrderCardHistory,
+  OrderCardList,
+} from '../shared/OrderCard'
 import { OrderNumberLink } from '../shared/OrderNumberLink'
 import { NeedsActionRowActions } from './NeedsActionRowActions'
 
@@ -96,14 +101,21 @@ function useRowView({ item, timeZone, canConfirm }: RowProps) {
 /** The status column: the table's words and tones, why it waits on hover. */
 function NeedsActionStatus({
   row,
+  markersFirst = false,
 }: {
   row: ReturnType<typeof useNeedsActionRow>
+  /** On a card the badge ends the line, with the warning mark before it. */
+  markersFirst?: boolean
 }) {
+  const badge = (
+    <Badge tone={BADGE_TONES[row.status.kind]}>{row.badgeText}</Badge>
+  )
   return (
     <span title={row.reasonText}>
       <InlineStack gap="100" blockAlign="center" wrap={false}>
-        <Badge tone={BADGE_TONES[row.status.kind]}>{row.badgeText}</Badge>
+        {!markersFirst && badge}
         {row.changeRequest?.ackMissing && <ChangeRequestAckIcon />}
+        {markersFirst && badge}
       </InlineStack>
     </span>
   )
@@ -122,9 +134,11 @@ function ChangeRequestAckIcon() {
 function OrderLabel({
   item,
   fallback,
+  variant,
 }: {
   item: NeedsActionItem
   fallback: string
+  variant?: 'bodyMd' | 'bodyLg'
 }) {
   return (
     <OrderNumberLink
@@ -132,6 +146,7 @@ function OrderLabel({
       platform={item.platform}
       externalOrderId={item.external_order_id}
       fallback={fallback}
+      variant={variant}
     />
   )
 }
@@ -192,73 +207,49 @@ function CardRow(props: RowProps) {
   const { row, name, phone, amount, times, target } = useRowView(props)
   const verificationId = props.item.verification_id
   return (
-    <Box
-      as="li"
-      paddingBlockStart="300"
-      paddingBlockEnd="300"
-      paddingInline="400"
-      borderBlockEndWidth="025"
-      borderColor="border"
-      background="bg-surface-warning"
+    <OrderCard
+      onOpen={() => {
+        if (row.changeRequest) props.onHandle(verificationId)
+        else props.onOpenDetails(verificationId)
+      }}
     >
-      {/* Keyboard users reach the same details through "…". The extra 5px
-          gives the bottom line room. */}
-      <div
-        className="cursor-pointer pb-[5px]"
-        onClick={(event) => {
-          if (isCardControlClick(event)) return
-          if (row.changeRequest) props.onHandle(verificationId)
-          else props.onOpenDetails(verificationId)
-        }}
+      <OrderCardHead
+        order={
+          <OrderLabel
+            item={props.item}
+            fallback={row.orderLabel}
+            variant="bodyLg"
+          />
+        }
+        amount={amount}
+        name={name}
+        phone={phone}
+        status={<NeedsActionStatus row={row} markersFirst />}
+      />
+      <Text
+        as="p"
+        variant="bodySm"
+        tone={row.changeRequest ? 'critical' : 'subdued'}
+        fontWeight={row.changeRequest ? 'semibold' : undefined}
       >
-        <BlockStack gap="200">
-          <InlineStack
-            align="space-between"
-            blockAlign="center"
-            wrap={false}
-            gap="200"
-          >
-            <OrderLabel item={props.item} fallback={row.orderLabel} />
-            <AmountText amount={amount} isCanceled={false} />
-          </InlineStack>
-          <InlineStack
-            align="space-between"
-            blockAlign="start"
-            wrap={false}
-            gap="200"
-          >
-            <CustomerCell name={name} phone={phone} />
-            <div className="shrink-0 whitespace-nowrap">
-              <NeedsActionStatus row={row} />
-            </div>
-          </InlineStack>
-          <Text
-            as="p"
-            variant="bodySm"
-            tone={row.changeRequest ? 'critical' : 'subdued'}
-            fontWeight={row.changeRequest ? 'semibold' : undefined}
-          >
-            {row.reasonText}
-          </Text>
-          <InlineStack
-            align="space-between"
-            blockAlign="center"
-            wrap={false}
-            gap="200"
-          >
-            <StackedCardTimes {...times} />
-            <NeedsActionRowActions
-              row={row}
-              target={target}
-              customerLabel={name ?? phone}
-              onRequestConfirm={props.onRequestConfirm}
-              onViewAll={props.onViewAll}
-              onHandle={() => props.onHandle(verificationId)}
-            />
-          </InlineStack>
-        </BlockStack>
-      </div>
-    </Box>
+        {row.reasonText}
+      </Text>
+      <OrderCardHistory history={props.item.customer_history} />
+      <OrderCardFooter
+        orderTime={times.orderTime}
+        orderTimeTitle={times.orderTimeTitle}
+      >
+        <NeedsActionRowActions
+          row={row}
+          target={target}
+          customerLabel={name ?? phone}
+          onRequestConfirm={props.onRequestConfirm}
+          onViewAll={props.onViewAll}
+          onHandle={() => props.onHandle(verificationId)}
+          layout="card"
+        />
+      </OrderCardFooter>
+    </OrderCard>
   )
 }
 
@@ -345,26 +336,44 @@ export function NeedsActionCard({
   }
   const items = needsAction.items.slice(0, NEEDS_ACTION_CARD_LIMIT)
 
+  const heading = (
+    <Box padding={mdUp ? '400' : '300'}>
+      <InlineStack align="space-between" blockAlign="center" gap="300">
+        <InlineStack gap="200" blockAlign="center">
+          <Text as="h2" variant="headingLg">
+            {t('title')}
+          </Text>
+          {needsAction.count > 0 && (
+            <Badge tone="attention">
+              {formatCount(needsAction.count, locale)}
+            </Badge>
+          )}
+          <span className="sr-only">
+            {t('countLabel', { count: needsAction.count })}
+          </span>
+        </InlineStack>
+        <Link onClick={onViewAll}>{t('allOrders')}</Link>
+      </InlineStack>
+    </Box>
+  )
+
+  // On a phone each order is its own card on the page, under the heading's box.
+  if (!mdUp && items.length > 0) {
+    return (
+      <BlockStack gap="200">
+        <OrderCardBox>{heading}</OrderCardBox>
+        <OrderCardList>
+          {items.map((item) => (
+            <CardRow key={item.verification_id} item={item} {...rowProps} />
+          ))}
+        </OrderCardList>
+      </BlockStack>
+    )
+  }
+
   return (
     <Card padding="0">
-      <Box padding="400">
-        <InlineStack align="space-between" blockAlign="center" gap="300">
-          <InlineStack gap="200" blockAlign="center">
-            <Text as="h2" variant="headingLg">
-              {t('title')}
-            </Text>
-            {needsAction.count > 0 && (
-              <Badge tone="attention">
-                {formatCount(needsAction.count, locale)}
-              </Badge>
-            )}
-            <span className="sr-only">
-              {t('countLabel', { count: needsAction.count })}
-            </span>
-          </InlineStack>
-          <Link onClick={onViewAll}>{t('allOrders')}</Link>
-        </InlineStack>
-      </Box>
+      {heading}
       <Divider />
       {items.length === 0 ? (
         <Box padding="600">
@@ -380,14 +389,8 @@ export function NeedsActionCard({
             </Text>
           </BlockStack>
         </Box>
-      ) : mdUp ? (
-        <NeedsActionTable items={items} {...rowProps} />
       ) : (
-        <ul className="m-0 list-none p-0">
-          {items.map((item) => (
-            <CardRow key={item.verification_id} item={item} {...rowProps} />
-          ))}
-        </ul>
+        <NeedsActionTable items={items} {...rowProps} />
       )}
     </Card>
   )
