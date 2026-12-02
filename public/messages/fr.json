@@ -64,33 +64,33 @@
     "sources_label": "Sources des commandes"
   },
   "sources": {
-    "title": "D’où viennent vos commandes ?",
-    "subtitle": "Choisissez votre parcours et nous vous menons directement à la bonne étape.",
-    "payAsYouGo": "Compte Akeed · paiement à l’usage",
+    "eyebrow": "Intégrations",
+    "title": "Quelle que soit votre façon de vendre, Akeed vous accompagne.",
+    "subtitle": "Choisissez comment recevoir vos commandes et confirmez-les facilement.",
+    "billing": {
+      "shopify": "Forfait et facturation dans Shopify",
+      "others": "Les autres options",
+      "payAsYouGo": "Compte Akeed, paiement à l’usage"
+    },
     "shopify": {
       "title": "Shopify",
-      "description": "Installez l’application depuis le Shopify App Store. Les commandes arrivent automatiquement, sans compte Akeed.",
-      "billing": "Forfait et facturation dans Shopify",
-      "cta": "Installer sur Shopify"
+      "description": "Installez directement depuis le Shopify App Store.",
+      "cta": "Installer l’app"
+    },
+    "connect": {
+      "description": "Créez votre compte et connectez facilement votre boutique.",
+      "cta": "Connecter la boutique"
     },
     "woocommerce": {
-      "title": "WooCommerce",
-      "description": "Créez un compte Akeed, puis approuvez la connexion dans l’administration de votre boutique. Aucune clé à copier.",
-      "cta": "Commencer avec WooCommerce"
+      "title": "WooCommerce"
     },
     "easyorders": {
-      "title": "EasyOrders",
-      "description": "Créez un compte Akeed, puis connectez votre boutique EasyOrders depuis la page de configuration.",
-      "cta": "Commencer avec EasyOrders"
+      "title": "EasyOrders"
     },
     "standalone": {
       "title": "Sans boutique connectée",
-      "description": "Pour les commandes Facebook, Instagram et WhatsApp, et pour les sites et systèmes sur mesure.",
-      "chips": {
-        "manual": "Saisie manuelle",
-        "file": "Fichier CSV ou Excel",
-        "api": "API de commandes"
-      },
+      "description": "Ajoutez des commandes à la main, par fichier ou via l’API.",
+      "also": "Y compris les commandes reçues sur Facebook, Instagram ou WhatsApp.",
       "cta": "Créer un compte gratuit"
     }
   },
@@ -135,31 +135,27 @@
     }
   },
   "trust": {
-    "section_title": "Fondé sur des canaux de confiance",
-    "section_description": "Akeed repose sur des plateformes officielles et est conçu pour le commerce de la région : pas de numéros non officiels, pas de contournements.",
-    "official_whatsapp": {
-      "title": "WhatsApp officiel de Meta",
-      "description": "Les messages passent par la plateforme WhatsApp Business officielle, et non par des numéros ou des outils non approuvés."
+    "section_title": "Confiance et sécurité",
+    "main_title": "Confirmez vos commandes en toute confiance.",
+    "description": "Des canaux officiels, des données protégées et une expérience pensée pour votre activité.",
+    "whatsapp": {
+      "title": "WhatsApp officiel",
+      "description": "Messages envoyés via la plateforme officielle WhatsApp Business de Meta."
     },
-    "shopify_approved": {
-      "title": "Référencé sur le Shopify App Store",
-      "description": "L’installation et l’abonnement se font dans l’écosystème Shopify, selon ses règles."
+    "shopify": {
+      "title": "Shopify App Store",
+      "description": "Disponible sur le Shopify App Store officiel.",
+      "link": "Voir la fiche"
     },
-    "independent_stores": {
-      "title": "Fonctionne aussi sans boutique connectée",
-      "description": "Connectez une boutique WooCommerce ou EasyOrders, ou ajoutez des commandes à la main, depuis un fichier ou via l’API de commandes. Le client reçoit le même message WhatsApp dans tous les cas."
+    "data": {
+      "title": "Données protégées",
+      "description": "La protection des données de votre boutique et de vos clients.",
+      "link": "Politique de confidentialité"
     },
-    "automated_confirmation": {
-      "title": "Confirmation de commande automatisée",
-      "description": "Envoyez les messages de confirmation automatiquement et regroupez toutes les réponses des clients dans un seul flux clair."
-    },
-    "arabic_first": {
-      "title": "L’arabe d’abord",
-      "description": "Interface et messages en arabe, avec une prise en charge complète de l’écriture de droite à gauche, et aussi en anglais, ourdou, espagnol et français."
-    },
-    "data_protection": {
-      "title": "Les données de votre boutique sont protégées",
-      "description": "Les identifiants d’intégration sont chiffrés, et les données des clients ne servent qu’à mener la confirmation à bien."
+    "languages": {
+      "title": "L’arabe d’abord. Pensé pour le monde.",
+      "description": "Une expérience complète en arabe, avec une prise en charge multilingue pour votre activité.",
+      "list_label": "Langues disponibles"
     }
   },
   "faq": {

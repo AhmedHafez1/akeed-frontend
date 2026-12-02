@@ -64,33 +64,33 @@
     "sources_label": "Sipariş kaynakları"
   },
   "sources": {
-    "title": "Siparişleriniz nereden geliyor?",
-    "subtitle": "Yolunuzu seçin, sizi doğrudan doğru adıma götürelim.",
-    "payAsYouGo": "Akeed hesabı · kullandıkça öde",
+    "eyebrow": "Entegrasyonlar",
+    "title": "Nasıl satarsanız satın, Akeed yanınızda.",
+    "subtitle": "Siparişleri nasıl alacağınızı seçin ve kolayca onaylamaya başlayın.",
+    "billing": {
+      "shopify": "Plan ve faturalandırma Shopify içinde",
+      "others": "Diğer yollar",
+      "payAsYouGo": "Akeed hesabı, kullandıkça öde"
+    },
     "shopify": {
       "title": "Shopify",
-      "description": "Uygulamayı Shopify App Store’dan yükleyin. Siparişler otomatik olarak gelir ve Akeed hesabına ihtiyacınız olmaz.",
-      "billing": "Plan ve faturalandırma Shopify içinde",
-      "cta": "Shopify’a yükleyin"
+      "description": "Doğrudan Shopify App Store’dan yükleyin.",
+      "cta": "Uygulamayı yükle"
+    },
+    "connect": {
+      "description": "Hesabınızı oluşturun ve mağazanızı kolayca bağlayın.",
+      "cta": "Mağazanı bağla"
     },
     "woocommerce": {
-      "title": "WooCommerce",
-      "description": "Bir Akeed hesabı oluşturun, ardından bağlantıyı mağazanızın yönetim panelinde onaylayın. Anahtar kopyalamanız gerekmez.",
-      "cta": "WooCommerce ile başlayın"
+      "title": "WooCommerce"
     },
     "easyorders": {
-      "title": "EasyOrders",
-      "description": "Bir Akeed hesabı oluşturun, ardından EasyOrders mağazanızı kurulum sayfasından bağlayın.",
-      "cta": "EasyOrders ile başlayın"
+      "title": "EasyOrders"
     },
     "standalone": {
       "title": "Bağlı mağaza yok",
-      "description": "Facebook, Instagram ve WhatsApp siparişleri ile özel siteler ve sistemler için.",
-      "chips": {
-        "manual": "Elle giriş",
-        "file": "CSV veya Excel dosyası",
-        "api": "Sipariş API’si"
-      },
+      "description": "Siparişleri elle, dosyayla veya API ile ekleyin.",
+      "also": "Facebook, Instagram veya WhatsApp siparişleri dahil.",
       "cta": "Ücretsiz hesap oluşturun"
     }
   },
@@ -135,31 +135,27 @@
     }
   },
   "trust": {
-    "section_title": "Güvenebileceğiniz kanallar üzerine kurulu",
-    "section_description": "Akeed resmî platformlarda çalışır ve bölgedeki e-ticaret için tasarlanmıştır. Resmî olmayan numaralar yok, geçici çözümler yok.",
-    "official_whatsapp": {
-      "title": "Meta’nın resmî WhatsApp’ı",
-      "description": "Mesajlar onaysız numaralar veya araçlarla değil, resmî WhatsApp Business Platformu üzerinden gönderilir."
+    "section_title": "Güven ve güvenlik",
+    "main_title": "Siparişleri güvenle onaylayın.",
+    "description": "Resmi kanallar, korunan veriler ve işinize göre tasarlanmış bir deneyim.",
+    "whatsapp": {
+      "title": "Resmi WhatsApp",
+      "description": "Mesajlar Meta’nın resmi WhatsApp Business Platformu üzerinden gönderilir."
     },
-    "shopify_approved": {
-      "title": "Shopify App Store’da listelenir",
-      "description": "Kurulum ve abonelik, Shopify ekosistemi ve politikaları içinde gerçekleşir."
+    "shopify": {
+      "title": "Shopify App Store",
+      "description": "Resmi Shopify App Store’da mevcut.",
+      "link": "Uygulama sayfasını gör"
     },
-    "independent_stores": {
-      "title": "Bağlı mağaza olmadan da çalışır",
-      "description": "Bir WooCommerce veya EasyOrders mağazası bağlayın ya da siparişleri elle, dosyadan veya Sipariş API’si ile ekleyin. Müşteri her durumda aynı WhatsApp mesajını alır."
+    "data": {
+      "title": "Korunan veriler",
+      "description": "Mağaza ve müşteri verilerinizin korunması.",
+      "link": "Gizlilik Politikası"
     },
-    "automated_confirmation": {
-      "title": "Otomatik sipariş onayı",
-      "description": "Onay mesajlarını otomatik gönderin ve her müşteri yanıtını tek, anlaşılır bir iş akışında toplayın."
-    },
-    "arabic_first": {
-      "title": "Önce Arapça",
-      "description": "Tam sağdan sola desteğiyle Arapça arayüz ve mesajlar; ayrıca İngilizce, Urduca, İspanyolca ve Fransızca."
-    },
-    "data_protection": {
-      "title": "Mağaza verileriniz koruma altında",
-      "description": "Entegrasyon kimlik bilgileri şifrelenir ve müşteri verileri yalnızca onayı tamamlamak için kullanılır."
+    "languages": {
+      "title": "Önce Arapça. Tasarımı küresel.",
+      "description": "İşiniz için çok dilli destekle eksiksiz bir Arapça deneyim.",
+      "list_label": "Desteklenen diller"
     }
   },
   "faq": {

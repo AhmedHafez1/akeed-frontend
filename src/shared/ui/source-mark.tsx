@@ -60,7 +60,7 @@ export interface SourceMarkProps {
 }
 
 /**
- * The logo tile of an order source, shared by the homepage cards and signup.
+ * The logo tile of an order source, as signup lists them.
  * Decorative: the source name is always written beside it.
  */
 export function SourceMark({

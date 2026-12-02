@@ -68,10 +68,12 @@ function isSameTabClick(event: MouseEvent, anchor: HTMLAnchorElement) {
 }
 
 /**
- * Reports `InstallClick` and `CompleteRegistration` for every link to the Akeed App Store listing on the
- * page and carries the landing UTMs onto it. One delegated listener covers
- * every call site (header, hero, sticky bar, sources, login, signup) without
- * each of them knowing about the Pixel.
+ * Reports `InstallClick` and `CompleteRegistration` for every link to the Akeed
+ * App Store listing on the page and carries the landing UTMs onto it. One
+ * delegated listener covers every call site (header, hero, sticky bar,
+ * sources, login, signup) without each of them knowing about the Pixel. A link
+ * that only offers the listing to read, marked `data-install-tracking="off"`,
+ * gets the UTMs but reports nothing and navigates as usual.
  *
  * It listens in the capture phase so it runs before React's handlers: a
  * plain click is held for a moment so the event is not lost to the unload,
@@ -95,6 +97,7 @@ export function useInstallClickTracking(): void {
 
       const href = withUtmParams(anchor.href)
       anchor.href = href
+      if (anchor.dataset.installTracking === 'off') return
       reportInstallClick()
 
       if (!event.defaultPrevented && isSameTabClick(event, anchor)) {

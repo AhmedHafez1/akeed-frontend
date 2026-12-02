@@ -48,14 +48,12 @@ export function HomePage({
         <Outcomes />
       </section>
       <section className={`w-full ${landingSectionChromeAltClass}`}>
-        <Reveal>
-          <Sources />
-        </Reveal>
+        {/* No Reveal: the tiles stage their own entrance. */}
+        <Sources />
       </section>
       <section className={`w-full ${landingSectionChromeClass}`}>
-        <Reveal>
-          <Trust />
-        </Reveal>
+        {/* No Reveal: the illustrations stage their own entrance. */}
+        <Trust />
       </section>
       <section className={`w-full ${landingSectionChromeAltClass}`}>
         <Reveal>

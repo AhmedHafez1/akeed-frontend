@@ -128,6 +128,7 @@ describe('Urdu messages', () => {
       'sources.shopify.title',
       'sources.woocommerce.title',
       'support.email',
+      'trust.shopify.title',
       'wooCommerceConnect.enterUrl.placeholder',
       'wooCommerceConnect.eyebrow',
     ])
@@ -227,6 +228,7 @@ describe('Spanish messages', () => {
       'standaloneOnboarding.store.timezones.Asia_Bahrain',
       'standaloneOnboarding.store.timezones.Asia_Qatar',
       'support.email',
+      'trust.shopify.title',
       'whatsappConnect.tab.sender.akeed',
       'wooCommerceConnect.enterUrl.placeholder',
       'wooCommerceConnect.eyebrow',
@@ -369,6 +371,7 @@ describe('French messages', () => {
       'standaloneOnboarding.store.timezones.Asia_Qatar',
       'support.email',
       'tips.badge.note',
+      'trust.shopify.title',
       'whatsappConnect.tab.costs.extraMessages',
       'whatsappConnect.tab.costs.messages',
       'whatsappConnect.tab.sender.akeed',
@@ -487,6 +490,7 @@ describe('Turkish messages', () => {
       'standaloneOnboarding.store.timezones.Asia_Dubai',
       'standaloneOnboarding.store.timezones.Asia_Qatar',
       'support.email',
+      'trust.shopify.title',
       'whatsappConnect.tab.sender.akeed',
       'wooCommerceConnect.eyebrow',
     ])

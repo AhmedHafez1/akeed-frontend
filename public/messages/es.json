@@ -64,33 +64,33 @@
     "sources_label": "Orígenes de los pedidos"
   },
   "sources": {
-    "title": "¿De dónde llegan tus pedidos?",
-    "subtitle": "Elige tu ruta y te llevamos directo al paso correcto.",
-    "payAsYouGo": "Cuenta de Akeed · pago por uso",
+    "eyebrow": "Integraciones",
+    "title": "Vendas como vendas, Akeed funciona contigo.",
+    "subtitle": "Elige cómo recibes tus pedidos y empieza a confirmarlos fácilmente.",
+    "billing": {
+      "shopify": "Plan y facturación dentro de Shopify",
+      "others": "Las demás opciones",
+      "payAsYouGo": "Cuenta de Akeed, pago por uso"
+    },
     "shopify": {
       "title": "Shopify",
-      "description": "Instala la app desde la Shopify App Store. Los pedidos llegan automáticamente y no necesitas una cuenta de Akeed.",
-      "billing": "Plan y facturación dentro de Shopify",
-      "cta": "Instalar en Shopify"
+      "description": "Instala directamente desde la Shopify App Store.",
+      "cta": "Instalar app"
+    },
+    "connect": {
+      "description": "Crea tu cuenta y conecta tu tienda fácilmente.",
+      "cta": "Conectar tienda"
     },
     "woocommerce": {
-      "title": "WooCommerce",
-      "description": "Crea una cuenta de Akeed y luego aprueba la conexión en el panel de administración de tu tienda. Sin claves que copiar.",
-      "cta": "Empezar con WooCommerce"
+      "title": "WooCommerce"
     },
     "easyorders": {
-      "title": "EasyOrders",
-      "description": "Crea una cuenta de Akeed y luego conecta tu tienda EasyOrders desde la página de configuración.",
-      "cta": "Empezar con EasyOrders"
+      "title": "EasyOrders"
     },
     "standalone": {
       "title": "Sin tienda conectada",
-      "description": "Para pedidos de Facebook, Instagram y WhatsApp, y para sitios y sistemas propios.",
-      "chips": {
-        "manual": "Ingreso manual",
-        "file": "Archivo CSV o Excel",
-        "api": "API de pedidos"
-      },
+      "description": "Añade pedidos a mano, con un archivo o por API.",
+      "also": "Incluidos los pedidos de Facebook, Instagram o WhatsApp.",
       "cta": "Crea una cuenta gratis"
     }
   },
@@ -135,31 +135,27 @@
     }
   },
   "trust": {
-    "section_title": "Construido sobre canales en los que puedes confiar",
-    "section_description": "Akeed funciona sobre plataformas oficiales y está diseñado para el comercio de la región: sin números no oficiales ni soluciones improvisadas.",
-    "official_whatsapp": {
-      "title": "WhatsApp oficial de Meta",
-      "description": "Los mensajes se envían mediante la plataforma oficial de WhatsApp Business, no con números ni herramientas no aprobados."
+    "section_title": "Confianza y seguridad",
+    "main_title": "Confirma pedidos con confianza.",
+    "description": "Canales oficiales, datos protegidos y una experiencia pensada para tu negocio.",
+    "whatsapp": {
+      "title": "WhatsApp oficial",
+      "description": "Mensajes enviados por la plataforma oficial WhatsApp Business de Meta."
     },
-    "shopify_approved": {
-      "title": "Publicada en la Shopify App Store",
-      "description": "La instalación y la suscripción se realizan dentro del ecosistema y las políticas de Shopify."
+    "shopify": {
+      "title": "Shopify App Store",
+      "description": "Disponible en la Shopify App Store oficial.",
+      "link": "Ver la ficha"
     },
-    "independent_stores": {
-      "title": "También funciona sin una tienda conectada",
-      "description": "Conecta una tienda WooCommerce o EasyOrders, o agrega pedidos manualmente, desde un archivo o mediante la API de pedidos. En todos los casos el cliente recibe el mismo mensaje de WhatsApp."
+    "data": {
+      "title": "Datos protegidos",
+      "description": "Protegemos los datos de tu tienda y tus clientes.",
+      "link": "Política de privacidad"
     },
-    "automated_confirmation": {
-      "title": "Confirmación automática de pedidos",
-      "description": "Envía los mensajes de confirmación automáticamente y reúne todas las respuestas de los clientes en un solo flujo claro."
-    },
-    "arabic_first": {
-      "title": "El árabe primero",
-      "description": "Interfaz y mensajes en árabe con soporte completo de derecha a izquierda, y también en inglés, urdu, español y francés."
-    },
-    "data_protection": {
-      "title": "Los datos de tu tienda están protegidos",
-      "description": "Las credenciales de integración se cifran y los datos de los clientes se usan únicamente para completar la confirmación."
+    "languages": {
+      "title": "Árabe primero. Global por diseño.",
+      "description": "Una experiencia completa en árabe, con soporte multilingüe para tu negocio.",
+      "list_label": "Idiomas disponibles"
     }
   },
   "faq": {

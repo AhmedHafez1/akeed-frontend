@@ -34,13 +34,6 @@ const iconToneClasses = {
 
 export type LandingIconTone = keyof typeof iconToneClasses
 
-/*
- * Accent ramp for card grids, cycled by index so a row reads as a sequence
- * rather than repeating one accent six times. `slate` sits outside the ramp on
- * purpose — it stays the neutral choice for a lone, unsequenced badge.
- */
-export const LANDING_CARD_TONES = ['emerald', 'teal', 'cyan', 'sky'] as const
-
 type LandingIconComponent = ComponentType<SVGProps<SVGSVGElement>>
 
 interface LandingIconBadgeProps extends HTMLAttributes<HTMLDivElement> {
