@@ -1,17 +1,19 @@
 'use client'
 
+import { ArrowDown } from 'lucide-react'
 import { useTranslations } from 'next-intl'
+import { useSectionViewed } from '@/features/marketing/domain/useSectionViewed'
 import { LandingSectionHeading } from '@/features/marketing/ui/components/LandingSectionHeading'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { OWN_NUMBER_PRICING_ENABLED } from '@/shared/config/pricing'
 import { Container } from '@/shared/ui/container'
 import { Section } from '@/shared/ui/section'
-import { CreditPriceCard } from './pricing/CreditPriceCard'
-import { PricingFactsPanel } from './pricing/PricingFactsPanel'
-import { ShopifyPlanPanel } from './pricing/ShopifyPlanPanel'
+import { MessageCalculator } from './pricing/MessageCalculator'
+import { PayAsYouGo } from './pricing/PayAsYouGo'
+import { SHOPIFY_PRICING_ID, ShopifyGateway } from './pricing/ShopifyGateway'
 
 interface PricingProps {
-  /** Promote the merchant's own number. Defaults to the public flag. */
+  /** Offer the merchant's own number. Defaults to the public flag. */
   showOwnNumber?: boolean
 }
 
@@ -20,41 +22,54 @@ export default function Pricing({
 }: PricingProps = {}) {
   const t = useTranslations('pricing_credits')
   const { isRTL } = useLocaleInfo()
+  const viewedRef = useSectionViewed<HTMLDivElement>('pricing_section_viewed')
 
   return (
-    // No `overflow-hidden` here: the card casts a wide soft shadow, and
-    // clipping to the section bounds shears it off at the edges.
-    <Section id="pricing" className="relative px-4 sm:px-6 lg:px-10">
-      <Container className="relative z-10 max-w-6xl">
-        <LandingSectionHeading
-          eyebrow={t('eyebrow')}
-          title={t.rich('title', {
-            // Was a literal `#119764`, which ignored the theme entirely. The
-            // token is the same emerald and follows the palette.
-            highlight: (chunks) => (
-              <span className="text-primary">{chunks}</span>
-            ),
-          })}
-          description={t('subtitle')}
-          isRTL={isRTL}
-        />
+    <Section
+      id="pricing"
+      className="px-4 [--muted-foreground:var(--ink-muted)] sm:px-6 lg:px-10"
+    >
+      <div ref={viewedRef}>
+        <Container className="max-w-6xl">
+          <LandingSectionHeading
+            align="center"
+            eyebrow={t('eyebrow')}
+            title={t('title')}
+            description={t('subtitle')}
+            isRTL={isRTL}
+          />
 
-        {/*
-         * The Akeed-account path: one card, split. The ink half carries the
-         * price and the slider; the light half explains billing. The Shopify
-         * path is its own block below, because it is billed somewhere else.
-         */}
-        <div className="ring-border shadow-overlay grid overflow-hidden rounded-3xl ring-1 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-          <CreditPriceCard showOwnNumber={showOwnNumber} />
-          <PricingFactsPanel showOwnNumber={showOwnNumber} />
-        </div>
+          {/*
+           * Two billing journeys, both on the page at once: the Akeed account,
+           * paid per message, and Shopify, billed by Shopify.
+           */}
+          <div className="mx-auto max-w-2xl lg:max-w-none">
+            <p className="-mt-4 mb-4 text-center text-sm lg:hidden">
+              <a
+                href={`#${SHOPIFY_PRICING_ID}`}
+                className="focus-visible:ring-ring text-muted-foreground inline-flex min-h-11 flex-wrap items-center justify-center gap-x-1.5 rounded-sm px-2 focus-visible:ring-2 focus-visible:outline-none"
+              >
+                <span>{t('shopify_shortcut')}</span>
+                <span className="text-primary inline-flex items-center gap-1 font-semibold">
+                  {t('shopify_shortcut_action')}
+                  <ArrowDown aria-hidden="true" className="size-4" />
+                </span>
+              </a>
+            </p>
 
-        <ShopifyPlanPanel showOwnNumber={showOwnNumber} />
+            <div className="border-border bg-card rounded-panel overflow-hidden border lg:grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)]">
+              <PayAsYouGo showOwnNumber={showOwnNumber} />
+              <MessageCalculator showOwnNumber={showOwnNumber} />
+            </div>
 
-        <p className="text-muted-foreground mt-6 text-center text-xs leading-5">
-          {t('authoritative_note')}
-        </p>
-      </Container>
+            <ShopifyGateway />
+          </div>
+
+          <p className="text-muted-foreground mt-5 text-center text-xs leading-5">
+            {t('authoritative_note')}
+          </p>
+        </Container>
+      </div>
     </Section>
   )
 }

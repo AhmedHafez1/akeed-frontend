@@ -41,7 +41,7 @@ Oui. Akeed utilise les API WhatsApp officielles de Meta.
 
 ### Peut-on personnaliser le texte du message ?
 
-Oui. Vous pouvez adapter le texte de confirmation et le style de langue pour mieux correspondre à votre marque et au ton de vos clients.
+Vous pouvez choisir, mais pas réécrire le texte. Choisissez la langue et le style du message parmi des modèles approuvés par WhatsApp, dont l’arabe égyptien et du Golfe, et ajoutez le logo de votre boutique. Le texte des modèles est géré par Akeed.
 
 ## Parcours de confirmation des commandes
 

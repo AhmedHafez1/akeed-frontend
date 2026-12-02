@@ -84,40 +84,6 @@ export const OWN_NUMBER_MESSAGE_PRICE_MINOR =
 export const OWN_NUMBER_PRICING_ENABLED =
   process.env.NEXT_PUBLIC_OWN_NUMBER_PRICING_ENABLED === 'true'
 
-export interface ShopifyPublicAllowance {
-  id: 'starter' | 'basic' | 'pro' | 'business'
-  akeedMessages: number
-  ownNumberMessages: number
-  oneTime: boolean
-  /** The Akeed allowance depends on the merchant's country; this is the most. */
-  upTo?: boolean
-}
-
-/**
- * Message allowances only, for the public own-number promotion. Mirrors
- * `includedVerifications` and `ownNumberIncludedVerifications` in the
- * backend's `src/shared/billing/billing-plan.ts`; a test pins both columns.
- * Each plan sets its own-number pool; it is not a multiple. Prices stay off
- * the page: Shopify presents them on the App Store listing.
- */
-export const SHOPIFY_PUBLIC_ALLOWANCES: readonly ShopifyPublicAllowance[] = [
-  { id: 'starter', akeedMessages: 40, ownNumberMessages: 100, oneTime: true },
-  {
-    id: 'basic',
-    akeedMessages: 400,
-    ownNumberMessages: 2000,
-    oneTime: false,
-    upTo: true,
-  },
-  { id: 'pro', akeedMessages: 1000, ownNumberMessages: 5000, oneTime: false },
-  {
-    id: 'business',
-    akeedMessages: 2500,
-    ownNumberMessages: 20000,
-    oneTime: false,
-  },
-]
-
 /*
  * The Shopify plan mirror that used to live here is gone. Shopify's monthly
  * plans are presented by Shopify itself on the App Store listing, and the

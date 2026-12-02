@@ -47,22 +47,4 @@ describe('own-number pricing config', () => {
     expect(pounds(pricing.CREDIT_PURCHASE_STEP)).toBe(50)
     expect(pricing.CREDIT_PRESETS.map(pounds)).toEqual([100, 250, 500, 1000])
   })
-
-  it('mirrors the backend plan allowances and own-number pools', async () => {
-    const { SHOPIFY_PUBLIC_ALLOWANCES } = await loadPricing(undefined)
-    expect(
-      SHOPIFY_PUBLIC_ALLOWANCES.map((plan) => [
-        plan.id,
-        plan.akeedMessages,
-        plan.ownNumberMessages,
-        plan.oneTime,
-      ])
-    ).toEqual([
-      ['starter', 40, 100, true],
-      // Basic's highest country allowance; the page says "up to".
-      ['basic', 400, 2000, false],
-      ['pro', 1000, 5000, false],
-      ['business', 2500, 20000, false],
-    ])
-  })
 })

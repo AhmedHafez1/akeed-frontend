@@ -73,15 +73,13 @@ const themedPaletteGuardSelector = {
 
 /*
  * Always-dark ("ink") or brand-fixed surfaces that intentionally do not
- * follow the theme: public header/footer, auth hero, pricing panel, the
+ * follow the theme: public header/footer, auth hero, the
  * WhatsApp chat mockups and the balance hero.
  */
 const inkSurfaceFiles = [
   'src/shared/layout/Header.tsx',
   'src/shared/layout/Footer.tsx',
   'src/shared/layout/header/**/*.{ts,tsx}',
-  'src/features/marketing/ui/sections/pricing/CreditPriceCard.tsx',
-  'src/features/marketing/ui/sections/pricing/CreditSlider.tsx',
   'src/features/marketing/ui/components/AcquisitionCta.tsx',
   'src/features/marketing/ui/components/hero/HeroPhoneMockup.tsx',
   'src/features/docs/ui/MarkdownContent.tsx',
