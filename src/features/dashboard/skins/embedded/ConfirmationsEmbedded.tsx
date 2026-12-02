@@ -42,6 +42,7 @@ import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
 import { EmbeddedPageHeader } from './components/overview/EmbeddedPageHeader'
 import { SettingsStatusLine } from './components/overview/SettingsStatusLine'
 import { ManualConfirmModal } from './components/shared/ManualConfirmModal'
+import { OrderCardBox } from './components/shared/OrderCard'
 import { VerificationsTableSkeleton } from './components/VerificationsTableSkeleton'
 
 type Feedback = { tone: 'success' | 'critical'; message: string }
@@ -207,6 +208,111 @@ export function ConfirmationsEmbedded({
     ? t('confirmations.empty.search', { query: list.search })
     : t(`confirmations.empty.${tab}`)
 
+  // On a phone the order cards sit on the page itself, so the toolbar and the
+  // loading, error and empty states each bring their own white box.
+  const boxed = (content: ReactNode) =>
+    mdUp ? content : <OrderCardBox>{content}</OrderCardBox>
+
+  const toolbar = (
+    <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="akeed-underline-tabs min-w-0">
+        <Tabs
+          tabs={tabs}
+          selected={CONFIRMATIONS_TABS.indexOf(tab)}
+          onSelect={(index) => onTabChange(CONFIRMATIONS_TABS[index])}
+        />
+      </div>
+      <div className="flex w-full items-start gap-2 lg:w-auto">
+        <div className="min-w-0 flex-1 lg:w-80 lg:flex-none">
+          <TextField
+            label={t('confirmations.search.label')}
+            labelHidden
+            type="search"
+            inputMode="tel"
+            autoComplete="off"
+            placeholder={t('confirmations.search.placeholder')}
+            prefix={<Icon source={SearchIcon} tone="subdued" />}
+            value={list.searchInput}
+            onChange={list.onSearchChange}
+            clearButton
+            onClearButtonClick={list.onSearchClear}
+            maxLength={32}
+            error={
+              list.isSearchValid ? undefined : t('confirmations.search.invalid')
+            }
+          />
+        </div>
+        <Button
+          icon={ExportIcon}
+          loading={exporter.isExporting}
+          disabled={!list.rows.some((row) => !row.is_test)}
+          onClick={() => void handleExport()}
+        >
+          {t('confirmations.export.button')}
+        </Button>
+      </div>
+    </div>
+  )
+
+  const panel = (
+    <div id="confirmations-panel" role="tabpanel" aria-busy={list.isFetching}>
+      {list.isLoading ? (
+        boxed(<VerificationsTableSkeleton />)
+      ) : list.isError ? (
+        boxed(
+          <Box padding="400">
+            <Banner tone="critical" title={t('confirmations.error.title')}>
+              <Button onClick={list.retry}>
+                {t('confirmations.error.retry')}
+              </Button>
+            </Banner>
+          </Box>
+        )
+      ) : list.rows.length === 0 ? (
+        boxed(
+          <Box padding="800">
+            <Text as="p" variant="bodyMd" tone="subdued" alignment="center">
+              {emptyMessage}
+            </Text>
+          </Box>
+        )
+      ) : (
+        <LoadMoreFooter
+          hasMore={list.hasNextPage}
+          isLoadingMore={list.isFetchingNextPage}
+          onLoadMore={list.onLoadMore}
+          loadingLabel={t('confirmations.loadingMore')}
+        >
+          <ConfirmationsList
+            rows={list.rows}
+            showShipping={list.showShipping}
+            timeZone={list.reportingTimezone}
+            canWrite={list.canWrite}
+            canRetry={list.canRetry}
+            actingId={list.actingId}
+            handlers={{
+              onOpenDetails: (row) => setDetailsId(row.id),
+              onRequestConfirm: (row, orderLabel) =>
+                confirmation.request({
+                  verificationId: row.id,
+                  orderLabel,
+                }),
+              onRequestCancel: (row, orderLabel) =>
+                setCancelTarget({ row, orderLabel }),
+              onRetry: (row) => void handleRetry(row),
+              onToggleAutoCancel: (row, action) =>
+                void handleToggleAutoCancel(row, action),
+              onMarkShippingDone: (row) => {
+                setFeedback(null)
+                void shippingResolve.resolve(row.id)
+              },
+            }}
+          />
+        </LoadMoreFooter>
+      )}
+    </div>
+  )
+
   return (
     <BlockStack gap="500">
       <EmbeddedPageHeader
@@ -253,105 +359,17 @@ export function ConfirmationsEmbedded({
         </Banner>
       )}
 
-      <Card padding="0">
-        <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="akeed-underline-tabs min-w-0">
-            <Tabs
-              tabs={tabs}
-              selected={CONFIRMATIONS_TABS.indexOf(tab)}
-              onSelect={(index) => onTabChange(CONFIRMATIONS_TABS[index])}
-            />
-          </div>
-          <div className="flex w-full items-start gap-2 lg:w-auto">
-            <div className="min-w-0 flex-1 lg:w-80 lg:flex-none">
-              <TextField
-                label={t('confirmations.search.label')}
-                labelHidden
-                type="search"
-                inputMode="tel"
-                autoComplete="off"
-                placeholder={t('confirmations.search.placeholder')}
-                prefix={<Icon source={SearchIcon} tone="subdued" />}
-                value={list.searchInput}
-                onChange={list.onSearchChange}
-                clearButton
-                onClearButtonClick={list.onSearchClear}
-                maxLength={32}
-                error={
-                  list.isSearchValid
-                    ? undefined
-                    : t('confirmations.search.invalid')
-                }
-              />
-            </div>
-            <Button
-              icon={ExportIcon}
-              loading={exporter.isExporting}
-              disabled={!list.rows.some((row) => !row.is_test)}
-              onClick={() => void handleExport()}
-            >
-              {t('confirmations.export.button')}
-            </Button>
-          </div>
-        </div>
-
-        <div
-          id="confirmations-panel"
-          role="tabpanel"
-          aria-busy={list.isFetching}
-        >
-          {list.isLoading ? (
-            <VerificationsTableSkeleton />
-          ) : list.isError ? (
-            <Box padding="400">
-              <Banner tone="critical" title={t('confirmations.error.title')}>
-                <Button onClick={list.retry}>
-                  {t('confirmations.error.retry')}
-                </Button>
-              </Banner>
-            </Box>
-          ) : list.rows.length === 0 ? (
-            <Box padding="800">
-              <Text as="p" variant="bodyMd" tone="subdued" alignment="center">
-                {emptyMessage}
-              </Text>
-            </Box>
-          ) : (
-            <LoadMoreFooter
-              hasMore={list.hasNextPage}
-              isLoadingMore={list.isFetchingNextPage}
-              onLoadMore={list.onLoadMore}
-              loadingLabel={t('confirmations.loadingMore')}
-            >
-              <ConfirmationsList
-                rows={list.rows}
-                showShipping={list.showShipping}
-                timeZone={list.reportingTimezone}
-                canWrite={list.canWrite}
-                canRetry={list.canRetry}
-                actingId={list.actingId}
-                handlers={{
-                  onOpenDetails: (row) => setDetailsId(row.id),
-                  onRequestConfirm: (row, orderLabel) =>
-                    confirmation.request({
-                      verificationId: row.id,
-                      orderLabel,
-                    }),
-                  onRequestCancel: (row, orderLabel) =>
-                    setCancelTarget({ row, orderLabel }),
-                  onRetry: (row) => void handleRetry(row),
-                  onToggleAutoCancel: (row, action) =>
-                    void handleToggleAutoCancel(row, action),
-                  onMarkShippingDone: (row) => {
-                    setFeedback(null)
-                    void shippingResolve.resolve(row.id)
-                  },
-                }}
-              />
-            </LoadMoreFooter>
-          )}
-        </div>
-      </Card>
+      {mdUp ? (
+        <Card padding="0">
+          {toolbar}
+          {panel}
+        </Card>
+      ) : (
+        <BlockStack gap="200">
+          <OrderCardBox>{toolbar}</OrderCardBox>
+          {panel}
+        </BlockStack>
+      )}
 
       <ConfirmationDetailsModal
         verification={detailsRow}

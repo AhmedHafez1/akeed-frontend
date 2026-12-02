@@ -12,6 +12,8 @@ import { SettingsStatusLine } from './overview/SettingsStatusLine'
 import { ConfirmationsCardList } from './confirmations/ConfirmationsCardList'
 import { ConfirmationsTable } from './confirmations/ConfirmationsTable'
 import { renderEmbedded } from './embeddedTestUtils'
+import { resolveRowStatus } from '../../../domain/confirmationRowStatus'
+import en from '../../../../../../public/messages/en.json'
 
 const confirmCapability = [
   { action: 'merchant_manual_confirmation' as const, supported: true },
@@ -80,7 +82,7 @@ describe('NeedsActionCard', () => {
     ).toBeTruthy()
     expect(within(row).getByText('US$ 2,629.95')).toBeTruthy()
     expect(within(row).getByText(/^طُلب 22 سبتمبر · 9:58/)).toBeTruthy()
-    expect(within(row).getByText(/^آخر تحديث 23 سبتمبر · 10:00/)).toBeTruthy()
+    expect(within(row).queryByText(/آخر تحديث/)).toBeNull()
 
     // WhatsApp and Confirm sit in the card's "…" sheet, not on the card.
     expect(within(row).queryByRole('link', { name: /واتساب/ })).toBeNull()
@@ -95,6 +97,36 @@ describe('NeedsActionCard', () => {
       verificationId: 'v-1138',
       orderLabel: '#1138',
     })
+  })
+
+  it('shows the customer record on a card and no edge bar', () => {
+    renderEmbedded(
+      <NeedsActionCard
+        needsAction={{
+          count: 1,
+          items: [
+            item({
+              customer_name: null,
+              customer_history: {
+                other_orders: 3,
+                confirmed: 1,
+                canceled: 2,
+                no_reply: 0,
+              },
+            }),
+          ],
+        }}
+        {...props}
+      />,
+      'en'
+    )
+    const card = screen.getByRole('listitem')
+    expect(within(card).getByText('No name')).toBeTruthy()
+    expect(within(card).getByText('+20 100 761 1456')).toBeTruthy()
+    expect(
+      within(card).getByText('2 of 3 other orders not confirmed')
+    ).toBeTruthy()
+    expect(card.hasAttribute('data-attention')).toBe(false)
   })
 
   it('opens the order when the card is tapped, but not from "…"', () => {
@@ -798,7 +830,7 @@ describe('ConfirmationsTable', () => {
 })
 
 describe('ConfirmationsCardList', () => {
-  it('shows the order and update times on a card', () => {
+  it('shows only the order time on a card', () => {
     renderEmbedded(
       <ConfirmationsCardList
         rows={[listRow()]}
@@ -821,7 +853,7 @@ describe('ConfirmationsCardList', () => {
 
     const card = within(screen.getByRole('listitem'))
     expect(card.getByText('Ordered Sep 16 · 6:49 AM')).toBeTruthy()
-    expect(card.getByText('Updated Sep 16 · 7:00 AM')).toBeTruthy()
+    expect(card.queryByText(/^Updated/)).toBeNull()
   })
 
   it('shows each order as a card with its status, total and actions', () => {
@@ -911,7 +943,43 @@ describe('ConfirmationsCardList', () => {
     expect(onOpenDetails).not.toHaveBeenCalled()
   })
 
-  it('shows a repeat customer as text and a risky one as a badge', () => {
+  it('keeps the phone on its own line when there is no name', () => {
+    renderCards([listRow({ customer_name: null })])
+    const card = within(screen.getByRole('listitem'))
+    expect(card.getByText('No name')).toBeTruthy()
+    expect(card.getAllByText(/^\+20/)).toHaveLength(1)
+  })
+
+  it('writes why an order waits, and marks one needing action', () => {
+    renderCards([
+      listRow({ customer_name: 'Ahmed' }),
+      listRow({
+        id: 'v-2',
+        status: 'failed',
+        confirmed_at: null,
+        action_reason: 'delivery_failed',
+      }),
+    ])
+    const [settled, failed] = screen.getAllByRole('listitem')
+    expect(settled.hasAttribute('data-attention')).toBe(false)
+    expect(failed.hasAttribute('data-attention')).toBe(true)
+    const status = resolveRowStatus(
+      listRow({
+        status: 'failed',
+        confirmed_at: null,
+        action_reason: 'delivery_failed',
+      }),
+      { showStoreCancellation: true }
+    )
+    const [group, key] = status.sub!.split('.')
+    const notes = en.dashboard.confirmations.status as unknown as Record<
+      string,
+      Record<string, string>
+    >
+    expect(within(failed).getByText(notes[group][key])).toBeTruthy()
+  })
+
+  it('shows a repeat customer and a risky one as plain lines', () => {
     renderCards([
       listRow({
         customer_history: {
@@ -939,6 +1007,6 @@ describe('ConfirmationsCardList', () => {
     const riskText = within(risky).getByText(
       '2 of 3 other orders not confirmed'
     )
-    expect(riskText.closest('.Polaris-Badge')).not.toBeNull()
+    expect(riskText.closest('.Polaris-Badge')).toBeNull()
   })
 })

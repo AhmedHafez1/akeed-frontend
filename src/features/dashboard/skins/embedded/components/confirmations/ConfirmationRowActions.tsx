@@ -126,8 +126,11 @@ export function ConfirmationRowActions({
   canRetry: boolean
   isActing: boolean
   handlers: EmbeddedRowActionHandlers
-  /** `stacked` stretches the main link across a card. */
-  layout?: 'inline' | 'stacked'
+  /**
+   * `stacked` stretches the main link across a card; `card` is the phone
+   * card's footer, where "…" is a bare icon.
+   */
+  layout?: 'inline' | 'stacked' | 'card'
 }) {
   const t = useTranslations('dashboard')
   const [isSheetOpen, setIsSheetOpen] = useState(false)
@@ -140,12 +143,14 @@ export function ConfirmationRowActions({
   })
 
   const isStacked = layout === 'stacked'
+  const moreVariant = layout === 'card' ? 'tertiary' : undefined
   const showSheet = items.length > 0 || (!isStacked && link !== null)
 
   if (handle) {
     return (
       <Box paddingBlockStart={isStacked ? '100' : '0'}>
         <Button
+          variant={moreVariant}
           icon={MenuHorizontalIcon}
           disabled={isActing}
           loading={isActing}
@@ -174,6 +179,7 @@ export function ConfirmationRowActions({
         {showSheet && (
           <>
             <Button
+              variant={moreVariant}
               icon={MenuHorizontalIcon}
               disabled={isActing}
               loading={isActing}
