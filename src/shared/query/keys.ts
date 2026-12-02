@@ -50,6 +50,12 @@ export const queryKeys = {
     all: ['integration-keys'] as const,
     list: () => [...queryKeys.integrationKeys.all, 'list'] as const,
   },
+  outboundWebhooks: {
+    all: ['outbound-webhooks'] as const,
+    config: () => [...queryKeys.outboundWebhooks.all, 'config'] as const,
+    deliveries: () =>
+      [...queryKeys.outboundWebhooks.all, 'deliveries'] as const,
+  },
   onboarding: {
     all: ['onboarding'] as const,
     state: () => [...queryKeys.onboarding.all, 'state'] as const,

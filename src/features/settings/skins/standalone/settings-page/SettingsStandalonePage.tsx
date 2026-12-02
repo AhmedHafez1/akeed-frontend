@@ -22,6 +22,7 @@ import { withLocale } from '@/shared/lib/locale'
 import { cn } from '@/shared/lib/utils'
 import { akButton, akCard } from '@/shared/ui'
 import { ApiKeysTab } from './ApiKeysTab'
+import { WebhooksTab } from './WebhooksTab'
 import { MessageTab } from './MessageTab'
 import { SettingsSaveBar, settingsSaveBarClearance } from './SettingsSaveBar'
 import { SettingsStandaloneSkeleton } from './SettingsStandaloneSkeleton'
@@ -186,6 +187,7 @@ export function SettingsStandalonePage() {
     store: t('tabs.store'),
     'api-keys': t('tabs.apiKeys'),
     whatsapp: t('tabs.whatsapp'),
+    webhooks: t('tabs.webhooks'),
   }
   // The API keys tab holds no form fields, so it is never dirty; the
   // Shipping fields exist only in the embedded app.
@@ -267,6 +269,7 @@ export function SettingsStandalonePage() {
         )}
         {activeTab === 'api-keys' && <ApiKeysTab readOnly={readOnly} />}
         {activeTab === 'whatsapp' && !whatsappHidden && <WhatsappTab />}
+        {activeTab === 'webhooks' && <WebhooksTab readOnly={readOnly} />}
       </div>
 
       {showSaveBar && (

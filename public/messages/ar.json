@@ -3022,6 +3022,7 @@
           "timing": "التوقيت والمتابعة",
           "store": "المتجر",
           "apiKeys": "مفاتيح API",
+          "webhooks": "الويب هوك",
           "whatsapp": "واتساب"
         },
         "unsavedShort": "تغييرات غير محفوظة",
@@ -3149,6 +3150,80 @@
                 "unknown": "تعذّرت قراءة هذا من متجرك."
               }
             }
+          }
+        },
+        "webhooks": {
+          "heading": "الويب هوك",
+          "help": "عندما يؤكد العميل الطلب أو يلغيه على واتساب، يرسل أكيد طلبًا موقّعًا إلى خادمك.",
+          "enabled": "إرسال ردود العملاء إلى خادمك",
+          "url": "عنوان الاستقبال (URL)",
+          "events": "الأحداث",
+          "secret": "مفتاح التوقيع",
+          "createdAt": "أُنشئ {date}",
+          "rotate": "تغيير المفتاح",
+          "save": "حفظ",
+          "test": "إرسال تجربة",
+          "remove": "حذف الويب هوك",
+          "testDelivered": "وصلت التجربة (HTTP {status})",
+          "testFailed": "فشلت التجربة: ردّ خادمك بـ HTTP {status}",
+          "testUnreachable": "فشلت التجربة: لم يتمكن أكيد من الوصول إلى خادمك.",
+          "recent": "آخر الإرسالات",
+          "empty": "لا توجد إرسالات بعد.",
+          "attempts": "{count, plural, zero {لا محاولات} one {محاولة واحدة} two {محاولتان} few {# محاولات} many {# محاولة} other {# محاولة}}",
+          "guide": "دليل المطوّرين للويب هوك",
+          "newTab": "يفتح في علامة تبويب جديدة",
+          "retry": "حاول مرة أخرى",
+          "event": {
+            "confirmed": "تأكيد الطلب",
+            "canceled": "إلغاء الطلب"
+          },
+          "type": {
+            "confirmed": "تأكيد",
+            "canceled": "إلغاء",
+            "test": "تجربة"
+          },
+          "state": {
+            "delivered": "وصل",
+            "retrying": "إعادة المحاولة",
+            "pending": "في الانتظار",
+            "delivering": "جارٍ الإرسال",
+            "failed": "فشل",
+            "skipped": "لم يُرسل"
+          },
+          "secretDialog": {
+            "title": "انسخ مفتاح التوقيع",
+            "once": "لن يظهر مرة أخرى. احفظه على خادمك للتحقق من كل طلب.",
+            "secretLabel": "مفتاح التوقيع",
+            "copy": "نسخ",
+            "copied": "تم النسخ",
+            "copyError": "تعذّر النسخ. حدّد المفتاح وانسخه.",
+            "done": "تم"
+          },
+          "rotateDialog": {
+            "title": "تغيير مفتاح التوقيع؟",
+            "body": "يوقّع أكيد بالمفتاح الجديد فورًا، ويظل المفتاح الحالي صالحًا 24 ساعة لتحدّث خادمك.",
+            "cancel": "إلغاء",
+            "confirm": "تغيير المفتاح"
+          },
+          "removeDialog": {
+            "title": "حذف الويب هوك؟",
+            "body": "يتوقف أكيد عن إرسال ردود العملاء إلى خادمك ويحذف سجل الإرسالات.",
+            "cancel": "الإبقاء عليه",
+            "confirm": "حذف الويب هوك"
+          },
+          "errors": {
+            "urlRequired": "اكتب عنوان الاستقبال.",
+            "eventsRequired": "اختر حدثًا واحدًا على الأقل.",
+            "OUTBOUND_WEBHOOK_ROLE_REQUIRED": "المالك أو المسؤول فقط يستطيع تغيير الويب هوك.",
+            "OUTBOUND_WEBHOOK_URL_INVALID": "اكتب عنوان HTTPS، مثل https://example.com/webhook.",
+            "OUTBOUND_WEBHOOK_URL_NOT_PUBLIC": "لا يمكن الوصول إلى هذا العنوان من الإنترنت. استخدم عنوان HTTPS عامًا.",
+            "OUTBOUND_WEBHOOK_NOT_CONFIGURED": "لا يوجد ويب هوك بعد. احفظه أولًا.",
+            "OUTBOUND_WEBHOOK_EVENTS_INVALID": "اختر حدثًا واحدًا على الأقل.",
+            "OUTBOUND_WEBHOOK_TEST_RATE_LIMITED": "انتظر بضع ثوانٍ قبل إرسال تجربة أخرى.",
+            "OUTBOUND_WEBHOOK_ALREADY_EXISTS": "حُفظ الويب هوك للتو. أعد تحميل الصفحة.",
+            "OUTBOUND_WEBHOOK_VALIDATION_FAILED": "راجع العنوان والأحداث ثم حاول مرة أخرى.",
+            "RATE_LIMITED": "طلبات كثيرة. انتظر دقيقة ثم حاول مرة أخرى.",
+            "generic": "حدث خطأ. حاول مرة أخرى."
           }
         },
         "apiKeys": {

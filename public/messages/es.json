@@ -1800,6 +1800,7 @@
           "timing": "Tiempos y recordatorio",
           "store": "Tienda",
           "apiKeys": "Claves de API",
+          "webhooks": "Webhooks",
           "whatsapp": "WhatsApp"
         },
         "unsavedShort": "Cambios sin guardar",
@@ -1927,6 +1928,80 @@
                 "unknown": "No se pudo leer desde tu tienda."
               }
             }
+          }
+        },
+        "webhooks": {
+          "heading": "Webhooks",
+          "help": "Cuando un cliente confirma o cancela en WhatsApp, Akeed envía una solicitud firmada a tu servidor.",
+          "enabled": "Enviar las respuestas de los clientes a tu servidor",
+          "url": "URL del endpoint",
+          "events": "Eventos",
+          "secret": "Secreto de firma",
+          "createdAt": "Creado el {date}",
+          "rotate": "Cambiar secreto",
+          "save": "Guardar",
+          "test": "Enviar prueba",
+          "remove": "Eliminar webhook",
+          "testDelivered": "Prueba entregada (HTTP {status})",
+          "testFailed": "La prueba falló: tu servidor respondió HTTP {status}",
+          "testUnreachable": "La prueba falló: Akeed no pudo llegar a tu servidor.",
+          "recent": "Entregas recientes",
+          "empty": "Todavía no hay entregas.",
+          "attempts": "{count, plural, one {# intento} other {# intentos}}",
+          "guide": "Guía de webhooks para desarrolladores",
+          "newTab": "se abre en una pestaña nueva",
+          "retry": "Intentar de nuevo",
+          "event": {
+            "confirmed": "Pedido confirmado",
+            "canceled": "Pedido cancelado"
+          },
+          "type": {
+            "confirmed": "Confirmado",
+            "canceled": "Cancelado",
+            "test": "Prueba"
+          },
+          "state": {
+            "delivered": "Entregado",
+            "retrying": "Reintentando",
+            "pending": "En espera",
+            "delivering": "Enviando",
+            "failed": "Fallido",
+            "skipped": "No enviado"
+          },
+          "secretDialog": {
+            "title": "Copia tu secreto de firma",
+            "once": "No volverás a verlo. Guárdalo en tu servidor para verificar cada solicitud.",
+            "secretLabel": "Secreto de firma",
+            "copy": "Copiar",
+            "copied": "Copiado",
+            "copyError": "No se pudo copiar. Selecciona el secreto y cópialo.",
+            "done": "Listo"
+          },
+          "rotateDialog": {
+            "title": "¿Cambiar el secreto de firma?",
+            "body": "Akeed firma con el nuevo secreto de inmediato. El actual sigue funcionando 24 horas para que actualices tu servidor.",
+            "cancel": "Cancelar",
+            "confirm": "Cambiar secreto"
+          },
+          "removeDialog": {
+            "title": "¿Eliminar el webhook?",
+            "body": "Akeed deja de enviar las respuestas de los clientes a tu servidor y borra el historial de entregas.",
+            "cancel": "Conservar webhook",
+            "confirm": "Eliminar webhook"
+          },
+          "errors": {
+            "urlRequired": "Escribe la URL de tu endpoint.",
+            "eventsRequired": "Elige al menos un evento.",
+            "OUTBOUND_WEBHOOK_ROLE_REQUIRED": "Solo un propietario o administrador puede cambiar los webhooks.",
+            "OUTBOUND_WEBHOOK_URL_INVALID": "Escribe una dirección HTTPS, como https://example.com/webhook.",
+            "OUTBOUND_WEBHOOK_URL_NOT_PUBLIC": "Esta dirección no es accesible desde internet. Usa una dirección HTTPS pública.",
+            "OUTBOUND_WEBHOOK_NOT_CONFIGURED": "Todavía no hay un webhook. Guarda uno primero.",
+            "OUTBOUND_WEBHOOK_EVENTS_INVALID": "Elige al menos un evento.",
+            "OUTBOUND_WEBHOOK_TEST_RATE_LIMITED": "Espera unos segundos antes de enviar otra prueba.",
+            "OUTBOUND_WEBHOOK_ALREADY_EXISTS": "El webhook se acaba de guardar. Recarga la página.",
+            "OUTBOUND_WEBHOOK_VALIDATION_FAILED": "Revisa la dirección y los eventos, y vuelve a intentarlo.",
+            "RATE_LIMITED": "Demasiadas solicitudes. Espera un minuto y vuelve a intentarlo.",
+            "generic": "Algo salió mal. Inténtalo de nuevo."
           }
         },
         "apiKeys": {

@@ -198,11 +198,11 @@ describe('SettingsStandalonePage tabs', () => {
 
     fireEvent.keyDown(screen.getByRole('tablist'), { key: 'End' })
 
-    // API keys is the last tab.
-    expect(nav.push).toHaveBeenCalledWith('/ar/settings?tab=api-keys', {
+    // Webhooks is the last tab.
+    expect(nav.push).toHaveBeenCalledWith('/ar/settings?tab=webhooks', {
       scroll: false,
     })
-    expect(document.activeElement).toBe(tab('مفاتيح API'))
+    expect(document.activeElement).toBe(tab('الويب هوك'))
   })
 
   it('steps from the focused tab while the URL has not caught up', async () => {

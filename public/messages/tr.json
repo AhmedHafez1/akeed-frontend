@@ -1800,6 +1800,7 @@
           "timing": "Zamanlama ve takip",
           "store": "Mağaza",
           "apiKeys": "API anahtarları",
+          "webhooks": "Webhook’lar",
           "whatsapp": "WhatsApp"
         },
         "unsavedShort": "Kaydedilmemiş değişiklikler",
@@ -1927,6 +1928,80 @@
                 "unknown": "Bu bilgi mağazanızdan okunamadı."
               }
             }
+          }
+        },
+        "webhooks": {
+          "heading": "Webhook’lar",
+          "help": "Müşteri WhatsApp’ta onayladığında veya iptal ettiğinde Akeed sunucunuza imzalı bir istek gönderir.",
+          "enabled": "Müşteri yanıtlarını sunucunuza gönderin",
+          "url": "Uç nokta URL’si",
+          "events": "Olaylar",
+          "secret": "İmzalama anahtarı",
+          "createdAt": "{date} tarihinde oluşturuldu",
+          "rotate": "Anahtarı değiştir",
+          "save": "Kaydet",
+          "test": "Test gönder",
+          "remove": "Webhook’u kaldır",
+          "testDelivered": "Test ulaştı (HTTP {status})",
+          "testFailed": "Test başarısız: sunucunuz HTTP {status} döndürdü",
+          "testUnreachable": "Test başarısız: Akeed sunucunuza ulaşamadı.",
+          "recent": "Son gönderimler",
+          "empty": "Henüz gönderim yok.",
+          "attempts": "{count, plural, one {# deneme} other {# deneme}}",
+          "guide": "Webhook geliştirici kılavuzu",
+          "newTab": "yeni sekmede açılır",
+          "retry": "Tekrar dene",
+          "event": {
+            "confirmed": "Sipariş onaylandı",
+            "canceled": "Sipariş iptal edildi"
+          },
+          "type": {
+            "confirmed": "Onay",
+            "canceled": "İptal",
+            "test": "Test"
+          },
+          "state": {
+            "delivered": "Ulaştı",
+            "retrying": "Yeniden deneniyor",
+            "pending": "Bekliyor",
+            "delivering": "Gönderiliyor",
+            "failed": "Başarısız",
+            "skipped": "Gönderilmedi"
+          },
+          "secretDialog": {
+            "title": "İmzalama anahtarınızı kopyalayın",
+            "once": "Bir daha göremeyeceksiniz. Her isteği doğrulamak için sunucunuzda saklayın.",
+            "secretLabel": "İmzalama anahtarı",
+            "copy": "Kopyala",
+            "copied": "Kopyalandı",
+            "copyError": "Kopyalanamadı. Anahtarı seçip kopyalayın.",
+            "done": "Tamam"
+          },
+          "rotateDialog": {
+            "title": "İmzalama anahtarı değiştirilsin mi?",
+            "body": "Akeed hemen yeni anahtarla imzalar. Mevcut anahtar, sunucunuzu güncelleyebilmeniz için 24 saat çalışmaya devam eder.",
+            "cancel": "İptal",
+            "confirm": "Anahtarı değiştir"
+          },
+          "removeDialog": {
+            "title": "Webhook kaldırılsın mı?",
+            "body": "Akeed müşteri yanıtlarını sunucunuza göndermeyi durdurur ve gönderim geçmişini siler.",
+            "cancel": "Webhook’u koru",
+            "confirm": "Webhook’u kaldır"
+          },
+          "errors": {
+            "urlRequired": "Uç nokta URL’nizi girin.",
+            "eventsRequired": "En az bir olay seçin.",
+            "OUTBOUND_WEBHOOK_ROLE_REQUIRED": "Webhook’ları yalnızca sahip veya yönetici değiştirebilir.",
+            "OUTBOUND_WEBHOOK_URL_INVALID": "https://example.com/webhook gibi bir HTTPS adresi girin.",
+            "OUTBOUND_WEBHOOK_URL_NOT_PUBLIC": "Bu adrese internetten ulaşılamıyor. Herkese açık bir HTTPS adresi kullanın.",
+            "OUTBOUND_WEBHOOK_NOT_CONFIGURED": "Henüz webhook yok. Önce bir tane kaydedin.",
+            "OUTBOUND_WEBHOOK_EVENTS_INVALID": "En az bir olay seçin.",
+            "OUTBOUND_WEBHOOK_TEST_RATE_LIMITED": "Başka bir test göndermeden önce birkaç saniye bekleyin.",
+            "OUTBOUND_WEBHOOK_ALREADY_EXISTS": "Webhook az önce kaydedildi. Sayfayı yenileyin.",
+            "OUTBOUND_WEBHOOK_VALIDATION_FAILED": "Adresi ve olayları kontrol edip tekrar deneyin.",
+            "RATE_LIMITED": "Çok fazla istek. Bir dakika bekleyip tekrar deneyin.",
+            "generic": "Bir sorun oluştu. Tekrar deneyin."
           }
         },
         "apiKeys": {

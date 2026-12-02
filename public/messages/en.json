@@ -3022,6 +3022,7 @@
           "timing": "Timing & follow-up",
           "store": "Store",
           "apiKeys": "API keys",
+          "webhooks": "Webhooks",
           "whatsapp": "WhatsApp"
         },
         "unsavedShort": "Unsaved changes",
@@ -3149,6 +3150,80 @@
                 "unknown": "Couldn’t read this from your store."
               }
             }
+          }
+        },
+        "webhooks": {
+          "heading": "Webhooks",
+          "help": "When a customer confirms or cancels on WhatsApp, Akeed sends a signed request to your server.",
+          "enabled": "Send customer answers to your server",
+          "url": "Endpoint URL",
+          "events": "Events",
+          "secret": "Signing secret",
+          "createdAt": "Created {date}",
+          "rotate": "Rotate secret",
+          "save": "Save",
+          "test": "Send test",
+          "remove": "Remove webhook",
+          "testDelivered": "Test delivered (HTTP {status})",
+          "testFailed": "Test failed: your server answered HTTP {status}",
+          "testUnreachable": "Test failed: Akeed could not reach your server.",
+          "recent": "Recent deliveries",
+          "empty": "No deliveries yet.",
+          "attempts": "{count, plural, one {# attempt} other {# attempts}}",
+          "guide": "Webhook developer guide",
+          "newTab": "opens in a new tab",
+          "retry": "Try again",
+          "event": {
+            "confirmed": "Order confirmed",
+            "canceled": "Order canceled"
+          },
+          "type": {
+            "confirmed": "Confirmed",
+            "canceled": "Canceled",
+            "test": "Test"
+          },
+          "state": {
+            "delivered": "Delivered",
+            "retrying": "Retrying",
+            "pending": "Waiting",
+            "delivering": "Sending",
+            "failed": "Failed",
+            "skipped": "Not sent"
+          },
+          "secretDialog": {
+            "title": "Copy your signing secret",
+            "once": "You will not see it again. Store it on your server to verify each request.",
+            "secretLabel": "Signing secret",
+            "copy": "Copy",
+            "copied": "Copied",
+            "copyError": "Could not copy. Select the secret and copy it.",
+            "done": "Done"
+          },
+          "rotateDialog": {
+            "title": "Rotate the signing secret?",
+            "body": "Akeed signs with the new secret right away. The current one keeps working for 24 hours, so you can update your server.",
+            "cancel": "Cancel",
+            "confirm": "Rotate secret"
+          },
+          "removeDialog": {
+            "title": "Remove the webhook?",
+            "body": "Akeed stops sending customer answers to your server and deletes the delivery history.",
+            "cancel": "Keep webhook",
+            "confirm": "Remove webhook"
+          },
+          "errors": {
+            "urlRequired": "Enter your endpoint URL.",
+            "eventsRequired": "Choose at least one event.",
+            "OUTBOUND_WEBHOOK_ROLE_REQUIRED": "Only an owner or admin can change webhooks.",
+            "OUTBOUND_WEBHOOK_URL_INVALID": "Enter an HTTPS address, like https://example.com/webhook.",
+            "OUTBOUND_WEBHOOK_URL_NOT_PUBLIC": "This address is not reachable from the internet. Use a public HTTPS address.",
+            "OUTBOUND_WEBHOOK_NOT_CONFIGURED": "There is no webhook yet. Save one first.",
+            "OUTBOUND_WEBHOOK_EVENTS_INVALID": "Choose at least one event.",
+            "OUTBOUND_WEBHOOK_TEST_RATE_LIMITED": "Wait a few seconds before sending another test.",
+            "OUTBOUND_WEBHOOK_ALREADY_EXISTS": "The webhook was just saved. Reload the page.",
+            "OUTBOUND_WEBHOOK_VALIDATION_FAILED": "Check the address and events, then try again.",
+            "RATE_LIMITED": "Too many requests. Wait a minute and try again.",
+            "generic": "Something went wrong. Try again."
           }
         },
         "apiKeys": {
