@@ -115,7 +115,7 @@ Akeed envía una confirmación de prueba gratis a tu propio número. Comprueba q
 
 ### Paso 5: Mantén tu saldo disponible
 
-Empiezas con 50 mensajes gratis. Después cada mensaje desde el número de Akeed cuesta 1 EGP y cada recordatorio cuenta como otro mensaje. Abre **Facturación y saldo** para recargar mediante Paymob con tarjeta o Vodafone Cash.
+Empiezas con 40 mensajes gratis. Después cada mensaje desde el número de Akeed cuesta 1 EGP y cada recordatorio cuenta como otro mensaje. Abre **Facturación y saldo** para recargar mediante Paymob con tarjeta o Vodafone Cash.
 
 > [!WARNING]
 > Cuando se agota tu saldo, las confirmaciones nuevas se detienen hasta que lo recargues.

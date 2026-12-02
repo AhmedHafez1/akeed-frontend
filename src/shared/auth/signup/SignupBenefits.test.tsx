@@ -32,7 +32,7 @@ describe('SignupBenefits', () => {
       expect(aside.textContent).toContain(ownStep)
       expect(aside.textContent).toContain('Try the message on your phone')
 
-      expect(within(aside).getByText('50 free WhatsApp messages')).toBeTruthy()
+      expect(within(aside).getByText('40 free WhatsApp messages')).toBeTruthy()
       expect(
         within(aside).getByText(
           'Then EGP 1 per WhatsApp message. No monthly subscription, and no card to start.'
@@ -55,7 +55,7 @@ describe('SignupBenefits', () => {
     expect(
       screen.getByRole('complementary', { name: 'ما الذي يحدث بعد ذلك' })
     ).toBeTruthy()
-    expect(screen.getByText('50 رسالة واتساب مجانية')).toBeTruthy()
+    expect(screen.getByText('40 رسالة واتساب مجانية')).toBeTruthy()
     expect(
       screen.getByText(
         'ثم 1 ج.م لكل رسالة واتساب. بدون اشتراك شهري وبدون بطاقة ائتمان للبدء.'

@@ -26,7 +26,7 @@ export const CREDIT_UNIT_PRICE_MINOR = envInt(
 
 export const CREDIT_FREE_GRANT = envInt(
   process.env.NEXT_PUBLIC_CREDIT_FREE_GRANT,
-  100
+  80
 )
 
 export const CREDIT_PURCHASE_MIN = envInt(
