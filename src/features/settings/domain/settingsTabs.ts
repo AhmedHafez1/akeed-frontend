@@ -19,6 +19,7 @@ export const FORMLESS_SETTINGS_TABS: readonly string[] = [
   'plan',
   'api-keys',
   'whatsapp',
+  'webhooks',
 ]
 
 /**
@@ -59,8 +60,9 @@ export function resolveSettingsTab(
 
 /**
  * The standalone app has no plan tab; its third tab holds the order source,
- * its fourth the server API keys and its fifth the merchant's own WhatsApp
- * number. Only the first three hold form fields.
+ * its fourth the server API keys, its fifth the merchant's own WhatsApp
+ * number and its sixth the outbound webhook. Only the first three hold form
+ * fields.
  */
 export type StandaloneSettingsTabId =
   | 'message'
@@ -68,6 +70,7 @@ export type StandaloneSettingsTabId =
   | 'store'
   | 'api-keys'
   | 'whatsapp'
+  | 'webhooks'
 
 export const STANDALONE_SETTINGS_TABS: StandaloneSettingsTabId[] = [
   'message',
@@ -75,6 +78,7 @@ export const STANDALONE_SETTINGS_TABS: StandaloneSettingsTabId[] = [
   'store',
   'api-keys',
   'whatsapp',
+  'webhooks',
 ]
 
 /** Where a standalone Settings URL leads: one of its tabs, or `/billing`. */

@@ -852,7 +852,7 @@ No. The API only creates orders. Sending changed data for an existing order retu
 
 ### How do I know whether the customer confirmed?
 
-Look at the order in **Confirmations** in your dashboard. There is no status endpoint, and Akeed does not send callbacks to your server.
+Look at the order in **Confirmations** in your dashboard, or set up a [webhook](/docs/webhooks) so Akeed tells your server when the customer confirms or cancels. There is no status endpoint.
 
 ### Can I call the API from my website's front end or my mobile app?
 
@@ -876,6 +876,7 @@ No. A retry with the same key, or a second request for an order Akeed already ha
 
 ## Related Guides
 
+- [Webhooks](/docs/webhooks)
 - [Using Akeed Without Shopify](/docs/standalone-platform)
 - [Bulk Order Import](/docs/bulk-order-import)
 - [Order Confirmation](/docs/order-confirmation)

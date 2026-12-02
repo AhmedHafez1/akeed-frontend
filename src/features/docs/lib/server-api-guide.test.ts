@@ -49,6 +49,7 @@ describe('the Server API guide', () => {
       '/docs/order-confirmation',
       '/docs/automation-rules',
       '/docs/troubleshooting',
+      '/docs/webhooks',
       '/en/docs/server-api',
       '/support',
     ]

@@ -42,7 +42,7 @@ Si vous n’avez pas de développeur, utilisez l’[Import de commandes en masse
 | Que deviennent les commandes payées d’avance ? | Elles sont enregistrées et apparaissent dans le tableau de bord. Le client ne reçoit aucun message et rien n’est facturé. |
 | Que se passe-t-il si le système envoie deux fois la même commande ? | Aucune seconde commande n’est créée, aucun second message n’est envoyé et rien n’est facturé une deuxième fois. |
 | Peut-on modifier ou annuler une commande depuis l’API ? | Non. L’API ne fait que créer des commandes. |
-| Où voit-on la réponse du client ? | Dans la liste **Confirmations** du tableau de bord. Akeed n’envoie pas de notifications à votre serveur. |
+| Où voit-on la réponse du client ? | Dans la liste **Confirmations** du tableau de bord. Akeed peut aussi l’envoyer à votre serveur avec un [webhook](/docs/webhooks). |
 | Existe-t-il un mode test ? | Non. Une commande acceptée en paiement à la livraison déclenche un vrai message dont le coût est déduit de votre solde. Essayez d’abord avec votre propre numéro. |
 | Qu’est-ce qui interrompt la réception des commandes ? | Un solde épuisé, la désactivation de la confirmation automatique dans les paramètres ou la révocation de la clé. |
 
@@ -53,6 +53,7 @@ Chaque réponse d’Akeed contient un numéro de référence appelé `correlatio
 ## Guides associés
 
 - [Guide complet pour les développeurs (en anglais)](/en/docs/server-api)
+- [Webhooks](/docs/webhooks)
 - [Utiliser Akeed sans Shopify](/docs/standalone-platform)
 - [Import de commandes en masse](/docs/bulk-order-import)
 - [Confirmation des commandes](/docs/order-confirmation)

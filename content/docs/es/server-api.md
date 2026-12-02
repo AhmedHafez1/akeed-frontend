@@ -42,7 +42,7 @@ Si no cuentas con un desarrollador, usa la [Importación masiva de pedidos](/doc
 | ¿Qué pasa con los pedidos pagados por adelantado? | Se guardan y aparecen en el panel, pero el cliente no recibe un mensaje y no se cobra nada. |
 | ¿Qué pasa si el sistema envía el mismo pedido dos veces? | No se crea otro pedido, no se envía otro mensaje y no hay un segundo cargo. |
 | ¿Se puede modificar o cancelar un pedido desde la API? | No. La API solo crea pedidos. |
-| ¿Dónde se ve la respuesta del cliente? | En la lista de **Confirmaciones** del panel. Akeed no envía notificaciones a tu servidor. |
+| ¿Dónde se ve la respuesta del cliente? | En la lista de **Confirmaciones** del panel. Akeed también puede enviarla a tu servidor con un [webhook](/docs/webhooks). |
 | ¿Hay un modo de prueba? | No. Cada pedido aceptado con pago contra entrega envía un mensaje real que se cobra del saldo. Prueba primero con tu propio número de teléfono. |
 | ¿Qué detiene la recepción de pedidos? | Que se agote el saldo, que se desactive la confirmación automática en la configuración o que se revoque la clave. |
 
@@ -53,6 +53,7 @@ Cada respuesta de Akeed incluye un número de referencia llamado `correlationId`
 ## Guías relacionadas
 
 - [Guía completa para desarrolladores (en inglés)](/en/docs/server-api)
+- [Webhooks](/docs/webhooks)
 - [Usar Akeed sin Shopify](/docs/standalone-platform)
 - [Importación masiva de pedidos](/docs/bulk-order-import)
 - [Confirmación de pedidos](/docs/order-confirmation)

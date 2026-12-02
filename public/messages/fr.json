@@ -1800,6 +1800,7 @@
           "timing": "Délais et relance",
           "store": "Boutique",
           "apiKeys": "Clés API",
+          "webhooks": "Webhooks",
           "whatsapp": "WhatsApp"
         },
         "unsavedShort": "Modifications non enregistrées",
@@ -1927,6 +1928,80 @@
                 "unknown": "Impossible de le lire depuis votre boutique."
               }
             }
+          }
+        },
+        "webhooks": {
+          "heading": "Webhooks",
+          "help": "Quand un client confirme ou annule sur WhatsApp, Akeed envoie une requête signée à votre serveur.",
+          "enabled": "Envoyer les réponses des clients à votre serveur",
+          "url": "URL de réception",
+          "events": "Événements",
+          "secret": "Secret de signature",
+          "createdAt": "Créé le {date}",
+          "rotate": "Changer le secret",
+          "save": "Enregistrer",
+          "test": "Envoyer un test",
+          "remove": "Supprimer le webhook",
+          "testDelivered": "Test reçu (HTTP {status})",
+          "testFailed": "Échec du test : votre serveur a répondu HTTP {status}",
+          "testUnreachable": "Échec du test : Akeed n’a pas pu joindre votre serveur.",
+          "recent": "Envois récents",
+          "empty": "Aucun envoi pour l’instant.",
+          "attempts": "{count, plural, one {# tentative} other {# tentatives}}",
+          "guide": "Guide développeur des webhooks",
+          "newTab": "s’ouvre dans un nouvel onglet",
+          "retry": "Réessayer",
+          "event": {
+            "confirmed": "Commande confirmée",
+            "canceled": "Commande annulée"
+          },
+          "type": {
+            "confirmed": "Confirmée",
+            "canceled": "Annulée",
+            "test": "Test"
+          },
+          "state": {
+            "delivered": "Reçu",
+            "retrying": "Nouvel essai",
+            "pending": "En attente",
+            "delivering": "Envoi en cours",
+            "failed": "Échec",
+            "skipped": "Non envoyé"
+          },
+          "secretDialog": {
+            "title": "Copiez votre secret de signature",
+            "once": "Vous ne le reverrez plus. Conservez-le sur votre serveur pour vérifier chaque requête.",
+            "secretLabel": "Secret de signature",
+            "copy": "Copier",
+            "copied": "Copié",
+            "copyError": "Copie impossible. Sélectionnez le secret et copiez-le.",
+            "done": "Terminé"
+          },
+          "rotateDialog": {
+            "title": "Changer le secret de signature ?",
+            "body": "Akeed signe tout de suite avec le nouveau secret. L’actuel reste valable 24 heures pour que vous mettiez à jour votre serveur.",
+            "cancel": "Annuler",
+            "confirm": "Changer le secret"
+          },
+          "removeDialog": {
+            "title": "Supprimer le webhook ?",
+            "body": "Akeed cesse d’envoyer les réponses des clients à votre serveur et supprime l’historique des envois.",
+            "cancel": "Garder le webhook",
+            "confirm": "Supprimer le webhook"
+          },
+          "errors": {
+            "urlRequired": "Saisissez l’URL de réception.",
+            "eventsRequired": "Choisissez au moins un événement.",
+            "OUTBOUND_WEBHOOK_ROLE_REQUIRED": "Seul un propriétaire ou un administrateur peut modifier les webhooks.",
+            "OUTBOUND_WEBHOOK_URL_INVALID": "Saisissez une adresse HTTPS, comme https://example.com/webhook.",
+            "OUTBOUND_WEBHOOK_URL_NOT_PUBLIC": "Cette adresse n’est pas joignable depuis internet. Utilisez une adresse HTTPS publique.",
+            "OUTBOUND_WEBHOOK_NOT_CONFIGURED": "Aucun webhook pour l’instant. Enregistrez-en un d’abord.",
+            "OUTBOUND_WEBHOOK_EVENTS_INVALID": "Choisissez au moins un événement.",
+            "OUTBOUND_WEBHOOK_TEST_RATE_LIMITED": "Attendez quelques secondes avant d’envoyer un autre test.",
+            "OUTBOUND_WEBHOOK_ALREADY_EXISTS": "Le webhook vient d’être enregistré. Rechargez la page.",
+            "OUTBOUND_WEBHOOK_VALIDATION_FAILED": "Vérifiez l’adresse et les événements, puis réessayez.",
+            "RATE_LIMITED": "Trop de requêtes. Attendez une minute et réessayez.",
+            "generic": "Une erreur s’est produite. Réessayez."
           }
         },
         "apiKeys": {
