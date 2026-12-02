@@ -57,10 +57,12 @@ Choose the plan that matches your expected monthly COD confirmation volume.
 
 | Plan | Included Confirmations | Best For |
 | --- | ---: | --- |
-| Starter | 60 | Trying Akeed for the first time. |
-| Basic | 300 | Small stores confirming COD orders regularly. |
+| Starter | 40 | Trying Akeed for the first time. |
+| Basic | Up to 400 | Small stores confirming COD orders regularly. |
 | Pro | 1,000 | Stores with daily COD volume and automation needs. |
 | Scale | 2,500 | Higher-volume COD operations. |
+
+Basic's monthly allowance depends on your country: up to 400 messages. Your plan page shows yours before you subscribe.
 
 > [!WARNING]
 > When your included confirmation limit is reached, new WhatsApp sends may stop until your plan renews or you upgrade.
@@ -113,7 +115,7 @@ Akeed sends a free test confirmation to your own number. Check that it arrives a
 
 ### Step 5: Keep Your Balance Topped Up
 
-You start with 100 free messages. After that, each WhatsApp message from Akeed's number costs EGP 1, and a follow-up is another message. Open **Billing & balance** to top up through Paymob with a card or Vodafone Cash.
+You start with 50 free messages. After that, each WhatsApp message from Akeed's number costs EGP 1, and a follow-up is another message. Open **Billing & balance** to top up through Paymob with a card or Vodafone Cash.
 
 > [!WARNING]
 > When your balance runs out, new confirmations stop until you top up.

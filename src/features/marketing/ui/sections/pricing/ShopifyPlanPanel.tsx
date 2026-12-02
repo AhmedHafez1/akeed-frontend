@@ -97,15 +97,25 @@ export function ShopifyPlanPanel({
                   </span>
                 </div>
                 <p className="text-foreground text-[0.9375rem] leading-6">
-                  {t.rich('own_number.akeed_line', {
-                    count: formatCredits(plan.akeedMessages, locale),
-                    b: (chunks) => (
-                      <b className="me-0.5 text-[1.625rem] font-bold tabular-nums">
-                        {chunks}
-                      </b>
-                    ),
-                  })}
+                  {t.rich(
+                    plan.upTo
+                      ? 'own_number.akeed_line_up_to'
+                      : 'own_number.akeed_line',
+                    {
+                      count: formatCredits(plan.akeedMessages, locale),
+                      b: (chunks) => (
+                        <b className="me-0.5 text-[1.625rem] font-bold tabular-nums">
+                          {chunks}
+                        </b>
+                      ),
+                    }
+                  )}
                 </p>
+                {plan.upTo && (
+                  <p className="text-muted-foreground -mt-1.5 text-[0.8125rem] leading-5">
+                    {t('own_number.varies_by_country')}
+                  </p>
+                )}
                 <p className="text-brand-ink flex items-start gap-1.5 text-sm leading-[1.375rem] font-semibold">
                   <Plus
                     aria-hidden="true"

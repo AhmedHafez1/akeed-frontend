@@ -24,6 +24,8 @@ interface PlanAllowanceSummaryProps {
   trailing?: ReactNode
   /** The separate pool from the merchant's own number, when offered. */
   ownNumber?: OwnNumberAllowance | null
+  /** The allowance was set for the store's country. */
+  variesByCountry?: boolean
 }
 
 /**
@@ -38,6 +40,7 @@ export function PlanAllowanceSummary({
   id,
   trailing,
   ownNumber = null,
+  variesByCountry = false,
 }: PlanAllowanceSummaryProps) {
   const t = useTranslations('billing.embeddedPlans')
   const perDay = messagesPerDay(includedVerifications)
@@ -65,6 +68,11 @@ export function PlanAllowanceSummary({
                   formatted: formatMessageCount(perDay),
                 })}
               </Text>
+              {variesByCountry && (
+                <Text as="p" variant="bodySm" tone="subdued">
+                  {t('countryNote')}
+                </Text>
+              )}
             </BlockStack>
             {ownNumber && (
               <BlockStack gap="025">

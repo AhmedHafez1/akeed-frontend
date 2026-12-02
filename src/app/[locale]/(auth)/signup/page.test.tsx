@@ -156,7 +156,7 @@ describe('signup page', () => {
       const aside = screen.getByRole('complementary', {
         name: 'What happens next',
       })
-      expect(aside.textContent).toContain('100 free WhatsApp messages')
+      expect(aside.textContent).toContain('50 free WhatsApp messages')
       expect(aside.textContent).toContain('Then EGP 1 per WhatsApp message')
     }
   )

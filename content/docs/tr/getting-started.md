@@ -57,10 +57,12 @@ Aylık beklenen kapıda ödeme onay hacminize uygun planı seçin.
 
 | Plan | Dahil Onaylar | En Uygun Olduğu Durum |
 | --- | ---: | --- |
-| Starter | 60 | Akeed’i ilk kez deneyenler. |
-| Basic | 300 | Kapıda ödeme siparişlerini düzenli olarak onaylayan küçük mağazalar. |
+| Starter | 40 | Akeed’i ilk kez deneyenler. |
+| Basic | En fazla 400 | Kapıda ödeme siparişlerini düzenli olarak onaylayan küçük mağazalar. |
 | Pro | 1.000 | Günlük kapıda ödeme hacmi ve otomasyon ihtiyacı olan mağazalar. |
 | Scale | 2.500 | Daha yüksek hacimli kapıda ödeme operasyonları. |
+
+Basic’in aylık kotası ülkenize göre değişir: en fazla 400 mesaj. Plan sayfası, abone olmadan önce sizinkini gösterir.
 
 > [!WARNING]
 > Planınıza dahil onay sınırına ulaşıldığında, planınız yenilenene veya daha üst bir plana geçene kadar yeni WhatsApp gönderimleri durabilir.
@@ -113,7 +115,7 @@ Akeed kendi numaranıza ücretsiz bir test onayı gönderir. Mesajın geldiğini
 
 ### Adım 5: Bakiyenizi Yükleyin
 
-100 ücretsiz mesajla başlarsınız. Sonrasında Akeed’in numarasından gönderilen her mesaj 1 EGP tutar. Hatırlatma ayrı bir mesaj sayılır. Paymob üzerinden kartla veya Vodafone Cash ile bakiye yüklemek için **Faturalandırma ve bakiye** bölümünü açın.
+50 ücretsiz mesajla başlarsınız. Sonrasında Akeed’in numarasından gönderilen her mesaj 1 EGP tutar. Hatırlatma ayrı bir mesaj sayılır. Paymob üzerinden kartla veya Vodafone Cash ile bakiye yüklemek için **Faturalandırma ve bakiye** bölümünü açın.
 
 > [!WARNING]
 > Bakiyeniz bittiğinde, yeniden yükleyene kadar yeni onaylar durur.

@@ -58,14 +58,16 @@ describe('Pricing', () => {
     renderMarketing(<Pricing showOwnNumber />, 'en')
 
     for (const [akeed, ownCount] of [
-      ['60', '200'],
-      ['300', '2,000'],
+      ['40', '100'],
+      ['Up to 400', '2,000'],
       ['1,000', '5,000'],
       ['2,500', '20,000'],
     ]) {
       expect(text()).toContain(`${akeed} messages from Akeed's number`)
       expect(text()).toContain(`${ownCount} more from your own number`)
     }
+    expect(screen.getAllByText('Varies by country')).toHaveLength(1)
+    expect(text()).toContain('Your first 40 messages are free.')
     expect(screen.getByText('One-time')).toBeTruthy()
     expect(screen.getAllByText('Every month')).toHaveLength(3)
     expect(screen.getByText(own.shopify_note)).toBeTruthy()
@@ -82,7 +84,7 @@ describe('Pricing', () => {
     expect(screen.getByText(arOwn.meta_note)).toBeTruthy()
     expect(screen.getByText(arOwn.shopify_note)).toBeTruthy()
     // Western digits, the approved own-number figures.
-    for (const ownCount of ['200', '2,000', '5,000', '20,000'])
+    for (const ownCount of ['100', '2,000', '5,000', '20,000'])
       expect(text()).toContain(ownCount)
     expect(text()).not.toContain('7,500')
   })

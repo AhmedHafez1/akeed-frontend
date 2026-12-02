@@ -26,7 +26,7 @@ export const CREDIT_UNIT_PRICE_MINOR = envInt(
 
 export const CREDIT_FREE_GRANT = envInt(
   process.env.NEXT_PUBLIC_CREDIT_FREE_GRANT,
-  200
+  100
 )
 
 export const CREDIT_PURCHASE_MIN = envInt(
@@ -89,6 +89,8 @@ export interface ShopifyPublicAllowance {
   akeedMessages: number
   ownNumberMessages: number
   oneTime: boolean
+  /** The Akeed allowance depends on the merchant's country; this is the most. */
+  upTo?: boolean
 }
 
 /**
@@ -99,8 +101,14 @@ export interface ShopifyPublicAllowance {
  * the page: Shopify presents them on the App Store listing.
  */
 export const SHOPIFY_PUBLIC_ALLOWANCES: readonly ShopifyPublicAllowance[] = [
-  { id: 'starter', akeedMessages: 60, ownNumberMessages: 200, oneTime: true },
-  { id: 'basic', akeedMessages: 300, ownNumberMessages: 2000, oneTime: false },
+  { id: 'starter', akeedMessages: 40, ownNumberMessages: 100, oneTime: true },
+  {
+    id: 'basic',
+    akeedMessages: 400,
+    ownNumberMessages: 2000,
+    oneTime: false,
+    upTo: true,
+  },
   { id: 'pro', akeedMessages: 1000, ownNumberMessages: 5000, oneTime: false },
   {
     id: 'business',

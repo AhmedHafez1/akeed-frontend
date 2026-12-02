@@ -57,10 +57,12 @@ Elige el plan que corresponda a tu volumen mensual esperado de confirmaciones de
 
 | Plan | Confirmaciones incluidas | Ideal para |
 | --- | ---: | --- |
-| Starter | 60 | Probar Akeed por primera vez. |
-| Basic | 300 | Tiendas pequeñas que confirman pedidos contra entrega con regularidad. |
+| Starter | 40 | Probar Akeed por primera vez. |
+| Basic | Hasta 400 | Tiendas pequeñas que confirman pedidos contra entrega con regularidad. |
 | Pro | 1,000 | Tiendas con volumen diario de pedidos contra entrega y necesidades de automatización. |
 | Scale | 2,500 | Operaciones de pago contra entrega de mayor volumen. |
+
+El cupo mensual de Basic depende de tu país: hasta 400 mensajes. La página de planes te muestra el tuyo antes de suscribirte.
 
 > [!WARNING]
 > Cuando alcanzas el límite de confirmaciones incluidas, los nuevos envíos por WhatsApp pueden detenerse hasta que tu plan se renueve o lo mejores.
@@ -113,7 +115,7 @@ Akeed envía una confirmación de prueba gratis a tu propio número. Comprueba q
 
 ### Paso 5: Mantén tu saldo disponible
 
-Empiezas con 100 mensajes gratis. Después cada mensaje desde el número de Akeed cuesta 1 EGP y cada recordatorio cuenta como otro mensaje. Abre **Facturación y saldo** para recargar mediante Paymob con tarjeta o Vodafone Cash.
+Empiezas con 50 mensajes gratis. Después cada mensaje desde el número de Akeed cuesta 1 EGP y cada recordatorio cuenta como otro mensaje. Abre **Facturación y saldo** para recargar mediante Paymob con tarjeta o Vodafone Cash.
 
 > [!WARNING]
 > Cuando se agota tu saldo, las confirmaciones nuevas se detienen hasta que lo recargues.

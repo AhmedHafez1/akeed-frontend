@@ -16,6 +16,11 @@ export interface ShopifyPlanConfig {
   includedVerifications: number
   /** The separate own-number allowance; absent from older API responses. */
   ownNumberIncludedVerifications?: number
+  /**
+   * The Akeed allowance depends on the merchant's country; the API has
+   * already set `includedVerifications` to this store's own.
+   */
+  allowanceVariesByCountry?: boolean
 }
 
 export interface ShopifyPlansResponse {

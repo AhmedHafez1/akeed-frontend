@@ -61,7 +61,7 @@ En una cuenta independiente recargas tu saldo en libras egipcias y pagas por men
 | Un mensaje | Cada mensaje de WhatsApp desde el número de Akeed cuesta **1 EGP**. Desde tu propio número de WhatsApp Business cuesta **0,5 EGP**. |
 | Recordatorios | Un recordatorio a un cliente que no ha respondido cuenta como otro mensaje al mismo precio. |
 | Envíos fallidos | Si WhatsApp no acepta un mensaje, su importe se devuelve automáticamente a tu saldo. |
-| Mensajes gratis | Las cuentas nuevas reciben **100 mensajes gratis** una sola vez, sin tarjeta de crédito. Puedes consultar tu saldo en la app. |
+| Mensajes gratis | Las cuentas nuevas reciben **50 mensajes gratis** una sola vez, sin tarjeta de crédito. Puedes consultar tu saldo en la app. |
 | Precio | Un mensaje y su recordatorio desde el número de Akeed cuestan 2 EGP en total. |
 | Sin suscripción | Solo pagas al recargar tu saldo. No hay cargo mensual. |
 

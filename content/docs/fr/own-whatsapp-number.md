@@ -80,10 +80,12 @@ Une fois votre numéro connecté, votre forfait comporte deux quotas distincts 
 
 | Forfait | Messages depuis le numéro d’Akeed | Messages depuis votre numéro |
 | --- | --- | --- |
-| Starter (une seule fois) | 60 | 200 |
-| Basic | 300 | 2 000 |
+| Starter (une seule fois) | 40 | 100 |
+| Basic | Jusqu’à 400 | 2 000 |
 | Pro | 1 000 | 5 000 |
 | Scale | 2 500 | 20 000 |
+
+Le quota mensuel de Basic dépend de votre pays : jusqu’à 400 messages. La page des forfaits affiche le vôtre avant l’abonnement.
 
 Les deux quotas se renouvellent ensemble au début de chaque période de facturation. Ceux de Starter sont valables une seule fois et ne se renouvellent pas. Un message depuis votre numéro utilise le quota de votre numéro ; une fois celui-ci épuisé, il utilise 1 message du quota d’Akeed. Quand les deux sont épuisés, les envois s’arrêtent jusqu’à leur renouvellement.
 

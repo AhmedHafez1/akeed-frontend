@@ -3,7 +3,10 @@
 import { useId } from 'react'
 import { BlockStack, Box, InlineGrid, Spinner, Text } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
-import { ownNumberAllowance } from '@/features/billing/domain/planPresentation'
+import {
+  formatMessageCount,
+  ownNumberAllowance,
+} from '@/features/billing/domain/planPresentation'
 import type { useShopifyPlanUpgrade } from '@/features/billing/domain/useShopifyPlanUpgrade'
 import { BillingErrorBanner } from './BillingErrorBanner'
 import { PlanCard, RADIO_SURFACE_CLASS, radioSurface } from './PlanCard'
@@ -84,7 +87,11 @@ export function ShopifyPlanPicker({
                     className="m-0 h-[18px] w-[18px] shrink-0 cursor-pointer"
                     style={{ accentColor: 'var(--p-color-bg-fill-brand)' }}
                   />
-                  <Text as="span">{tPlans('starterRow')}</Text>
+                  <Text as="span">
+                    {tPlans('starterRow', {
+                      count: formatMessageCount(starter.includedVerifications),
+                    })}
+                  </Text>
                 </label>
               )}
             </BlockStack>

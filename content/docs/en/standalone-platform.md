@@ -61,7 +61,7 @@ Standalone accounts do not use a monthly plan. You top up a **balance** in Egypt
 | One message | Each WhatsApp message sent to a customer from Akeed's number costs **EGP 1**. From your own WhatsApp Business number it costs **EGP 0.5**. |
 | Follow-ups | A reminder to a customer who has not replied is another message, at the same price. |
 | Failed sends | If WhatsApp does not accept a message, its cost returns to your balance automatically. |
-| Free messages | New accounts receive **100 free messages** once, with no credit card. Your balance is shown in the app. |
+| Free messages | New accounts receive **50 free messages** once, with no credit card. Your balance is shown in the app. |
 | Price | A message and its follow-up cost EGP 2 together from Akeed's number, at the time of writing. |
 | No subscription | You pay only when you top up. There is no monthly charge. |
 

@@ -61,7 +61,7 @@ Avec un compte autonome, vous rechargez votre solde en livres égyptiennes et pa
 | Un message | Un message WhatsApp depuis le numéro d’Akeed coûte **1 EGP**. Depuis votre propre numéro WhatsApp Business, il coûte **0,5 EGP**. |
 | Relances | Un rappel à un client qui n’a pas répondu compte comme un message supplémentaire au même tarif. |
 | Envois échoués | Si WhatsApp n’accepte pas un message, son coût est automatiquement recrédité sur votre solde. |
-| Messages offerts | Les nouveaux comptes reçoivent **100 messages offerts** une seule fois, sans carte bancaire. Votre solde est affiché dans l’application. |
+| Messages offerts | Les nouveaux comptes reçoivent **50 messages offerts** une seule fois, sans carte bancaire. Votre solde est affiché dans l’application. |
 | Prix | Un message et sa relance depuis le numéro d’Akeed coûtent 2 EGP au total. |
 | Pas d’abonnement | Vous payez uniquement quand vous rechargez votre solde. Il n’y a aucun prélèvement mensuel. |
 

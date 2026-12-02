@@ -57,10 +57,12 @@ Choisissez le forfait qui correspond à votre volume mensuel prévu de confirmat
 
 | Forfait | Confirmations incluses | Idéal pour |
 | --- | ---: | --- |
-| Starter | 60 | Essayer Akeed pour la première fois. |
-| Basic | 300 | Les petites boutiques qui confirment régulièrement des commandes COD. |
+| Starter | 40 | Essayer Akeed pour la première fois. |
+| Basic | Jusqu’à 400 | Les petites boutiques qui confirment régulièrement des commandes COD. |
 | Pro | 1 000 | Les boutiques avec un volume COD quotidien et des besoins d’automatisation. |
 | Scale | 2 500 | Les activités COD à plus fort volume. |
+
+Le quota mensuel de Basic dépend de votre pays : jusqu’à 400 messages. La page des forfaits affiche le vôtre avant l’abonnement.
 
 > [!WARNING]
 > Lorsque votre limite de confirmations incluses est atteinte, les nouveaux envois WhatsApp peuvent s’arrêter jusqu’au renouvellement de votre forfait ou à un changement de forfait.
@@ -113,7 +115,7 @@ Akeed envoie une confirmation de test gratuite à votre propre numéro. Vérifie
 
 ### Étape 5 : recharger votre solde
 
-Vous commencez avec 100 messages offerts. Ensuite, chaque message depuis le numéro d’Akeed coûte 1 EGP et une relance compte comme un message supplémentaire. Ouvrez **Facturation et solde** pour recharger via Paymob par carte ou avec Vodafone Cash.
+Vous commencez avec 50 messages offerts. Ensuite, chaque message depuis le numéro d’Akeed coûte 1 EGP et une relance compte comme un message supplémentaire. Ouvrez **Facturation et solde** pour recharger via Paymob par carte ou avec Vodafone Cash.
 
 > [!WARNING]
 > Lorsque votre solde est épuisé, les nouvelles confirmations s’arrêtent jusqu’à ce que vous le rechargiez.
