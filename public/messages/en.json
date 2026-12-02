@@ -1286,33 +1286,33 @@
     "sources_label": "Order sources"
   },
   "sources": {
-    "title": "Where do your orders come from?",
-    "subtitle": "Pick your route and we take you straight to the right step.",
-    "payAsYouGo": "Akeed account · pay as you go",
+    "eyebrow": "Integrations",
+    "title": "However you sell, Akeed works with you.",
+    "subtitle": "Choose how you receive orders and start confirming them with ease.",
+    "billing": {
+      "shopify": "Plan and billing inside Shopify",
+      "others": "All other routes",
+      "payAsYouGo": "Akeed account, pay as you go"
+    },
     "shopify": {
       "title": "Shopify",
-      "description": "Install the app from the Shopify App Store. Orders arrive automatically, and you don't need an Akeed account.",
-      "billing": "Plan and billing inside Shopify",
-      "cta": "Install on Shopify"
+      "description": "Install directly from the Shopify App Store.",
+      "cta": "Install app"
+    },
+    "connect": {
+      "description": "Create your account and connect your store with ease.",
+      "cta": "Connect your store"
     },
     "woocommerce": {
-      "title": "WooCommerce",
-      "description": "Create an Akeed account, then approve the connection in your store admin. No keys to copy.",
-      "cta": "Start with WooCommerce"
+      "title": "WooCommerce"
     },
     "easyorders": {
-      "title": "EasyOrders",
-      "description": "Create an Akeed account, then connect your EasyOrders store from the setup page.",
-      "cta": "Start with EasyOrders"
+      "title": "EasyOrders"
     },
     "standalone": {
-      "title": "No connected store",
-      "description": "For Facebook, Instagram and WhatsApp orders, and for custom sites and systems.",
-      "chips": {
-        "manual": "Manual entry",
-        "file": "CSV or Excel file",
-        "api": "Orders API"
-      },
+      "title": "Without a connected store",
+      "description": "Add orders manually, import a file, or use the API.",
+      "also": "Including orders you take on Facebook, Instagram or WhatsApp.",
       "cta": "Create a free account"
     }
   },
@@ -1337,47 +1337,47 @@
   },
   "outcomes": {
     "section_title": "Three possible outcomes",
-    "main_title": "Whatever the customer answers, you know what to do with the order.",
-    "message": "Please confirm your order #{number}.",
+    "main_title": "Every order. A clear decision.",
+    "description": "Whatever your customer’s response, you know what to do next.",
+    "request": "Confirmation request",
     "confirmed": {
       "title": "Confirmed",
-      "result": "Ready to ship"
+      "result": "Ready to ship",
+      "description": "Ship with confidence"
     },
     "canceled": {
       "title": "Canceled",
-      "result": "Don't ship it"
+      "result": "Do not ship",
+      "description": "Avoid unnecessary shipping costs"
     },
     "no_reply": {
-      "title": "No reply",
-      "result": "Reminder, then you decide"
+      "title": "No response",
+      "result": "Remind, then decide",
+      "description": "Follow up before shipping"
     }
   },
   "trust": {
-    "section_title": "Built on channels you can trust",
-    "section_description": "Akeed runs on official platforms and is designed for commerce in the region — no unofficial numbers, no workarounds.",
-    "official_whatsapp": {
-      "title": "Official WhatsApp from Meta",
-      "description": "Messages are sent through the official WhatsApp Business Platform, not unapproved numbers or tools."
+    "section_title": "Trust & Security",
+    "main_title": "Confirm orders with confidence.",
+    "description": "Official channels, protected data, and an experience built for your business.",
+    "whatsapp": {
+      "title": "Official WhatsApp",
+      "description": "Messages sent through Meta’s official WhatsApp Business Platform."
     },
-    "shopify_approved": {
-      "title": "Listed on the Shopify App Store",
-      "description": "Installation and subscription happen within Shopify's ecosystem and policies."
+    "shopify": {
+      "title": "Shopify App Store",
+      "description": "Available on the official Shopify App Store.",
+      "link": "View the listing"
     },
-    "independent_stores": {
-      "title": "Works without a connected store too",
-      "description": "Connect a WooCommerce or EasyOrders store, or add orders by hand, from a file, or through the Orders API. The customer gets the same WhatsApp message either way."
+    "data": {
+      "title": "Protected data",
+      "description": "Protecting your store and customer data.",
+      "link": "Privacy Policy"
     },
-    "automated_confirmation": {
-      "title": "Automated order confirmation",
-      "description": "Send confirmation messages automatically and keep every customer response in one clear workflow."
-    },
-    "arabic_first": {
-      "title": "Arabic first",
-      "description": "Interface and messages in Arabic with full right-to-left support, plus English, Urdu, Spanish and French."
-    },
-    "data_protection": {
-      "title": "Your store data is protected",
-      "description": "Integration credentials are encrypted, and customer data is used only to complete the confirmation."
+    "languages": {
+      "title": "Arabic first. Global by design.",
+      "description": "A complete Arabic experience, with multilingual support for your business.",
+      "list_label": "Supported languages"
     }
   },
   "faq": {

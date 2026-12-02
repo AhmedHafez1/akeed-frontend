@@ -9,21 +9,23 @@ const SHOPIFY: StartRoute = { id: 'shopify', kind: 'external' }
 const WOOCOMMERCE: StartRoute = { id: 'woocommerce', kind: 'signup' }
 const EASYORDERS: StartRoute = { id: 'easyorders', kind: 'signup' }
 const STANDALONE: StartRoute = { id: 'standalone', kind: 'signup' }
+const ALL = [SHOPIFY, WOOCOMMERCE, EASYORDERS, STANDALONE]
 
-const cards = () =>
+const tiles = () =>
   Array.from(document.querySelectorAll<HTMLAnchorElement>('#sources a'))
 
 describe('Sources', () => {
   it.each([
-    ['en', 'Where do your orders come from?', 'No connected store'],
-    ['ar', 'من أين تأتي طلباتك؟', 'بدون متجر مربوط'],
+    [
+      'en',
+      'However you sell, Akeed works with you.',
+      'Without a connected store',
+    ],
+    ['ar', 'أياً كان متجرك، أكيد معك.', 'بدون متجر مربوط'],
   ] as const)(
-    'shows one card per start route in %s, each a single link',
+    'shows one tile per start route in %s, each a single link',
     (locale, heading, standaloneTitle) => {
-      renderMarketing(
-        <Sources routes={[SHOPIFY, WOOCOMMERCE, EASYORDERS, STANDALONE]} />,
-        locale
-      )
+      renderMarketing(<Sources routes={ALL} />, locale)
 
       expect(screen.getByRole('heading', { name: heading })).toBeTruthy()
       expect(
@@ -31,14 +33,29 @@ describe('Sources', () => {
           .getAllByRole('heading', { level: 3 })
           .map((title) => title.textContent)
       ).toEqual(['Shopify', 'WooCommerce', 'EasyOrders', standaloneTitle])
-      expect(cards().map((card) => card.getAttribute('href'))).toEqual([
+      expect(tiles().map((tile) => tile.getAttribute('href'))).toEqual([
         getShopifyAppStoreListingUrl(locale),
         `/${locale}/signup?source=woocommerce`,
         `/${locale}/signup?source=easyorders`,
         `/${locale}/signup?source=standalone`,
       ])
+      expect(document.querySelector('#sources a a, #sources a button')).toBe(
+        null
+      )
     }
   )
+
+  it('describes WooCommerce and EasyOrders in the same words', () => {
+    renderMarketing(<Sources routes={ALL} />, 'en')
+
+    const [, wooCommerce, easyOrders] = tiles()
+    const words = (tile: HTMLAnchorElement) =>
+      tile.textContent?.replace(tile.querySelector('h3')?.textContent ?? '', '')
+    expect(words(wooCommerce)).toBe(
+      'Create your account and connect your store with ease.Connect your store'
+    )
+    expect(words(easyOrders)).toBe(words(wooCommerce))
+  })
 
   it('leaves out a store whose switch is off', () => {
     renderMarketing(
@@ -46,35 +63,27 @@ describe('Sources', () => {
       'en'
     )
 
-    expect(cards()).toHaveLength(3)
+    expect(tiles()).toHaveLength(3)
     expect(screen.queryByText('WooCommerce')).toBeNull()
-    expect(screen.queryByText('Start with WooCommerce')).toBeNull()
   })
 
-  it('states where each route is billed', () => {
-    renderMarketing(
-      <Sources routes={[SHOPIFY, WOOCOMMERCE, EASYORDERS, STANDALONE]} />,
-      'en'
-    )
+  it('states once where each route is billed', () => {
+    renderMarketing(<Sources routes={ALL} />, 'en')
 
-    const [shopify, ...akeedAccounts] = cards()
-    expect(shopify.textContent).toContain('Plan and billing inside Shopify')
-    for (const card of akeedAccounts) {
-      expect(card.textContent).toContain('Akeed account · pay as you go')
-    }
+    expect(
+      screen.getByText('Plan and billing inside Shopify').closest('a')
+    ).toBeNull()
+    expect(screen.getAllByText('Akeed account, pay as you go')).toHaveLength(1)
   })
 
-  it('names the three ways to add orders on the no-store card only', () => {
-    renderMarketing(
-      <Sources routes={[SHOPIFY, WOOCOMMERCE, STANDALONE]} />,
-      'en'
-    )
+  it('names the other ways to add orders on the no-store tile only', () => {
+    renderMarketing(<Sources routes={ALL} />, 'en')
 
-    const [shopify, wooCommerce, standalone] = cards()
-    for (const chip of ['Manual entry', 'CSV or Excel file', 'Orders API']) {
-      expect(standalone.textContent).toContain(chip)
-      expect(shopify.textContent).not.toContain(chip)
-      expect(wooCommerce.textContent).not.toContain(chip)
+    const [shopify, wooCommerce, , standalone] = tiles()
+    for (const words of ['import a file', 'use the API', 'Facebook']) {
+      expect(standalone.textContent).toContain(words)
+      expect(shopify.textContent).not.toContain(words)
+      expect(wooCommerce.textContent).not.toContain(words)
     }
   })
 })

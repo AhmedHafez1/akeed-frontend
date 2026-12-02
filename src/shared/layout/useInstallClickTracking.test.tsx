@@ -20,6 +20,9 @@ function Page() {
       </a>
       <a href="https://apps.shopify.com/akeed/reviews">Reviews</a>
       <a href="https://example.com/akeed">Elsewhere</a>
+      <a href="https://apps.shopify.com/akeed" data-install-tracking="off">
+        Read the listing
+      </a>
     </>
   )
 }
@@ -100,6 +103,18 @@ describe('useInstallClickTracking', () => {
     )
     expect(registrations).toHaveLength(2)
     expect(registrations[0][3]).toEqual(registrations[1][3])
+  })
+
+  it('only tags a listing link that is there to be read', () => {
+    render(<Page />)
+    const link = screen.getByText('Read the listing')
+    const clicked = fireEvent.click(link)
+
+    expect(clicked).toBe(true)
+    expect(fbq).not.toHaveBeenCalled()
+    expect(link.getAttribute('href')).toContain('utm_source=facebook')
+    vi.runAllTimers()
+    expect(assign).not.toHaveBeenCalled()
   })
 
   it('ignores other links', () => {

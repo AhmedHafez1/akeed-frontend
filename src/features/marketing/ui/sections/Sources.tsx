@@ -1,26 +1,27 @@
 'use client'
 
-import Link from 'next/link'
-import { ArrowRight, ExternalLink } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import type { ReactNode } from 'react'
 import { getStartRouteTarget } from '@/features/marketing/domain/acquisitionPaths'
 import { useAcquisition } from '@/features/marketing/domain/useAcquisition'
 import { LandingSectionHeading } from '@/features/marketing/ui/components/LandingSectionHeading'
+import { useEntrance } from '@/features/marketing/ui/components/useEntrance'
 import {
   DEFAULT_SIGNUP_SOURCE_ID,
   getStartRoutes,
+  SHOPIFY_START_ROUTE_ID,
   type StartRoute,
 } from '@/shared/config/commerceSources'
+import { cn } from '@/shared/lib/utils'
 import { Container } from '@/shared/ui/container'
 import { Section } from '@/shared/ui/section'
-import { SourceMark } from '@/shared/ui/source-mark'
+import { IntegrationTile } from './sources/IntegrationTile'
 
-/** What the no-store route accepts; message keys under `sources.standalone.chips`. */
-const STANDALONE_CHIPS = ['manual', 'file', 'api'] as const
-
-const CARD_CLASS =
-  'group rounded-card border-border bg-card shadow-card hover:border-primary-border hover:shadow-overlay focus-visible:ring-ring focus-visible:ring-offset-background flex h-full flex-col gap-3.5 border p-6 text-start transition-[border-color,box-shadow] duration-200 ease-out focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none'
+/** Wide screens give every tile one column, however many routes are on. */
+const WIDE_COLUMNS: Record<number, string> = {
+  2: 'lg:max-w-2xl lg:grid-cols-2',
+  3: 'lg:max-w-4xl lg:grid-cols-3',
+  4: 'lg:max-w-none lg:grid-cols-4',
+}
 
 interface SourcesProps {
   /** Start routes to show; a switched-off store is not among them. */
@@ -28,85 +29,81 @@ interface SourcesProps {
 }
 
 /**
- * The four ways to start, one card each, and each card one link: Shopify to
- * the App Store, the others to the account form with that source chosen.
+ * The ways to start, one tile each, and each tile one link: Shopify to the App
+ * Store, the others to the account form with that source chosen. How each is
+ * billed is said once, under the tiles.
  */
 function Sources({ routes = getStartRoutes() }: SourcesProps) {
   const t = useTranslations('sources')
   const { locale, isRTL } = useAcquisition()
+  const { ref, play } = useEntrance<HTMLUListElement>(0.2)
+
+  /** Connected stores share their words: they connect the same way. */
+  const copy = (id: string) => {
+    const shared =
+      id === SHOPIFY_START_ROUTE_ID || id === DEFAULT_SIGNUP_SOURCE_ID
+        ? id
+        : 'connect'
+    return {
+      title: t(`${id}.title`),
+      description: t(`${shared}.description`),
+      cta: t(`${shared}.cta`),
+      also: id === DEFAULT_SIGNUP_SOURCE_ID ? t('standalone.also') : undefined,
+    }
+  }
+
+  const billing = [
+    { name: t('shopify.title'), terms: t('billing.shopify') },
+    { name: t('billing.others'), terms: t('billing.payAsYouGo') },
+  ]
 
   return (
-    <Section id="sources" className="relative px-4 sm:px-6 lg:px-10">
-      <Container className="relative z-10 max-w-351.5">
+    // The darker muted ink keeps grey text readable, as in How It Works.
+    <Section
+      id="sources"
+      className="relative overflow-hidden px-4 [--muted-foreground:var(--ink-muted)] sm:px-6 lg:px-10"
+    >
+      <Container className="max-w-6xl">
         <LandingSectionHeading
+          align="center"
+          eyebrow={t('eyebrow')}
           title={t('title')}
           description={t('subtitle')}
           isRTL={isRTL}
         />
 
-        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
-          {routes.map((route) => {
-            const target = getStartRouteTarget(route, locale)
-            const isExternal = target.kind === 'external'
-            const isStandalone = route.id === DEFAULT_SIGNUP_SOURCE_ID
-
-            const content: ReactNode = (
-              <>
-                <SourceMark sourceId={route.id} size="lg" />
-                <h3 className="text-foreground text-xl font-semibold">
-                  {t(`${route.id}.title`)}
-                </h3>
-                <p className="text-muted-foreground text-sm leading-6">
-                  {t(`${route.id}.description`)}
-                </p>
-                {isStandalone && (
-                  <span className="flex flex-wrap gap-1.5">
-                    {STANDALONE_CHIPS.map((chip) => (
-                      <span
-                        key={chip}
-                        className="border-border bg-muted text-foreground inline-flex h-7 items-center rounded-full border px-2.5 text-xs font-semibold"
-                      >
-                        {t(`standalone.chips.${chip}`)}
-                      </span>
-                    ))}
-                  </span>
-                )}
-                <span className="border-border text-muted-foreground mt-auto border-t pt-3 text-[0.8125rem] leading-5">
-                  {isExternal ? t(`${route.id}.billing`) : t('payAsYouGo')}
-                </span>
-                <span className="text-primary inline-flex items-center gap-2 text-[0.9375rem] font-bold underline-offset-4 group-hover:underline">
-                  {t(`${route.id}.cta`)}
-                  {isExternal ? (
-                    <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                  ) : (
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-4 w-4 transition-transform group-hover:translate-x-0.5 rtl:-scale-x-100 rtl:group-hover:-translate-x-0.5"
-                    />
-                  )}
-                </span>
-              </>
-            )
-
-            return (
-              <li key={route.id}>
-                {isExternal ? (
-                  <a
-                    href={target.href}
-                    className={CARD_CLASS}
-                    suppressHydrationWarning
-                  >
-                    {content}
-                  </a>
-                ) : (
-                  <Link href={target.href} className={CARD_CLASS}>
-                    {content}
-                  </Link>
-                )}
-              </li>
-            )
-          })}
+        <ul
+          ref={ref}
+          data-play={play}
+          className={cn(
+            'int-grid mx-auto grid max-w-136 grid-cols-1 gap-2.5 sm:max-w-176 sm:grid-cols-2 sm:gap-4 lg:gap-5',
+            WIDE_COLUMNS[routes.length]
+          )}
+        >
+          {routes.map((route, index) => (
+            <IntegrationTile
+              key={route.id}
+              index={index}
+              sourceId={route.id}
+              target={getStartRouteTarget(route, locale)}
+              {...copy(route.id)}
+            />
+          ))}
         </ul>
+
+        <dl className="mt-5 flex flex-col items-center gap-1 text-center sm:flex-row sm:flex-wrap sm:justify-center sm:gap-x-10">
+          {billing.map(({ name, terms }) => (
+            <div
+              key={name}
+              className="text-[0.875rem] leading-(--leading-body)"
+            >
+              <dt className="text-foreground me-1 inline font-semibold after:content-[':']">
+                {name}
+              </dt>
+              <dd className="text-muted-foreground inline">{terms}</dd>
+            </div>
+          ))}
+        </dl>
       </Container>
     </Section>
   )

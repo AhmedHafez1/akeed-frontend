@@ -10,7 +10,6 @@ import {
 /** Synthetic orders shown in the page mockups; never real customer data. */
 export const DEMO_ORDERS = {
   hero: { number: '1042', amount: '599', currency: 'EGP' },
-  flow: { number: '1244', amount: '1445', currency: 'EGP' },
 } as const
 
 /**
