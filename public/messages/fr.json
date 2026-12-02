@@ -115,19 +115,23 @@
   },
   "outcomes": {
     "section_title": "Trois issues possibles",
-    "main_title": "Quelle que soit la réponse du client, vous savez quoi faire de la commande.",
-    "message": "Merci de confirmer votre commande #{number}.",
+    "main_title": "Chaque commande, une décision claire.",
+    "description": "Quelle que soit la réponse du client, vous savez quoi faire ensuite.",
+    "request": "Demande de confirmation",
     "confirmed": {
       "title": "Confirmée",
-      "result": "Prête à expédier"
+      "result": "Prête à expédier",
+      "description": "Expédiez en toute confiance"
     },
     "canceled": {
       "title": "Annulée",
-      "result": "Ne l’expédiez pas"
+      "result": "Ne l’expédiez pas",
+      "description": "Évitez des frais d’envoi inutiles"
     },
     "no_reply": {
       "title": "Pas de réponse",
-      "result": "Rappel, puis vous décidez"
+      "result": "Rappel, puis vous décidez",
+      "description": "Relancez avant d’expédier"
     }
   },
   "trust": {

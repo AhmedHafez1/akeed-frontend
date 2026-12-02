@@ -115,19 +115,23 @@
   },
   "outcomes": {
     "section_title": "Tres resultados posibles",
-    "main_title": "Responda lo que responda el cliente, sabes qué hacer con el pedido.",
-    "message": "Por favor, confirma tu pedido #{number}.",
+    "main_title": "Cada pedido, una decisión clara.",
+    "description": "Responda lo que responda tu cliente, sabes qué hacer después.",
+    "request": "Solicitud de confirmación",
     "confirmed": {
       "title": "Confirmado",
-      "result": "Listo para enviar"
+      "result": "Listo para enviar",
+      "description": "Envía con confianza"
     },
     "canceled": {
       "title": "Cancelado",
-      "result": "No lo envíes"
+      "result": "No lo envíes",
+      "description": "Evita gastos de envío innecesarios"
     },
     "no_reply": {
       "title": "Sin respuesta",
-      "result": "Recordatorio, luego decides tú"
+      "result": "Recordatorio y tú decides",
+      "description": "Haz seguimiento antes de enviar"
     }
   },
   "trust": {

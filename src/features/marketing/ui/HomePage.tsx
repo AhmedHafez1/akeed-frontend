@@ -44,9 +44,8 @@ export function HomePage({
         <HowItWorks />
       </section>
       <section className={`w-full ${landingSectionChromeClass}`}>
-        <Reveal>
-          <Outcomes />
-        </Reveal>
+        {/* No Reveal: the tree stages its own entrance. */}
+        <Outcomes />
       </section>
       <section className={`w-full ${landingSectionChromeAltClass}`}>
         <Reveal>

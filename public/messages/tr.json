@@ -115,19 +115,23 @@
   },
   "outcomes": {
     "section_title": "Üç olası sonuç",
-    "main_title": "Müşteri ne yanıt verirse versin, siparişle ne yapacağınızı bilirsiniz.",
-    "message": "Lütfen #{number} numaralı siparişinizi onaylayın.",
+    "main_title": "Her sipariş için net bir karar.",
+    "description": "Müşteriniz ne yanıt verirse versin, sıradaki adımı bilirsiniz.",
+    "request": "Onay isteği",
     "confirmed": {
       "title": "Onaylandı",
-      "result": "Kargoya hazır"
+      "result": "Kargoya hazır",
+      "description": "Güvenle gönderin"
     },
     "canceled": {
       "title": "İptal edildi",
-      "result": "Kargoya verme"
+      "result": "Kargoya vermeyin",
+      "description": "Gereksiz kargo masrafından kaçının"
     },
     "no_reply": {
       "title": "Yanıt yok",
-      "result": "Hatırlatma, sonra siz karar verin"
+      "result": "Hatırlatma, sonra karar sizin",
+      "description": "Göndermeden önce takip edin"
     }
   },
   "trust": {

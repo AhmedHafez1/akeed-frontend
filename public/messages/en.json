@@ -1337,19 +1337,23 @@
   },
   "outcomes": {
     "section_title": "Three possible outcomes",
-    "main_title": "Whatever the customer answers, you know what to do with the order.",
-    "message": "Please confirm your order #{number}.",
+    "main_title": "Every order. A clear decision.",
+    "description": "Whatever your customer’s response, you know what to do next.",
+    "request": "Confirmation request",
     "confirmed": {
       "title": "Confirmed",
-      "result": "Ready to ship"
+      "result": "Ready to ship",
+      "description": "Ship with confidence"
     },
     "canceled": {
       "title": "Canceled",
-      "result": "Don't ship it"
+      "result": "Do not ship",
+      "description": "Avoid unnecessary shipping costs"
     },
     "no_reply": {
-      "title": "No reply",
-      "result": "Reminder, then you decide"
+      "title": "No response",
+      "result": "Remind, then decide",
+      "description": "Follow up before shipping"
     }
   },
   "trust": {
