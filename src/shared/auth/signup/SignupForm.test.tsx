@@ -104,7 +104,7 @@ describe('SignupForm', () => {
   it('states the next step, the free allowance and the price under the source', () => {
     renderForm('en')
     const summary = screen.getByText(/After you verify your email/)
-    expect(summary.textContent).toContain('100 free WhatsApp messages')
+    expect(summary.textContent).toContain('50 free WhatsApp messages')
     expect(summary.textContent).toContain('EGP 1 per message')
   })
 

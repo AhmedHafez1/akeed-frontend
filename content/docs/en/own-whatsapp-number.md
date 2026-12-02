@@ -80,10 +80,12 @@ Once your number is connected, your plan has two separate allowances:
 
 | Plan | Messages from Akeed's number | Messages from your number |
 | --- | --- | --- |
-| Starter (one-time) | 60 | 200 |
-| Basic | 300 | 2,000 |
+| Starter (one-time) | 40 | 100 |
+| Basic | Up to 400 | 2,000 |
 | Pro | 1,000 | 5,000 |
 | Scale | 2,500 | 20,000 |
+
+Basic's monthly allowance depends on your country: up to 400 messages. Your plan page shows yours before you subscribe.
 
 Both allowances reset together at the start of each billing period. Starter's are one-time and don't reset. A message from your number uses the own-number allowance; when that is used up, it uses 1 message from the Akeed allowance. When both are used up, sending stops until they reset.
 

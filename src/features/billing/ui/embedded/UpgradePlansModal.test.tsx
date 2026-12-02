@@ -34,14 +34,15 @@ function plansResponse(
         name: 'Akeed Starter',
         amount: 0,
         currencyCode: 'USD',
-        includedVerifications: 60,
+        includedVerifications: 40,
       },
       {
         id: 'basic',
         name: 'Akeed Basic',
         amount: 9.99,
         currencyCode: 'USD',
-        includedVerifications: 300,
+        includedVerifications: 400,
+        allowanceVariesByCountry: true,
       },
       {
         id: 'pro',
@@ -99,8 +100,7 @@ async function renderModal(
 const radio = (name: string) =>
   screen.getByRole('radio', { name }) as HTMLInputElement
 
-const FREE_USED =
-  /الباقة المجانية \(60 رسالة لمرة واحدة\) استُخدمت في هذا المتجر\./
+const FREE_USED = 'استُخدمت الرسائل المجانية في هذا المتجر.'
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -118,8 +118,10 @@ describe('UpgradePlansModal', () => {
     expect(radio('الأساسية').checked).toBe(true)
     expect(radio('الاحترافية').checked).toBe(false)
     expect(radio('المتقدمة').checked).toBe(false)
-    expect(screen.getByText(FREE_USED)).toBeTruthy()
-    expect(screen.queryByText('البداية: 60 رسالة مجانية لمرة واحدة')).toBeNull()
+    expect(screen.getByText(FREE_USED, { exact: false })).toBeTruthy()
+    // Only Basic varies by country, and it shows this store's own count.
+    expect(screen.getAllByText('محدد حسب دولتك')).toHaveLength(1)
+    expect(screen.queryByText('البداية: 40 رسالة مجانية لمرة واحدة')).toBeNull()
 
     expect(screen.getByText('US$ 49.99')).toBeTruthy()
     expect(screen.getAllByRole('listitem')).toHaveLength(4)
@@ -174,7 +176,7 @@ describe('UpgradePlansModal', () => {
     expect(radio('الأساسية').checked).toBe(true)
     expect(screen.queryByText(FREE_USED)).toBeNull()
 
-    fireEvent.click(radio('البداية: 60 رسالة مجانية لمرة واحدة'))
+    fireEvent.click(radio('البداية: 40 رسالة مجانية لمرة واحدة'))
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'ابدأ مجاناً' }))
     })
@@ -292,7 +294,7 @@ describe('UpgradePlansModal with the merchant number', () => {
     expect(screen.getAllByText('تُتاح عند ربط رقمك')).toHaveLength(3)
     expect(pageText()).toContain(META)
     // The Akeed allowance stays the headline, unchanged.
-    expect(screen.getByText('300')).toBeTruthy()
+    expect(screen.getByText('400')).toBeTruthy()
   })
 
   it('says the pool is open once the number is connected', async () => {

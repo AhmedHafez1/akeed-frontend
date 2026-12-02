@@ -61,7 +61,7 @@ Bağımsız hesaplarda aylık plan yoktur. Mısır lirası cinsinden bakiyenize 
 | Bir mesaj | Akeed’in numarasından gönderilen WhatsApp mesajı **1 EGP**, kendi WhatsApp Business numaranızdan gönderilen mesaj **0,5 EGP** tutar. |
 | Hatırlatmalar | Yanıt vermeyen bir müşteriye gönderilen hatırlatma, aynı fiyattan bir mesaj daha sayılır. |
 | Başarısız gönderimler | WhatsApp bir mesajı kabul etmezse mesaj ücreti otomatik olarak bakiyenize iade edilir. |
-| Ücretsiz mesajlar | Yeni hesaplara kredi kartı gerekmeden bir defaya mahsus **100 ücretsiz mesaj** verilir. Bakiyenizi uygulamada görebilirsiniz. |
+| Ücretsiz mesajlar | Yeni hesaplara kredi kartı gerekmeden bir defaya mahsus **50 ücretsiz mesaj** verilir. Bakiyenizi uygulamada görebilirsiniz. |
 | Fiyat | Akeed’in numarasından gönderilen bir mesaj ve hatırlatması toplam 2 EGP tutar. |
 | Abonelik yok | Yalnızca bakiye yüklerken ödeme yaparsınız. Aylık ücret yoktur. |
 

@@ -80,10 +80,12 @@ Cuando tu número está conectado, tu plan tiene dos cupos separados:
 
 | Plan | Mensajes desde el número de Akeed | Mensajes desde tu número |
 | --- | --- | --- |
-| Starter (única vez) | 60 | 200 |
-| Basic | 300 | 2,000 |
+| Starter (única vez) | 40 | 100 |
+| Basic | Hasta 400 | 2,000 |
 | Pro | 1,000 | 5,000 |
 | Scale | 2,500 | 20,000 |
+
+El cupo mensual de Basic depende de tu país: hasta 400 mensajes. La página de planes te muestra el tuyo antes de suscribirte.
 
 Los dos cupos se renuevan juntos al inicio de cada período de facturación. Los de Starter son de una sola vez y no se renuevan. Un mensaje desde tu número usa el cupo de tu número; cuando se agota, usa 1 mensaje del cupo de Akeed. Cuando ambos se agotan, los envíos se detienen hasta que se renueven.
 

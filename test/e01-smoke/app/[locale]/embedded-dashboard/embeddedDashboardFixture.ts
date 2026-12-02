@@ -255,10 +255,11 @@ function capacity(): CapacitySummary | null {
   }
 }
 
+// A Starter claimed before the allowance change keeps its 60 + 200.
 const STARTER_LIMIT = 60
 const PLANS = [
   ['starter', 'Akeed Starter', 0, STARTER_LIMIT, 200],
-  ['basic', 'Akeed Basic', 9.99, 300, 2000],
+  ['basic', 'Akeed Basic', 9.99, 400, 2000],
   ['pro', 'Akeed Pro', 22.99, 1000, 5000],
   ['business', 'Akeed Scale', 49.99, 2500, 20000],
 ] as const
@@ -280,6 +281,7 @@ function shopifyPlans() {
         currencyCode: 'USD',
         includedVerifications,
         ownNumberIncludedVerifications,
+        ...(id === 'basic' ? { allowanceVariesByCountry: true } : {}),
       })
     ),
     isFreePlanClaimed:

@@ -65,6 +65,7 @@ export function PlanCard({
         currencyCode={plan.currencyCode}
         includedVerifications={plan.includedVerifications}
         ownNumber={ownNumber}
+        variesByCountry={plan.allowanceVariesByCountry}
         trailing={
           <InlineStack gap="200" blockAlign="center" wrap={false}>
             {isCurrent && <Badge tone="info">{t('currentPlan')}</Badge>}

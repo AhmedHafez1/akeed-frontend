@@ -80,10 +80,12 @@ Numaranız bağlandığında planınızda iki ayrı kota olur:
 
 | Plan | Akeed’in numarasından mesajlar | Sizin numaranızdan mesajlar |
 | --- | --- | --- |
-| Starter (tek seferlik) | 60 | 200 |
-| Basic | 300 | 2.000 |
+| Starter (tek seferlik) | 40 | 100 |
+| Basic | En fazla 400 | 2.000 |
 | Pro | 1.000 | 5.000 |
 | Scale | 2.500 | 20.000 |
+
+Basic’in aylık kotası ülkenize göre değişir: en fazla 400 mesaj. Plan sayfası, abone olmadan önce sizinkini gösterir.
 
 İki kota her fatura döneminin başında birlikte yenilenir. Starter kotaları tek seferliktir ve yenilenmez. Numaranızdan giden bir mesaj kendi numara kotanızdan düşer; bu kota bittiğinde Akeed kotasından 1 mesaj düşer. İkisi de bittiğinde gönderim, kotalar yenilenene kadar durur.
 
