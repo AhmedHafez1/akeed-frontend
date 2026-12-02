@@ -95,10 +95,14 @@ type ShopifyReviewRequestCode =
 /** Meta Pixel's global, loaded by `MarketingScripts` in standalone mode only. */
 type MetaPixelFbq = (...args: unknown[]) => void
 
+/** Google Analytics' global, loaded by `MarketingScripts` alongside the pixel. */
+type GoogleTagGtag = (...args: unknown[]) => void
+
 declare global {
   interface Window {
     shopify?: ShopifyGlobal
     fbq?: MetaPixelFbq
+    gtag?: GoogleTagGtag
   }
 }
 

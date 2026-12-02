@@ -7,4 +7,5 @@ export const faqs = [
   { key: 'customize_messages' },
   { key: 'customer_no_reply' },
   { key: 'credit_usage' },
+  { key: 'payment' },
 ]

@@ -160,39 +160,48 @@
   },
   "faq": {
     "section_title": "Sıkça sorulan sorular",
-    "section_description": "Kurulum, WhatsApp ve planlarla ilgili sık sorulan sorulara kısa yanıtlar. Tam liste için Belgeler’deki Genel SSS sayfasına bakın.",
+    "main_title": "Sorularınız mı var? Yanıtları burada.",
+    "section_description": "Akeed’e başlamadan önce bilmeniz gereken her şey.",
     "title": "Sıkça sorulan sorular",
+    "view_all": "Tüm sık sorulan soruları görün",
+    "support_title": "Hâlâ sorularınız mı var?",
+    "support_body": "Başlamanıza yardımcı olmak için buradayız.",
+    "support_cta": "WhatsApp’tan bize yazın",
     "supported_platforms": {
       "question": "Akeed hangi platformları destekliyor?",
-      "answer": "Akeed; Shopify, WooCommerce ve EasyOrders mağazalarıyla ve bağlı mağaza olmadan da çalışır. Shopify mağazaları uygulamayı Shopify App Store’dan yükler. WooCommerce ve EasyOrders mağazaları bir Akeed hesabı oluşturur ve mağazayı kurulum sayfasından bağlar. Bağlı mağaza yoksa siparişleri elle, CSV veya Excel dosyasından ya da Sipariş API’si ile eklersiniz."
+      "answer": "Akeed; Shopify, WooCommerce ve EasyOrders mağazalarıyla ve bağlı mağaza olmadan da çalışır. Shopify mağazaları uygulamayı Shopify App Store’dan yükler. WooCommerce ve EasyOrders mağazaları bir Akeed hesabı oluşturur ve mağazayı kurulum sayfasından bağlar."
     },
     "setup_time": {
       "question": "Kurulum ne kadar sürer?",
-      "answer": "Satıcıların çoğu kurulumu birkaç dakikada tamamlar ve hemen bir test onayı gönderebilir."
+      "answer": "Genellikle birkaç dakika; ardından hemen bir test onayı gönderebilirsiniz."
+    },
+    "standalone_start": {
+      "question": "Bağlı mağaza olmadan başlayabilir miyim?",
+      "answer": "Evet. Bir Akeed hesabı oluşturup e-posta adresinizi doğrulayın; hesabınız ücretsiz mesajlarınızla birlikte etkinleşir. Siparişleri elle, CSV veya Excel dosyasından ya da Sipariş API’si ile ekleyin."
     },
     "own_whatsapp_number": {
-      "question": "Başlamak için kendi WhatsApp numaram gerekir mi?",
-      "answer": "Hayır. Satıcıların çoğu Akeed’in paylaşımlı resmî altyapısıyla başlar, gerekirse daha sonra kendi numarasına geçer."
+      "question": "Kendi WhatsApp numaram gerekli mi?",
+      "answer": "Hayır. Akeed kendi resmî numarasından gönderir; kendi WhatsApp Business numaranızı daha sonra bağlayabilirsiniz. Numaranız gönderemezse mesajı Akeed numarası gönderir."
     },
     "official_apis": {
-      "question": "Mesajlar resmî WhatsApp API’leri üzerinden mi gönderiliyor?",
-      "answer": "Evet. Akeed, güvenilir mesaj teslimi için Meta’nın resmî WhatsApp API’lerini kullanır."
+      "question": "Mesajlar resmî WhatsApp platformu üzerinden mi gönderiliyor?",
+      "answer": "Evet. Mesajlar Meta’nın resmî WhatsApp Business Platform’u üzerinden gönderilir."
     },
     "customize_messages": {
-      "question": "Akeed mesajlarını ve dilini özelleştirebilir miyim?",
-      "answer": "Evet. Onay metnini özelleştirebilir, markanıza ve müşteri kitlenize en uygun dil üslubunu seçebilirsiniz."
+      "question": "Onay mesajlarını özelleştirebilir miyim?",
+      "answer": "Evet. Mesajın dilini ve üslubunu, Mısır ve Körfez Arapçası dahil WhatsApp onaylı şablonlar arasından seçin ve mağaza logonuzu ekleyin. Şablon metinlerini Akeed yönetir."
     },
     "customer_no_reply": {
       "question": "Müşteri yanıt vermezse ne olur?",
-      "answer": "Sipariş onaylanmamış olarak kalır. Ekibiniz kendi sürecine göre siparişi bekletebilir, müşteriyle iletişime geçebilir veya kargolamayabilir."
-    },
-    "standalone_start": {
-      "question": "Bağlı mağaza olmadan hemen başlayabilir miyim?",
-      "answer": "Evet. Bir Akeed hesabı oluşturun ve e-posta adresinizi doğrulayın. Hesabınız ücretsiz WhatsApp mesajlarıyla birlikte hemen etkinleşir; siparişleri elle, dosyadan veya API ile ekleyebilirsiniz. WooCommerce ve EasyOrders mağazaları aynı tür hesabı kullanır ve mağazayı kurulum sırasında bağlar. Shopify mağazaları uygulamayı yükler yüklemez başlar."
+      "answer": "Akeed bir hatırlatma gönderebilir; belirlediğiniz sürenin ardından siparişi «Yanıt yok» olarak işaretler ve ekibiniz kargolamadan önce inceler. Yanıtsız siparişlerin otomatik iptalini de açabilirsiniz; bu özellik varsayılan olarak kapalıdır."
     },
     "credit_usage": {
-      "question": "Bakiyemden tam olarak nasıl düşülür?",
-      "answer": "Bir Akeed hesabında (WooCommerce, EasyOrders veya bağlı mağaza olmadan), müşteriye gönderilen her WhatsApp mesajı sipariş sayısı ne olursa olsun Akeed numarasından 1 EGP, kendi WhatsApp Business numaranızdan 0,5 EGP’dir. Yanıt vermeyen müşteriye hatırlatma ayrı bir mesajdır ve gönderilemeyen mesajın ücreti otomatik olarak iade edilir. Shopify mağazaları bakiye kullanmaz: aylık bir plana abone olur ve Shopify faturasından öder."
+      "question": "Mesaj maliyeti nasıl hesaplanır?",
+      "answer": "Akeed hesabında müşteriye gönderilen her WhatsApp mesajı ücretlendirilir: Akeed numarasından {akeed}, kendi numaranızdan {own}; bu durumda Meta ücretleri ayrıca uygulanır. Hatırlatma ve teşekkür mesajları da sayılır; gönderilemeyen mesajın ücreti otomatik olarak iade edilir."
+    },
+    "payment": {
+      "question": "Nasıl ödeme yaparım?",
+      "answer": "Akeed hesabı aylık ücret olmadan ön ödemeli bakiyeyle çalışır: Paymob üzerinden kartla veya Vodafone Cash ile {minimum} tutarından başlayarak yükleme yapın. Shopify mağazaları bakiye kullanmaz; doğrudan Shopify üzerinden abone olur ve öder."
     }
   },
   "whatsapp_button": {
@@ -201,47 +210,38 @@
   },
   "pricing_credits": {
     "eyebrow": "Fiyatlandırma",
-    "title": "Yolunuza göre <highlight>net fiyatlandırma.</highlight>",
-    "subtitle": "WooCommerce, EasyOrders ve mağazasız siparişler: gönderdiğiniz mesajlar kadar ödeyin. Shopify mağazaları abone olur ve Shopify içinden öder.",
-    "account_title": "Akeed hesabı · kullandıkça öde",
-    "account_audience": "WooCommerce ve EasyOrders mağazaları ile elle, dosyadan ve API ile eklenen siparişler için.",
+    "title": "Net fiyatlar. Karmaşa yok.",
+    "subtitle": "Ücretsiz başlayın ve işletmenize uygun ödeme modelini seçin.",
+    "shopify_shortcut": "Shopify’da mı satıyorsunuz?",
+    "shopify_shortcut_action": "Planları görün",
+    "account_title": "Kullandıkça öde",
+    "account_audience": "WooCommerce ve EasyOrders mağazaları ile bağlı mağazası olmayan siparişler için.",
     "unit_text": "mesaj",
-    "unit_price_note": "Akeed numarasından bir WhatsApp mesajı 1 EGP.",
-    "per_credit": "mesaj başına",
-    "grant_pill": "Kayıtta {count} ücretsiz mesaj",
-    "slider_label": "Ne kadar ihtiyacınız var?",
-    "slider_value": "{count}",
-    "total_label": "Toplam",
-    "calculator_orders": "{low}–{high} siparişi karşılar",
-    "how_title": "Bakiyeniz nasıl çalışır",
-    "credit_is_message_title": "Gönderilen mesaj başına ödeyin",
-    "credit_is_message_body": "Akeed numarasından her WhatsApp mesajı 1 EGP.",
-    "followup_title": "Takip mesajları da sayılır",
-    "followup_body": "Müşteri yanıt vermezse hatırlatma 1 EGP.",
+    "unit_price_note": "Akeed numarasından bir WhatsApp mesajı {price}.",
+    "free_offer": "<n>{count}</n> <label>ücretsiz mesaj, kayıt olunca</label>",
+    "akeed_title": "Akeed numarasıyla",
+    "akeed_body": "Kendi WhatsApp numaranızı bağlamadan mesaj göndermeye başlayın.",
+    "per_message": "mesaj başına",
+    "own_title": "Kendi numaranızla",
+    "own_body": "Mesajları işletmenizin kendi WhatsApp numarasından gönderin.",
+    "own_unit": "Mesaj başına Akeed ücreti",
+    "meta_note": "Meta mesajlaşma ücretleri ayrıca uygulanır.",
     "cta": "Ücretsiz hesabınızı oluşturun",
     "cta_note": "Kredi kartı gerekmez",
-    "shopify_title": "Shopify mağazaları · aylık plan",
-    "shopify_body": "Aylık mesaj hacmine göre bir plan seçin ve Shopify faturanız üzerinden ödeyin. İlk 40 mesajınız ücretsizdir.",
+    "calc_title": "Mesaj maliyetinizi hesaplayın",
+    "calc_label": "Tahmini mesaj sayısı",
+    "calc_unit": "mesaj",
+    "slider_value": "{count} mesaj",
+    "result_akeed": "Akeed numarası",
+    "result_own": "Kendi numaranız",
+    "result_akeed_note": "Toplam mesaj maliyeti",
+    "result_own_note": "Akeed ücreti + Meta ücretleri",
+    "calc_note": "Hesap siparişe göre değil mesaja göredir; hatırlatmalar da sayılır. Ücretsiz mesajlar düşülmez. En düşük yükleme tutarı: {minimum}.",
+    "shopify_title": "Shopify mağazanız mı var?",
+    "shopify_body": "Ücretsiz başlayın ve mağazanızla birlikte büyüyen bir plan seçin.",
+    "shopify_bill": "Abonelik ve ödeme doğrudan Shopify üzerinden.",
     "shopify_cta": "Shopify’daki planları görün",
-    "authoritative_note": "Fiyatlar Mısır lirası olarak gösterilir ve değişebilir. Geçerli fiyat, faturalandırma sayfanızda gösterilen fiyattır.",
-    "own_number": {
-      "headline_unit": "kendi numaranızdan mesaj başına",
-      "rates_heading": "Mesaj başına maliyet",
-      "from_akeed": "Akeed numarasından",
-      "from_yours": "Kendi numaranızdan",
-      "saving": "Kendi WhatsApp Business numaranızı bağlamak, Akeed’in mesaj başına ücretini yarıya indirir.",
-      "meta_note": "Meta, kendi numaranızdan gönderilen mesajlar için işletmenizi ayrıca faturalandırır.",
-      "fact_title": "Kendi numaranız isteğe bağlıdır",
-      "fact_body": "WhatsApp Business numaranızı bağlayın, ondan gönderilen her mesaj 0,5 EGP olur. Bu mesajları Meta size doğrudan faturalandırır.",
-      "slider_coverage": "<line>Akeed numarasından yaklaşık <b>{count}</b> mesaj</line><line>veya kendi numaranızdan <o>{own}</o> mesaj</line>",
-      "akeed_line_up_to": "Akeed numarasından <b>{count}</b> mesaja kadar",
-      "varies_by_country": "Ülkeye göre değişir",
-      "akeed_line": "Akeed numarasından <b>{count}</b> mesaj",
-      "own_line": "Kendi numaranızdan {count} mesaj daha",
-      "one_time": "Tek seferlik",
-      "monthly": "Her ay",
-      "shopify_note": "Ek mesajlar, numaranızı bağladığınızda açılan ayrı bir kotadır. Meta bu mesajlar için işletmenizi ayrıca faturalandırır."
-    }
+    "authoritative_note": "Fiyatlar Mısır lirası olarak gösterilir ve değişebilir. Geçerli fiyat, faturalandırma sayfanızda gösterilen fiyattır."
   },
   "mobile_cta": {
     "start": "Ücretsiz başla",

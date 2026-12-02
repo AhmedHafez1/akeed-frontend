@@ -11,6 +11,7 @@ import { HomePage } from '@/features/marketing'
 import { getPublicStats } from '@/features/marketing/api/publicStats.server'
 import { EmbeddedAuthGate } from '@/shared/auth/EmbeddedAuthGate'
 import { faqs } from '@/features/marketing/config/site'
+import { getPublicPriceValues } from '@/features/marketing/domain/publicPrices'
 import type { Locale } from '@/i18n'
 import {
   CREDIT_CURRENCY,
@@ -55,6 +56,7 @@ async function getHomeStructuredData(locale: Locale) {
 
   // One WhatsApp message from Akeed's number, the unit the product is sold in.
   const unitPrice = (CREDIT_MESSAGE_PRICE_MINOR / 100).toFixed(2)
+  const prices = getPublicPriceValues(locale)
 
   const softwareApplication = {
     '@context': 'https://schema.org',
@@ -74,7 +76,7 @@ async function getHomeStructuredData(locale: Locale) {
       price: unitPrice,
       priceCurrency: CREDIT_CURRENCY,
       availability: 'https://schema.org/InStock',
-      description: pricing('unit_price_note'),
+      description: pricing('unit_price_note', { price: prices.akeed }),
       priceSpecification: {
         '@type': 'UnitPriceSpecification',
         price: unitPrice,
@@ -92,7 +94,7 @@ async function getHomeStructuredData(locale: Locale) {
       name: faq(`${key}.question`),
       acceptedAnswer: {
         '@type': 'Answer',
-        text: faq(`${key}.answer`),
+        text: faq(`${key}.answer`, prices),
       },
     })),
   }

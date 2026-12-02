@@ -41,7 +41,7 @@ Evet. Akeed, Meta’nın resmi WhatsApp API’lerini kullanır.
 
 ### Mesaj metnini özelleştirebilir miyim?
 
-Evet. Onay metnini ve dil üslubunu markanıza ve müşterilerinize hitap tarzınıza daha iyi uyacak şekilde ayarlayabilirsiniz.
+Metni yeniden yazamazsınız, ancak seçim sizindir. Mesajın dilini ve üslubunu, Mısır ve Körfez Arapçası dahil WhatsApp onaylı şablonlar arasından seçin ve mağaza logonuzu ekleyin. Şablon metinlerini Akeed yönetir.
 
 ## Sipariş Onay Akışı
 

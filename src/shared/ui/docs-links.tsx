@@ -15,6 +15,7 @@ interface DocsLinkProps {
   hash?: string
   className?: string
   children?: ReactNode
+  onClick?: () => void
 }
 
 export function DocsLink({
@@ -22,6 +23,7 @@ export function DocsLink({
   hash,
   className,
   children,
+  onClick,
 }: DocsLinkProps) {
   const t = useTranslations('docsHelp')
   const { locale } = useLocaleInfo()
@@ -34,6 +36,7 @@ export function DocsLink({
       target={isEmbedded ? '_blank' : undefined}
       rel={isEmbedded ? 'noreferrer' : undefined}
       className={className}
+      onClick={onClick}
     >
       {children ?? t('viewDocumentation')}
     </Link>

@@ -41,7 +41,7 @@ Yes. Akeed uses official Meta WhatsApp APIs.
 
 ### Can I customize the message text?
 
-Yes. You can adjust confirmation copy and language style to better match your brand and customer tone.
+You can choose, not rewrite. Pick the message language and style from WhatsApp-approved templates, including Egyptian and Gulf Arabic, and add your store logo. Akeed manages the template wording.
 
 ## Order Confirmation Flow
 

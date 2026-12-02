@@ -160,39 +160,48 @@
   },
   "faq": {
     "section_title": "Questions fréquentes",
-    "section_description": "Des réponses rapides aux questions courantes sur la configuration, WhatsApp et les forfaits. Pour la liste complète, consultez la FAQ générale dans la documentation.",
+    "main_title": "Des questions ? Nous avons les réponses.",
+    "section_description": "Tout ce qu’il faut savoir avant de commencer avec Akeed.",
     "title": "Questions fréquentes",
+    "view_all": "Voir toutes les questions fréquentes",
+    "support_title": "Vous avez encore des questions ?",
+    "support_body": "Nous sommes là pour vous aider à démarrer.",
+    "support_cta": "Écrivez-nous sur WhatsApp",
     "supported_platforms": {
       "question": "Quelles plateformes Akeed prend-il en charge ?",
-      "answer": "Akeed fonctionne avec les boutiques Shopify, WooCommerce et EasyOrders, et sans boutique connectée. Les boutiques Shopify installent l’application depuis le Shopify App Store. Les boutiques WooCommerce et EasyOrders créent un compte Akeed et connectent la boutique depuis la page de configuration. Sans boutique connectée, vous ajoutez les commandes à la main, depuis un fichier CSV ou Excel, ou via l’API de commandes."
+      "answer": "Akeed fonctionne avec les boutiques Shopify, WooCommerce et EasyOrders, et sans boutique connectée. Les boutiques Shopify installent l’application depuis le Shopify App Store. Les boutiques WooCommerce et EasyOrders créent un compte Akeed et connectent la boutique depuis la page de configuration."
     },
     "setup_time": {
       "question": "Combien de temps prend la configuration ?",
-      "answer": "La plupart des marchands terminent la configuration en quelques minutes et peuvent envoyer aussitôt une confirmation de test."
+      "answer": "Quelques minutes en général, après quoi vous pouvez envoyer aussitôt une confirmation de test."
+    },
+    "standalone_start": {
+      "question": "Puis-je commencer sans boutique connectée ?",
+      "answer": "Oui. Créez un compte Akeed et validez votre adresse e-mail : il est actif avec vos messages gratuits. Ajoutez les commandes à la main, depuis un fichier CSV ou Excel, ou via l’API de commandes."
     },
     "own_whatsapp_number": {
-      "question": "Faut-il avoir son propre numéro WhatsApp pour commencer ?",
-      "answer": "Non. La plupart des marchands commencent avec l’infrastructure officielle partagée d’Akeed, puis passent à leur propre numéro plus tard si nécessaire."
+      "question": "Me faut-il mon propre numéro WhatsApp ?",
+      "answer": "Non. Akeed envoie depuis son numéro officiel, et vous pourrez connecter plus tard votre propre numéro WhatsApp Business. Si le vôtre ne peut pas envoyer, le numéro d’Akeed prend le relais."
     },
     "official_apis": {
-      "question": "Les messages passent-ils par les API officielles de WhatsApp ?",
-      "answer": "Oui. Akeed utilise les API WhatsApp officielles de Meta pour un envoi fiable des messages."
+      "question": "Les messages passent-ils par la plateforme officielle de WhatsApp ?",
+      "answer": "Oui. Les messages passent par la plateforme WhatsApp Business officielle de Meta."
     },
     "customize_messages": {
-      "question": "Peut-on personnaliser les messages et la langue d’Akeed ?",
-      "answer": "Oui. Vous pouvez personnaliser le texte de confirmation et choisir le style de langue qui convient le mieux à votre marque et à vos clients."
+      "question": "Puis-je personnaliser les messages de confirmation ?",
+      "answer": "Oui. Choisissez la langue et le style du message parmi des modèles approuvés par WhatsApp, dont l’arabe égyptien et du Golfe, et ajoutez le logo de votre boutique. Le texte des modèles est géré par Akeed."
     },
     "customer_no_reply": {
       "question": "Que se passe-t-il si le client ne répond pas ?",
-      "answer": "La commande reste non confirmée : votre équipe peut la retenir, relancer le client ou ne pas l’expédier, selon votre façon de travailler."
-    },
-    "standalone_start": {
-      "question": "Peut-on commencer tout de suite sans boutique connectée ?",
-      "answer": "Oui. Créez un compte Akeed et validez votre adresse e-mail. Votre compte est actif aussitôt, avec ses messages WhatsApp gratuits : vous pouvez ajouter des commandes à la main, depuis un fichier ou via l’API. Les boutiques WooCommerce et EasyOrders utilisent le même type de compte et connectent la boutique pendant la configuration. Les boutiques Shopify démarrent dès l’installation de l’application."
+      "answer": "Akeed peut envoyer une relance, puis marque la commande « Sans réponse » après le délai que vous fixez, pour que votre équipe la vérifie avant l’expédition. Vous pouvez aussi activer l’annulation automatique des commandes sans réponse ; elle est désactivée par défaut."
     },
     "credit_usage": {
-      "question": "Comment mon solde est-il débité exactement ?",
-      "answer": "Sur un compte Akeed (WooCommerce, EasyOrders ou sans boutique connectée), chaque message WhatsApp envoyé à un client coûte 1 EGP depuis le numéro d’Akeed, ou 0,5 EGP depuis votre propre numéro WhatsApp Business, quel que soit le nombre de commandes. Une relance à un client qui n’a pas répondu est un autre message, et un message qui n’a pas pu être envoyé est remboursé automatiquement. Les boutiques Shopify n’utilisent pas de solde : elles souscrivent un forfait mensuel et paient sur leur facture Shopify."
+      "question": "Comment le coût des messages est-il calculé ?",
+      "answer": "Sur un compte Akeed, chaque message WhatsApp envoyé à un client est facturé : {akeed} depuis le numéro d’Akeed, ou {own} depuis votre propre numéro, les frais de Meta s’appliquant alors séparément. Les relances et les messages de remerciement comptent aussi, et un message qui n’a pas pu être envoyé est remboursé automatiquement."
+    },
+    "payment": {
+      "question": "Comment payer ?",
+      "answer": "Un compte Akeed fonctionne avec un solde prépayé, sans abonnement mensuel : rechargez-le via Paymob par carte ou Vodafone Cash, à partir de {minimum}. Les boutiques Shopify n’utilisent pas de solde ; elles s’abonnent et paient directement via Shopify."
     }
   },
   "whatsapp_button": {
@@ -201,47 +210,38 @@
   },
   "pricing_credits": {
     "eyebrow": "Tarifs",
-    "title": "Des tarifs clairs <highlight>pour votre parcours.</highlight>",
-    "subtitle": "Commandes WooCommerce, EasyOrders et sans boutique : vous payez les messages envoyés. Les boutiques Shopify s’abonnent et paient dans Shopify.",
-    "account_title": "Compte Akeed · paiement à l’usage",
-    "account_audience": "Pour les boutiques WooCommerce et EasyOrders, et pour les commandes ajoutées à la main, par fichier ou par API.",
+    "title": "Des tarifs clairs. Sans complication.",
+    "subtitle": "Commencez gratuitement et choisissez le mode de paiement adapté à votre activité.",
+    "shopify_shortcut": "Vous vendez sur Shopify ?",
+    "shopify_shortcut_action": "Voir les forfaits",
+    "account_title": "Paiement à l’usage",
+    "account_audience": "Pour les boutiques WooCommerce et EasyOrders, et les commandes sans boutique connectée.",
     "unit_text": "message",
-    "unit_price_note": "Un message WhatsApp depuis le numéro d’Akeed coûte 1 EGP.",
-    "per_credit": "par message",
-    "grant_pill": "{count} messages gratuits à l’inscription",
-    "slider_label": "De combien avez-vous besoin ?",
-    "slider_value": "{count}",
-    "total_label": "Total",
-    "calculator_orders": "Couvre {low} à {high} commandes",
-    "how_title": "Comment fonctionne votre solde",
-    "credit_is_message_title": "Vous payez par message envoyé",
-    "credit_is_message_body": "Chaque message WhatsApp depuis le numéro d’Akeed coûte 1 EGP.",
-    "followup_title": "Les relances comptent aussi",
-    "followup_body": "Si le client ne répond pas, la relance coûte 1 EGP.",
+    "unit_price_note": "Un message WhatsApp depuis le numéro d’Akeed coûte {price}.",
+    "free_offer": "<n>{count}</n> <label>messages gratuits à l’inscription</label>",
+    "akeed_title": "Avec le numéro d’Akeed",
+    "akeed_body": "Envoyez des messages sans connecter votre propre numéro WhatsApp.",
+    "per_message": "par message",
+    "own_title": "Avec votre propre numéro",
+    "own_body": "Envoyez les messages depuis le numéro WhatsApp de votre entreprise.",
+    "own_unit": "Frais d’Akeed par message",
+    "meta_note": "Les frais de messagerie de Meta s’appliquent séparément.",
     "cta": "Créez votre compte gratuit",
     "cta_note": "Sans carte bancaire",
-    "shopify_title": "Boutiques Shopify · forfait mensuel",
-    "shopify_body": "Choisissez un forfait selon votre volume mensuel de messages et payez sur votre facture Shopify. Vos 40 premiers messages sont gratuits.",
+    "calc_title": "Calculez le coût de vos messages",
+    "calc_label": "Nombre de messages estimé",
+    "calc_unit": "messages",
+    "slider_value": "{count} messages",
+    "result_akeed": "Numéro d’Akeed",
+    "result_own": "Votre propre numéro",
+    "result_akeed_note": "Coût total des messages",
+    "result_own_note": "Frais d’Akeed + frais de Meta",
+    "calc_note": "Le calcul porte sur les messages, pas sur les commandes, et les relances comptent aussi. Les messages gratuits ne sont pas déduits. Recharge minimale : {minimum}.",
+    "shopify_title": "Vous avez une boutique Shopify ?",
+    "shopify_body": "Commencez gratuitement et choisissez un forfait qui suit la croissance de votre boutique.",
+    "shopify_bill": "Abonnement et paiement directement via Shopify.",
     "shopify_cta": "Voir les forfaits sur Shopify",
-    "authoritative_note": "Les prix sont indiqués en livres égyptiennes et peuvent changer. Le prix qui fait foi est celui affiché sur votre page de facturation.",
-    "own_number": {
-      "headline_unit": "par message depuis votre propre numéro",
-      "rates_heading": "Coût par message",
-      "from_akeed": "Depuis le numéro d’Akeed",
-      "from_yours": "Depuis votre propre numéro",
-      "saving": "Connecter votre propre numéro WhatsApp Business divise par deux ce qu’Akeed facture par message.",
-      "meta_note": "Meta facture séparément à votre entreprise les messages envoyés depuis votre numéro.",
-      "fact_title": "Votre propre numéro est facultatif",
-      "fact_body": "Connectez votre numéro WhatsApp Business et chaque message envoyé depuis celui-ci coûte 0,5 EGP. Meta vous facture directement ces messages.",
-      "slider_coverage": "<line>Environ <b>{count}</b> messages depuis le numéro d’Akeed</line><line>ou <o>{own}</o> depuis votre propre numéro</line>",
-      "akeed_line_up_to": "Jusqu’à <b>{count}</b> messages depuis le numéro d’Akeed",
-      "varies_by_country": "Varie selon le pays",
-      "akeed_line": "<b>{count}</b> messages depuis le numéro d’Akeed",
-      "own_line": "{count} de plus depuis votre propre numéro",
-      "one_time": "Une seule fois",
-      "monthly": "Chaque mois",
-      "shopify_note": "Les messages supplémentaires forment un quota distinct, ouvert dès que vous connectez votre numéro. Meta les facture séparément à votre entreprise."
-    }
+    "authoritative_note": "Les prix sont indiqués en livres égyptiennes et peuvent changer. Le prix qui fait foi est celui affiché sur votre page de facturation."
   },
   "mobile_cta": {
     "start": "Compte gratuit",

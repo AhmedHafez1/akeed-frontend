@@ -1382,39 +1382,48 @@
   },
   "faq": {
     "section_title": "Frequently Asked Questions",
-    "section_description": "Quick answers to common setup, WhatsApp, and plan questions. For the full list, see General FAQ in Docs.",
+    "main_title": "Have questions? We have answers.",
+    "section_description": "Everything you need to know before getting started with Akeed.",
     "title": "Frequently Asked Questions",
+    "view_all": "View all frequently asked questions",
+    "support_title": "Still have questions?",
+    "support_body": "We're here to help you get started.",
+    "support_cta": "Chat with us on WhatsApp",
     "supported_platforms": {
       "question": "Which platforms does Akeed support?",
-      "answer": "Akeed works with Shopify, WooCommerce and EasyOrders stores, and without a connected store. Shopify stores install the app from the Shopify App Store. WooCommerce and EasyOrders stores create an Akeed account and connect the store from the setup page. With no connected store, you add orders by hand, from a CSV or Excel file, or through the Orders API."
+      "answer": "Akeed works with Shopify, WooCommerce and EasyOrders stores, and without a connected store. Shopify stores install the app from the Shopify App Store. WooCommerce and EasyOrders stores create an Akeed account and connect the store from the setup page."
     },
     "setup_time": {
       "question": "How long does setup take?",
-      "answer": "Most merchants finish setup in a few minutes and can send a test confirmation right away."
-    },
-    "own_whatsapp_number": {
-      "question": "Do I need my own WhatsApp number to start?",
-      "answer": "No. Most merchants start with Akeed's shared official infrastructure, then move to their own number later if needed."
-    },
-    "official_apis": {
-      "question": "Are messages sent through official WhatsApp APIs?",
-      "answer": "Yes. Akeed uses official Meta WhatsApp APIs for reliable message delivery."
-    },
-    "customize_messages": {
-      "question": "Can I customize Akeed's messages and language?",
-      "answer": "Yes. You can customize the confirmation copy and choose the language style that best fits your brand and customer base."
-    },
-    "customer_no_reply": {
-      "question": "What happens if the customer does not reply?",
-      "answer": "The order stays unconfirmed so your team can hold it, follow up, or skip shipping based on your process."
+      "answer": "Usually a few minutes, and then you can send a test confirmation right away."
     },
     "standalone_start": {
-      "question": "Can I start right away without a connected store?",
-      "answer": "Yes. Create an Akeed account and verify your email. Your account is active right away with its free WhatsApp messages, so you can add orders by hand, from a file, or through the API. WooCommerce and EasyOrders stores use the same kind of account and connect the store during setup. Shopify stores start as soon as they install the app."
+      "question": "Can I get started without a connected store?",
+      "answer": "Yes. Create an Akeed account and verify your email, and it is active with your free messages. Add orders by hand, from a CSV or Excel file, or through the Orders API."
+    },
+    "own_whatsapp_number": {
+      "question": "Do I need my own WhatsApp number?",
+      "answer": "No. Akeed sends from its official number, and you can connect your own WhatsApp Business number later. If yours cannot send, Akeed's number covers the message."
+    },
+    "official_apis": {
+      "question": "Are messages sent through the official WhatsApp platform?",
+      "answer": "Yes. Messages go through Meta's official WhatsApp Business Platform."
+    },
+    "customize_messages": {
+      "question": "Can I customize confirmation messages?",
+      "answer": "Yes. Choose the message language and style from WhatsApp-approved templates, including Egyptian and Gulf Arabic, and add your store logo. Akeed manages the template wording."
+    },
+    "customer_no_reply": {
+      "question": "What happens if a customer does not respond?",
+      "answer": "Akeed can send one reminder, then marks the order No reply after the time you set, so your team can review it before shipping. You can also have unanswered orders canceled automatically; that is off by default."
     },
     "credit_usage": {
-      "question": "How exactly is my balance charged?",
-      "answer": "On an Akeed account (WooCommerce, EasyOrders, or no connected store), each WhatsApp message sent to a customer costs EGP 1 from Akeed's number, or EGP 0.5 from your own WhatsApp Business number, whatever the number of orders. A reminder to a customer who has not replied is another message, and a message that fails to send is refunded automatically. Shopify stores do not use a balance: they subscribe to a monthly plan and pay on their Shopify invoice."
+      "question": "How are message costs calculated?",
+      "answer": "On an Akeed account, each WhatsApp message to a customer is charged: {akeed} from Akeed's number, or {own} from your own number, where Meta charges apply separately. Reminders and thank-you messages count too, and a message that fails to send is refunded automatically."
+    },
+    "payment": {
+      "question": "How do I pay?",
+      "answer": "An Akeed account uses a prepaid balance with no monthly fee: top it up through Paymob by card or Vodafone Cash, from {minimum}. Shopify stores use no balance; they subscribe and pay directly through Shopify."
     }
   },
   "whatsapp_button": {
@@ -1423,47 +1432,38 @@
   },
   "pricing_credits": {
     "eyebrow": "Pricing",
-    "title": "Clear pricing <highlight>for your route.</highlight>",
-    "subtitle": "WooCommerce, EasyOrders and no-store orders: pay for the messages you send. Shopify stores subscribe and pay inside Shopify.",
-    "account_title": "Akeed account · pay as you go",
-    "account_audience": "For WooCommerce and EasyOrders stores, and for manual, file and API orders.",
+    "title": "Clear pricing. No complexity.",
+    "subtitle": "Start for free and choose the payment model that suits your business.",
+    "shopify_shortcut": "Selling on Shopify?",
+    "shopify_shortcut_action": "View plans",
+    "account_title": "Pay as you go",
+    "account_audience": "For WooCommerce, EasyOrders, and orders without a connected store.",
     "unit_text": "message",
-    "unit_price_note": "A WhatsApp message from Akeed's number costs EGP 1.",
-    "per_credit": "per message",
-    "grant_pill": "{count} free messages on sign-up",
-    "slider_label": "How much do you need?",
-    "slider_value": "{count}",
-    "total_label": "Total",
-    "calculator_orders": "Covers {low}–{high} orders",
-    "how_title": "How your balance works",
-    "credit_is_message_title": "Pay per message sent",
-    "credit_is_message_body": "Each WhatsApp message from Akeed's number costs EGP 1.",
-    "followup_title": "Follow-ups count too",
-    "followup_body": "If a customer does not reply, the reminder costs EGP 1.",
+    "unit_price_note": "A WhatsApp message from Akeed's number costs {price}.",
+    "free_offer": "<n>{count}</n> <label>free messages when you sign up</label>",
+    "akeed_title": "Using Akeed's number",
+    "akeed_body": "Start sending messages without connecting your own WhatsApp number.",
+    "per_message": "per message",
+    "own_title": "Using your own number",
+    "own_body": "Send messages from your business's own WhatsApp number.",
+    "own_unit": "Akeed's fee per message",
+    "meta_note": "Meta messaging charges apply separately.",
     "cta": "Create your free account",
-    "cta_note": "No credit card needed",
-    "shopify_title": "Shopify stores · monthly plan",
-    "shopify_body": "Choose a plan by monthly message volume and pay on your Shopify invoice. Your first 40 messages are free.",
-    "shopify_cta": "See plans on Shopify",
-    "authoritative_note": "Prices are shown in Egyptian pounds and may change. The authoritative price is the one shown on your billing page.",
-    "own_number": {
-      "headline_unit": "per message from your own number",
-      "rates_heading": "Cost per message",
-      "from_akeed": "From Akeed's number",
-      "from_yours": "From your own number",
-      "saving": "Connecting your own WhatsApp Business number halves Akeed's charge per message.",
-      "meta_note": "Meta bills your business separately for messages from your number.",
-      "fact_title": "Your own number is optional",
-      "fact_body": "Connect your WhatsApp Business number and each message from it costs EGP 0.5. Meta bills you directly for those messages.",
-      "slider_coverage": "<line>About <b>{count}</b> messages from Akeed's number</line><line>or <o>{own}</o> from your own number</line>",
-      "akeed_line_up_to": "Up to <b>{count}</b> messages from Akeed's number",
-      "varies_by_country": "Varies by country",
-      "akeed_line": "<b>{count}</b> messages from Akeed's number",
-      "own_line": "{count} more from your own number",
-      "one_time": "One-time",
-      "monthly": "Every month",
-      "shopify_note": "The extra messages are a separate allowance that opens when you connect your number. Meta bills your business separately for them."
-    }
+    "cta_note": "No credit card required",
+    "calc_title": "Calculate your messaging cost",
+    "calc_label": "Estimated number of messages",
+    "calc_unit": "messages",
+    "slider_value": "{count} messages",
+    "result_akeed": "Akeed's number",
+    "result_own": "Your own number",
+    "result_akeed_note": "Total message cost",
+    "result_own_note": "Akeed's fee + Meta charges",
+    "calc_note": "Counted per message, not per order, and reminders count too. Free messages are not deducted. Minimum top-up {minimum}.",
+    "shopify_title": "Have a Shopify store?",
+    "shopify_body": "Start for free and choose a plan that grows with your store.",
+    "shopify_bill": "Subscribe and pay directly through Shopify.",
+    "shopify_cta": "View plans on Shopify",
+    "authoritative_note": "Prices are shown in Egyptian pounds and may change. The authoritative price is the one shown on your billing page."
   },
   "mobile_cta": {
     "start": "Start free",

@@ -7,7 +7,6 @@ import {
   landingSectionChromeAltClass,
   landingSectionChromeClass,
 } from '@/features/marketing/ui/components/LandingPrimitives'
-import { Reveal } from '@/features/marketing/ui/components/Reveal'
 import Hero from '@/features/marketing/ui/sections/Hero'
 import HowItWorks from '@/features/marketing/ui/sections/HowItWorks'
 import Outcomes from '@/features/marketing/ui/sections/Outcomes'
@@ -56,14 +55,12 @@ export function HomePage({
         <Trust />
       </section>
       <section className={`w-full ${landingSectionChromeAltClass}`}>
-        <Reveal>
-          <Pricing />
-        </Reveal>
+        {/* No Reveal: the section holds still while it is read. */}
+        <Pricing />
       </section>
       <section className={`w-full ${landingSectionChromeClass}`}>
-        <Reveal>
-          <FAQ />
-        </Reveal>
+        {/* No Reveal: the section holds still while it is read. */}
+        <FAQ />
       </section>
       <StickyMobileCta ctaRef={ctaRef} />
     </div>
