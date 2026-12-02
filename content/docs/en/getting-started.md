@@ -115,7 +115,7 @@ Akeed sends a free test confirmation to your own number. Check that it arrives a
 
 ### Step 5: Keep Your Balance Topped Up
 
-You start with 50 free messages. After that, each WhatsApp message from Akeed's number costs EGP 1, and a follow-up is another message. Open **Billing & balance** to top up through Paymob with a card or Vodafone Cash.
+You start with 40 free messages. After that, each WhatsApp message from Akeed's number costs EGP 1, and a follow-up is another message. Open **Billing & balance** to top up through Paymob with a card or Vodafone Cash.
 
 > [!WARNING]
 > When your balance runs out, new confirmations stop until you top up.

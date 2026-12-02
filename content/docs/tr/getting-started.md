@@ -115,7 +115,7 @@ Akeed kendi numaranıza ücretsiz bir test onayı gönderir. Mesajın geldiğini
 
 ### Adım 5: Bakiyenizi Yükleyin
 
-50 ücretsiz mesajla başlarsınız. Sonrasında Akeed’in numarasından gönderilen her mesaj 1 EGP tutar. Hatırlatma ayrı bir mesaj sayılır. Paymob üzerinden kartla veya Vodafone Cash ile bakiye yüklemek için **Faturalandırma ve bakiye** bölümünü açın.
+40 ücretsiz mesajla başlarsınız. Sonrasında Akeed’in numarasından gönderilen her mesaj 1 EGP tutar. Hatırlatma ayrı bir mesaj sayılır. Paymob üzerinden kartla veya Vodafone Cash ile bakiye yüklemek için **Faturalandırma ve bakiye** bölümünü açın.
 
 > [!WARNING]
 > Bakiyeniz bittiğinde, yeniden yükleyene kadar yeni onaylar durur.

@@ -35,11 +35,11 @@ describe('own-number pricing config', () => {
     )
   })
 
-  it('defaults to EGP 1 a message, 50 free messages and EGP 100–5,000 top-ups', async () => {
+  it('defaults to EGP 1 a message, 40 free messages and EGP 100–5,000 top-ups', async () => {
     const pricing = await loadPricing(undefined)
     expect(pricing.CREDIT_MESSAGE_PRICE_MINOR).toBe(100)
     expect(pricing.OWN_NUMBER_MESSAGE_PRICE_MINOR).toBe(50)
-    expect(pricing.CREDIT_FREE_MESSAGES).toBe(50)
+    expect(pricing.CREDIT_FREE_MESSAGES).toBe(40)
     const pounds = (credits: number) =>
       (credits * pricing.CREDIT_UNIT_PRICE_MINOR) / 100
     expect(pounds(pricing.CREDIT_PURCHASE_MIN)).toBe(100)

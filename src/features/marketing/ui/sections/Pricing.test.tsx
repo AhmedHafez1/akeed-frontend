@@ -28,7 +28,7 @@ describe('Pricing', () => {
     renderMarketing(<Pricing showOwnNumber />, 'en')
 
     expect(screen.getByText(copy.account_title)).toBeTruthy()
-    expect(text()).toContain('50 free messages when you sign up')
+    expect(text()).toContain('40 free messages when you sign up')
     expect(
       screen.getByText(copy.per_message).previousElementSibling?.textContent
     ).toBe('EGP1')
