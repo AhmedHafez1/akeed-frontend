@@ -1,4 +1,5 @@
 import type { VerificationItem } from '../model/dashboard.model'
+import { orderTotalDecimalPlaces } from '@/shared/commerce/orderCommerce'
 import { getFormatLocale, type SupportedLocale } from '@/shared/lib/locale'
 import { formatOrderAmount } from '../lib/orderDisplay'
 import { EXPLAINED_LIFECYCLE_REASONS } from './verificationLifecycle'
@@ -30,12 +31,13 @@ export function formatCurrencyTotal(
   if (!verification.total_price) return '-'
 
   const currency = verification.currency ?? 'SAR'
+  const places = orderTotalDecimalPlaces(currency)
   try {
     return new Intl.NumberFormat(getFormatLocale(locale), {
       style: 'currency',
       currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: places,
+      maximumFractionDigits: places,
     }).format(Number(verification.total_price))
   } catch {
     return `${verification.total_price} ${currency}`

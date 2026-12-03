@@ -20,6 +20,11 @@ const BIDI = new RegExp(
 )
 
 describe('formatOrderAmount', () => {
+  it('keeps the third LYD decimal in English and Arabic', () => {
+    expect(formatOrderAmount('123.456', 'LYD', 'en')).toBe('123.456 LYD')
+    expect(formatOrderAmount('123.456', 'LYD', 'ar')).toContain('123.456')
+    expect(formatOrderAmount('123.4', 'LYD', 'en')).toBe('123.400 LYD')
+  })
   it('puts the currency after the number by default', () => {
     expect(formatOrderAmount('751', 'EGP', 'ar')).toBe(
       `ج.م${String.fromCharCode(0x200e)} 751.00`

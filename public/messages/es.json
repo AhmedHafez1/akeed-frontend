@@ -2252,6 +2252,7 @@
         "Asia_Amman": "Jordania (Asia/Amman)",
         "Africa_Cairo": "Egipto (Africa/Cairo)",
         "Africa_Casablanca": "Marruecos (Africa/Casablanca)",
+        "Africa_Tripoli": "Libia (Africa/Tripoli)",
         "UTC": "UTC"
       }
     },
@@ -2753,7 +2754,7 @@
       "orderNumberTooLong": "La referencia del pedido debe tener 100 caracteres o menos.",
       "orderNumberServer": "Revisa la referencia del pedido e inténtalo de nuevo.",
       "totalPriceRequired": "Ingresa el importe del pedido.",
-      "totalPriceInvalid": "Ingresa un importe mayor que cero con un máximo de dos decimales.",
+      "totalPriceInvalid": "Ingresa un importe mayor que cero, con hasta 2 decimales o hasta 3 para LYD.",
       "totalPriceServer": "Revisa el importe del pedido e inténtalo de nuevo.",
       "currencyRequired": "Selecciona una moneda compatible.",
       "currencyServer": "Selecciona una moneda compatible e inténtalo de nuevo."
@@ -3439,7 +3440,7 @@
       "AMOUNT_NOT_POSITIVE": "El importe del pedido debe ser mayor que cero.",
       "AMOUNT_TOO_LARGE": "El importe del pedido es demasiado grande.",
       "AMOUNT_AMBIGUOUS": "No podemos saber si la coma separa decimales o miles.",
-      "AMOUNT_TOO_PRECISE": "El importe del pedido tiene más de 2 decimales.",
+      "AMOUNT_TOO_PRECISE": "Usa hasta 2 decimales o hasta 3 para LYD.",
       "CURRENCY_UNSUPPORTED": "Esta moneda no es compatible.",
       "PAYMENT_NOT_COD": "No es pago contra entrega, así que no se confirmará.",
       "PAYMENT_UNKNOWN_EXCLUDED": "No tiene método de pago, y tu tienda no trata la falta de método de pago como pago contra entrega.",

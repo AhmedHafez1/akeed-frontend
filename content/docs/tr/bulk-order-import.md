@@ -101,8 +101,8 @@ E-posta ve ürün (sipariş kalemi) sütunları içe aktarılmaz. Shopify dışa
 ### Para birimi ve tutarlar
 
 - Para birimi, satırın para birimi sütunundan alınır. Böyle bir sütun yoksa Akeed tutarın içinde yazılı bir kodu veya simgeyi de okur (`EGP 750` veya `750 ج.م` gibi). O da yoksa varsayılan para biriminizi kullanır.
-- Desteklenen para birimleri: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, USD ve EUR.
-- Tutarlar sıfırdan büyük olmalı ve en fazla iki ondalık basamak içermelidir. Arapça rakamlar anlaşılır. Bir virgül binlik ayırıcı da ondalık ayırıcı da olabiliyorsa Akeed tahmin etmek yerine o satırı düzeltmenizi ister.
+- Desteklenen para birimleri: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, LYD, USD ve EUR.
+- Tutar sıfırdan büyük olmalıdır. En fazla iki, LYD için en fazla üç ondalık basamak kullanın. Arapça rakamlar anlaşılır. Bir virgül binlik ayırıcı da ondalık ayırıcı da olabiliyorsa Akeed tahmin etmek yerine o satırı düzeltmenizi ister. Üç ondalık basamaklı LYD tutarlarında nokta kullanın, örneğin `1234.567`. LYD tutarında tek virgülden sonra üç rakam varsa tutarı düzeltin.
 
 ## Kaydedilen Sütun Eşleştirmesi
 

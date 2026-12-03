@@ -83,6 +83,26 @@ describe('EasyOrdersDetailsStep', () => {
     })
   })
 
+  it('offers Libya and preselects LYD when the currency is empty', async () => {
+    const handlers = renderStep({ currency: null, phoneCountry: null })
+    expect(screen.getByRole('option', { name: 'Libya' })).toBeTruthy()
+    expect(
+      screen.getByRole('option', { name: 'LYD · Libyan Dinar' })
+    ).toBeTruthy()
+
+    fireEvent.change(field('easyorders-phone-country'), {
+      target: { value: 'LY' },
+    })
+    expect(field('easyorders-currency').value).toBe('LYD')
+    submit()
+
+    await waitFor(() => expect(handlers.onContinue).toHaveBeenCalledTimes(1))
+    expect(handlers.onSaveSettings).toHaveBeenCalledWith({
+      currency: 'LYD',
+      phoneCountry: 'LY',
+    })
+  })
+
   it('asks for the country and currency before saving', async () => {
     const handlers = renderStep({ currency: null, phoneCountry: null })
 

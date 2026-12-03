@@ -1,7 +1,7 @@
 /**
  * Order values every Standalone order path shares: the manual order form and
  * the file import. The currency list mirrors the backend's
- * ONBOARDING_SHIPPING_CURRENCIES; keep this the only frontend copy.
+ * CANONICAL_ORDER_CURRENCIES; keep this the only frontend copy.
  */
 export const orderCurrencies = [
   'USD',
@@ -15,6 +15,7 @@ export const orderCurrencies = [
   'OMR',
   'JOD',
   'MAD',
+  'LYD',
 ] as const
 
 export type OrderCurrency = (typeof orderCurrencies)[number]
@@ -32,6 +33,7 @@ const countryCurrencies: Readonly<Record<string, OrderCurrency>> = {
   OM: 'OMR',
   JO: 'JOD',
   MA: 'MAD',
+  LY: 'LYD',
 }
 
 /** The markets Akeed serves, by ISO country code. */
@@ -45,6 +47,20 @@ export function isOrderCurrency(
   value: string | null | undefined
 ): value is OrderCurrency {
   return orderCurrencies.includes(value as OrderCurrency)
+}
+
+export function orderTotalDecimalPlaces(currency: string): number {
+  return currency.toUpperCase() === 'LYD' ? 3 : 2
+}
+
+export function isValidOrderTotal(value: string, currency: string): boolean {
+  const match = /^(0|[1-9]\d{0,9})(?:\.(\d+))?$/.exec(value)
+  if (!match) return false
+  const [, whole, fraction = ''] = match
+  return (
+    fraction.length <= orderTotalDecimalPlaces(currency) &&
+    /[1-9]/.test(whole + fraction)
+  )
 }
 
 /**

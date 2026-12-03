@@ -101,8 +101,8 @@ Email and product (line item) columns are not imported. Shopify exports list one
 ### Currency and amounts
 
 - The currency comes from the row's currency column. If there is none, Akeed also reads a code or symbol written in the amount (such as `EGP 750` or `750 ج.م`). If that is missing too, it uses your default currency.
-- Supported currencies: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, USD and EUR.
-- Amounts must be more than zero with at most two decimals. Arabic digits are understood. If a comma could mean thousands or decimals, Akeed asks you to fix that row instead of guessing.
+- Supported currencies: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, LYD, USD and EUR.
+- Amounts must be more than zero, with up to two decimals or up to three for LYD. Arabic digits are understood. If a comma could mean thousands or decimals, Akeed asks you to fix that row instead of guessing. Use a decimal point for three-place LYD amounts, for example `1234.567`. A single comma followed by three digits in an LYD amount needs correction.
 
 ## Saved Column Mapping
 

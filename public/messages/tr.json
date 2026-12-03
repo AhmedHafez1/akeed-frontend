@@ -2252,6 +2252,7 @@
         "Asia_Amman": "Ürdün (Asia/Amman)",
         "Africa_Cairo": "Mısır (Africa/Cairo)",
         "Africa_Casablanca": "Fas (Africa/Casablanca)",
+        "Africa_Tripoli": "Libya saati (Africa/Tripoli)",
         "UTC": "UTC"
       }
     },
@@ -2753,7 +2754,7 @@
       "orderNumberTooLong": "Sipariş referansı en fazla 100 karakter olmalıdır.",
       "orderNumberServer": "Sipariş referansını kontrol edip tekrar deneyin.",
       "totalPriceRequired": "Sipariş tutarını girin.",
-      "totalPriceInvalid": "Sıfırdan büyük ve en fazla iki ondalık basamaklı bir tutar girin.",
+      "totalPriceInvalid": "Sıfırdan büyük bir tutar girin. En fazla 2, LYD için en fazla 3 ondalık basamak kullanın.",
       "totalPriceServer": "Sipariş tutarını kontrol edip tekrar deneyin.",
       "currencyRequired": "Desteklenen bir para birimi seçin.",
       "currencyServer": "Desteklenen bir para birimi seçip tekrar deneyin."
@@ -3439,7 +3440,7 @@
       "AMOUNT_NOT_POSITIVE": "Sipariş tutarı sıfırdan büyük olmalıdır.",
       "AMOUNT_TOO_LARGE": "Sipariş tutarı çok büyük.",
       "AMOUNT_AMBIGUOUS": "Virgülün ondalık mı yoksa binlik ayırıcı mı olduğunu anlayamıyoruz.",
-      "AMOUNT_TOO_PRECISE": "Sipariş tutarında 2’den fazla ondalık basamak var.",
+      "AMOUNT_TOO_PRECISE": "En fazla 2, LYD için en fazla 3 ondalık basamak kullanın.",
       "CURRENCY_UNSUPPORTED": "Bu para birimi desteklenmiyor.",
       "PAYMENT_NOT_COD": "Kapıda ödeme değil, bu yüzden onaylanmayacak.",
       "PAYMENT_UNKNOWN_EXCLUDED": "Ödeme yöntemi yok ve mağazanız eksik ödeme yöntemini kapıda ödeme olarak kabul etmiyor.",

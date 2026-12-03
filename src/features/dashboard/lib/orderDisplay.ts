@@ -9,6 +9,7 @@
 
 import { getFormatLocale, isRtlLocale } from '@/shared/lib/locale'
 import { symbolThenAmount } from '@/shared/lib/money'
+import { orderTotalDecimalPlaces } from '@/shared/commerce/orderCommerce'
 
 const BIDI_MARKS = new RegExp(
   `[${String.fromCharCode(0x200e, 0x200f, 0x061c)}]`,
@@ -38,12 +39,13 @@ export function formatOrderAmount(
   const value = Number(amount)
   if (!Number.isFinite(value)) return '—'
   const code = currency || 'USD'
+  const places = orderTotalDecimalPlaces(code)
   try {
     const formatter = new Intl.NumberFormat(latinLocale(locale), {
       style: 'currency',
       currency: code,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: places,
+      maximumFractionDigits: places,
     })
     if (locale !== 'ar' && !currencyAfter)
       return formatter
@@ -68,7 +70,7 @@ export function formatOrderAmount(
       : `${symbolClean} ${number}`
     return text.trim()
   } catch {
-    return `${code} ${value.toFixed(2)}`
+    return `${code} ${value.toFixed(places)}`
   }
 }
 

@@ -24,6 +24,7 @@ const COUNTRY_TIMEZONES: Readonly<Record<string, AutomationTimezone>> = {
   OM: 'Asia/Muscat',
   JO: 'Asia/Amman',
   MA: 'Africa/Casablanca',
+  LY: 'Africa/Tripoli',
 }
 
 function isAutomationTimezone(value: string): value is AutomationTimezone {

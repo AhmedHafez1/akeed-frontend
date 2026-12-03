@@ -14,6 +14,7 @@ export const CURATED_TIMEZONES = [
   'Asia/Amman',
   'Africa/Cairo',
   'Africa/Casablanca',
+  'Africa/Tripoli',
   'UTC',
 ] as const
 

@@ -24,6 +24,7 @@ import {
   COD_PAYMENT_METHOD,
   DEFAULT_ORDER_CURRENCY,
   isOrderCurrency,
+  isValidOrderTotal,
 } from '@/shared/commerce/orderCommerce'
 
 const SUBMISSION_TIMEOUT_MS = 30_000
@@ -61,35 +62,35 @@ export function useManualOrderEntry(
   const { mutateAsync: createOrder } = useCreateManualOrderMutation()
   const schema = useMemo(
     () =>
-      z.object({
-        customerPhone: z
-          .string()
-          .min(1, t('validation.customerPhoneRequired'))
-          .refine(
-            (value) => !value || isValidPhoneNumber(value),
-            t('validation.customerPhoneInvalid')
-          ),
-        customerName: z
-          .string()
-          .trim()
-          .min(1, t('validation.customerNameRequired'))
-          .max(255, t('validation.customerNameTooLong')),
-        orderNumber: z
-          .string()
-          .trim()
-          .min(1, t('validation.orderNumberRequired'))
-          .max(100, t('validation.orderNumberTooLong')),
-        totalPrice: z
-          .string()
-          .min(1, t('validation.totalPriceRequired'))
-          .regex(
-            /^(?=.{1,13}$)(?!0+(?:\.0{1,2})?$)(?:0|[1-9]\d{0,9})(?:\.\d{1,2})?$/,
-            t('validation.totalPriceInvalid')
-          ),
-        currency: z
-          .string()
-          .refine(isOrderCurrency, t('validation.currencyRequired')),
-      }),
+      z
+        .object({
+          customerPhone: z
+            .string()
+            .min(1, t('validation.customerPhoneRequired'))
+            .refine(
+              (value) => !value || isValidPhoneNumber(value),
+              t('validation.customerPhoneInvalid')
+            ),
+          customerName: z
+            .string()
+            .trim()
+            .min(1, t('validation.customerNameRequired'))
+            .max(255, t('validation.customerNameTooLong')),
+          orderNumber: z
+            .string()
+            .trim()
+            .min(1, t('validation.orderNumberRequired'))
+            .max(100, t('validation.orderNumberTooLong')),
+          totalPrice: z.string().min(1, t('validation.totalPriceRequired')),
+          currency: z
+            .string()
+            .refine(isOrderCurrency, t('validation.currencyRequired')),
+        })
+        .refine(
+          ({ totalPrice, currency }) =>
+            !totalPrice || isValidOrderTotal(totalPrice, currency),
+          { path: ['totalPrice'], message: t('validation.totalPriceInvalid') }
+        ),
     [t]
   )
 

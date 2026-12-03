@@ -101,8 +101,8 @@ Les colonnes d’e-mail et de produit (lignes d’articles) ne sont pas importé
 ### Devise et montants
 
 - La devise provient de la colonne de devise de la ligne. S’il n’y en a pas, Akeed lit aussi un code ou un symbole écrit dans le montant (comme `EGP 750` ou `750 ج.م`). S’il manque également, il utilise votre devise par défaut.
-- Devises prises en charge : EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, USD et EUR.
-- Les montants doivent être supérieurs à zéro, avec deux décimales au maximum. Les chiffres arabes sont compris. Si une virgule peut désigner les milliers ou les décimales, Akeed vous demande de corriger la ligne au lieu de deviner.
+- Devises prises en charge : EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, LYD, USD et EUR.
+- Le montant doit être supérieur à zéro, avec deux décimales au maximum, ou trois pour le LYD. Les chiffres arabes sont compris. Si une virgule peut désigner les milliers ou les décimales, Akeed vous demande de corriger la ligne au lieu de deviner. Utilisez un point pour les montants en LYD à trois décimales, par exemple `1234.567`. Corrigez les montants en LYD contenant une virgule unique suivie de trois chiffres.
 
 ## Association de colonnes enregistrée
 
