@@ -329,7 +329,7 @@ describe('French messages', () => {
       'footer.logoAlt',
       'footer.navigationTitle',
       'footer.youtube',
-      'legal.privacySection6Title',
+      'legal.privacySection7Title',
       'messageTemplate.variantLabels.direct',
       'messageTemplate.whatsappLabel',
       'onboarding.planBasicName',
