@@ -100,7 +100,7 @@ Send one order per request, as a JSON object.
 | `externalOrderId` | Yes | Your own id for the order. It is the order's identity in Akeed. Up to 100 characters. |
 | `customerName` | Yes | The customer's name as it should appear in the message. Up to 255 characters. |
 | `customerPhone` | Yes | International format with `+` and the country code, for example `+201001234567`. 7 to 20 characters. |
-| `totalPrice` | Yes | A decimal **string** greater than zero with at most 2 decimals, for example `"450.00"`. A JSON number is rejected. |
+| `totalPrice` | Yes | A decimal **string** greater than zero with at most 2 decimals (3 for LYD), for example `"450.00"`. A JSON number is rejected. |
 | `currency` | Yes | One of the supported currency codes listed below. |
 | `paymentMethod` | Yes | How the customer pays, in your own words, for example `cod` or `Credit Card`. Up to 100 characters. |
 | `orderNumber` | No | The number the customer sees in the message. Defaults to `externalOrderId` as you wrote it. Up to 100 characters. |
@@ -109,7 +109,7 @@ Send one order per request, as a JSON object.
 | `address` | No | Delivery address. Up to 1,000 characters. |
 | `notes` | No | Anything your team should see beside the order. Up to 1,000 characters. |
 
-Supported currencies: USD, EUR, EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD.
+Supported currencies: USD, EUR, EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, LYD.
 
 ### How Akeed reads the fields
 

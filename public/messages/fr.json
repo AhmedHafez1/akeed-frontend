@@ -2252,6 +2252,7 @@
         "Asia_Amman": "Jordanie (Asia/Amman)",
         "Africa_Cairo": "Égypte (Africa/Cairo)",
         "Africa_Casablanca": "Maroc (Africa/Casablanca)",
+        "Africa_Tripoli": "Libye (Africa/Tripoli)",
         "UTC": "UTC"
       }
     },
@@ -2753,7 +2754,7 @@
       "orderNumberTooLong": "La référence de la commande ne doit pas dépasser 100 caractères.",
       "orderNumberServer": "Vérifiez la référence de la commande et réessayez.",
       "totalPriceRequired": "Saisissez le montant de la commande.",
-      "totalPriceInvalid": "Saisissez un montant supérieur à zéro, avec deux décimales au maximum.",
+      "totalPriceInvalid": "Saisissez un montant supérieur à zéro avec au maximum 2 décimales, ou 3 pour le LYD.",
       "totalPriceServer": "Vérifiez le montant de la commande et réessayez.",
       "currencyRequired": "Sélectionnez une devise prise en charge.",
       "currencyServer": "Sélectionnez une devise prise en charge et réessayez."
@@ -3439,7 +3440,7 @@
       "AMOUNT_NOT_POSITIVE": "Le montant de la commande doit être supérieur à zéro.",
       "AMOUNT_TOO_LARGE": "Le montant de la commande est trop élevé.",
       "AMOUNT_AMBIGUOUS": "Impossible de savoir si la virgule sépare les décimales ou les milliers.",
-      "AMOUNT_TOO_PRECISE": "Le montant de la commande a plus de 2 décimales.",
+      "AMOUNT_TOO_PRECISE": "Utilisez au maximum 2 décimales, ou 3 pour le LYD.",
       "CURRENCY_UNSUPPORTED": "Cette devise n’est pas prise en charge.",
       "PAYMENT_NOT_COD": "Pas un paiement à la livraison : elle ne sera pas confirmée.",
       "PAYMENT_UNKNOWN_EXCLUDED": "Aucun mode de paiement, et votre boutique ne traite pas un mode de paiement manquant comme un paiement à la livraison.",

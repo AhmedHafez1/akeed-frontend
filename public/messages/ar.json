@@ -3474,6 +3474,7 @@
         "Asia_Amman": "الأردن (Asia/Amman)",
         "Africa_Cairo": "مصر (Africa/Cairo)",
         "Africa_Casablanca": "المغرب (Africa/Casablanca)",
+        "Africa_Tripoli": "ليبيا (Africa/Tripoli)",
         "UTC": "UTC"
       }
     },
@@ -3975,7 +3976,7 @@
       "orderNumberTooLong": "يجب ألا يزيد مرجع الطلب على 100 حرف.",
       "orderNumberServer": "راجع مرجع الطلب وحاول مرة أخرى.",
       "totalPriceRequired": "أدخل قيمة الطلب.",
-      "totalPriceInvalid": "أدخل قيمة أكبر من صفر وبحد أقصى منزلتين عشريتين.",
+      "totalPriceInvalid": "أدخل مبلغًا أكبر من صفر. الحد الأقصى منزلتان عشريتان، أو ثلاث للدينار الليبي.",
       "totalPriceServer": "راجع قيمة الطلب وحاول مرة أخرى.",
       "currencyRequired": "اختر عملة مدعومة.",
       "currencyServer": "اختر عملة مدعومة وحاول مرة أخرى."
@@ -4661,7 +4662,7 @@
       "AMOUNT_NOT_POSITIVE": "يجب أن يكون مبلغ الطلب أكبر من صفر.",
       "AMOUNT_TOO_LARGE": "مبلغ الطلب كبير جدًا.",
       "AMOUNT_AMBIGUOUS": "لا يمكننا معرفة ما إذا كانت الفاصلة للكسور العشرية أم للآلاف.",
-      "AMOUNT_TOO_PRECISE": "مبلغ الطلب يحتوي على أكثر من خانتين عشريتين.",
+      "AMOUNT_TOO_PRECISE": "الحد الأقصى منزلتان عشريتان، أو ثلاث للدينار الليبي.",
       "CURRENCY_UNSUPPORTED": "هذه العملة غير مدعومة.",
       "PAYMENT_NOT_COD": "الطلب ليس دفعًا عند الاستلام، لذلك لن يتم تأكيده.",
       "PAYMENT_UNKNOWN_EXCLUDED": "لا توجد طريقة دفع، ومتجرك لا يعتبر الطلب بلا طريقة دفع دفعًا عند الاستلام.",

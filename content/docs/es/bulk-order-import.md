@@ -101,8 +101,8 @@ Las columnas de correo electrónico y de productos (líneas de artículos) no se
 ### Moneda e importes
 
 - La moneda se toma de la columna de moneda de la fila. Si no hay, Akeed también lee un código o símbolo escrito en el importe (como `EGP 750` o `750 ج.م`). Si eso también falta, usa tu moneda predeterminada.
-- Monedas compatibles: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, USD y EUR.
-- Los importes deben ser mayores que cero y tener como máximo dos decimales. Se entienden los dígitos árabes. Si una coma puede significar miles o decimales, Akeed te pide que corrijas esa fila en lugar de adivinar.
+- Monedas compatibles: EGP, SAR, AED, QAR, KWD, BHD, OMR, JOD, MAD, LYD, USD y EUR.
+- El importe debe ser mayor que cero, con hasta dos decimales o hasta tres para LYD. Se entienden los dígitos árabes. Si una coma puede significar miles o decimales, Akeed te pide que corrijas esa fila en lugar de adivinar. Usa un punto para los importes en LYD de tres decimales, por ejemplo `1234.567`. Corrige los importes en LYD que tengan una sola coma seguida de tres dígitos.
 
 ## Relación de columnas guardada
 

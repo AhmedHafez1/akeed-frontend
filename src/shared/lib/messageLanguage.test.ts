@@ -58,6 +58,8 @@ describe('formatMessageTotal', () => {
   })
 
   it('shows the minor units of the currency and never rounds', () => {
+    expect(formatMessageTotal('123.456', 'LYD', 'ar')).toBe('123.456 LYD')
+    expect(formatMessageTotal('123.4', 'LYD', 'en')).toBe('LYD 123.400')
     expect(formatMessageTotal('1250', 'egp', 'en')).toBe('EGP 1,250.00')
     expect(formatMessageTotal(1250.5, 'SAR', 'en')).toBe('SAR 1,250.50')
     expect(formatMessageTotal('0.5', 'USD', 'en')).toBe('USD 0.50')

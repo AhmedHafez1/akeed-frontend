@@ -2,6 +2,13 @@ import { describe, expect, it } from 'vitest'
 import { inferRegionalDefaults } from './regionalDefaults'
 
 describe('inferRegionalDefaults', () => {
+  it('defaults a Libyan store to LYD and Tripoli', () => {
+    expect(inferRegionalDefaults({ phoneE164: '+218912345678' })).toEqual({
+      country: 'LY',
+      currency: 'LYD',
+      timezone: 'Africa/Tripoli',
+    })
+  })
   const cases: Array<{
     country: string
     phoneE164: string

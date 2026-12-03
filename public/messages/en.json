@@ -3474,6 +3474,7 @@
         "Asia_Amman": "Jordan (Asia/Amman)",
         "Africa_Cairo": "Egypt (Africa/Cairo)",
         "Africa_Casablanca": "Morocco (Africa/Casablanca)",
+        "Africa_Tripoli": "Libya (Africa/Tripoli)",
         "UTC": "UTC"
       }
     },
@@ -3975,7 +3976,7 @@
       "orderNumberTooLong": "Order reference must be 100 characters or fewer.",
       "orderNumberServer": "Check the order reference and try again.",
       "totalPriceRequired": "Enter the order amount.",
-      "totalPriceInvalid": "Enter an amount greater than zero with no more than two decimal places.",
+      "totalPriceInvalid": "Enter a positive amount with up to 2 decimal places, or up to 3 for LYD.",
       "totalPriceServer": "Check the order amount and try again.",
       "currencyRequired": "Select a supported currency.",
       "currencyServer": "Select a supported currency and try again."
@@ -4661,7 +4662,7 @@
       "AMOUNT_NOT_POSITIVE": "Order amount must be more than zero.",
       "AMOUNT_TOO_LARGE": "Order amount is too large.",
       "AMOUNT_AMBIGUOUS": "We can't tell whether the comma separates decimals or thousands.",
-      "AMOUNT_TOO_PRECISE": "Order amount has more than 2 decimal places.",
+      "AMOUNT_TOO_PRECISE": "Use up to 2 decimal places, or up to 3 for LYD.",
       "CURRENCY_UNSUPPORTED": "This currency isn't supported.",
       "PAYMENT_NOT_COD": "Not cash on delivery, so it won't be confirmed.",
       "PAYMENT_UNKNOWN_EXCLUDED": "No payment method, and your store doesn't treat a missing payment method as cash on delivery.",

@@ -1,4 +1,5 @@
 import { getFormatLocale, type SupportedLocale } from '@/shared/lib/locale'
+import { orderTotalDecimalPlaces } from '@/shared/commerce/orderCommerce'
 
 /**
  * Money and credit formatting shared by the billing screen and the public
@@ -122,13 +123,14 @@ export function formatAmount(
   currency: string,
   locale: SupportedLocale
 ): string {
+  const places = orderTotalDecimalPlaces(currency)
   const formatter = new Intl.NumberFormat(
     `${getFormatLocale(locale)}-u-nu-latn`,
     {
       style: 'currency',
       currency,
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
+      minimumFractionDigits: places,
+      maximumFractionDigits: places,
     }
   )
   if (locale !== 'ar')
