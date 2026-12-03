@@ -130,9 +130,11 @@ export function SettingsStandalonePage() {
   const handleSave = useCallback(async () => {
     const outcome = await model.save()
     if (outcome.ok || !outcome.invalidField) return
-    // Shipping exists only in the embedded app; its field never fails here.
+    // Shipping and Deposit exist only in the embedded app; their fields never
+    // fail here.
     const fieldTab = SETTINGS_FIELD_TAB[outcome.invalidField]
-    const tab = fieldTab === 'shipping' ? 'message' : fieldTab
+    const tab =
+      fieldTab === 'shipping' || fieldTab === 'deposit' ? 'message' : fieldTab
     if (tab === activeTab) {
       // Already rendered with its error by the time `save` resolves.
       document.getElementById(SETTINGS_FIELD_ID[outcome.invalidField])?.focus()
@@ -190,10 +192,11 @@ export function SettingsStandalonePage() {
     webhooks: t('tabs.webhooks'),
   }
   // The API keys tab holds no form fields, so it is never dirty; the
-  // Shipping fields exist only in the embedded app.
+  // Shipping and Deposit fields exist only in the embedded app.
   const dirtyTabs: ReadonlySet<StandaloneSettingsTabId> = new Set(
     [...model.dirtyTabs].filter(
-      (tab): tab is Exclude<typeof tab, 'shipping'> => tab !== 'shipping'
+      (tab): tab is Exclude<typeof tab, 'shipping' | 'deposit'> =>
+        tab !== 'shipping' && tab !== 'deposit'
     )
   )
   const dirtyTabLabels = STANDALONE_SETTINGS_TABS.filter((tab) =>

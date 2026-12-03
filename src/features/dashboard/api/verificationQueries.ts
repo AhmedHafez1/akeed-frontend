@@ -11,6 +11,7 @@ import type {
   DashboardOverviewResponse,
   DashboardStatsDateRange,
   DashboardStatsResponse,
+  NeedsActionReasonFilter,
   VerificationsResponse,
   VerificationStatusFilter,
 } from '../model/dashboard.model'
@@ -71,6 +72,8 @@ export interface ConfirmationsListParams {
   search: string
   /** Narrows the list to the orders one import batch created. */
   importBatchId?: string
+  /** Narrows Needs action to one reason, filtered before paging. */
+  reason?: NeedsActionReasonFilter
 }
 
 /**
@@ -83,6 +86,7 @@ export function confirmationsListOptions({
   dateRange,
   search,
   importBatchId,
+  reason,
 }: ConfirmationsListParams) {
   const params = new URLSearchParams({
     date_range: dateRange,
@@ -91,6 +95,7 @@ export function confirmationsListOptions({
   if (tab !== 'all') params.set('tab', tab)
   if (search) params.set('q', search)
   if (importBatchId) params.set('importBatchId', importBatchId)
+  if (reason && tab === 'needs_action') params.set('reason', reason)
 
   return infiniteQueryOptions({
     queryKey: queryKeys.verifications.list({
@@ -98,6 +103,7 @@ export function confirmationsListOptions({
       dateRange,
       search,
       importBatchId,
+      reason: tab === 'needs_action' ? reason : undefined,
       infinite: true,
     }),
     queryFn: ({ pageParam, signal }) => {
@@ -116,13 +122,16 @@ export function confirmationsListOptions({
 
 /** Everything the dashboard overview shows, from one request. */
 export function verificationOverviewOptions(
-  dateRange: DashboardStatsDateRange
+  dateRange: DashboardStatsDateRange,
+  reason?: NeedsActionReasonFilter
 ) {
+  const params = new URLSearchParams({ date_range: dateRange })
+  if (reason) params.set('reason', reason)
   return queryOptions({
-    queryKey: queryKeys.verifications.overview(dateRange),
+    queryKey: queryKeys.verifications.overview(dateRange, reason),
     queryFn: ({ signal }) =>
       api.get<DashboardOverviewResponse>(
-        `/api/verifications/overview?date_range=${encodeURIComponent(dateRange)}`,
+        `/api/verifications/overview?${params}`,
         { signal }
       ),
     select: (response) => response.overview,

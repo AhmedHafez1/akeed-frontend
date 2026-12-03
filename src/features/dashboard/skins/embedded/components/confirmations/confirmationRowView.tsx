@@ -160,7 +160,9 @@ export function StatusCell({
   const tChange = useTranslations('dashboard.changeRequest')
   const badge = (
     <span title={statusTitle}>
-      <Badge tone={BADGE_TONES[view.kind]}>{t(view.badge)}</Badge>
+      <Badge tone={view.embeddedTone ?? BADGE_TONES[view.kind]}>
+        {t(view.badge)}
+      </Badge>
     </span>
   )
   return (

@@ -2,14 +2,19 @@ export type SettingsTabId =
   | 'message'
   | 'timing'
   | 'shipping'
+  | 'deposit'
   | 'plan'
   | 'whatsapp'
 
-/** `shipping` is shown only where the backend sends the shipping fields. */
+/**
+ * `shipping` is shown only where the backend sends the shipping fields,
+ * `deposit` only where it sends the deposit settings.
+ */
 export const SETTINGS_TABS: SettingsTabId[] = [
   'message',
   'timing',
   'shipping',
+  'deposit',
   'plan',
   'whatsapp',
 ]

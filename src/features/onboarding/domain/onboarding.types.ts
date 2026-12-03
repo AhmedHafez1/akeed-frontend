@@ -250,6 +250,27 @@ export interface OnboardingTestState {
   testSkippedAt: string | null
 }
 
+/**
+ * The deposit block of the settings save and of its preview. Money in whole
+ * units of the store currency; an absent amount keeps the saved one.
+ */
+export interface OnboardingDepositSettingsPayload {
+  enabled: boolean
+  amountType?: 'fixed' | 'percent'
+  amountValue?: number | null
+  minimumOrderTotal: number | null
+  accountHolderName: string | null
+  instapayUrl: string | null
+  walletNumber: string | null
+  note: string | null
+  overdueHours: 6 | 12 | 24 | 48
+  sendReplies: boolean
+  autoCancelUnpaid: boolean
+  autoCancelRestock: boolean
+  autoCancelNotifyCustomer: boolean
+  discountOrder: boolean
+}
+
 export interface OnboardingSettingsPayload {
   storeName: string
   defaultLanguage: IntegrationOnboardingLanguage
@@ -259,6 +280,8 @@ export interface OnboardingSettingsPayload {
   shippingNotificationsEnabled?: boolean
   shippingFulfillmentTriggerEnabled?: boolean
   shippingTags?: string[]
+  /** COD deposit settings, sent only while the store is offered deposits. */
+  deposit?: OnboardingDepositSettingsPayload
   assumeCodWhenPaymentMissing?: boolean
   shippingCurrency?: string
   avgShippingCost?: number

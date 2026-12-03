@@ -1,3 +1,4 @@
+import { depositStatusKind, type DepositStatusKind } from '@/features/deposits'
 import type { VerificationItem } from '../model/dashboard.model'
 import { deliveryFailureKey } from './deliveryFailure'
 import { isShippingReason, isShippingSent } from './shippingStatus'
@@ -32,6 +33,24 @@ export interface RowStatusView {
   sub?: string
   /** An ISO time the sub-line interpolates as `{time}`. */
   subTime?: string
+  /**
+   * The Polaris tone when it differs from the kind's: a deposit to review
+   * or a COD amount to confirm wears "attention", waiting wears "info".
+   */
+  embeddedTone?: 'info' | 'attention' | 'warning' | 'critical'
+}
+
+const DEPOSIT_STATUS: Record<
+  DepositStatusKind,
+  Pick<RowStatusView, 'tone' | 'kind' | 'embeddedTone'>
+> = {
+  awaiting: { tone: 'neutral', kind: 'pending', embeddedTone: 'info' },
+  review: { tone: 'warning', kind: 'needsAction', embeddedTone: 'attention' },
+  handoff: { tone: 'warning', kind: 'needsAction', embeddedTone: 'attention' },
+  overdue: { tone: 'warning', kind: 'needsAction', embeddedTone: 'warning' },
+  failed: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },
+  sync: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },
+  refund: { tone: 'warning', kind: 'needsAction', embeddedTone: 'warning' },
 }
 
 function isAfter(later: string | null, earlier: string | null): boolean {
@@ -48,6 +67,10 @@ export function resolveRowStatus(
   if (row.change_request) {
     return { badge: 'changeRequested', tone: 'warning', kind: 'needsAction' }
   }
+  // A deposit's state replaces the status: one line, no new column.
+  const deposit = depositStatusKind(row)
+  if (deposit)
+    return { badge: `deposit.${deposit}`, ...DEPOSIT_STATUS[deposit] }
   // A shipping reply or an unreached customer is the Shipping cell's to say:
   // the status keeps the confirmation result (the row stays amber).
   switch (row.status) {

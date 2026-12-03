@@ -29,6 +29,7 @@ import { useMessageUsage } from '../../domain/useMessageUsage'
 import { useReviewPrompt } from '../../domain/useReviewPrompt'
 import { OverviewEmbedded } from './OverviewEmbedded'
 import { ConfirmationsEmbedded } from './ConfirmationsEmbedded'
+import { isNeedsActionReasonFilter } from '../../model/dashboard.model'
 import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
 
 /**
@@ -49,6 +50,10 @@ export function MainEmbeddedSkin() {
   const confirmationsTab = resolveConfirmationsTab(searchParams.get('filter'))
   /** An order whose details open on arrival ("Handle request"). */
   const openId = searchParams.get('open') ?? undefined
+  const reasonParam = searchParams.get('reason')
+  const needsActionReason = isNeedsActionReasonFilter(reasonParam)
+    ? reasonParam
+    : undefined
 
   const activation = useDashboardActivation()
   const showActivation = activation.isLoaded && activation.isFirstRun
@@ -199,8 +204,12 @@ export function MainEmbeddedSkin() {
                 afterHeader={reviewPromptCard}
                 onChoosePlan={() => openPlans()}
                 onEditSettings={activation.openQuietHours}
-                onViewNeedsAction={() =>
-                  updateParams({ tab: 'confirmations', filter: 'needs_action' })
+                onViewNeedsAction={(reason) =>
+                  updateParams({
+                    tab: 'confirmations',
+                    filter: 'needs_action',
+                    reason: reason ?? null,
+                  })
                 }
                 onHandleChangeRequest={(verificationId) =>
                   updateParams({
@@ -232,10 +241,12 @@ export function MainEmbeddedSkin() {
               afterHeader={reviewPromptCard}
               onChoosePlan={() => openPlans()}
               tab={confirmationsTab}
+              reason={needsActionReason}
               onEditSettings={activation.openQuietHours}
               onTabChange={(next) =>
                 updateParams({
                   filter: next === 'all' ? null : next,
+                  reason: null,
                   open: null,
                 })
               }

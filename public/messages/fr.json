@@ -1138,7 +1138,8 @@
       "not_started": "Non démarrée",
       "queued": "En file d’attente",
       "sending": "Envoi…",
-      "blocked": "En attente d’envoi"
+      "blocked": "En attente d’envoi",
+      "awaiting_deposit": "En attente de l’acompte"
     },
     "descriptions": {
       "pending": "La vérification est en file d’attente et attend d’être envoyée.",
@@ -1155,7 +1156,8 @@
       "not_started": "L’import n’a pas été lancé : aucun message n’a été envoyé.",
       "queued": "L’envoi a commencé et cette commande est dans la file. Son message part dans quelques minutes.",
       "sending": "La demande de confirmation est en cours d’envoi au client.",
-      "blocked": "Pas encore envoyé : les confirmations de votre forfait ou votre solde sont épuisés. Akeed l’envoie automatiquement dès que l’envoi redevient possible, sans frais d’ici là."
+      "blocked": "Pas encore envoyé : les confirmations de votre forfait ou votre solde sont épuisés. Akeed l’envoie automatiquement dès que l’envoi redevient possible, sans frais d’ici là.",
+      "awaiting_deposit": "Le client a confirmé. La commande attend votre décision sur l’acompte."
     },
     "sources": {
       "shopify": "Shopify",
@@ -1354,13 +1356,21 @@
           "auto_cancel_failed": "L’annulation automatique a échoué",
           "late_reply_after_auto_cancel": "A confirmé après l’annulation",
           "delivery_request": "Demande du client · {date}",
-          "shipping_not_reachable": "Le message d’expédition n’a pas atteint le client"
+          "shipping_not_reachable": "Le message d’expédition n’a pas atteint le client",
+          "deposit_receipt_review": "Le client a envoyé un reçu · {date}",
+          "deposit_overdue": "Acompte non payé à temps",
+          "deposit_discount_failed": "Commande Shopify non mise à jour",
+          "deposit_cod_handoff_required": "Indiquez le montant à encaisser dans votre outil d’expédition",
+          "deposit_refund_check": "Reçu arrivé après l’annulation",
+          "deposit_request_failed": "Demande d’acompte non envoyée"
         },
         "actions": {
           "whatsapp": "Écrire sur WhatsApp",
           "whatsappLabel": "Écrire à {customer} sur WhatsApp (s’ouvre dans un nouvel onglet)",
           "manualConfirm": "Confirmer manuellement",
-          "manualConfirmLabel": "Confirmer manuellement la commande {order}"
+          "manualConfirmLabel": "Confirmer manuellement la commande {order}",
+          "reviewDeposit": "Vérifier",
+          "reviewDepositLabel": "Vérifier l’acompte de la commande {order}"
         },
         "confirmDialog": {
           "title": "Confirmer manuellement la commande {order} ?",
@@ -1369,7 +1379,12 @@
           "cancel": "Retour",
           "success": "Commande {order} confirmée.",
           "error": "Impossible de confirmer la commande. Veuillez réessayer."
-        }
+        },
+        "filters": {
+          "all": "Tous",
+          "receipts": "Reçus à vérifier · {count}"
+        },
+        "emptyReceipts": "Aucun reçu à vérifier"
       },
       "flow": {
         "title": "Parcours des messages",
@@ -1501,7 +1516,16 @@
         },
         "blocked": "En attente d’envoi",
         "reschedule": "Absent",
-        "changeAddress": "Changer d’adresse"
+        "changeAddress": "Changer d’adresse",
+        "deposit": {
+          "awaiting": "En attente de l’acompte",
+          "review": "Reçu à vérifier",
+          "handoff": "Confirmez le montant à encaisser",
+          "overdue": "Acompte non payé",
+          "failed": "Demande d’acompte non envoyée",
+          "sync": "Échec de la mise à jour Shopify",
+          "refund": "Vérifier le remboursement"
+        }
       },
       "loadingMore": "Chargement d’autres commandes…",
       "autoCancel": {
@@ -1720,6 +1744,96 @@
         "contactHint": "Contactez le client, puis marquez-le comme traité.",
         "doneAt": "Traité {time}",
         "statusLabel": "Statut"
+      }
+    }
+  },
+  "deposits": {
+    "details": {
+      "orderTotal": "Total de la commande",
+      "depositRequested": "Acompte demandé",
+      "depositReceived": "Acompte reçu",
+      "depositSkipped": "Acompte ignoré",
+      "cod": "Montant à encaisser",
+      "ifAccepted": "Après acceptation",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyCod": "Copier le montant à encaisser",
+      "receipt": "Reçu",
+      "receiptAlt": "Reçu de virement du client",
+      "viewFull": "Voir en taille réelle",
+      "downloadPdf": "Télécharger le PDF",
+      "openPdf": "Ouvrir le PDF du reçu",
+      "noReceipt": "Pas encore de reçu.",
+      "noReceiptDue": "Pas encore de reçu. Le client a jusqu’à {time}.",
+      "receiptSaving": "Enregistrement du reçu…",
+      "receiptUnavailable": "Impossible d’enregistrer ce reçu. Demandez-en un nouveau au client.",
+      "receiptExpired": "Reçu supprimé après 30 jours.",
+      "receiptLinkFailed": "Impossible d’ouvrir le reçu. Fermez puis rouvrez la commande.",
+      "newer": "Reçu plus récent",
+      "replaced": "Le client a envoyé un reçu plus récent. L’ancien est masqué.",
+      "checkTitle": "Vérifiez votre compte",
+      "checkAmount": "Montant",
+      "receivedAt": "Reçu arrivé",
+      "dueBy": "Échéance",
+      "nextReview": "Vérifiez que {amount} est arrivé sur votre compte, puis décidez.",
+      "conflict": "Cet acompte a changé pendant votre décision. Vérifiez-le, puis choisissez à nouveau.",
+      "readOnly": "Accès en lecture seule. Un propriétaire ou un administrateur peut décider des acomptes.",
+      "gone": "Cet acompte n’est plus ouvert. La commande a été mise à jour.",
+      "decisionFailed": "Impossible d’enregistrer votre décision. Réessayez.",
+      "loadFailed": "Impossible de charger l’acompte. Fermez puis rouvrez la commande.",
+      "refund": "Un reçu est arrivé après l’annulation de la commande. Vérifiez-le ou remboursez-le en dehors d’Akeed.",
+      "syncFailed": "Impossible de mettre à jour la commande Shopify. Réessayez, ou indiquez le montant à encaisser dans votre outil d’expédition.",
+      "stale": "Le total de la commande a changé dans Shopify. Vérifiez le montant à encaisser avant l’expédition.",
+      "handoffTitle": "Indiquez le montant à encaisser dans votre outil d’expédition",
+      "handoffBody": "Saisissez {amount} là où votre livreur lit le montant à encaisser, puis confirmez.",
+      "failed": {
+        "no_allowance": "La demande d’acompte n’a pas été envoyée : plus de messages dans votre forfait.",
+        "window_closed": "La demande d’acompte n’a pas été envoyée : la fenêtre de discussion de 24 heures du client s’est fermée.",
+        "send_failed": "La demande d’acompte n’a pas pu être envoyée sur WhatsApp.",
+        "text_unavailable": "La demande d’acompte n’est pas disponible dans la langue du client."
+      },
+      "overdue": "Non payé avant {time}.",
+      "windowClosed": "Aucune réponse WhatsApp n’a été envoyée, car la fenêtre de discussion de 24 heures du client est fermée.",
+      "waived": "Acompte ignoré. Le client paie le total à la livraison.",
+      "shopifyUpdating": "Mise à jour de la commande Shopify…",
+      "shopifyDone": "Commande Shopify mise à jour. Tag : <ltr>Akeed: Verified</ltr>.",
+      "handoffDone": "Montant à encaisser confirmé. Tag : <ltr>Akeed: Verified</ltr>.",
+      "viewer": "Accès en lecture seule. Un propriétaire ou un administrateur peut décider des acomptes.",
+      "back": "Retour",
+      "actions": {
+        "received": "Acompte reçu",
+        "reject": "Demander un nouveau reçu",
+        "waive": "Ignorer l’acompte",
+        "cancel_overdue": "Annuler la commande",
+        "retry_sync": "Réessayer",
+        "review_balance": "Vérifier le montant à encaisser",
+        "confirm_handoff": "Confirmer le montant à encaisser",
+        "mark_refund_reviewed": "Marquer comme vérifié",
+        "useOwn": "Utiliser mon outil d’expédition"
+      }
+    },
+    "dialogs": {
+      "acceptTitle": "Accepter l’acompte de {amount} ?",
+      "acceptBody": "Le client paie ensuite {cod} à la livraison. Akeed met à jour la commande Shopify, ou vous demande d’indiquer le montant à encaisser dans votre outil d’expédition, selon vos réglages d’acompte.",
+      "rejectTitle": "Demander un nouveau reçu ?",
+      "rejectBody": "Akeed demande au client sur WhatsApp d’envoyer un nouveau reçu. Cela utilise 1 message.",
+      "waiveTitle": "Ignorer l’acompte ?",
+      "waiveBody": "Le client paie la totalité de {total} à la livraison.",
+      "cancelTitle": "Annuler la commande {order} ?",
+      "cancelBody": "L’acompte n’a pas été payé. Akeed annule la commande dans Shopify.",
+      "handoffCheck": "J’ai indiqué {amount} comme montant à encaisser",
+      "refundTitle": "Marquer le reçu comme vérifié ?",
+      "refundBody": "Confirmez que vous avez vérifié ou remboursé ce reçu en dehors d’Akeed.",
+      "keep": "Garder la commande",
+      "confirm": {
+        "received": "Accepter l’acompte",
+        "reject": "Envoyer la demande",
+        "waive": "Ignorer l’acompte",
+        "cancel_overdue": "Annuler la commande",
+        "confirm_handoff": "Confirmer le montant à encaisser",
+        "mark_refund_reviewed": "Marquer comme vérifié",
+        "retry_sync": "Réessayer",
+        "review_balance": "Vérifier le montant à encaisser"
       }
     }
   },
@@ -2185,7 +2299,8 @@
         "timing": "Délais et relance",
         "plan": "Forfait",
         "whatsapp": "WhatsApp",
-        "shipping": "Expédition"
+        "shipping": "Expédition",
+        "deposit": "Acompte"
       },
       "save": "Enregistrer",
       "discard": "Ignorer",
@@ -2407,6 +2522,63 @@
         "previewLabel": "Aperçu du message d’expédition",
         "previewEmpty": "Le message d’expédition n’est pas encore disponible.",
         "saveUnavailable": "Les notifications d’expédition ne sont pas disponibles pour cette boutique."
+      },
+      "deposit": {
+        "mainTitle": "Acompte",
+        "mainDescription": "Demandez un acompte aux commandes en paiement à la livraison confirmées avant l’expédition.",
+        "enableLabel": "Demander un acompte après la confirmation du client",
+        "enableHelp": "La commande attend votre vérification avant d’être confirmée.",
+        "safety": "Akeed n’encaisse ni ne vérifie l’argent. Vérifiez toujours votre propre compte.",
+        "amountTitle": "Montant",
+        "amountDescription": "Les commandes sous le minimum sont confirmées sans acompte.",
+        "fixed": "Montant fixe",
+        "percent": "Pourcentage du total de la commande",
+        "amountLabel": "Montant de l’acompte",
+        "percentLabel": "Pourcentage de l’acompte",
+        "minimumLabel": "Total minimum de la commande",
+        "optional": "Facultatif",
+        "payTitle": "Où les clients paient",
+        "payDescription": "Ajoutez un lien InstaPay, un numéro de portefeuille ou les deux.",
+        "holderLabel": "Nom du titulaire du compte",
+        "instapayLabel": "Lien InstaPay",
+        "instapayHelp": "Affiché au client sous forme de bouton.",
+        "walletLabel": "Numéro Vodafone Cash ou de portefeuille",
+        "noteLabel": "Note pour le client",
+        "unpaidTitle": "Commandes impayées",
+        "unpaidDescription": "Les commandes impayées apparaissent dans Action requise et reçoivent le tag <ltr>Akeed: Deposit Not Paid</ltr>.",
+        "deadlineLabel": "Marquer comme impayée après",
+        "hours": "{count} heures",
+        "autoCancelLabel": "Annuler automatiquement les commandes impayées",
+        "restockLabel": "Remettre les articles en stock",
+        "notifyLabel": "Informer le client depuis Shopify",
+        "afterTitle": "Après avoir accepté un acompte",
+        "afterDescription": "Akeed publie le montant à encaisser sur la commande Shopify.",
+        "discountLabel": "Déduire l’acompte de la commande Shopify",
+        "discountOn": "Le montant à encaisser à la livraison baisse du montant de l’acompte.",
+        "discountOff": "Akeed ne modifiera pas la commande. Indiquez le montant à encaisser dans votre outil d’expédition, puis confirmez-le dans Akeed.",
+        "repliesLabel": "Envoyer les réponses d’acompte",
+        "repliesHelp": "« Reçu bien reçu » et « Acompte confirmé ». Chaque réponse utilise 1 message.",
+        "previewTitle": "Aperçu du message",
+        "previewDescription": "Ce que reçoit le client après avoir touché Confirmer.",
+        "previewLabel": "Aperçu de la demande d’acompte",
+        "previewEmpty": "La demande d’acompte n’est pas encore disponible dans cette langue.",
+        "previewIncomplete": "Ajoutez le montant et le moyen de paiement pour voir le message complet.",
+        "previewError": "Impossible de charger l’aperçu. Il se met à jour quand vous modifiez un champ.",
+        "billingLine": "La demande d’acompte remplace le message de remerciement et utilise 1 message.",
+        "saveUnavailable": "Les acomptes ne sont pas disponibles pour cette boutique.",
+        "errors": {
+          "depositAmountRequired": "Saisissez le montant de l’acompte.",
+          "depositAmountInvalid": "Saisissez un montant supérieur à 0.",
+          "depositPercentInvalid": "Saisissez un pourcentage entier de 1 à 90.",
+          "depositMinimumInvalid": "Saisissez un minimum de 0 ou plus, ou laissez vide.",
+          "depositHolderRequired": "Saisissez le nom du titulaire du compte.",
+          "depositHolderTooLong": "Utilisez 60 caractères au maximum.",
+          "depositPayeeRequired": "Ajoutez un lien InstaPay ou un numéro de portefeuille.",
+          "depositLinkInvalid": "Utilisez un lien InstaPay qui commence par <ltr>https://ipn.eg/</ltr>",
+          "depositWalletInvalid": "Utilisez uniquement des chiffres, 20 au maximum.",
+          "depositNoteInvalid": "Gardez la note sous 200 caractères, sans liens.",
+          "depositInvalid": "Vérifiez les réglages d’acompte et réessayez."
+        }
       }
     },
     "sourceEasyOrders": "EasyOrders",
@@ -2889,6 +3061,10 @@
         "opens": "Ouvert dès que vous connectez votre numéro",
         "connected": "Votre numéro est connecté",
         "note": "Les messages depuis votre propre numéro forment un quota distinct, renouvelé avec votre offre. Meta les facture séparément à votre entreprise."
+      },
+      "depositRule": {
+        "label": "Acomptes",
+        "body": "Chaque demande d’acompte et chaque réponse d’acompte utilise 1 message."
       }
     },
     "title": "Facturation et solde",

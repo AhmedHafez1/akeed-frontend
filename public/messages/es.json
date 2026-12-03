@@ -1138,7 +1138,8 @@
       "not_started": "No iniciado",
       "queued": "En cola",
       "sending": "Enviando…",
-      "blocked": "En espera de envío"
+      "blocked": "En espera de envío",
+      "awaiting_deposit": "Esperando depósito"
     },
     "descriptions": {
       "pending": "La verificación está en cola, a la espera de enviarse.",
@@ -1155,7 +1156,8 @@
       "not_started": "La importación no se inició, así que no se envió ningún mensaje.",
       "queued": "El envío comenzó y este pedido está en la fila. Su mensaje sale en unos minutos.",
       "sending": "La solicitud de confirmación se está enviando al cliente en este momento.",
-      "blocked": "Aún no se envió: se agotaron las confirmaciones de tu plan o tu saldo. Akeed lo envía automáticamente cuando puedas volver a enviar, y no se cobra nada hasta entonces."
+      "blocked": "Aún no se envió: se agotaron las confirmaciones de tu plan o tu saldo. Akeed lo envía automáticamente cuando puedas volver a enviar, y no se cobra nada hasta entonces.",
+      "awaiting_deposit": "El cliente confirmó. El pedido espera tu decisión sobre el depósito."
     },
     "sources": {
       "shopify": "Shopify",
@@ -1354,13 +1356,21 @@
           "auto_cancel_failed": "La cancelación automática falló",
           "late_reply_after_auto_cancel": "Confirmó tras la cancelación",
           "delivery_request": "Solicitud del cliente · {date}",
-          "shipping_not_reachable": "El aviso de envío no llegó al cliente"
+          "shipping_not_reachable": "El aviso de envío no llegó al cliente",
+          "deposit_receipt_review": "El cliente envió un comprobante · {date}",
+          "deposit_overdue": "Depósito no pagado a tiempo",
+          "deposit_discount_failed": "Pedido de Shopify no actualizado",
+          "deposit_cod_handoff_required": "Define el monto contra entrega en tu flujo de envío",
+          "deposit_refund_check": "Comprobante recibido después de la cancelación",
+          "deposit_request_failed": "Solicitud de depósito no enviada"
         },
         "actions": {
           "whatsapp": "Ir a WhatsApp",
           "whatsappLabel": "Escribir a {customer} por WhatsApp (se abre en una pestaña nueva)",
           "manualConfirm": "Confirmar manualmente",
-          "manualConfirmLabel": "Confirmar manualmente el pedido {order}"
+          "manualConfirmLabel": "Confirmar manualmente el pedido {order}",
+          "reviewDeposit": "Revisar",
+          "reviewDepositLabel": "Revisar el depósito del pedido {order}"
         },
         "confirmDialog": {
           "title": "¿Confirmar manualmente el pedido {order}?",
@@ -1369,7 +1379,12 @@
           "cancel": "Volver",
           "success": "Pedido {order} confirmado.",
           "error": "No se pudo confirmar el pedido. Inténtalo de nuevo."
-        }
+        },
+        "filters": {
+          "all": "Todos",
+          "receipts": "Comprobantes por revisar · {count}"
+        },
+        "emptyReceipts": "No hay comprobantes por revisar"
       },
       "flow": {
         "title": "Flujo de mensajes",
@@ -1501,7 +1516,16 @@
         },
         "blocked": "En espera de envío",
         "reschedule": "No disponible",
-        "changeAddress": "Cambiar dirección"
+        "changeAddress": "Cambiar dirección",
+        "deposit": {
+          "awaiting": "Esperando depósito",
+          "review": "Comprobante por revisar",
+          "handoff": "Confirma el monto contra entrega",
+          "overdue": "Depósito no pagado",
+          "failed": "Solicitud de depósito no enviada",
+          "sync": "Falló la actualización en Shopify",
+          "refund": "Revisar reembolso"
+        }
       },
       "loadingMore": "Cargando más pedidos…",
       "autoCancel": {
@@ -1720,6 +1744,96 @@
         "contactHint": "Contacta al cliente y luego márcalo como resuelto.",
         "doneAt": "Resuelto {time}",
         "statusLabel": "Estado"
+      }
+    }
+  },
+  "deposits": {
+    "details": {
+      "orderTotal": "Total del pedido",
+      "depositRequested": "Depósito solicitado",
+      "depositReceived": "Depósito recibido",
+      "depositSkipped": "Depósito omitido",
+      "cod": "Monto a cobrar contra entrega",
+      "ifAccepted": "Después de aceptar",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyCod": "Copiar el monto contra entrega",
+      "receipt": "Comprobante",
+      "receiptAlt": "Comprobante de transferencia del cliente",
+      "viewFull": "Ver en tamaño completo",
+      "downloadPdf": "Descargar PDF",
+      "openPdf": "Abrir el PDF del comprobante",
+      "noReceipt": "Aún no hay comprobante.",
+      "noReceiptDue": "Aún no hay comprobante. El cliente tiene hasta {time}.",
+      "receiptSaving": "Guardando el comprobante…",
+      "receiptUnavailable": "No se pudo guardar este comprobante. Pide uno nuevo al cliente.",
+      "receiptExpired": "Comprobante eliminado después de 30 días.",
+      "receiptLinkFailed": "No se pudo abrir el comprobante. Cierra y vuelve a abrir el pedido.",
+      "newer": "Comprobante más reciente",
+      "replaced": "El cliente envió un comprobante más reciente. El anterior está oculto.",
+      "checkTitle": "Revisa tu cuenta",
+      "checkAmount": "Monto",
+      "receivedAt": "Comprobante recibido",
+      "dueBy": "Plazo",
+      "nextReview": "Comprueba que {amount} llegó a tu cuenta y luego decide.",
+      "conflict": "Este depósito cambió mientras decidías. Revísalo y vuelve a elegir.",
+      "readOnly": "Acceso de solo lectura. Un propietario o administrador puede decidir sobre los depósitos.",
+      "gone": "Este depósito ya no está abierto. El pedido se actualizó.",
+      "decisionFailed": "No se pudo guardar tu decisión. Inténtalo de nuevo.",
+      "loadFailed": "No se pudo cargar el depósito. Cierra y vuelve a abrir el pedido.",
+      "refund": "Llegó un comprobante después de cancelar el pedido. Revísalo o reembólsalo fuera de Akeed.",
+      "syncFailed": "No se pudo actualizar el pedido de Shopify. Inténtalo de nuevo o define el monto contra entrega en tu flujo de envío.",
+      "stale": "El total del pedido cambió en Shopify. Revisa el monto contra entrega antes de enviar.",
+      "handoffTitle": "Define el monto contra entrega en tu flujo de envío",
+      "handoffBody": "Ingresa {amount} donde tu mensajero lee el monto contra entrega y luego confirma.",
+      "failed": {
+        "no_allowance": "La solicitud de depósito no se envió: no quedan mensajes en tu plan.",
+        "window_closed": "La solicitud de depósito no se envió: se cerró la ventana de chat de 24 horas del cliente.",
+        "send_failed": "No se pudo enviar la solicitud de depósito por WhatsApp.",
+        "text_unavailable": "La solicitud de depósito no está disponible en el idioma del cliente."
+      },
+      "overdue": "No pagado antes de {time}.",
+      "windowClosed": "No se envió respuesta por WhatsApp porque la ventana de chat de 24 horas del cliente está cerrada.",
+      "waived": "Depósito omitido. El cliente paga el total completo en la entrega.",
+      "shopifyUpdating": "Actualizando el pedido de Shopify…",
+      "shopifyDone": "Pedido de Shopify actualizado. Etiqueta: <ltr>Akeed: Verified</ltr>.",
+      "handoffDone": "Monto contra entrega confirmado. Etiqueta: <ltr>Akeed: Verified</ltr>.",
+      "viewer": "Acceso de solo lectura. Un propietario o administrador puede decidir sobre los depósitos.",
+      "back": "Atrás",
+      "actions": {
+        "received": "Depósito recibido",
+        "reject": "Pedir un nuevo comprobante",
+        "waive": "Omitir depósito",
+        "cancel_overdue": "Cancelar pedido",
+        "retry_sync": "Intentar de nuevo",
+        "review_balance": "Revisar monto contra entrega",
+        "confirm_handoff": "Confirmar monto contra entrega",
+        "mark_refund_reviewed": "Marcar como revisado",
+        "useOwn": "Usar mi flujo de envío"
+      }
+    },
+    "dialogs": {
+      "acceptTitle": "¿Aceptar el depósito de {amount}?",
+      "acceptBody": "Luego el cliente paga {cod} en la entrega. Akeed actualiza el pedido de Shopify o te pide definir el monto contra entrega en tu flujo de envío, según tu configuración de depósitos.",
+      "rejectTitle": "¿Pedir un nuevo comprobante?",
+      "rejectBody": "Akeed pide al cliente por WhatsApp que envíe un nuevo comprobante. Esto usa 1 mensaje.",
+      "waiveTitle": "¿Omitir el depósito?",
+      "waiveBody": "El cliente paga el total completo de {total} en la entrega.",
+      "cancelTitle": "¿Cancelar el pedido {order}?",
+      "cancelBody": "El depósito no se pagó. Akeed cancela el pedido en Shopify.",
+      "handoffCheck": "Definí {amount} como monto contra entrega",
+      "refundTitle": "¿Marcar el comprobante como revisado?",
+      "refundBody": "Confirma que revisaste o reembolsaste este comprobante fuera de Akeed.",
+      "keep": "Mantener pedido",
+      "confirm": {
+        "received": "Aceptar depósito",
+        "reject": "Enviar solicitud",
+        "waive": "Omitir depósito",
+        "cancel_overdue": "Cancelar pedido",
+        "confirm_handoff": "Confirmar monto contra entrega",
+        "mark_refund_reviewed": "Marcar como revisado",
+        "retry_sync": "Intentar de nuevo",
+        "review_balance": "Revisar monto contra entrega"
       }
     }
   },
@@ -2185,7 +2299,8 @@
         "timing": "Tiempos y recordatorio",
         "plan": "Plan",
         "whatsapp": "WhatsApp",
-        "shipping": "Envíos"
+        "shipping": "Envíos",
+        "deposit": "Depósito"
       },
       "save": "Guardar",
       "discard": "Descartar",
@@ -2407,6 +2522,63 @@
         "previewLabel": "Vista previa del aviso de envío",
         "previewEmpty": "El aviso de envío aún no está disponible.",
         "saveUnavailable": "Los avisos de envío no están disponibles para esta tienda."
+      },
+      "deposit": {
+        "mainTitle": "Depósito",
+        "mainDescription": "Pide un depósito a los pedidos contra entrega confirmados antes de enviarlos.",
+        "enableLabel": "Pedir un depósito después de que el cliente confirme",
+        "enableHelp": "El pedido espera tu revisión antes de confirmarse.",
+        "safety": "Akeed no cobra ni verifica dinero. Revisa siempre tu propia cuenta.",
+        "amountTitle": "Monto",
+        "amountDescription": "Los pedidos por debajo del mínimo se confirman sin depósito.",
+        "fixed": "Monto fijo",
+        "percent": "Porcentaje del total del pedido",
+        "amountLabel": "Monto del depósito",
+        "percentLabel": "Porcentaje del depósito",
+        "minimumLabel": "Total mínimo del pedido",
+        "optional": "Opcional",
+        "payTitle": "Dónde pagan los clientes",
+        "payDescription": "Agrega un enlace de InstaPay, un número de billetera o ambos.",
+        "holderLabel": "Nombre del titular de la cuenta",
+        "instapayLabel": "Enlace de InstaPay",
+        "instapayHelp": "Se muestra al cliente como un botón.",
+        "walletLabel": "Número de Vodafone Cash o billetera",
+        "noteLabel": "Nota para el cliente",
+        "unpaidTitle": "Pedidos no pagados",
+        "unpaidDescription": "Los pedidos no pagados aparecen en Requiere tu acción y reciben la etiqueta <ltr>Akeed: Deposit Not Paid</ltr>.",
+        "deadlineLabel": "Marcar como no pagado después de",
+        "hours": "{count} horas",
+        "autoCancelLabel": "Cancelar automáticamente los pedidos no pagados",
+        "restockLabel": "Reponer artículos",
+        "notifyLabel": "Notificar al cliente desde Shopify",
+        "afterTitle": "Después de aceptar un depósito",
+        "afterDescription": "Akeed publica el monto contra entrega en el pedido de Shopify.",
+        "discountLabel": "Descontar el depósito del pedido de Shopify",
+        "discountOn": "El monto a cobrar en la entrega baja en el valor del depósito.",
+        "discountOff": "Akeed no editará el pedido. Define el monto contra entrega en tu flujo de envío y luego confírmalo en Akeed.",
+        "repliesLabel": "Enviar respuestas del depósito",
+        "repliesHelp": "«Comprobante recibido» y «Depósito confirmado». Cada respuesta usa 1 mensaje.",
+        "previewTitle": "Vista previa del mensaje",
+        "previewDescription": "Lo que recibe el cliente después de tocar Confirmar.",
+        "previewLabel": "Vista previa de la solicitud de depósito",
+        "previewEmpty": "La solicitud de depósito aún no está disponible en este idioma.",
+        "previewIncomplete": "Agrega el monto y dónde pagan los clientes para ver el mensaje completo.",
+        "previewError": "No se pudo cargar la vista previa. Se actualiza al cambiar un campo.",
+        "billingLine": "La solicitud de depósito reemplaza el mensaje de agradecimiento y usa 1 mensaje.",
+        "saveUnavailable": "Los depósitos no están disponibles para esta tienda.",
+        "errors": {
+          "depositAmountRequired": "Ingresa el monto del depósito.",
+          "depositAmountInvalid": "Ingresa un monto mayor que 0.",
+          "depositPercentInvalid": "Ingresa un porcentaje entero de 1 a 90.",
+          "depositMinimumInvalid": "Ingresa un mínimo de 0 o más, o déjalo vacío.",
+          "depositHolderRequired": "Ingresa el nombre del titular de la cuenta.",
+          "depositHolderTooLong": "Usa hasta 60 caracteres.",
+          "depositPayeeRequired": "Agrega un enlace de InstaPay o un número de billetera.",
+          "depositLinkInvalid": "Usa un enlace de InstaPay que empiece con <ltr>https://ipn.eg/</ltr>",
+          "depositWalletInvalid": "Usa solo dígitos, hasta 20.",
+          "depositNoteInvalid": "Mantén la nota por debajo de 200 caracteres y sin enlaces.",
+          "depositInvalid": "Revisa la configuración del depósito e inténtalo de nuevo."
+        }
       }
     },
     "sourceEasyOrders": "EasyOrders",
@@ -2889,6 +3061,10 @@
         "opens": "Se habilita al conectar tu número",
         "connected": "Tu número está conectado",
         "note": "Los mensajes desde tu propio número son un cupo separado que se renueva con tu plan. Meta factura a tu negocio por separado esos mensajes."
+      },
+      "depositRule": {
+        "label": "Depósitos",
+        "body": "Cada solicitud de depósito y cada respuesta del depósito usa 1 mensaje."
       }
     },
     "title": "Facturación y saldo",

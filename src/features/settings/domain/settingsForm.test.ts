@@ -354,3 +354,66 @@ describe('thank-you message form', () => {
     expect([...dirtyTabs(changed, saved)]).toEqual(['message'])
   })
 })
+
+describe('the Deposit tab in the settings form', () => {
+  const deposit = {
+    currency: 'EGP',
+    enabled: false,
+    amountType: null,
+    amountValue: null,
+    minimumOrderTotal: null,
+    accountHolderName: null,
+    instapayUrl: null,
+    walletNumber: null,
+    note: null,
+    overdueHours: 24 as const,
+    sendReplies: true,
+    autoCancelUnpaid: false,
+    autoCancelRestock: false,
+    autoCancelNotifyCustomer: false,
+    discountOrder: true,
+  }
+
+  function depositForm() {
+    const response = settingsResponseFixture()
+    return formFromSettings(response.state, response.template, deposit)
+  }
+
+  it('saves the deposit only for a store that is offered deposits', () => {
+    expect(toSettingsPayload(formFor())).not.toHaveProperty('deposit')
+    expect(toSettingsPayload(depositForm()).deposit).toMatchObject({
+      enabled: false,
+      overdueHours: 24,
+    })
+  })
+
+  it('marks the Deposit tab, and only it, as changed', () => {
+    const saved = depositForm()
+    const current = {
+      ...saved,
+      deposit: { ...saved.deposit!, enabled: true, amountValue: '150' },
+    }
+    expect(dirtyTabs(current, saved)).toEqual(new Set(['deposit']))
+    expect(dirtyTabs(saved, depositForm())).toEqual(new Set())
+  })
+
+  it('checks the deposit fields only while deposits are switched on', () => {
+    const saved = depositForm()
+    expect(validateSettingsForm(saved)).toEqual({})
+    const on = { ...saved, deposit: { ...saved.deposit!, enabled: true } }
+    expect(validateSettingsForm(on)).toMatchObject({
+      depositAmount: 'depositAmountRequired',
+      depositHolder: 'depositHolderRequired',
+      depositPayee: 'depositPayeeRequired',
+    })
+  })
+
+  it('places a coded deposit rejection on the named field', () => {
+    expect(
+      fieldErrorFromApiCode('SETTINGS_DEPOSIT_LINK_INVALID', 'instapayUrl')
+    ).toEqual({ depositInstapay: 'depositLinkInvalid' })
+    expect(fieldErrorFromApiCode('SETTINGS_SHIPPING_TAGS_INVALID')).toEqual({
+      shippingTags: 'invalidTags',
+    })
+  })
+})

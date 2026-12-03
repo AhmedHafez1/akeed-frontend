@@ -16,7 +16,9 @@ export class ApiError extends Error {
     message: string,
     readonly status: number,
     readonly code?: string,
-    readonly fieldErrors?: Record<string, string>
+    readonly fieldErrors?: Record<string, string>,
+    /** The one field a coded rejection names, when the server sends it. */
+    readonly field?: string
   ) {
     super(message)
     this.name = 'ApiError'
@@ -46,7 +48,8 @@ export async function createApiError(response: Response): Promise<ApiError> {
             )
           )
         : undefined
-    return new ApiError(message, response.status, code, fieldErrors)
+    const field = typeof data.field === 'string' ? data.field : undefined
+    return new ApiError(message, response.status, code, fieldErrors, field)
   } catch {
     return new ApiError(fallback, response.status)
   }

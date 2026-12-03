@@ -76,6 +76,7 @@ export type {
   OnboardingBillingPlan,
   OnboardingBillingPlanConfig,
   OnboardingBillingPlanId,
+  OnboardingDepositSettingsPayload,
   OnboardingSettingsPayload,
   StandaloneSetupBlockedReason,
   StandaloneStep,
