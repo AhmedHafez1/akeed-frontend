@@ -56,6 +56,16 @@ export function useNeedsActionReason(
   if (reason.type === 'send_failed') {
     return { text: t('send_failed'), isCritical: true }
   }
+  if (reason.type.startsWith('deposit_')) {
+    return {
+      text: t(reason.type, {
+        date: formatShortDate(reason.since, locale, timeZone),
+      }),
+      isCritical:
+        reason.type === 'deposit_discount_failed' ||
+        reason.type === 'deposit_request_failed',
+    }
+  }
   return {
     text:
       reason.type === 'read_no_reply'

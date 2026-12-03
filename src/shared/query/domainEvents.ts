@@ -35,6 +35,12 @@ export type DomainEvent =
   | 'verification.changeRequestChanged'
   /** The merchant marked a delivery request or an unreached customer done. */
   | 'verification.shippingResolved'
+  /**
+   * The merchant decided on a deposit (accepted, rejected, skipped, canceled,
+   * retried or confirmed the COD amount), or the server said it changed first.
+   * A new-receipt request uses a message.
+   */
+  | 'verification.depositDecided'
   | 'verification.testSent'
   | 'credits.purchased'
   /** A file import was uploaded, re-mapped, changed or discarded. Nothing was sent. */
@@ -84,6 +90,10 @@ const AFFECTED_QUERIES: Record<DomainEvent, ReadonlyArray<QueryKey>> = {
   'verification.storeSyncRetried': [queryKeys.verifications.all],
   'verification.changeRequestChanged': [queryKeys.verifications.all],
   'verification.shippingResolved': [queryKeys.verifications.all],
+  'verification.depositDecided': [
+    queryKeys.verifications.all,
+    queryKeys.billing.all,
+  ],
   'verification.autoCancelChanged': [queryKeys.verifications.all],
   'verification.retried': [
     queryKeys.verifications.all,

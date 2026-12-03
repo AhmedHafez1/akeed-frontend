@@ -1138,7 +1138,8 @@
       "not_started": "Başlatılmadı",
       "queued": "Sırada",
       "sending": "Gönderiliyor…",
-      "blocked": "Gönderim bekliyor"
+      "blocked": "Gönderim bekliyor",
+      "awaiting_deposit": "Kapora bekleniyor"
     },
     "descriptions": {
       "pending": "Doğrulama sırada ve gönderilmeyi bekliyor.",
@@ -1155,7 +1156,8 @@
       "not_started": "İçe aktarma başlatılmadı, bu yüzden mesaj gönderilmedi.",
       "queued": "Gönderim başladı ve bu sipariş sırada. Mesajı birkaç dakika içinde gider.",
       "sending": "Onay talebi şu anda müşteriye gönderiliyor.",
-      "blocked": "Henüz gönderilmedi: planınızdaki onaylar veya bakiyeniz bitti. Tekrar gönderebildiğinizde Akeed otomatik olarak gönderir ve o zamana kadar ücret alınmaz."
+      "blocked": "Henüz gönderilmedi: planınızdaki onaylar veya bakiyeniz bitti. Tekrar gönderebildiğinizde Akeed otomatik olarak gönderir ve o zamana kadar ücret alınmaz.",
+      "awaiting_deposit": "Müşteri onayladı. Sipariş kapora kararınızı bekliyor."
     },
     "sources": {
       "shopify": "Shopify",
@@ -1354,13 +1356,21 @@
           "auto_cancel_failed": "Otomatik iptal başarısız oldu",
           "late_reply_after_auto_cancel": "İptalden sonra onayladı",
           "delivery_request": "Müşteri talebi · {date}",
-          "shipping_not_reachable": "Kargo mesajı müşteriye ulaşmadı"
+          "shipping_not_reachable": "Kargo mesajı müşteriye ulaşmadı",
+          "deposit_receipt_review": "Müşteri dekont gönderdi · {date}",
+          "deposit_overdue": "Kapora süresinde ödenmedi",
+          "deposit_discount_failed": "Shopify siparişi güncellenmedi",
+          "deposit_cod_handoff_required": "Kapıda tahsilat tutarını gönderim akışınızda ayarlayın",
+          "deposit_refund_check": "Dekont iptalden sonra geldi",
+          "deposit_request_failed": "Kapora talebi gönderilmedi"
         },
         "actions": {
           "whatsapp": "WhatsApp’tan yazın",
           "whatsappLabel": "WhatsApp’tan mesaj gönder: {customer} (yeni sekmede açılır)",
           "manualConfirm": "Elle onayla",
-          "manualConfirmLabel": "{order} numaralı siparişi elle onayla"
+          "manualConfirmLabel": "{order} numaralı siparişi elle onayla",
+          "reviewDeposit": "İncele",
+          "reviewDepositLabel": "{order} siparişinin kaporasını incele"
         },
         "confirmDialog": {
           "title": "{order} numaralı sipariş elle onaylansın mı?",
@@ -1369,7 +1379,12 @@
           "cancel": "Geri dön",
           "success": "{order} numaralı sipariş onaylandı.",
           "error": "Sipariş onaylanamadı. Lütfen tekrar deneyin."
-        }
+        },
+        "filters": {
+          "all": "Tümü",
+          "receipts": "İncelenecek dekontlar · {count}"
+        },
+        "emptyReceipts": "İncelenecek dekont yok"
       },
       "flow": {
         "title": "Mesaj akışı",
@@ -1501,7 +1516,16 @@
         },
         "blocked": "Gönderim bekliyor",
         "reschedule": "Müsait değil",
-        "changeAddress": "Adresi değiştir"
+        "changeAddress": "Adresi değiştir",
+        "deposit": {
+          "awaiting": "Kapora bekleniyor",
+          "review": "İncelenecek dekont",
+          "handoff": "Kapıda tahsilat tutarını onaylayın",
+          "overdue": "Kapora ödenmedi",
+          "failed": "Kapora talebi gönderilmedi",
+          "sync": "Shopify güncellenemedi",
+          "refund": "İadeyi kontrol et"
+        }
       },
       "loadingMore": "Daha fazla sipariş yükleniyor…",
       "autoCancel": {
@@ -1720,6 +1744,96 @@
         "contactHint": "Müşteriyle iletişime geçin, ardından tamamlandı olarak işaretleyin.",
         "doneAt": "Tamamlandı {time}",
         "statusLabel": "Durum"
+      }
+    }
+  },
+  "deposits": {
+    "details": {
+      "orderTotal": "Sipariş toplamı",
+      "depositRequested": "İstenen kapora",
+      "depositReceived": "Alınan kapora",
+      "depositSkipped": "Kapora atlandı",
+      "cod": "Kapıda tahsil edilecek tutar",
+      "ifAccepted": "Kabul ettikten sonra",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copyCod": "Kapıda tahsilat tutarını kopyala",
+      "receipt": "Dekont",
+      "receiptAlt": "Müşterinin havale dekontu",
+      "viewFull": "Tam boyutta görüntüle",
+      "downloadPdf": "PDF indir",
+      "openPdf": "Dekont PDF’ini aç",
+      "noReceipt": "Henüz dekont yok.",
+      "noReceiptDue": "Henüz dekont yok. Müşterinin {time} tarihine kadar süresi var.",
+      "receiptSaving": "Dekont kaydediliyor…",
+      "receiptUnavailable": "Bu dekont kaydedilemedi. Müşteriden yeni bir dekont isteyin.",
+      "receiptExpired": "Dekont 30 gün sonra silindi.",
+      "receiptLinkFailed": "Dekont açılamadı. Siparişi kapatıp yeniden açın.",
+      "newer": "Daha yeni dekont",
+      "replaced": "Müşteri daha yeni bir dekont gönderdi. Öncekisi gizlendi.",
+      "checkTitle": "Hesabınızı kontrol edin",
+      "checkAmount": "Tutar",
+      "receivedAt": "Dekont geliş zamanı",
+      "dueBy": "Son tarih",
+      "nextReview": "{amount} tutarının hesabınıza geçtiğini kontrol edin, sonra karar verin.",
+      "conflict": "Siz karar verirken bu kapora değişti. İnceleyip yeniden seçin.",
+      "readOnly": "Yalnızca görüntüleme erişimi. Kapora kararını sahip veya yönetici verebilir.",
+      "gone": "Bu kapora artık açık değil. Sipariş güncellendi.",
+      "decisionFailed": "Kararınız kaydedilemedi. Tekrar deneyin.",
+      "loadFailed": "Kapora yüklenemedi. Siparişi kapatıp yeniden açın.",
+      "refund": "Sipariş iptal edildikten sonra bir dekont geldi. Akeed dışında kontrol edin veya iade edin.",
+      "syncFailed": "Shopify siparişi güncellenemedi. Tekrar deneyin ya da kapıda tahsilat tutarını gönderim akışınızda ayarlayın.",
+      "stale": "Sipariş toplamı Shopify’da değişti. Göndermeden önce kapıda tahsilat tutarını inceleyin.",
+      "handoffTitle": "Kapıda tahsilat tutarını gönderim akışınızda ayarlayın",
+      "handoffBody": "Kuryenizin kapıda tahsilat tutarını okuduğu yere {amount} girin, sonra onaylayın.",
+      "failed": {
+        "no_allowance": "Kapora talebi gönderilmedi: planınızda mesaj kalmadı.",
+        "window_closed": "Kapora talebi gönderilmedi: müşterinin 24 saatlik sohbet penceresi kapandı.",
+        "send_failed": "Kapora talebi WhatsApp’ta gönderilemedi.",
+        "text_unavailable": "Kapora talebi müşterinin dilinde kullanılamıyor."
+      },
+      "overdue": "{time} tarihine kadar ödenmedi.",
+      "windowClosed": "Müşterinin 24 saatlik sohbet penceresi kapalı olduğu için WhatsApp yanıtı gönderilmedi.",
+      "waived": "Kapora atlandı. Müşteri toplamın tamamını teslimatta öder.",
+      "shopifyUpdating": "Shopify siparişi güncelleniyor…",
+      "shopifyDone": "Shopify siparişi güncellendi. Etiket: <ltr>Akeed: Verified</ltr>.",
+      "handoffDone": "Kapıda tahsilat tutarı onaylandı. Etiket: <ltr>Akeed: Verified</ltr>.",
+      "viewer": "Yalnızca görüntüleme erişimi. Kapora kararını sahip veya yönetici verebilir.",
+      "back": "Geri",
+      "actions": {
+        "received": "Kapora alındı",
+        "reject": "Yeni dekont iste",
+        "waive": "Kaporayı atla",
+        "cancel_overdue": "Siparişi iptal et",
+        "retry_sync": "Tekrar dene",
+        "review_balance": "Kapıda tahsilat tutarını incele",
+        "confirm_handoff": "Kapıda tahsilat tutarını onayla",
+        "mark_refund_reviewed": "Kontrol edildi olarak işaretle",
+        "useOwn": "Kendi gönderim akışımı kullan"
+      }
+    },
+    "dialogs": {
+      "acceptTitle": "{amount} kapora kabul edilsin mi?",
+      "acceptBody": "Müşteri ardından teslimatta {cod} öder. Akeed, kapora ayarlarınıza göre Shopify siparişini günceller ya da kapıda tahsilat tutarını gönderim akışınızda ayarlamanızı ister.",
+      "rejectTitle": "Yeni dekont istensin mi?",
+      "rejectBody": "Akeed, müşteriden WhatsApp’ta yeni bir dekont göndermesini ister. Bu 1 mesaj kullanır.",
+      "waiveTitle": "Kapora atlansın mı?",
+      "waiveBody": "Müşteri teslimatta {total} tutarın tamamını öder.",
+      "cancelTitle": "{order} siparişi iptal edilsin mi?",
+      "cancelBody": "Kapora ödenmedi. Akeed siparişi Shopify’da iptal eder.",
+      "handoffCheck": "Kapıda tahsilat tutarını {amount} olarak ayarladım",
+      "refundTitle": "Dekont kontrol edildi olarak işaretlensin mi?",
+      "refundBody": "Bu dekontu Akeed dışında kontrol ettiğinizi veya iade ettiğinizi onaylayın.",
+      "keep": "Siparişi koru",
+      "confirm": {
+        "received": "Kaporayı kabul et",
+        "reject": "Talebi gönder",
+        "waive": "Kaporayı atla",
+        "cancel_overdue": "Siparişi iptal et",
+        "confirm_handoff": "Kapıda tahsilat tutarını onayla",
+        "mark_refund_reviewed": "Kontrol edildi olarak işaretle",
+        "retry_sync": "Tekrar dene",
+        "review_balance": "Kapıda tahsilat tutarını incele"
       }
     }
   },
@@ -2185,7 +2299,8 @@
         "timing": "Zamanlama ve takip",
         "plan": "Plan",
         "whatsapp": "WhatsApp",
-        "shipping": "Kargo"
+        "shipping": "Kargo",
+        "deposit": "Kapora"
       },
       "save": "Kaydet",
       "discard": "Vazgeç",
@@ -2407,6 +2522,63 @@
         "previewLabel": "Kargo mesajının önizlemesi",
         "previewEmpty": "Kargo mesajı henüz kullanılamıyor.",
         "saveUnavailable": "Kargo bildirimleri bu mağaza için kullanılamıyor."
+      },
+      "deposit": {
+        "mainTitle": "Kapora",
+        "mainDescription": "Onaylanan kapıda ödeme siparişlerinden göndermeden önce kapora isteyin.",
+        "enableLabel": "Müşteri onayladıktan sonra kapora iste",
+        "enableHelp": "Sipariş onaylanmadan önce incelemenizi bekler.",
+        "safety": "Akeed para tahsil etmez veya kontrol etmez. Hesabınızı her zaman kendiniz kontrol edin.",
+        "amountTitle": "Tutar",
+        "amountDescription": "Alt sınırın altındaki siparişler kaporasız onaylanır.",
+        "fixed": "Sabit tutar",
+        "percent": "Sipariş toplamının yüzdesi",
+        "amountLabel": "Kapora tutarı",
+        "percentLabel": "Kapora yüzdesi",
+        "minimumLabel": "En düşük sipariş toplamı",
+        "optional": "İsteğe bağlı",
+        "payTitle": "Müşterilerin ödeme yeri",
+        "payDescription": "Bir InstaPay bağlantısı, cüzdan numarası veya ikisini birden ekleyin.",
+        "holderLabel": "Hesap sahibinin adı",
+        "instapayLabel": "InstaPay bağlantısı",
+        "instapayHelp": "Müşteriye buton olarak gösterilir.",
+        "walletLabel": "Vodafone Cash veya cüzdan numarası",
+        "noteLabel": "Müşteriye not",
+        "unpaidTitle": "Ödenmeyen siparişler",
+        "unpaidDescription": "Ödenmeyen siparişler İşleminizi bekleyenler bölümünde görünür ve <ltr>Akeed: Deposit Not Paid</ltr> etiketini alır.",
+        "deadlineLabel": "Şu süreden sonra ödenmedi say",
+        "hours": "{count} saat",
+        "autoCancelLabel": "Ödenmeyen siparişleri otomatik iptal et",
+        "restockLabel": "Ürünleri stoğa geri ekle",
+        "notifyLabel": "Müşteriyi Shopify üzerinden bilgilendir",
+        "afterTitle": "Bir kaporayı kabul ettikten sonra",
+        "afterDescription": "Akeed, kapıda tahsil edilecek tutarı Shopify siparişinde yayımlar.",
+        "discountLabel": "Kaporayı Shopify siparişinden düş",
+        "discountOn": "Teslimatta tahsil edilecek tutar kapora kadar azalır.",
+        "discountOff": "Akeed siparişi düzenlemez. Kapıda tahsilat tutarını kendi gönderim akışınızda ayarlayın, sonra Akeed’de onaylayın.",
+        "repliesLabel": "Kapora yanıtlarını gönder",
+        "repliesHelp": "“Dekont alındı” ve “Kapora onaylandı”. Her yanıt 1 mesaj kullanır.",
+        "previewTitle": "Mesaj önizlemesi",
+        "previewDescription": "Müşterinin Onayla’ya dokunduktan sonra aldığı mesaj.",
+        "previewLabel": "Kapora talebinin önizlemesi",
+        "previewEmpty": "Kapora talebi bu dilde henüz kullanılamıyor.",
+        "previewIncomplete": "Mesajın tamamını görmek için tutarı ve ödeme yerini ekleyin.",
+        "previewError": "Önizleme yüklenemedi. Bir alanı değiştirdiğinizde güncellenir.",
+        "billingLine": "Kapora talebi teşekkür mesajının yerini alır ve 1 mesaj kullanır.",
+        "saveUnavailable": "Bu mağaza için kapora kullanılamıyor.",
+        "errors": {
+          "depositAmountRequired": "Kapora tutarını girin.",
+          "depositAmountInvalid": "0’dan büyük bir tutar girin.",
+          "depositPercentInvalid": "1 ile 90 arasında tam bir yüzde girin.",
+          "depositMinimumInvalid": "0 veya daha büyük bir alt sınır girin ya da boş bırakın.",
+          "depositHolderRequired": "Hesap sahibinin adını girin.",
+          "depositHolderTooLong": "En fazla 60 karakter kullanın.",
+          "depositPayeeRequired": "Bir InstaPay bağlantısı veya cüzdan numarası ekleyin.",
+          "depositLinkInvalid": "<ltr>https://ipn.eg/</ltr> ile başlayan bir InstaPay bağlantısı kullanın",
+          "depositWalletInvalid": "Yalnızca rakam kullanın, en fazla 20.",
+          "depositNoteInvalid": "Notu 200 karakterin altında ve bağlantısız tutun.",
+          "depositInvalid": "Kapora ayarlarını kontrol edip tekrar deneyin."
+        }
       }
     },
     "sourceEasyOrders": "EasyOrders",
@@ -2889,6 +3061,10 @@
         "opens": "Numaranızı bağladığınızda açılır",
         "connected": "Numaranız bağlı",
         "note": "Kendi numaranızdan gönderilen mesajlar, planınızla birlikte yenilenen ayrı bir kotadır. Meta bu mesajlar için işletmenizi ayrıca faturalandırır."
+      },
+      "depositRule": {
+        "label": "Kaporalar",
+        "body": "Her kapora talebi ve her kapora yanıtı 1 mesaj kullanır."
       }
     },
     "title": "Faturalandırma ve bakiye",

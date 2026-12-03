@@ -49,6 +49,7 @@ export function useEmbeddedSettings() {
       acknowledgmentUnavailable: tThankYou('saveUnavailable'),
       changeRequestsUnavailable: tChangeRequests('saveUnavailable'),
       shippingUnavailable: t('shipping.saveUnavailable'),
+      depositUnavailable: t('deposit.saveUnavailable'),
       readOnly: t('readOnly'),
       testSendSuccess: t('testSendSuccess'),
       testSendCooldown: t('testSendCooldown'),
@@ -95,7 +96,7 @@ export function useEmbeddedSettings() {
 
   // The embedded app has no Store tab and no control for its field.
   const dirty = useMemo(() => {
-    const tabs = new Set<'message' | 'timing' | 'shipping'>()
+    const tabs = new Set<'message' | 'timing' | 'shipping' | 'deposit'>()
     for (const tab of modelDirtyTabs) if (tab !== 'store') tabs.add(tab)
     return tabs
   }, [modelDirtyTabs])

@@ -32,6 +32,7 @@ import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import type {
   ConfirmationsTab,
   DashboardStatsDateRange,
+  NeedsActionReasonFilter,
   VerificationItem,
 } from '../../model/dashboard.model'
 import { ConfirmationDetailsModal } from './components/confirmations/ConfirmationDetailsModal'
@@ -63,6 +64,8 @@ interface ConfirmationsEmbeddedProps {
   tab: ConfirmationsTab
   onTabChange: (tab: ConfirmationsTab) => void
   onEditSettings: () => void
+  /** Needs action narrowed to one reason (Receipts to review). */
+  reason?: NeedsActionReasonFilter
   /** An order whose details open on arrival ("Handle request"). */
   openId?: string
   /** Clears `openId` once its details close. */
@@ -81,6 +84,7 @@ export function ConfirmationsEmbedded({
   afterHeader,
   onChoosePlan,
   tab,
+  reason,
   onTabChange,
   onEditSettings,
   openId,
@@ -88,7 +92,7 @@ export function ConfirmationsEmbedded({
 }: ConfirmationsEmbeddedProps) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
-  const list = useConfirmationsList({ dateRange: period, tab })
+  const list = useConfirmationsList({ dateRange: period, tab, reason })
   const confirmation = useManualConfirmation()
   const searchParams = useSearchParams()
   const embeddedContext = resolveEmbeddedContextFromSearch(searchParams)

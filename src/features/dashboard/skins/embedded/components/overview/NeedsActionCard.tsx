@@ -7,7 +7,9 @@ import {
   Icon,
   IndexTable,
   InlineStack,
+  Button,
   Link,
+  SkeletonBodyText,
   Text,
   useBreakpoints,
 } from '@shopify/polaris'
@@ -28,6 +30,7 @@ import {
 import type {
   DashboardOverview,
   NeedsActionItem,
+  NeedsActionReasonFilter,
 } from '../../../../model/dashboard.model'
 import {
   AmountText,
@@ -108,7 +111,9 @@ function NeedsActionStatus({
   markersFirst?: boolean
 }) {
   const badge = (
-    <Badge tone={BADGE_TONES[row.status.kind]}>{row.badgeText}</Badge>
+    <Badge tone={row.status.embeddedTone ?? BADGE_TONES[row.status.kind]}>
+      {row.badgeText}
+    </Badge>
   )
   return (
     <span title={row.reasonText}>
@@ -180,7 +185,11 @@ function TableRow({
       customerLabel={name ?? phone}
       onRequestConfirm={props.onRequestConfirm}
       onViewAll={props.onViewAll}
-      onHandle={() => props.onHandle(props.item.verification_id)}
+      onHandle={() =>
+        row.deposit
+          ? props.onOpenDetails(props.item.verification_id)
+          : props.onHandle(props.item.verification_id)
+      }
     />,
   ]
   return (
@@ -245,7 +254,11 @@ function CardRow(props: RowProps) {
           customerLabel={name ?? phone}
           onRequestConfirm={props.onRequestConfirm}
           onViewAll={props.onViewAll}
-          onHandle={() => props.onHandle(verificationId)}
+          onHandle={() =>
+            row.deposit
+              ? props.onOpenDetails(verificationId)
+              : props.onHandle(verificationId)
+          }
           layout="card"
         />
       </OrderCardFooter>
@@ -307,6 +320,10 @@ function NeedsActionTable({
  */
 export function NeedsActionCard({
   needsAction,
+  receiptsToReview = null,
+  reason = null,
+  isFiltering = false,
+  onReasonChange,
   timeZone,
   canConfirm,
   onRequestConfirm,
@@ -315,6 +332,11 @@ export function NeedsActionCard({
   onOpenDetails,
 }: {
   needsAction: DashboardOverview['needs_action']
+  /** Receipts waiting for review; null while deposits are off (no chips). */
+  receiptsToReview?: number | null
+  reason?: NeedsActionReasonFilter | null
+  isFiltering?: boolean
+  onReasonChange?: (reason: NeedsActionReasonFilter | null) => void
   timeZone: string
   canConfirm: boolean
   onRequestConfirm: (target: ManualConfirmationTarget) => void
@@ -354,8 +376,41 @@ export function NeedsActionCard({
         </InlineStack>
         <Link onClick={onViewAll}>{t('allOrders')}</Link>
       </InlineStack>
+      {receiptsToReview !== null && onReasonChange && (
+        <Box paddingBlockStart="300">
+          <InlineStack gap="200">
+            <Button
+              size="slim"
+              pressed={reason === null}
+              onClick={() => onReasonChange(null)}
+            >
+              {t('filters.all')}
+            </Button>
+            <Button
+              size="slim"
+              pressed={reason === 'deposit_receipt_review'}
+              onClick={() => onReasonChange('deposit_receipt_review')}
+            >
+              {t('filters.receipts', {
+                count: formatCount(receiptsToReview, locale),
+              })}
+            </Button>
+          </InlineStack>
+        </Box>
+      )}
     </Box>
   )
+
+  if (isFiltering)
+    return (
+      <Card padding="0">
+        {heading}
+        <Divider />
+        <Box padding="400">
+          <SkeletonBodyText lines={3} />
+        </Box>
+      </Card>
+    )
 
   // On a phone each order is its own card on the page, under the heading's box.
   if (!mdUp && items.length > 0) {
@@ -382,11 +437,13 @@ export function NeedsActionCard({
               <Icon source={CheckCircleIcon} tone="success" />
             </span>
             <Text as="p" variant="headingMd" alignment="center">
-              {t('empty')}
+              {reason ? t('emptyReceipts') : t('empty')}
             </Text>
-            <Text as="p" variant="bodyMd" tone="subdued" alignment="center">
-              {t('emptyBody')}
-            </Text>
+            {!reason && (
+              <Text as="p" variant="bodyMd" tone="subdued" alignment="center">
+                {t('emptyBody')}
+              </Text>
+            )}
           </BlockStack>
         </Box>
       ) : (

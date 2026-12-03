@@ -165,6 +165,24 @@ export function NeedsActionRowActions({
     )
   }
 
+  if (row.deposit) {
+    return (
+      <Button
+        variant={isStacked ? 'primary' : undefined}
+        fullWidth={isStacked}
+        accessibilityLabel={t(
+          'overview.needsAction.actions.reviewDepositLabel',
+          {
+            order: target.orderLabel,
+          }
+        )}
+        onClick={onHandle}
+      >
+        {t('overview.needsAction.actions.reviewDeposit')}
+      </Button>
+    )
+  }
+
   if (row.changeRequest) {
     const { contact } = row.changeRequest
     return (

@@ -1,3 +1,7 @@
+import type {
+  DepositNeedsActionReason,
+  DepositSummary,
+} from '@/features/deposits'
 import type { UsagePools } from '@/shared/types/usagePools'
 import type { CreditDenialCode } from '@/shared/lib/creditFeedback'
 import type {
@@ -24,6 +28,8 @@ export type VerificationStatus =
   | 'no_whatsapp'
   /** Out of plan allowance or credits; sent automatically once capacity returns. */
   | 'blocked'
+  /** The customer confirmed; the order waits for the merchant's deposit decision. */
+  | 'awaiting_deposit'
 
 /**
  * An imported order that has no verification yet: `awaiting_start` until
@@ -160,6 +166,8 @@ export type VerificationItem = {
   change_request?: ChangeRequestSummary | null
   /** The order's Shipped message; null when none was due. */
   shipping?: ShippingSummary | null
+  /** The order's COD deposit, while the store asks for deposits. */
+  deposit?: DepositSummary
   /**
    * Client-only: set on a row the UI is showing ahead of the server — an order
    * the merchant just created whose verification a worker has not written yet.
@@ -362,6 +370,21 @@ export type NeedsActionReason =
   | 'no_reply_after_follow_up'
   | 'read_no_reply'
   | 'no_reply'
+  /** A COD deposit needs the merchant; see `@/features/deposits`. */
+  | DepositNeedsActionReason
+
+/** Needs action reasons the server can filter on before its limit and paging. */
+export const NEEDS_ACTION_REASON_FILTERS = ['deposit_receipt_review'] as const
+export type NeedsActionReasonFilter =
+  (typeof NEEDS_ACTION_REASON_FILTERS)[number]
+
+export function isNeedsActionReasonFilter(
+  value: string | null | undefined
+): value is NeedsActionReasonFilter {
+  return (NEEDS_ACTION_REASON_FILTERS as readonly string[]).includes(
+    value ?? ''
+  )
+}
 
 /** Tabs of the embedded confirmations list, each a server-side filter. */
 export type ConfirmationsTab =
@@ -404,6 +427,8 @@ export type NeedsActionItem = {
   change_request?: ChangeRequestSummary | null
   /** Set for `delivery_request` and `shipping_not_reachable`. */
   shipping?: ShippingSummary | null
+  /** Set for the deposit reasons. */
+  deposit?: DepositSummary
 }
 
 export type UsageState = 'ok' | 'warning' | 'exhausted'
@@ -485,6 +510,10 @@ export type DashboardOverview = {
   reply_time?: { median_seconds: number | null; replies: number }
   needs_action: {
     count: number
+    /** Receipts to review in the period; absent while deposits are off. */
+    receipts_to_review?: number
+    /** The reason the items were filtered on, if any. */
+    reason?: NeedsActionReasonFilter
     items: NeedsActionItem[]
   }
   /** Whether this user may confirm orders by hand (viewers may not). */

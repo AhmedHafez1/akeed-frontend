@@ -39,6 +39,7 @@ describe('needsActionRowModel', () => {
       cancelable: true,
       changeRequest: null,
       shipping: null,
+      deposit: null,
     })
   })
 

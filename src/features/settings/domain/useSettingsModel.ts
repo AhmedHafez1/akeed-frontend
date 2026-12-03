@@ -25,6 +25,11 @@ import {
   type SettingsFormErrors,
   type SettingsFormValues,
 } from './settingsForm'
+import {
+  DEPOSIT_FIELD_INPUTS,
+  type DepositFieldKey,
+  type DepositFormValues,
+} from './depositSettings'
 
 const logger = createLogger('Settings')
 
@@ -63,6 +68,7 @@ export interface SettingsModelMessages extends Record<
   /** The store's three-button messages are not ready for its sender. */
   changeRequestsUnavailable?: string
   shippingUnavailable?: string
+  depositUnavailable?: string
   readOnly: string
   testSendSuccess: string
 }
@@ -126,7 +132,11 @@ export function useSettingsModel({
   const [isSendingTest, setIsSendingTest] = useState(false)
 
   const applyResponse = useCallback((response: SettingsResponse) => {
-    const next = formFromSettings(response.state, response.template)
+    const next = formFromSettings(
+      response.state,
+      response.template,
+      response.deposit
+    )
     setSaved(next)
     setValues(next)
     setErrors({})
@@ -161,6 +171,23 @@ export function useSettingsModel({
         delete next.quietHours
       }
       if ('timezone' in patch) delete next.timezone
+      return next
+    })
+    setSaveError(null)
+  }, [])
+
+  /** Edits the Deposit tab and clears the errors of the fields it touches. */
+  const updateDeposit = useCallback((patch: Partial<DepositFormValues>) => {
+    setValues((current) =>
+      current?.deposit
+        ? { ...current, deposit: { ...current.deposit, ...patch } }
+        : current
+    )
+    setErrors((current) => {
+      const next = { ...current }
+      for (const key of Object.keys(DEPOSIT_FIELD_INPUTS) as DepositFieldKey[])
+        if (DEPOSIT_FIELD_INPUTS[key].some((input) => input in patch))
+          delete next[key]
       return next
     })
     setSaveError(null)
@@ -206,7 +233,9 @@ export function useSettingsModel({
     } catch (error) {
       logger.error('Failed to save settings', error)
       const serverErrors =
-        error instanceof ApiError ? fieldErrorFromApiCode(error.code) : null
+        error instanceof ApiError
+          ? fieldErrorFromApiCode(error.code, error.field)
+          : null
       if (serverErrors) setErrors(serverErrors)
       const message =
         error instanceof ApiError &&
@@ -218,9 +247,12 @@ export function useSettingsModel({
             : error instanceof ApiError &&
                 error.code === 'SETTINGS_SHIPPING_NOTIFICATIONS_UNAVAILABLE'
               ? (messages.shippingUnavailable ?? messages.saveError)
-              : error instanceof ApiError && error.status === 403
-                ? messages.readOnly
-                : messages.saveError
+              : error instanceof ApiError &&
+                  error.code === 'SETTINGS_DEPOSIT_UNAVAILABLE'
+                ? (messages.depositUnavailable ?? messages.saveError)
+                : error instanceof ApiError && error.status === 403
+                  ? messages.readOnly
+                  : messages.saveError
       setSaveError(message)
       adapter.notifyError(message, 'save')
       return {
@@ -322,6 +354,7 @@ export function useSettingsModel({
     saveError,
     dismissSaveError: () => setSaveError(null),
     update,
+    updateDeposit,
     setQuietHoursEnabled,
     save,
     discard,

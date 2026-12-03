@@ -1,3 +1,4 @@
+import { depositStatusKind, type DepositStatusKind } from '@/features/deposits'
 import { formatOrderNumber, whatsAppChatUrl } from '../lib/orderDisplay'
 import type { NeedsActionItem } from '../model/dashboard.model'
 import { customerContact, type CustomerContact } from '../lib/customerContact'
@@ -26,7 +27,15 @@ export interface NeedsActionRowModel {
       | 'changeRequested'
       | 'reschedule'
       | 'changeAddress'
+      | `deposit.${DepositStatusKind}`
+    /** The Polaris tone when it differs from the kind's. */
+    embeddedTone?: 'attention' | 'warning' | 'critical'
   }
+  /**
+   * Set for a deposit reason: the merchant decides in the order's details,
+   * never with the plain confirm and cancel actions.
+   */
+  deposit: { kind: DepositStatusKind } | null
   /** Null when the message never arrived: there is no chat to continue. */
   chatUrl: string | null
   confirmable: boolean
@@ -64,6 +73,32 @@ export function needsActionRowModel(
   const orderLabel =
     formatOrderNumber(item.order_number) ??
     `${fallbackPrefix} ${item.order_id.slice(0, 8)}`
+  const depositKind = depositStatusKind({
+    status: 'awaiting_deposit',
+    action_reason: item.reason.type,
+  })
+  if (depositKind && depositKind !== 'awaiting') {
+    const failedKind = depositKind === 'failed' || depositKind === 'sync'
+    return {
+      orderLabel,
+      status: {
+        kind: failedKind ? 'failed' : 'needsAction',
+        badge: `deposit.${depositKind}`,
+        embeddedTone:
+          depositKind === 'review' || depositKind === 'handoff'
+            ? 'attention'
+            : failedKind
+              ? 'critical'
+              : 'warning',
+      },
+      chatUrl: null,
+      confirmable: false,
+      cancelable: false,
+      changeRequest: null,
+      shipping: null,
+      deposit: { kind: depositKind },
+    }
+  }
   if (
     item.reason.type === 'delivery_request' ||
     item.reason.type === 'shipping_not_reachable'
@@ -86,6 +121,7 @@ export function needsActionRowModel(
       cancelable: false,
       changeRequest: null,
       shipping: { canResolve: canAct, contact: reachable ? contact : null },
+      deposit: null,
     }
   }
   if (item.reason.type === 'change_requested') {
@@ -105,6 +141,7 @@ export function needsActionRowModel(
         contact,
       },
       shipping: null,
+      deposit: null,
     }
   }
   return {
@@ -123,5 +160,6 @@ export function needsActionRowModel(
     cancelable: canAct && canCancelNeedsActionItem(item),
     changeRequest: null,
     shipping: null,
+    deposit: null,
   }
 }

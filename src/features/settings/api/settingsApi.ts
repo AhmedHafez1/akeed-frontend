@@ -14,6 +14,10 @@ import type {
   OnboardingSettingsPayload,
 } from '@/features/onboarding'
 import type { MerchantBranding } from './brandingApi'
+import type {
+  DepositSettingsPayload,
+  DepositSettingsView,
+} from '../domain/depositSettings'
 
 /** One style a merchant may choose, with the message it sends. */
 export interface CodTemplateDefinition {
@@ -63,6 +67,8 @@ export interface SettingsResponse {
     messages: ByMessageLanguage<TemplateMessage | null>
     trackingSamples: ByMessageLanguage<string>
   }
+  /** COD deposit settings; present only while the store is offered deposits. */
+  deposit?: DepositSettingsView
   /** The store's logo and banner. Absent from an older backend. */
   branding?: MerchantBranding
   billing: {
@@ -137,6 +143,32 @@ export async function fetchSettings(): Promise<SettingsResponse> {
  * Rejects with the `ApiError` from `api.*`, so callers can map a stable
  * `code` to an inline field error.
  */
+/** The deposit request a customer would get, filled for a sample order. */
+export interface DepositPreviewResponse {
+  language: MessageLanguage
+  body: string
+  button: { label: string } | null
+  orderNumber: string
+  orderTotal: string
+  depositAmount: string
+}
+
+/**
+ * Fills the deposit request from unsaved settings. The server saves,
+ * queues and charges nothing; it rejects an incomplete draft with the same
+ * coded field errors as a save.
+ */
+export function previewDepositMessage(
+  deposit: DepositSettingsPayload,
+  language: MessageLanguage
+): Promise<DepositPreviewResponse> {
+  return api.post<DepositPreviewResponse>(
+    '/api/settings/deposit/preview',
+    { deposit, language },
+    { cache: 'no-store' }
+  )
+}
+
 export function saveSettings(
   payload: OnboardingSettingsPayload
 ): Promise<SettingsResponse> {

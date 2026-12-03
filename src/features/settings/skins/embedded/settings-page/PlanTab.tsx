@@ -375,7 +375,7 @@ export function PlanTab({
           <Card>
             <SharedFeaturesList />
           </Card>
-          <UsageRulesCard />
+          <UsageRulesCard showDepositRule={data.deposit !== undefined} />
           <Text as="p" tone="subdued">
             {tPlans('footer')}
             {showsOwnNumber && ` ${tPlans('ownNumber.note')}`}

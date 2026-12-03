@@ -20,6 +20,7 @@ import { confirmationsPollInterval } from './confirmationsPolling'
 import type {
   ConfirmationsTab,
   DashboardStatsDateRange,
+  NeedsActionReasonFilter,
 } from '../model/dashboard.model'
 
 const logger = createLogger('ConfirmationsList')
@@ -39,6 +40,8 @@ export interface UseConfirmationsListOptions {
   tab: ConfirmationsTab
   /** Narrows the list to the orders one import batch created. */
   importBatchId?: string
+  /** Needs action narrowed to one reason, filtered by the server. */
+  reason?: NeedsActionReasonFilter
   /**
    * Show orders the merchant just created, ahead of the server, at the top of
    * the unfiltered first page. Only standalone can create orders by hand.
@@ -55,6 +58,7 @@ export function useConfirmationsList({
   dateRange,
   tab,
   importBatchId,
+  reason,
   showPendingOrders = false,
 }: UseConfirmationsListOptions) {
   const [searchInput, setSearchInput] = useState('')
@@ -71,7 +75,13 @@ export function useConfirmationsList({
   }, [isSearchValid, trimmedInput])
 
   const query = useInfiniteQuery({
-    ...confirmationsListOptions({ tab, dateRange, search, importBatchId }),
+    ...confirmationsListOptions({
+      tab,
+      dateRange,
+      search,
+      importBatchId,
+      reason,
+    }),
     refetchInterval: (current) =>
       confirmationsPollInterval(
         current.state.data?.pages.flatMap((page) => page.data) ?? [],

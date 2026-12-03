@@ -16,15 +16,27 @@ export const queryKeys = {
       importBatchId?: string
       search?: string
       cursor?: string | null
+      /** A Needs action reason the server filters on before paging. */
+      reason?: string
       /** A growing list (infinite query), not a single page. */
       infinite?: boolean
     }) => [...queryKeys.verifications.lists(), filters] as const,
     stats: (dateRange: string) =>
       [...queryKeys.verifications.all, 'stats', dateRange] as const,
-    overview: (dateRange: string) =>
-      [...queryKeys.verifications.all, 'overview', dateRange] as const,
+    overview: (dateRange: string, reason?: string) =>
+      reason
+        ? ([
+            ...queryKeys.verifications.all,
+            'overview',
+            dateRange,
+            reason,
+          ] as const)
+        : ([...queryKeys.verifications.all, 'overview', dateRange] as const),
     pageContext: () =>
       [...queryKeys.verifications.all, 'page-context'] as const,
+    /** One order's deposit; refreshed with every verification change. */
+    deposit: (verificationId: string) =>
+      [...queryKeys.verifications.all, 'deposit', verificationId] as const,
   },
   billing: {
     usage: (timeZone: string) =>
@@ -45,6 +57,8 @@ export const queryKeys = {
     all: ['settings'] as const,
     detail: () => [...queryKeys.settings.all, 'detail'] as const,
     sourceHealth: () => [...queryKeys.settings.all, 'source-health'] as const,
+    depositPreview: (draft: string, language: string) =>
+      [...queryKeys.settings.all, 'deposit-preview', draft, language] as const,
   },
   integrationKeys: {
     all: ['integration-keys'] as const,

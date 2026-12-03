@@ -15,6 +15,8 @@ import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
 import { useDashboardOverview } from '../../domain/useDashboardOverview'
+import { useNeedsActionFilter } from '../../domain/useNeedsActionFilter'
+import type { NeedsActionReasonFilter } from '../../model/dashboard.model'
 import { useManualConfirmation } from '../../domain/useManualConfirmation'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import type { DashboardStatsDateRange } from '../../model/dashboard.model'
@@ -64,7 +66,8 @@ interface OverviewEmbeddedProps {
   afterHeader?: ReactNode
   onChoosePlan: () => void
   onEditSettings: () => void
-  onViewNeedsAction: () => void
+  /** Opens the Needs action list, narrowed to a reason when one is chosen. */
+  onViewNeedsAction: (reason?: NeedsActionReasonFilter) => void
   onHandleChangeRequest: (verificationId: string) => void
   /** Opens a waiting order's details on the Confirmations page. */
   onOpenNeedsAction: (verificationId: string) => void
@@ -89,6 +92,7 @@ export function OverviewEmbedded({
   const t = useTranslations('dashboard.overview')
   const searchParams = useSearchParams()
   const { overview, isLoading, isError, retry } = useDashboardOverview(period)
+  const needsFilter = useNeedsActionFilter(period, overview)
   const confirmation = useManualConfirmation()
   const embeddedContext = resolveEmbeddedContextFromSearch(searchParams)
 
@@ -151,11 +155,15 @@ export function OverviewEmbedded({
         <BlockStack gap="400">
           <KpiCards kpis={overview.kpis} />
           <NeedsActionCard
-            needsAction={overview.needs_action}
+            needsAction={needsFilter.needsAction ?? overview.needs_action}
+            receiptsToReview={needsFilter.receiptsToReview}
+            reason={needsFilter.reason}
+            isFiltering={needsFilter.isFiltering}
+            onReasonChange={needsFilter.setReason}
             timeZone={overview.reporting_timezone}
             canConfirm={overview.permissions?.can_confirm_orders === true}
             onRequestConfirm={confirmation.request}
-            onViewAll={onViewNeedsAction}
+            onViewAll={() => onViewNeedsAction(needsFilter.reason ?? undefined)}
             onHandle={onHandleChangeRequest}
             onOpenDetails={onOpenNeedsAction}
           />

@@ -2360,7 +2360,8 @@
       "not_started": "Not started",
       "queued": "Queued",
       "sending": "Sending…",
-      "blocked": "Waiting to send"
+      "blocked": "Waiting to send",
+      "awaiting_deposit": "Waiting for deposit"
     },
     "descriptions": {
       "pending": "Verification is queued and waiting to be sent.",
@@ -2377,7 +2378,8 @@
       "not_started": "The import was not started, so no message was sent.",
       "queued": "Sending has started and this order is in line. Its message goes out within minutes.",
       "sending": "The confirmation request is being sent to the customer now.",
-      "blocked": "Not sent yet: your plan’s confirmations or your balance ran out. Akeed sends it automatically once you can send again, and nothing is charged until then."
+      "blocked": "Not sent yet: your plan’s confirmations or your balance ran out. Akeed sends it automatically once you can send again, and nothing is charged until then.",
+      "awaiting_deposit": "The customer confirmed. The order waits for your deposit decision."
     },
     "sources": {
       "shopify": "Shopify",
@@ -2576,13 +2578,21 @@
           "auto_cancel_failed": "Automatic cancellation failed",
           "late_reply_after_auto_cancel": "Confirmed after it was canceled",
           "delivery_request": "Customer request · {date}",
-          "shipping_not_reachable": "The Shipped message didn’t reach the customer"
+          "shipping_not_reachable": "The Shipped message didn’t reach the customer",
+          "deposit_receipt_review": "Customer sent a receipt · {date}",
+          "deposit_overdue": "Deposit not paid by the deadline",
+          "deposit_discount_failed": "Shopify order not updated",
+          "deposit_cod_handoff_required": "Set the COD amount in your shipping workflow",
+          "deposit_refund_check": "Receipt arrived after cancellation",
+          "deposit_request_failed": "Deposit request not sent"
         },
         "actions": {
           "whatsapp": "WhatsApp them",
           "whatsappLabel": "Message {customer} on WhatsApp (opens in a new tab)",
           "manualConfirm": "Confirm manually",
-          "manualConfirmLabel": "Confirm order {order} manually"
+          "manualConfirmLabel": "Confirm order {order} manually",
+          "reviewDeposit": "Review",
+          "reviewDepositLabel": "Review the deposit of order {order}"
         },
         "confirmDialog": {
           "title": "Confirm order {order} manually?",
@@ -2591,7 +2601,12 @@
           "cancel": "Go back",
           "success": "Order {order} confirmed.",
           "error": "Couldn’t confirm the order. Please try again."
-        }
+        },
+        "filters": {
+          "all": "All",
+          "receipts": "Receipts to review · {count}"
+        },
+        "emptyReceipts": "No receipts to review"
       },
       "flow": {
         "title": "Message flow",
@@ -2723,7 +2738,16 @@
         },
         "blocked": "Waiting to send",
         "reschedule": "Not available",
-        "changeAddress": "Change address"
+        "changeAddress": "Change address",
+        "deposit": {
+          "awaiting": "Waiting for deposit",
+          "review": "Receipt to review",
+          "handoff": "Confirm COD amount",
+          "overdue": "Deposit not paid",
+          "failed": "Deposit request not sent",
+          "sync": "Shopify update failed",
+          "refund": "Check refund"
+        }
       },
       "loadingMore": "Loading more orders…",
       "autoCancel": {
@@ -2942,6 +2966,96 @@
         "contactHint": "Contact the customer, then mark it done.",
         "doneAt": "Done {time}",
         "statusLabel": "Status"
+      }
+    }
+  },
+  "deposits": {
+    "details": {
+      "orderTotal": "Order total",
+      "depositRequested": "Deposit requested",
+      "depositReceived": "Deposit received",
+      "depositSkipped": "Deposit skipped",
+      "cod": "COD to collect",
+      "ifAccepted": "After you accept",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyCod": "Copy the COD amount",
+      "receipt": "Receipt",
+      "receiptAlt": "The customer’s transfer receipt",
+      "viewFull": "View full size",
+      "downloadPdf": "Download PDF",
+      "openPdf": "Open the receipt PDF",
+      "noReceipt": "No receipt yet.",
+      "noReceiptDue": "No receipt yet. The customer has until {time}.",
+      "receiptSaving": "Saving the receipt…",
+      "receiptUnavailable": "Couldn’t save this receipt. Ask the customer for a new one.",
+      "receiptExpired": "Receipt deleted after 30 days.",
+      "receiptLinkFailed": "Couldn’t open the receipt. Close and open the order again.",
+      "newer": "Newer receipt",
+      "replaced": "Newer receipt from the customer. The earlier one is hidden.",
+      "checkTitle": "Check in your account",
+      "checkAmount": "Amount",
+      "receivedAt": "Receipt received",
+      "dueBy": "Due by",
+      "nextReview": "Check that {amount} reached your account, then decide.",
+      "conflict": "This deposit changed while you were deciding. Review it, then choose again.",
+      "readOnly": "View-only access. An owner or admin can decide on deposits.",
+      "gone": "This deposit is no longer open. The order was updated.",
+      "decisionFailed": "Couldn’t save your decision. Try again.",
+      "loadFailed": "Couldn’t load the deposit. Close and open the order again.",
+      "refund": "A receipt arrived after the order was canceled. Check or refund it outside Akeed.",
+      "syncFailed": "Couldn’t update the Shopify order. Try again, or set the COD amount in your shipping workflow.",
+      "stale": "The order total changed in Shopify. Review the COD amount before you ship.",
+      "handoffTitle": "Set the COD amount in your shipping workflow",
+      "handoffBody": "Enter {amount} where your courier reads the COD amount, then confirm.",
+      "failed": {
+        "no_allowance": "The deposit request wasn’t sent: no messages left on your plan.",
+        "window_closed": "The deposit request wasn’t sent: the customer’s 24-hour chat window closed.",
+        "send_failed": "The deposit request couldn’t be sent on WhatsApp.",
+        "text_unavailable": "The deposit request isn’t available in the customer’s language."
+      },
+      "overdue": "Not paid by {time}.",
+      "windowClosed": "No WhatsApp reply was sent because the customer’s 24-hour chat window is closed.",
+      "waived": "Deposit skipped. The customer pays the full total on delivery.",
+      "shopifyUpdating": "Updating the Shopify order…",
+      "shopifyDone": "Shopify order updated. Tag: <ltr>Akeed: Verified</ltr>.",
+      "handoffDone": "COD amount confirmed. Tag: <ltr>Akeed: Verified</ltr>.",
+      "viewer": "View-only access. An owner or admin can decide on deposits.",
+      "back": "Back",
+      "actions": {
+        "received": "Deposit received",
+        "reject": "Ask for a new receipt",
+        "waive": "Skip deposit",
+        "cancel_overdue": "Cancel order",
+        "retry_sync": "Try again",
+        "review_balance": "Review COD amount",
+        "confirm_handoff": "Confirm COD amount",
+        "mark_refund_reviewed": "Mark as checked",
+        "useOwn": "Use my shipping workflow"
+      }
+    },
+    "dialogs": {
+      "acceptTitle": "Accept the {amount} deposit?",
+      "acceptBody": "The customer then pays {cod} on delivery. Akeed updates the Shopify order, or asks you to set the COD amount in your shipping workflow, as your deposit settings say.",
+      "rejectTitle": "Ask for a new receipt?",
+      "rejectBody": "Akeed asks the customer on WhatsApp to send a new receipt. This uses 1 message.",
+      "waiveTitle": "Skip the deposit?",
+      "waiveBody": "The customer pays the full {total} on delivery.",
+      "cancelTitle": "Cancel order {order}?",
+      "cancelBody": "The deposit was not paid. Akeed cancels the order in Shopify.",
+      "handoffCheck": "I set {amount} as the COD amount",
+      "refundTitle": "Mark the receipt as checked?",
+      "refundBody": "Confirm you checked or refunded this receipt outside Akeed.",
+      "keep": "Keep order",
+      "confirm": {
+        "received": "Accept deposit",
+        "reject": "Send request",
+        "waive": "Skip deposit",
+        "cancel_overdue": "Cancel order",
+        "confirm_handoff": "Confirm COD amount",
+        "mark_refund_reviewed": "Mark as checked",
+        "retry_sync": "Try again",
+        "review_balance": "Review COD amount"
       }
     }
   },
@@ -3407,7 +3521,8 @@
         "timing": "Timing & follow-up",
         "plan": "Plan",
         "whatsapp": "WhatsApp",
-        "shipping": "Shipping"
+        "shipping": "Shipping",
+        "deposit": "Deposit"
       },
       "save": "Save",
       "discard": "Discard",
@@ -3629,6 +3744,63 @@
         "previewLabel": "Preview of the Shipped message",
         "previewEmpty": "The Shipped message isn’t available yet.",
         "saveUnavailable": "Shipping notifications aren’t available for this store."
+      },
+      "deposit": {
+        "mainTitle": "Deposit",
+        "mainDescription": "Ask confirmed cash-on-delivery orders for a deposit before you ship.",
+        "enableLabel": "Ask for a deposit after the customer confirms",
+        "enableHelp": "The order waits for your review before it is confirmed.",
+        "safety": "Akeed does not collect or check money. Always check your own account.",
+        "amountTitle": "Amount",
+        "amountDescription": "Orders below the minimum are confirmed without a deposit.",
+        "fixed": "Fixed amount",
+        "percent": "Percentage of order total",
+        "amountLabel": "Deposit amount",
+        "percentLabel": "Deposit percentage",
+        "minimumLabel": "Minimum order total",
+        "optional": "Optional",
+        "payTitle": "Where customers pay",
+        "payDescription": "Add an InstaPay link, a wallet number or both.",
+        "holderLabel": "Account holder name",
+        "instapayLabel": "InstaPay link",
+        "instapayHelp": "Shown to the customer as a button.",
+        "walletLabel": "Vodafone Cash or wallet number",
+        "noteLabel": "Note to the customer",
+        "unpaidTitle": "Unpaid orders",
+        "unpaidDescription": "Unpaid orders show in Needs your action and get the <ltr>Akeed: Deposit Not Paid</ltr> tag.",
+        "deadlineLabel": "Mark as not paid after",
+        "hours": "{count} hours",
+        "autoCancelLabel": "Cancel unpaid orders automatically",
+        "restockLabel": "Restock items",
+        "notifyLabel": "Notify the customer from Shopify",
+        "afterTitle": "After you accept a deposit",
+        "afterDescription": "Akeed publishes the COD amount on the Shopify order.",
+        "discountLabel": "Discount the Shopify order by the deposit",
+        "discountOn": "The amount to collect on delivery drops by the deposit.",
+        "discountOff": "Akeed won’t edit the order. Set the COD amount in your shipping workflow, then confirm it in Akeed.",
+        "repliesLabel": "Send deposit replies",
+        "repliesHelp": "“Receipt received” and “Deposit confirmed”. Each reply uses 1 message.",
+        "previewTitle": "Message preview",
+        "previewDescription": "What the customer gets after tapping Confirm.",
+        "previewLabel": "Preview of the deposit request",
+        "previewEmpty": "The deposit request isn’t available in this language yet.",
+        "previewIncomplete": "Add the amount and where customers pay to see the full message.",
+        "previewError": "Couldn’t load the preview. It updates when you change a field.",
+        "billingLine": "The deposit request replaces the thank-you message and uses 1 message.",
+        "saveUnavailable": "Deposits aren’t available for this store.",
+        "errors": {
+          "depositAmountRequired": "Enter the deposit amount.",
+          "depositAmountInvalid": "Enter an amount above 0.",
+          "depositPercentInvalid": "Enter a whole percentage from 1 to 90.",
+          "depositMinimumInvalid": "Enter a minimum of 0 or more, or leave it empty.",
+          "depositHolderRequired": "Enter the account holder name.",
+          "depositHolderTooLong": "Use up to 60 characters.",
+          "depositPayeeRequired": "Add an InstaPay link or a wallet number.",
+          "depositLinkInvalid": "Use an InstaPay link that starts with <ltr>https://ipn.eg/</ltr>",
+          "depositWalletInvalid": "Use digits only, up to 20.",
+          "depositNoteInvalid": "Keep the note under 200 characters, without links.",
+          "depositInvalid": "Check the deposit settings and try again."
+        }
       }
     },
     "sourceEasyOrders": "EasyOrders",
@@ -4111,6 +4283,10 @@
         "opens": "Opens when you connect your number",
         "connected": "Your number is connected",
         "note": "Messages from your own number are a separate allowance that resets with your plan. Meta bills your business separately for them."
+      },
+      "depositRule": {
+        "label": "Deposits",
+        "body": "Each deposit request and each deposit reply uses 1 message."
       }
     },
     "title": "Billing & balance",

@@ -8,6 +8,17 @@ import type {
   OnboardingSettingsPayload,
 } from '@/features/onboarding'
 import type { SettingsResponse } from '../api/settingsApi'
+import {
+  DEPOSIT_FIELD_ID,
+  DEPOSIT_FIELD_ORDER,
+  depositErrorFromApi,
+  depositFormFromView,
+  depositPayloadFromForm,
+  validateDepositForm,
+  type DepositFieldErrorCode,
+  type DepositFieldKey,
+  type DepositFormValues,
+} from './depositSettings'
 import type { TimelineInput } from './automationTimeline'
 import {
   escalationGapFromStored,
@@ -55,6 +66,8 @@ export interface SettingsFormValues {
   shippingNotificationsEnabled?: boolean
   shippingFulfillmentTriggerEnabled?: boolean
   shippingTags?: string[]
+  /** The Deposit tab. Absent where the store is not offered deposits. */
+  deposit?: DepositFormValues
   isAutoVerifyEnabled: boolean
   sendDelayChoice: SendDelayChoice
   sendDelayCustom: string
@@ -75,7 +88,8 @@ export interface SettingsFormValues {
 
 export function formFromSettings(
   state: IntegrationOnboardingState,
-  template: SettingsResponse['template']
+  template: SettingsResponse['template'],
+  deposit?: SettingsResponse['deposit']
 ): SettingsFormValues {
   return {
     storeName: state.storeName ?? '',
@@ -99,6 +113,7 @@ export function formFromSettings(
             state.shippingFulfillmentTriggerEnabled !== false,
           shippingTags: [...(state.shippingTags ?? [])],
         }),
+    ...(deposit ? { deposit: depositFormFromView(deposit) } : {}),
     isAutoVerifyEnabled: state.isAutoVerifyEnabled,
     sendDelayChoice: sendDelayChoiceFor(state.sendDelayMinutes),
     sendDelayCustom: String(state.sendDelayMinutes),
@@ -210,6 +225,9 @@ export function toSettingsPayload(
             values.shippingFulfillmentTriggerEnabled !== false,
           shippingTags: [...(values.shippingTags ?? [])],
         }),
+    ...(values.deposit
+      ? { deposit: depositPayloadFromForm(values.deposit) }
+      : {}),
     isAutoVerifyEnabled: values.isAutoVerifyEnabled,
     assumeCodWhenPaymentMissing: values.assumeCodWhenPaymentMissing,
     ...templateChoicesPayload(values),
@@ -284,22 +302,32 @@ const SHIPPING_TAB_FIELDS = [
 ] as const satisfies ReadonlyArray<keyof OnboardingSettingsPayload>
 
 /** The tabs that hold form fields (the embedded Plan tab has none). */
-export type SettingsEditableTab = 'message' | 'timing' | 'shipping' | 'store'
+export type SettingsEditableTab =
+  | 'message'
+  | 'timing'
+  | 'shipping'
+  | 'deposit'
+  | 'store'
 
 function tabOfField(key: string): SettingsEditableTab {
   if ((MESSAGE_TAB_FIELDS as readonly string[]).includes(key)) return 'message'
   if ((STORE_TAB_FIELDS as readonly string[]).includes(key)) return 'store'
   if ((SHIPPING_TAB_FIELDS as readonly string[]).includes(key))
     return 'shipping'
+  if (key === 'deposit') return 'deposit'
   return 'timing'
 }
 
-/** Payload values compare by value; a tag list is equal when its tags are. */
+/**
+ * Payload values compare by value: a tag list is equal when its tags are, the
+ * deposit block when every field is. Both are built in a fixed key order.
+ */
 function samePayloadValue(a: unknown, b: unknown): boolean {
-  if (Array.isArray(a) && Array.isArray(b))
-    return (
-      a.length === b.length && a.every((value, index) => value === b[index])
-    )
+  if (
+    (Array.isArray(a) && Array.isArray(b)) ||
+    (a !== null && b !== null && typeof a === 'object' && typeof b === 'object')
+  )
+    return JSON.stringify(a) === JSON.stringify(b)
   return a === b
 }
 
@@ -334,6 +362,7 @@ export type SettingsFieldKey =
   | 'timezone'
   | 'autoCancel'
   | 'shippingTags'
+  | DepositFieldKey
 
 export type SettingsFieldErrorCode =
   | 'required'
@@ -343,6 +372,7 @@ export type SettingsFieldErrorCode =
   | 'unsupportedTimezone'
   | 'requiresEscalation'
   | 'invalidTags'
+  | DepositFieldErrorCode
 
 export type SettingsFormErrors = Partial<
   Record<SettingsFieldKey, SettingsFieldErrorCode>
@@ -356,6 +386,7 @@ export const SETTINGS_FIELD_ORDER: readonly SettingsFieldKey[] = [
   'timezone',
   'autoCancel',
   'shippingTags',
+  ...DEPOSIT_FIELD_ORDER,
 ]
 
 export const SETTINGS_FIELD_TAB: Record<
@@ -368,6 +399,9 @@ export const SETTINGS_FIELD_TAB: Record<
   timezone: 'timing',
   autoCancel: 'timing',
   shippingTags: 'shipping',
+  ...(Object.fromEntries(
+    DEPOSIT_FIELD_ORDER.map((key) => [key, 'deposit'])
+  ) as Record<DepositFieldKey, 'deposit'>),
 }
 
 /** DOM ids of the inputs, so a failed save can move focus to the field. */
@@ -378,6 +412,7 @@ export const SETTINGS_FIELD_ID: Record<SettingsFieldKey, string> = {
   timezone: 'settings-quiet-hours-timezone',
   autoCancel: 'settings-auto-cancel',
   shippingTags: 'settings-shipping-tags',
+  ...DEPOSIT_FIELD_ID,
 }
 
 export function validateSettingsForm(
@@ -401,6 +436,7 @@ export function validateSettingsForm(
   if (quietHoursError) errors.quietHours = quietHoursError
   if (values.autoCancelEnabled && !values.escalationEnabled)
     errors.autoCancel = 'requiresEscalation'
+  if (values.deposit) Object.assign(errors, validateDepositForm(values.deposit))
   return errors
 }
 
@@ -410,10 +446,16 @@ export function firstInvalidField(
   return SETTINGS_FIELD_ORDER.find((key) => errors[key]) ?? null
 }
 
-/** Maps a server rejection's stable code to the field it concerns. */
+/**
+ * Maps a server rejection's stable code to the field it concerns. Deposit
+ * codes name their field, so `field` places them.
+ */
 export function fieldErrorFromApiCode(
-  code: string | undefined
+  code: string | undefined,
+  field?: string
 ): SettingsFormErrors | null {
+  const deposit = depositErrorFromApi(code, field)
+  if (deposit) return deposit
   switch (code) {
     case 'SETTINGS_TIMEZONE_UNSUPPORTED':
       return { timezone: 'unsupportedTimezone' }

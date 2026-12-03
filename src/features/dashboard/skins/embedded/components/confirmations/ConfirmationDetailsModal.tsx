@@ -7,7 +7,9 @@ import {
   Modal,
   Text,
 } from '@shopify/polaris'
+import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
+import { useEmbeddedDepositModal } from '@/features/deposits'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { useCustomerRecordView } from '../../../../domain/useCustomerRecordView'
 import { useAutoCancelDetail } from '../../../../domain/useAutoCancelMarker'
@@ -20,6 +22,8 @@ import {
   resolveRowDescriptionKey,
 } from '../../../../domain/verificationRow'
 import type { VerificationItem } from '../../../../model/dashboard.model'
+import { resolveRowStatus } from '../../../../domain/confirmationRowStatus'
+import { BADGE_TONES } from './confirmationRowView'
 import { ConfirmationOrderDetails } from './ConfirmationOrderDetails'
 import { EmbeddedChangeRequestPanel } from './EmbeddedChangeRequestPanel'
 import { EmbeddedShippingSection } from './EmbeddedShippingSection'
@@ -41,10 +45,13 @@ function DetailsBody({
   verification,
   timeZone,
   canAct,
+  deposit,
 }: {
   verification: VerificationItem
   timeZone: string
   canAct: boolean
+  /** The deposit part, in place of the one-line description. */
+  deposit?: ReactNode
 }) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
@@ -55,7 +62,9 @@ function DetailsBody({
 
   return (
     <BlockStack gap="400">
-      {verification.change_request ? (
+      {deposit ? (
+        deposit
+      ) : verification.change_request ? (
         <EmbeddedChangeRequestPanel
           verificationId={verification.id}
           orderLabel={formatOrderTitle(
@@ -192,26 +201,68 @@ export function ConfirmationDetailsModal({
   canAct?: boolean
 }) {
   const t = useTranslations('dashboard')
+  const { locale } = useLocaleInfo()
+  const orderLabel = verification
+    ? formatOrderTitle(verification, t('table.orderFallbackPrefix'))
+    : ''
+  const totalUnits = Number(verification?.total_price)
+  const deposit = useEmbeddedDepositModal(
+    verification
+      ? {
+          verificationId: verification.id,
+          orderLabel,
+          orderTotalMinor: Number.isFinite(totalUnits)
+            ? Math.round(totalUnits * 100)
+            : null,
+          canceled: verification.status === 'canceled',
+          canWrite: canAct,
+          formatTime: (iso) =>
+            formatTooltipDateTime(iso ?? null, locale, timeZone),
+        }
+      : null,
+    Boolean(verification?.deposit)
+  )
+  const close = { content: t('confirmations.actions.close'), onAction: onClose }
+  // A deposit order wears its status beside the number, as in the list.
+  const status =
+    verification && deposit.active && !deposit.title
+      ? resolveRowStatus(verification, { showStoreCancellation: true })
+      : null
+  const title = status ? (
+    <InlineStack gap="200" blockAlign="center">
+      <span>{orderLabel}</span>
+      <Badge tone={status.embeddedTone ?? BADGE_TONES[status.kind]}>
+        {t(`confirmations.status.${status.badge}`)}
+      </Badge>
+    </InlineStack>
+  ) : (
+    (deposit.title ?? orderLabel)
+  )
   return (
     <Modal
       open={verification !== null}
       onClose={onClose}
-      title={
-        verification
-          ? formatOrderTitle(verification, t('table.orderFallbackPrefix'))
-          : ''
+      title={title}
+      primaryAction={deposit.active ? deposit.primaryAction : undefined}
+      secondaryActions={
+        deposit.exclusive
+          ? deposit.secondaryActions
+          : [...(deposit.secondaryActions ?? []), close]
       }
-      secondaryActions={[
-        { content: t('confirmations.actions.close'), onAction: onClose },
-      ]}
+      footer={deposit.exclusive ? undefined : deposit.footer}
     >
       {verification && (
         <Modal.Section>
-          <DetailsBody
-            verification={verification}
-            timeZone={timeZone}
-            canAct={canAct}
-          />
+          {deposit.exclusive ? (
+            deposit.body
+          ) : (
+            <DetailsBody
+              verification={verification}
+              timeZone={timeZone}
+              canAct={canAct}
+              deposit={deposit.active ? deposit.body : undefined}
+            />
+          )}
         </Modal.Section>
       )}
     </Modal>

@@ -99,6 +99,7 @@ describe('a No WhatsApp row', () => {
       cancelable: true,
       changeRequest: null,
       shipping: null,
+      deposit: null,
     })
   })
 })

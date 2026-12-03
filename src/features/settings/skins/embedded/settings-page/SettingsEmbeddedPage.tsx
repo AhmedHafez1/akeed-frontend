@@ -32,6 +32,7 @@ import { AppBridgeSaveBar } from '@/shared/ui/app-bridge/AppBridgeSaveBar'
 import styles from './SettingsEmbeddedPage.module.css'
 import { MessageTab } from './MessageTab'
 import { PlanTab } from './PlanTab'
+import { DepositTab } from './DepositTab'
 import { ShippingTab } from './ShippingTab'
 import { TimingTab } from './TimingTab'
 import { WhatsappTab } from './WhatsappTab'
@@ -41,8 +42,13 @@ const SAVE_BAR_ID = 'akeed-settings-save-bar'
 /** The tabs that hold form fields; the others are never dirty. */
 function isFormTab(
   tab: SettingsTabId
-): tab is 'message' | 'timing' | 'shipping' {
-  return tab === 'message' || tab === 'timing' || tab === 'shipping'
+): tab is 'message' | 'timing' | 'shipping' | 'deposit' {
+  return (
+    tab === 'message' ||
+    tab === 'timing' ||
+    tab === 'shipping' ||
+    tab === 'deposit'
+  )
 }
 
 export function SettingsEmbeddedSkeleton({ title }: { title: string }) {
@@ -92,10 +98,15 @@ export function SettingsEmbeddedPage() {
     model.data?.state.shippingNotificationsEnabled !== undefined
   const shippingHidden =
     activeTab === 'shipping' && Boolean(model.data) && !shippingAvailable
+  // Deposit exists only while the backend offers it to the store.
+  const depositAvailable = model.data?.deposit !== undefined
+  const depositHidden =
+    activeTab === 'deposit' && Boolean(model.data) && !depositAvailable
   const shownTabs = SETTINGS_TABS.filter(
     (tab) =>
       (tab !== 'whatsapp' || ownNumber.visible || activeTab === 'whatsapp') &&
-      (tab !== 'shipping' || shippingAvailable)
+      (tab !== 'shipping' || shippingAvailable) &&
+      (tab !== 'deposit' || depositAvailable)
   )
 
   const goToTab = useCallback(
@@ -112,9 +123,17 @@ export function SettingsEmbeddedPage() {
   // Old tab ids (store, confirmation, message-preview, billing, ...) land on
   // the tab that now holds their fields, without adding a history entry.
   useEffect(() => {
-    if (whatsappHidden || shippingHidden) goToTab('message', 'replace')
+    if (whatsappHidden || shippingHidden || depositHidden)
+      goToTab('message', 'replace')
     else if (!isCanonicalSettingsTab(tabParam)) goToTab(activeTab, 'replace')
-  }, [activeTab, goToTab, shippingHidden, tabParam, whatsappHidden])
+  }, [
+    activeTab,
+    depositHidden,
+    goToTab,
+    shippingHidden,
+    tabParam,
+    whatsappHidden,
+  ])
 
   // Focus a field on another tab once that tab has rendered.
   useEffect(() => {
@@ -232,6 +251,9 @@ export function SettingsEmbeddedPage() {
               )}
               {activeTab === 'shipping' && shippingAvailable && (
                 <ShippingTab model={model} data={data} readOnly={readOnly} />
+              )}
+              {activeTab === 'deposit' && depositAvailable && (
+                <DepositTab model={model} data={data} readOnly={readOnly} />
               )}
               {activeTab === 'plan' && (
                 <PlanTab
