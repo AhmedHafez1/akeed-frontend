@@ -12,6 +12,7 @@ export function BlockedOrdersBanner({
   onChoosePlan,
   availability,
   canSubscribe = true,
+  allowEarlyRenew = true,
 }: {
   capacity: CapacitySummary | null | undefined
   timeZone: string
@@ -19,11 +20,16 @@ export function BlockedOrdersBanner({
   onChoosePlan: () => void
   availability?: SendingAvailability
   canSubscribe?: boolean
+  allowEarlyRenew?: boolean
 }) {
   const tPlans = useTranslations('billing.embeddedPlans')
   const t = useTranslations('shopifyPlanRequired')
   const names = useTranslations('embeddedOnboarding')
-  const view = useBlockedOrdersBanner(capacity, timeZone)
+  const view = useBlockedOrdersBanner(
+    capacity,
+    timeZone,
+    canSubscribe && allowEarlyRenew
+  )
   const { subscribe, isSubscribing, error } = useShopifySubscribe(hostParam)
   const noPlan = availability?.reason === 'billing_not_active'
   if (!view && !noPlan) return null
@@ -93,9 +99,10 @@ export function BlockedOrdersBanner({
   if (!view) return null
   if (view.tone === 'info') return <Banner tone="info" title={view.title} />
 
-  const upgradeAction = view.cta
-    ? { content: view.cta.label, onAction: onChoosePlan }
-    : undefined
+  const upgradeAction =
+    canSubscribe && view.cta
+      ? { content: view.cta.label, onAction: onChoosePlan }
+      : undefined
   const renew = view.renew
   // Polaris shows no loading state on a secondary action, so the pending
   // request is spelled out below and the hook ignores repeat clicks.

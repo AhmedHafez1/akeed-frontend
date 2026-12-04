@@ -131,11 +131,11 @@ export function PlanTab({
       ? billing.messagesSentLast30DaysByPool
       : null
   const recommendedId = recommendPlan(billing.plans, sentLast30Days, byPool)
-  // Only a live paid plan renews; Starter and a lapsed plan do not, nor a
-  // paid-through period (no subscription yet: choosing its plan subscribes).
-  const renewablePlanId = paidThroughDate
-    ? null
-    : (billing.currentPlanId ?? null)
+  // Early renewal is a legacy action and requires a live paid subscription.
+  const allowEarlyRenew = (state.billingCheckoutMode ?? 'legacy') === 'legacy'
+  const paidCheckoutDeferred = Boolean(paidThroughDate) && !allowEarlyRenew
+  const renewablePlanId =
+    allowEarlyRenew && !paidThroughDate ? (billing.currentPlanId ?? null) : null
   const primaryId = resolvePrimaryPlanId(
     billing.plans,
     currentPlanId ?? null,
@@ -148,6 +148,7 @@ export function PlanTab({
     banner?.tone === 'critical' &&
     !ownNumber.connected &&
     isShopifyBilled &&
+    !paidCheckoutDeferred &&
     canSubscribe
       ? {
           content:
@@ -221,7 +222,14 @@ export function PlanTab({
     <BlockStack gap="400">
       {paidThroughDate && (
         <Banner tone="info">
-          <p>{tPlans('paidThroughNote', { date: paidThroughDate })}</p>
+          <p>
+            {tPlans(
+              paidCheckoutDeferred
+                ? 'paidThroughCheckoutDeferred'
+                : 'paidThroughNote',
+              { date: paidThroughDate }
+            )}
+          </p>
         </Banner>
       )}
       {banner && (
@@ -350,14 +358,21 @@ export function PlanTab({
                 name={planName(plan.id)}
                 // During a paid-through period the plan can be subscribed to,
                 // so its card offers that rather than a disabled "current".
-                isCurrent={plan.id === currentPlanId && !paidThroughDate}
+                isCurrent={
+                  plan.id === currentPlanId &&
+                  (!paidThroughDate || paidCheckoutDeferred)
+                }
                 canRenew={plan.id === renewablePlanId}
                 isRecommended={plan.id === recommendedId}
                 isPrimary={plan.id === primaryId}
                 showsOwnNumber={ownNumber.visible}
                 sentLast30Days={sentLast30Days}
                 isSubscribing={model.subscribingPlanId === plan.id}
-                isBusy={!canSubscribe || model.subscribingPlanId !== null}
+                isBusy={
+                  paidCheckoutDeferred ||
+                  !canSubscribe ||
+                  model.subscribingPlanId !== null
+                }
                 onSubscribe={() => void model.subscribe(plan.id)}
                 onRenew={() => void model.subscribe(plan.id, { renew: true })}
               />

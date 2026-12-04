@@ -33,6 +33,7 @@ beforeEach(() => {
   api.fetchShopifyPlans.mockResolvedValue({
     plans: settingsResponseFixture().billing.plans,
     billingManagement: { mode: 'shopify', canManageBilling: true },
+    billingCheckoutMode: 'hosted',
     isFreePlanClaimed: true,
     currentPlanId: null,
   })

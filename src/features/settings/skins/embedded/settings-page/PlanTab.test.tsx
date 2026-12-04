@@ -128,6 +128,21 @@ describe('PlanTab', () => {
     expect(subscribe).toHaveBeenCalledWith('pro')
   })
 
+  it('shows the hosted allowance reset and only allows checkout for another plan', () => {
+    const { subscribe } = renderTab({
+      ...PAID_NEAR_LIMIT,
+      state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
+    })
+
+    expect(
+      screen.getByText(/يتجدد رصيدك إلى .* في 21 أكتوبر 2026/)
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /جدِّد باقة/ })).toBeNull()
+    expect(button('باقتك الحالية').getAttribute('aria-disabled')).toBe('true')
+    fireEvent.click(button('اشترك في الاحترافية'))
+    expect(subscribe).toHaveBeenCalledWith('pro')
+  })
+
   it('offers to keep the plan during a paid-through period, with no renewal', () => {
     const { subscribe } = renderTab({
       state: { billingPlanId: 'pro' },
@@ -150,6 +165,24 @@ describe('PlanTab', () => {
     expect(screen.queryByRole('button', { name: 'باقتك الحالية' })).toBeNull()
     fireEvent.click(button('اشترك في الاحترافية'))
     expect(subscribe).toHaveBeenCalledWith('pro')
+  })
+
+  it('disables hosted paid checkout until the existing paid period expires', () => {
+    const { subscribe } = renderTab({
+      ...PAID_NEAR_LIMIT,
+      state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
+      billing: {
+        ...PAID_NEAR_LIMIT.billing,
+        paidThroughAt: '2027-01-10T12:00:00Z',
+      },
+    })
+
+    expect(screen.getByText(/^فترتك المدفوعة سابقًا مستمرة حتى/)).toBeTruthy()
+    expect(button('باقتك الحالية').getAttribute('aria-disabled')).toBe('true')
+    expect(button('اشترك في الاحترافية').getAttribute('aria-disabled')).toBe(
+      'true'
+    )
+    expect(subscribe).not.toHaveBeenCalled()
   })
 
   it('offers the lapsed plan again and hides its old usage', () => {

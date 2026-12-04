@@ -56,6 +56,9 @@ export function MainEmbeddedSkin() {
     : undefined
 
   const activation = useDashboardActivation()
+  const allowEarlyRenew =
+    activation.isLoaded &&
+    (activation.state?.billingCheckoutMode ?? 'legacy') === 'legacy'
   const showActivation = activation.isLoaded && activation.isFirstRun
   // Asked only once the store is past setup, never beside the first-run panel
   // and never in the moment before that state is known.
@@ -174,6 +177,7 @@ export function MainEmbeddedSkin() {
                 <BlockedOrdersBanner
                   capacity={null}
                   availability={activation.state?.sendingAvailability}
+                  allowEarlyRenew={allowEarlyRenew}
                   canSubscribe={
                     activation.state?.permissions?.canUpdateConfiguration
                   }
@@ -193,6 +197,7 @@ export function MainEmbeddedSkin() {
             ) : (
               <OverviewEmbedded
                 availability={activation.state?.sendingAvailability}
+                allowEarlyRenew={allowEarlyRenew}
                 canSubscribe={
                   activation.state?.permissions?.canUpdateConfiguration
                 }
@@ -230,6 +235,7 @@ export function MainEmbeddedSkin() {
           ) : (
             <ConfirmationsEmbedded
               availability={activation.state?.sendingAvailability}
+              allowEarlyRenew={allowEarlyRenew}
               canSubscribe={
                 activation.state?.permissions?.canUpdateConfiguration
               }

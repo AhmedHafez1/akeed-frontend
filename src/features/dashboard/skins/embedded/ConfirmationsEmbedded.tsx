@@ -51,6 +51,7 @@ type Feedback = { tone: 'success' | 'critical'; message: string }
 interface ConfirmationsEmbeddedProps {
   availability?: import('@/shared/types/sendingAvailability').SendingAvailability
   canSubscribe?: boolean
+  allowEarlyRenew?: boolean
   period: DashboardStatsDateRange
   periodOptions: ReadonlyArray<DateRangeFilterOption>
   onPeriodChange: (period: DashboardStatsDateRange) => void
@@ -76,6 +77,7 @@ interface ConfirmationsEmbeddedProps {
 export function ConfirmationsEmbedded({
   availability,
   canSubscribe,
+  allowEarlyRenew,
   period,
   periodOptions,
   onPeriodChange,
@@ -345,6 +347,7 @@ export function ConfirmationsEmbedded({
       <BlockedOrdersBanner
         availability={availability}
         canSubscribe={canSubscribe}
+        allowEarlyRenew={allowEarlyRenew}
         capacity={list.capacity}
         timeZone={list.reportingTimezone}
         hostParam={embeddedContext.hostParam}

@@ -1,4 +1,5 @@
 import { PLAN_IDS, type PlanId } from '@/shared/types/planFeatures'
+import type { BillingCheckoutMode } from '@/shared/types/billingCheckout'
 
 /**
  * Shopify subscription plans as the embedded app offers them. Onboarding no
@@ -29,6 +30,9 @@ export interface ShopifyPlanConfig {
 
 export interface ShopifyPlansResponse {
   billingManagement?: { mode: 'shopify' | 'manual'; canManageBilling: boolean }
+  billingCheckoutMode?: BillingCheckoutMode
+  /** Calendar date when the current paid allowance resets (YYYY-MM-DD). */
+  periodEnd?: string | null
   plans: ShopifyPlanConfig[]
   isFreePlanClaimed: boolean
   /** The plan the store pays for now; null while no plan is active. */
