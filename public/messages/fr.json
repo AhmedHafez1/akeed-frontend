@@ -654,6 +654,7 @@
     "planPricePerMonth": "{price}/mois",
     "planVolumePerMonth": "Jusqu’à {count} confirmations WhatsApp/mois",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planStarterPrice": "Gratuit",
     "planStarterVolume": "40 confirmations WhatsApp (une seule fois)",
     "planBasicName": "Basic",
@@ -2296,6 +2297,15 @@
     "freePlanAlreadyClaimedTooltip": "Vous avez déjà utilisé le forfait gratuit. Il ne peut être choisi qu’une seule fois.",
     "freePlanAlreadyClaimedError": "Le forfait gratuit a déjà été utilisé avec cette boutique ou ce numéro WhatsApp. Choisissez un forfait payant.",
     "embedded": {
+      "planLock": {
+        "plan": "Forfait {plan}",
+        "upgrade": "Changer de forfait",
+        "saveError": "Votre forfait ne comprend pas l’un de ces réglages. Vérifiez votre forfait ou annulez vos modifications.",
+        "pausedTitle": "Votre numéro est en pause avec {plan}",
+        "pausedBody": "Les confirmations partent du numéro d’Akeed. Votre connexion est conservée.",
+        "pausedAction": "Passer à {plan}",
+        "error": "Cette fonctionnalité nécessite le forfait {plan}."
+      },
       "title": "Paramètres",
       "tabs": {
         "message": "Message",
@@ -2616,6 +2626,7 @@
     "freePlanPhoneRequiredError": "Ajoutez d’abord votre numéro WhatsApp dans Paramètres pour utiliser le forfait gratuit.",
     "freePlanUsedBadge": "Utilisé",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planBasicName": "Basic",
     "planProName": "Pro",
     "planBusinessName": "Scale"
@@ -2999,57 +3010,38 @@
       "own_number_messages_returned": "Remboursement de messages depuis votre numéro"
     },
     "embeddedPlans": {
-      "heading": "Choisissez votre quota mensuel de messages",
-      "sameFeatures": "Tous les forfaits incluent les mêmes fonctionnalités. Seul le nombre de messages change.",
+      "heading": "Choisissez un forfait",
       "plansLabel": "Forfaits",
       "countryNote": "Selon votre pays",
-      "allowance": "messages / mois",
-      "perDay": "environ {formatted} par jour",
+      "upTo": "Jusqu’à",
+      "orders": "commandes / mois",
+      "unlimitedUsage": "{count} utilisés · Illimités",
+      "ownNumberLimitReached": "Les nouveaux messages de votre numéro sont désormais déduits de votre quota Akeed.",
+      "planFeatures": {
+        "plus": "Tout le forfait {plan}, plus",
+        "confirmation": "Confirmation des commandes",
+        "branding": "Le nom et le logo de votre boutique sur les messages",
+        "tags": "Étiquettes de commande automatiques dans Shopify",
+        "dashboard": "Tableau de bord des confirmations",
+        "reminders": "Rappels",
+        "thankYou": "Messages de remerciement",
+        "deposits": "Acomptes",
+        "ownNumber": "Votre propre numéro WhatsApp ({count} messages)",
+        "shipping": "Notifications d’expédition",
+        "unlimited": "Messages illimités depuis votre numéro",
+        "priority": "Support prioritaire"
+      },
+      "rulesLine": "Chaque commande utilise un message pour sa confirmation. Chaque rappel et chaque message de remerciement en utilisent un de plus. Renouvelé tous les 30 jours.",
       "perMonth": "/ mois",
-      "perMessage": "environ {price} par message",
       "usedOf": "sur {limit} messages utilisés",
       "remaining": "{count, plural, one {{formatted} message restant} other {{formatted} messages restants}}",
       "oneTime": "Un quota d’essai unique, qui ne se renouvelle pas. Une fois épuisé, les messages de confirmation s’arrêtent pour les nouvelles commandes jusqu’à ce que vous souscriviez un forfait.",
       "renews": "Votre quota revient à {limit} messages le {date}, puis tous les 30 jours. Les messages non utilisés ne sont pas reportés.",
       "fitsUsage": "Adapté à votre usage",
       "fitsUsageReason": "Vous avez envoyé {count} messages au cours des 30 derniers jours.",
-      "featuresTitle": "Tous les forfaits incluent",
-      "features": {
-        "codConfirmation": "Confirmation automatique des commandes COD sur WhatsApp",
-        "followUp": "Relance automatique quand le client ne répond pas",
-        "orderUpdates": "Mise à jour automatique des commandes dans Shopify",
-        "quietHours": "Heures de silence et planification dans le fuseau horaire de votre boutique",
-        "officialNumber": "Numéro WhatsApp officiel d’Akeed, sans configuration",
-        "storeLogo": "Logo de la boutique sur les messages",
-        "dashboard": "Tableau de bord avec les indicateurs de confirmation"
-      },
-      "rulesTitle": "Comment les messages sont décomptés",
-      "rules": {
-        "counted": {
-          "label": "Ce qui compte",
-          "body": "Chaque confirmation ou rappel de relance envoyé à votre client compte pour un message."
-        },
-        "notCounted": {
-          "label": "Ce qui ne compte pas",
-          "body": "Les messages de test et les messages dont l’envoi a échoué."
-        },
-        "renewal": {
-          "label": "Renouvellement",
-          "body": "Les quotas payants sont remis à zéro tous les 30 jours à compter du jour de votre abonnement. Les messages non utilisés ne sont pas reportés."
-        },
-        "atLimit": {
-          "label": "Quand le quota est épuisé",
-          "body": "Les messages de confirmation s’arrêtent pour les nouvelles commandes jusqu’au renouvellement ou à un changement de forfait. Aucun frais supplémentaire, et vos commandes et vos données restent telles quelles."
-        },
-        "planChange": {
-          "label": "Changement de forfait",
-          "body": "Quand vous approuvez un nouveau forfait dans Shopify, une nouvelle période commence aussitôt avec le quota complet du nouveau forfait."
-        }
-      },
       "footer": "Facturé sur votre facture Shopify. Vous pouvez changer de forfait à tout moment.",
-      "modalRules": "Les confirmations et les rappels de relance comptent. Le quota est remis à zéro tous les 30 jours, sans frais supplémentaires lorsqu’il est épuisé.",
       "freeUsed": "Cette boutique a déjà utilisé ses messages gratuits.",
-      "starterRow": "Starter : {count} messages gratuits, une seule fois",
+      "starterRow": "Starter : {count} commandes gratuites, une seule fois",
       "starterCta": "Commencer gratuitement",
       "subscribeCta": "S’abonner à {plan} · {price} / mois",
       "renewCta": "Renouveler {plan} maintenant · {price} / mois",
@@ -3060,14 +3052,7 @@
       "redirectNote": "Vous serez redirigé vers Shopify pour approuver le prélèvement.",
       "cancel": "Annuler",
       "ownNumber": {
-        "extra": "{count} depuis votre propre numéro",
-        "opens": "Ouvert dès que vous connectez votre numéro",
-        "connected": "Votre numéro est connecté",
         "note": "Les messages depuis votre propre numéro forment un quota distinct, renouvelé avec votre offre. Meta les facture séparément à votre entreprise."
-      },
-      "depositRule": {
-        "label": "Acomptes",
-        "body": "Chaque demande d’acompte et chaque réponse d’acompte utilise 1 message."
       }
     },
     "title": "Facturation et solde",
@@ -4169,6 +4154,7 @@
     "expired": "Cette page a expiré. Dans Akeed, allez dans Paramètres et choisissez de nouveau Connecter WhatsApp.",
     "startAgain": "Dans Akeed, allez dans Paramètres et choisissez Connecter WhatsApp pour recommencer.",
     "errors": {
+      "planLocked": "Pour connecter votre propre numéro, il faut le forfait Basic ou un forfait supérieur.",
       "ticketInvalid": "Ce lien a expiré ou a déjà été utilisé.",
       "unavailable": "La connexion de votre propre numéro n’est pas disponible pour votre compte.",
       "ownerRequired": "Seul le propriétaire du compte peut connecter un numéro WhatsApp.",

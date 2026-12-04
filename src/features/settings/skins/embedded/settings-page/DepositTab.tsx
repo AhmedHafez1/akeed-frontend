@@ -32,6 +32,7 @@ import type { SettingsFieldErrorCode } from '@/features/settings/domain/settings
 import type { EmbeddedSettingsModel } from '@/features/settings/domain/useEmbeddedSettings'
 import { useDepositPreview } from '@/features/settings/domain/useDepositPreview'
 import { initialPreviewLanguage } from '@/features/settings/domain/useMessageStyles'
+import { lockedPlanFor } from '@/features/settings/domain/planLock'
 import { resolveSupportedLocale } from '@/shared/lib/locale'
 import {
   getMessageLanguageDirection,
@@ -41,6 +42,7 @@ import {
 } from '@/shared/lib/messageLanguage'
 import { formatMoneyParts } from '@/shared/lib/money'
 import { WhatsAppPhonePreview } from '@/shared/ui/whatsapp'
+import { PlanLockLine } from './PlanLock'
 
 interface DepositTabProps {
   model: EmbeddedSettingsModel
@@ -138,6 +140,7 @@ export function DepositTab({ model, data, readOnly }: DepositTabProps) {
   const form = model.values?.deposit
   if (!form || !data.deposit) return null
 
+  const lock = lockedPlanFor(data.planFeatures, 'deposits')
   const errors = model.errors
   const update = model.updateDeposit
   const currency = formatMoneyParts(0, data.deposit.currency, locale).currency
@@ -173,25 +176,27 @@ export function DepositTab({ model, data, readOnly }: DepositTabProps) {
             <Checkbox
               id={DEPOSIT_FIELD_ID.depositOther}
               label={t('enableLabel')}
-              helpText={t('enableHelp')}
-              checked={form.enabled}
-              disabled={readOnly}
+              helpText={lock ? <PlanLockLine planId={lock} /> : t('enableHelp')}
+              checked={!lock && form.enabled}
+              disabled={readOnly || lock !== null}
               error={fieldError(errors.depositOther)}
               onChange={(checked) => update({ enabled: checked })}
             />
-            <InlineStack gap="200" blockAlign="start" wrap={false}>
-              <span>
-                <Icon source={AlertTriangleIcon} tone="caution" />
-              </span>
-              <Text as="p" variant="bodyMd" fontWeight="medium">
-                {t('safety')}
-              </Text>
-            </InlineStack>
+            {!lock && (
+              <InlineStack gap="200" blockAlign="start" wrap={false}>
+                <span>
+                  <Icon source={AlertTriangleIcon} tone="caution" />
+                </span>
+                <Text as="p" variant="bodyMd" fontWeight="medium">
+                  {t('safety')}
+                </Text>
+              </InlineStack>
+            )}
           </BlockStack>
         </Card>
       </Layout.AnnotatedSection>
 
-      {form.enabled && (
+      {form.enabled && !lock && (
         <>
           <Layout.AnnotatedSection
             id="settings-deposit-amount"

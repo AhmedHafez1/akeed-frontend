@@ -9,7 +9,7 @@ slug: cod-deposits
 
 Müşteri kapıda ödeme siparişini onayladıktan sonra Akeed, WhatsApp’ta InstaPay veya cüzdan havalesiyle kapora ödemesini ve dekontu göndermesini isteyebilir. Sipariş, dekontu inceleyene kadar bekler; böylece yalnızca arkasında para olan siparişleri gönderirsiniz.
 
-Akeed para tahsil etmez ve kontrol etmez. Kabul etmeden önce kaporanın kendi hesabınıza geçtiğini mutlaka kontrol edin. Kapıda ödeme kaporaları Shopify mağazalarında kullanılabilir.
+Akeed para tahsil etmez ve kontrol etmez. Kabul etmeden önce kaporanın kendi hesabınıza geçtiğini mutlaka kontrol edin. Shopify mağazaları Basic, Pro ve Scale planlarında kapıda ödeme kaporalarını kullanabilir. Kaporaları Starter’da daha önce etkinleştiren mağazalar, Starter’da kaldıkları sürece kullanmaya devam edebilir.
 
 ## Açın
 

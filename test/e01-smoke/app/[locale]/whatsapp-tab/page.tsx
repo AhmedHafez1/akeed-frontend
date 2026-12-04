@@ -15,7 +15,7 @@ export default function WhatsappTabFixturePage() {
     <AppProvider i18n={enTranslations}>
       <div style={{ background: 'var(--p-color-bg)', minHeight: '100vh' }}>
         <Page title="Settings">
-          <WhatsappTab />
+          <WhatsappTab currentPlanId="basic" />
         </Page>
       </div>
     </AppProvider>

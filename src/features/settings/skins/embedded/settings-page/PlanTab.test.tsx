@@ -74,24 +74,21 @@ describe('PlanTab', () => {
     expect(screen.getByText(/رصيد تجريبي لمرة واحدة ولا يتجدد/)).toBeTruthy()
     expect(screen.queryByText(/يتجدد رصيدك إلى/)).toBeNull()
 
-    expect(screen.getByText('اختر عدد الرسائل الشهري')).toBeTruthy()
+    expect(screen.getByText('اختر باقتك')).toBeTruthy()
     expect(screen.getByText('US$ 9.99')).toBeTruthy()
     expect(screen.getByText('US$ 22.99')).toBeTruthy()
     expect(screen.getByText('US$ 49.99')).toBeTruthy()
     expect(screen.getByText('2,500')).toBeTruthy()
-    expect(screen.getByText(/نحو 10 رسائل يومياً/)).toBeTruthy()
-    expect(screen.getByText(/نحو 83 رسالة يومياً/)).toBeTruthy()
-    expect(screen.getByText(/US\$ 0\.033/)).toBeTruthy()
+    expect(screen.getAllByText('طلب / شهريًا').length).toBeGreaterThan(0)
     expect(screen.getByText('المتقدمة')).toBeTruthy()
 
     expect(screen.queryByText('الأنسب لاستخدامك')).toBeNull()
     expect(primaryButtons()).toEqual([button('اشترك في الأساسية')])
 
-    expect(screen.getByText('كل الباقات تشمل')).toBeTruthy()
-    expect(screen.getAllByRole('listitem')).toHaveLength(7)
-    expect(screen.getByText('شعار المتجر على الرسائل')).toBeTruthy()
-    expect(screen.getByText('كيف نحتسب الرسائل')).toBeTruthy()
-    expect(screen.getByText('عند نفاد الرصيد')).toBeTruthy()
+    // Each card lists what its plan adds; no shared list or rules card.
+    expect(screen.queryByText('كل الباقات تشمل')).toBeNull()
+    expect(screen.getByText('إشعارات الشحن')).toBeTruthy()
+    expect(screen.getByText('دعم فني بأولوية')).toBeTruthy()
     expect(
       screen.getByText('الدفع عبر فاتورة شوبيفاي. يمكنك تغيير باقتك في أي وقت.')
     ).toBeTruthy()
@@ -193,7 +190,7 @@ describe('PlanTab', () => {
     })
 
     expect(screen.getByText(/تتم إدارة باقتك من فريق أكيد/)).toBeTruthy()
-    expect(screen.queryByText('اختر عدد الرسائل الشهري')).toBeNull()
+    expect(screen.queryByText('اختر باقتك')).toBeNull()
     expect(screen.queryByRole('button', { name: /اشترك في/ })).toBeNull()
   })
 })

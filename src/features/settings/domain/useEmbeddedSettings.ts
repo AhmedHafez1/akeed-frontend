@@ -46,6 +46,7 @@ export function useEmbeddedSettings() {
       saveSuccess: t('saveSuccess'),
       saveInvalid: t('saveInvalid'),
       saveError: t('saveError'),
+      planFeatureLocked: t('planLock.saveError'),
       acknowledgmentUnavailable: tThankYou('saveUnavailable'),
       changeRequestsUnavailable: tChangeRequests('saveUnavailable'),
       shippingUnavailable: t('shipping.saveUnavailable'),

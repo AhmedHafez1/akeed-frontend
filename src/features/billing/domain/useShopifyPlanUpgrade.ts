@@ -63,9 +63,11 @@ export function useShopifyPlanUpgrade(options: {
   const currentPaidIndex = paidPlans.findIndex(
     (plan) => plan.id === currentPlanId
   )
+  // A store without a paid plan starts on Basic, the plan with every
+  // confirmation feature; Lite stays one click away.
   const defaultPlanId =
     currentPaidIndex < 0
-      ? paidPlans[0]?.id
+      ? (paidPlans.find((plan) => plan.id === 'basic') ?? paidPlans[0])?.id
       : (paidPlans[currentPaidIndex + 1] ?? paidPlans[currentPaidIndex]).id
   const preferred =
     !currentPlanId &&

@@ -19,7 +19,13 @@ vi.mock('@/features/whatsapp-connect', () => ({
   useOwnNumberPresence: () => presence.value,
 }))
 
-const OWN_POOLS = { starter: 200, basic: 2000, pro: 5000, business: 20000 }
+const OWN_POOLS = {
+  starter: 200,
+  lite: 0,
+  basic: 2000,
+  pro: 30000,
+  business: 30000,
+}
 
 function plansResponse(
   isFreePlanClaimed: boolean,
@@ -35,6 +41,14 @@ function plansResponse(
         amount: 0,
         currencyCode: 'USD',
         includedVerifications: 40,
+      },
+      {
+        id: 'lite',
+        name: 'Akeed Lite',
+        amount: 3.99,
+        currencyCode: 'USD',
+        includedVerifications: 150,
+        allowanceVariesByCountry: true,
       },
       {
         id: 'basic',
@@ -66,6 +80,7 @@ function plansResponse(
     response.plans = response.plans.map((plan) => ({
       ...plan,
       ownNumberIncludedVerifications: OWN_POOLS[plan.id],
+      ownNumberUnlimited: plan.id === 'pro' || plan.id === 'business',
     }))
   }
   return response
@@ -111,20 +126,30 @@ beforeEach(() => {
 })
 
 describe('UpgradePlansModal', () => {
-  it('offers the three paid plans when the free plan is used', async () => {
+  it('offers the four paid plans in orders when the free plan is used', async () => {
     await renderModal(true)
 
-    expect(screen.getAllByRole('radio')).toHaveLength(3)
+    expect(screen.getAllByRole('radio')).toHaveLength(4)
+    expect(radio('الاقتصادية').checked).toBe(false)
     expect(radio('الأساسية').checked).toBe(true)
     expect(radio('الاحترافية').checked).toBe(false)
     expect(radio('المتقدمة').checked).toBe(false)
     expect(screen.getByText(FREE_USED, { exact: false })).toBeTruthy()
-    // Only Basic varies by country, and it shows this store's own count.
-    expect(screen.getAllByText('محدد حسب دولتك')).toHaveLength(1)
-    expect(screen.queryByText('البداية: 40 رسالة مجانية لمرة واحدة')).toBeNull()
+    // Lite and Basic vary by country; Lite's figure is exact, the rest "up to".
+    expect(screen.getAllByText('محدد حسب دولتك')).toHaveLength(2)
+    expect(screen.getAllByText('حتى')).toHaveLength(3)
+    expect(screen.getAllByText('طلب / شهريًا')).toHaveLength(4)
+    expect(screen.getByText('150')).toBeTruthy()
+    expect(screen.queryByText(/البداية: 40/)).toBeNull()
 
+    expect(screen.getByText('US$ 3.99')).toBeTruthy()
     expect(screen.getByText('US$ 49.99')).toBeTruthy()
-    expect(screen.getAllByRole('listitem')).toHaveLength(4)
+    // Lite's four, then what each plan adds (own-number lines hidden here).
+    expect(screen.getByText('تأكيد الطلبات')).toBeTruthy()
+    expect(screen.getByText('كل ما في الاقتصادية، بالإضافة إلى')).toBeTruthy()
+    expect(screen.getByText('إشعارات الشحن')).toBeTruthy()
+    expect(screen.getByText('دعم فني بأولوية')).toBeTruthy()
+    expect(screen.getAllByRole('listitem')).toHaveLength(4 + 3 + 1 + 1)
     expect(
       screen.getByText('ستنتقل إلى شوبيفاي للموافقة على الفاتورة.')
     ).toBeTruthy()
@@ -172,11 +197,12 @@ describe('UpgradePlansModal', () => {
   it('keeps Starter selectable while the store can still claim it', async () => {
     await renderModal(false)
 
-    expect(screen.getAllByRole('radio')).toHaveLength(4)
+    expect(screen.getAllByRole('radio')).toHaveLength(5)
     expect(radio('الأساسية').checked).toBe(true)
     expect(screen.queryByText(FREE_USED)).toBeNull()
+    expect(screen.getByText('البداية: 40 طلبًا مجانًا لمرة واحدة')).toBeTruthy()
 
-    fireEvent.click(radio('البداية: 40 رسالة مجانية لمرة واحدة'))
+    fireEvent.click(radio('البداية: 40 طلبًا مجانًا لمرة واحدة'))
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'ابدأ مجاناً' }))
     })
@@ -273,42 +299,28 @@ describe('UpgradePlansModal', () => {
 })
 
 describe('UpgradePlansModal with the merchant number', () => {
-  const OWN_LINE = /\+2,000\u2069? من رقمك الخاص/
+  const BASIC_LINE = 'رقم واتساب الخاص بك (2,000 رسالة)'
+  const UNLIMITED = 'رسائل غير محدودة من رقمك'
   const META = 'وتحاسب Meta نشاطك التجاري بشكل منفصل عليها.'
   const pageText = () => document.body.textContent ?? ''
 
-  it('keeps one allowance per plan while the own number is not offered', async () => {
+  it('leaves out own-number lines while the own number is not offered', async () => {
     await renderModal(true)
 
-    expect(pageText()).not.toMatch(OWN_LINE)
+    expect(screen.queryByText(BASIC_LINE)).toBeNull()
+    expect(screen.queryByText(UNLIMITED)).toBeNull()
     expect(pageText()).not.toContain(META)
   })
 
-  it('adds each plan\u2019s own-number pool as a second line', async () => {
+  it('shows Basic\u2019s own-number messages and unlimited on Pro and Scale', async () => {
     presence.value = { visible: true, connected: false, isLoading: false }
     await renderModal(true)
 
-    expect(pageText()).toMatch(OWN_LINE)
-    expect(pageText()).toMatch(/\+5,000\u2069? من رقمك الخاص/)
-    expect(pageText()).toMatch(/\+20,000\u2069? من رقمك الخاص/)
-    expect(screen.getAllByText('تُتاح عند ربط رقمك')).toHaveLength(3)
-    expect(pageText()).toContain(META)
-    // The Akeed allowance stays the headline, unchanged.
+    expect(screen.getByText(BASIC_LINE)).toBeTruthy()
+    expect(screen.getAllByText(UNLIMITED)).toHaveLength(2)
+    // The hidden fair-use cap is never shown.
+    expect(pageText()).not.toContain('30,000')
+    // The Akeed figure stays the headline.
     expect(screen.getByText('400')).toBeTruthy()
-  })
-
-  it('says the pool is open once the number is connected', async () => {
-    presence.value = { visible: true, connected: true, isLoading: false }
-    await renderModal(true)
-
-    expect(screen.getAllByText('رقمك مربوط')).toHaveLength(3)
-  })
-
-  it('shows no second line when an older backend sends no pool', async () => {
-    presence.value = { visible: true, connected: false, isLoading: false }
-    await renderModal(true, null, false)
-
-    expect(pageText()).not.toMatch(OWN_LINE)
-    expect(pageText()).not.toContain(META)
   })
 })

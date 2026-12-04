@@ -9,7 +9,7 @@ slug: cod-deposits
 
 Cuando un cliente confirma un pedido contra entrega, Akeed puede pedirle por WhatsApp que pague un depósito por InstaPay o transferencia a billetera y envíe el comprobante. El pedido espera hasta que revises el comprobante, así solo envías pedidos con dinero detrás.
 
-Akeed no cobra ni verifica dinero. Comprueba siempre que el depósito llegó a tu propia cuenta antes de aceptarlo. Los depósitos contra entrega están disponibles para tiendas Shopify.
+Akeed no cobra ni verifica dinero. Comprueba siempre que el depósito llegó a tu propia cuenta antes de aceptarlo. Las tiendas Shopify con Basic, Pro o Scale pueden usar depósitos contra entrega. Las tiendas que ya tenían activados los depósitos en Starter los conservan mientras sigan en ese plan.
 
 ## Actívalo
 

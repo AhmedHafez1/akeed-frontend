@@ -32,6 +32,7 @@ import { AppBridgeSaveBar } from '@/shared/ui/app-bridge/AppBridgeSaveBar'
 import styles from './SettingsEmbeddedPage.module.css'
 import { MessageTab } from './MessageTab'
 import { PlanTab } from './PlanTab'
+import { PlanUpgradeProvider } from './PlanLock'
 import { DepositTab } from './DepositTab'
 import { ShippingTab } from './ShippingTab'
 import { TimingTab } from './TimingTab'
@@ -215,56 +216,62 @@ export function SettingsEmbeddedPage() {
             selected={Math.max(0, shownTabs.indexOf(activeTab))}
             onSelect={(index) => goToTab(shownTabs[index])}
           >
-            <BlockStack gap="400">
-              {readOnly && activeTab !== 'whatsapp' && (
-                <Banner tone="info">
-                  <p>{t('readOnly')}</p>
-                </Banner>
-              )}
-              {model.saveError && onFormTab && (
-                <Banner tone="critical" onDismiss={model.dismissSaveError}>
-                  <p>{model.saveError}</p>
-                </Banner>
-              )}
-              {!onFormTab && firstDirtyTab && (
-                <Banner
-                  tone="warning"
-                  action={{
-                    content: t('reviewChanges'),
-                    onAction: () => goToTab(firstDirtyTab),
-                  }}
-                >
-                  <p>{t('unsavedElsewhere')}</p>
-                </Banner>
-              )}
+            <PlanUpgradeProvider onUpgrade={() => goToTab('plan')}>
+              <BlockStack gap="400">
+                {readOnly && activeTab !== 'whatsapp' && (
+                  <Banner tone="info">
+                    <p>{t('readOnly')}</p>
+                  </Banner>
+                )}
+                {model.saveError && onFormTab && (
+                  <Banner tone="critical" onDismiss={model.dismissSaveError}>
+                    <p>{model.saveError}</p>
+                  </Banner>
+                )}
+                {!onFormTab && firstDirtyTab && (
+                  <Banner
+                    tone="warning"
+                    action={{
+                      content: t('reviewChanges'),
+                      onAction: () => goToTab(firstDirtyTab),
+                    }}
+                  >
+                    <p>{t('unsavedElsewhere')}</p>
+                  </Banner>
+                )}
 
-              {activeTab === 'message' && (
-                <MessageTab model={model} data={data} readOnly={readOnly} />
-              )}
-              {activeTab === 'timing' && (
-                <TimingTab
-                  model={model}
-                  data={data}
-                  readOnly={readOnly}
-                  onPreviewMessage={() => goToTab('message')}
-                />
-              )}
-              {activeTab === 'shipping' && shippingAvailable && (
-                <ShippingTab model={model} data={data} readOnly={readOnly} />
-              )}
-              {activeTab === 'deposit' && depositAvailable && (
-                <DepositTab model={model} data={data} readOnly={readOnly} />
-              )}
-              {activeTab === 'plan' && (
-                <PlanTab
-                  model={model}
-                  data={data}
-                  ownNumber={ownNumber}
-                  onOpenWhatsapp={() => goToTab('whatsapp')}
-                />
-              )}
-              {activeTab === 'whatsapp' && !whatsappHidden && <WhatsappTab />}
-            </BlockStack>
+                {activeTab === 'message' && (
+                  <MessageTab model={model} data={data} readOnly={readOnly} />
+                )}
+                {activeTab === 'timing' && (
+                  <TimingTab
+                    model={model}
+                    data={data}
+                    readOnly={readOnly}
+                    onPreviewMessage={() => goToTab('message')}
+                  />
+                )}
+                {activeTab === 'shipping' && shippingAvailable && (
+                  <ShippingTab model={model} data={data} readOnly={readOnly} />
+                )}
+                {activeTab === 'deposit' && depositAvailable && (
+                  <DepositTab model={model} data={data} readOnly={readOnly} />
+                )}
+                {activeTab === 'plan' && (
+                  <PlanTab
+                    model={model}
+                    data={data}
+                    ownNumber={ownNumber}
+                    onOpenWhatsapp={() => goToTab('whatsapp')}
+                  />
+                )}
+                {activeTab === 'whatsapp' && !whatsappHidden && (
+                  <WhatsappTab
+                    currentPlanId={data.state.billingPlanId ?? 'starter'}
+                  />
+                )}
+              </BlockStack>
+            </PlanUpgradeProvider>
           </Tabs>
         </div>
       </BlockStack>

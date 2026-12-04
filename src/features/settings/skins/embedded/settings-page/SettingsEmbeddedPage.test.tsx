@@ -25,6 +25,7 @@ import { templateMessageFixture } from '@/shared/lib/templateMessageFixture'
 import { SettingsEmbeddedPage } from './SettingsEmbeddedPage'
 import type { resolvePlanNumber } from '@/features/settings/domain/planNumber'
 import { availabilityFixture } from '@/features/whatsapp-connect/testing/whatsappFixtures'
+import type { PlanFeatureMap } from '@/shared/types/planFeatures'
 
 const nav = vi.hoisted(() => ({
   search: new URLSearchParams(),
@@ -157,6 +158,35 @@ beforeEach(() => {
 })
 
 describe('SettingsEmbeddedPage', () => {
+  it('shows a saved reminder as off on Lite and opens Plan from the lock line', async () => {
+    const data = settingsResponseFixture({
+      state: { billingPlanId: 'lite', followUpEnabled: true },
+    })
+    const basic = { available: false, requiredPlanId: 'basic' } as const
+    data.planFeatures = {
+      reminder: basic,
+      thank_you: basic,
+      deposits: basic,
+      own_number: basic,
+      shipping: { available: false, requiredPlanId: 'pro' },
+    } satisfies PlanFeatureMap
+    api.fetchSettings.mockResolvedValue(data)
+    renderPage('timing')
+    const reminder = await screen.findByRole<HTMLInputElement>('checkbox', {
+      name: ar.settings.embedded.timing.reminderLabel,
+    })
+    expect(reminder.checked).toBe(false)
+    expect(reminder.disabled).toBe(true)
+    const noReply = screen.getByRole('group', {
+      name: ar.settings.embedded.timing.alertGroup,
+    })
+    expect(
+      within(noReply).getByRole('button', { pressed: true }).textContent
+    ).toMatch(/^(18|١٨) س$/)
+    fireEvent.click(screen.getByText(ar.settings.embedded.planLock.upgrade))
+    expect(nav.push).toHaveBeenCalledWith('/ar/settings?tab=plan')
+    expect(api.saveSettings).not.toHaveBeenCalled()
+  })
   it('shows the save bar only while there are unsaved changes', async () => {
     renderPage()
     const input = await storeNameInput()

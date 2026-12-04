@@ -31,11 +31,16 @@ import {
 import { WhatsappNumberHeader } from '@/features/settings/skins/shared/WhatsappNumberHeader'
 import { buildDocsArticleHref } from '@/shared/lib/docs-links'
 import { resolveSupportedLocale } from '@/shared/lib/locale'
+import type { PlanId } from '@/shared/types/planFeatures'
+import { PlanLockLine, usePlanName, usePlanUpgrade } from './PlanLock'
 
 /** The same connection facts and actions in native Polaris. */
-export function WhatsappTab() {
+export function WhatsappTab({ currentPlanId }: { currentPlanId: PlanId }) {
   const t = useTranslations('whatsappConnect.tab')
   const tErrors = useTranslations('whatsappConnect.errors')
+  const tLock = useTranslations('settings.embedded.planLock')
+  const planName = usePlanName()
+  const onUpgrade = usePlanUpgrade()
   const locale = resolveSupportedLocale(useLocale())
   const model = useWhatsappTab()
   const [confirming, setConfirming] = useState(false)
@@ -60,6 +65,12 @@ export function WhatsappTab() {
     )
   const view = model.view
   if (view.kind === 'hidden') return null
+  const lockedPlan = model.lockedPlan
+  const paused =
+    lockedPlan &&
+    view.kind === 'connection' &&
+    view.state !== 'disconnected' &&
+    view.state !== 'offboarded'
   const helpUrl = buildDocsArticleHref({ locale, article: 'ownWhatsappNumber' })
   const close = () => {
     if (!model.disconnect.isPending) {
@@ -68,187 +79,220 @@ export function WhatsappTab() {
     }
   }
   return (
-    <Card>
-      {view.kind === 'unconnected' ? (
-        <BlockStack gap="400">
-          <Text as="h2" variant="headingMd">
-            {t('number.title')}
-          </Text>
-          <Text as="p" tone="subdued">
-            {t('connect.body')}
-          </Text>
-          <Text as="p" variant="bodySm" tone="subdued">
-            <NoteText note={view.note} />
-          </Text>
-          <ConnectAction
-            model={model}
-            canConnect={view.canConnect}
-            label={t('connect.action')}
-          />
-        </BlockStack>
-      ) : (
-        <>
+    <BlockStack gap="400">
+      {paused && (
+        <Banner
+          tone="warning"
+          title={tLock('pausedTitle', { plan: planName(currentPlanId) })}
+          action={
+            onUpgrade
+              ? {
+                  content: tLock('pausedAction', {
+                    plan: planName(lockedPlan),
+                  }),
+                  onAction: onUpgrade,
+                }
+              : undefined
+          }
+        >
+          <p>{tLock('pausedBody')}</p>
+        </Banner>
+      )}
+      <Card>
+        {view.kind === 'unconnected' ? (
           <BlockStack gap="400">
-            <WhatsappNumberHeader connection={view} />
-            {view.progress.rows.length > 0 ? (
-              <div>
-                <ol
-                  aria-label={t('progress.label')}
-                  style={{ listStyle: 'none', padding: 0, margin: 0 }}
+            <Text as="h2" variant="headingMd">
+              {t('number.title')}
+            </Text>
+            <Text as="p" tone="subdued">
+              {t('connect.body')}
+            </Text>
+            <Text as="p" variant="bodySm" tone="subdued">
+              <NoteText note={view.note} />
+            </Text>
+            <ConnectAction
+              model={model}
+              canConnect={view.canConnect && !lockedPlan}
+              label={t('connect.action')}
+            />
+          </BlockStack>
+        ) : (
+          <>
+            <BlockStack gap="400">
+              <WhatsappNumberHeader connection={view} />
+              {paused ? null : view.progress.rows.length > 0 ? (
+                <div>
+                  <ol
+                    aria-label={t('progress.label')}
+                    style={{ listStyle: 'none', padding: 0, margin: 0 }}
+                  >
+                    {view.progress.rows.map((row) => (
+                      <ProgressRow
+                        key={row.id}
+                        row={row}
+                        isOwner={view.isOwner}
+                        helpUrl={helpUrl}
+                        onReconnect={() => setConfirming(true)}
+                      />
+                    ))}
+                  </ol>
+                  {view.note.key && (
+                    <Text as="p" variant="bodySm" tone="subdued">
+                      <NoteText note={view.note} />
+                    </Text>
+                  )}
+                </div>
+              ) : (
+                <Box
+                  borderBlockStartWidth="025"
+                  borderColor="border"
+                  paddingBlockStart="400"
                 >
-                  {view.progress.rows.map((row) => (
-                    <ProgressRow
-                      key={row.id}
-                      row={row}
-                      isOwner={view.isOwner}
-                      helpUrl={helpUrl}
-                      onReconnect={() => setConfirming(true)}
-                    />
-                  ))}
-                </ol>
-                {view.note.key && (
-                  <Text as="p" variant="bodySm" tone="subdued">
-                    <NoteText note={view.note} />
-                  </Text>
-                )}
-              </div>
-            ) : (
+                  <BlockStack gap="300">
+                    <Text as="h3" variant="headingSm">
+                      {t('reconnect.title')}
+                    </Text>
+                    <Text as="p" tone="subdued">
+                      <NoteText note={view.note} />
+                      {view.banners.some(
+                        (banner) =>
+                          banner.key === 'disconnect.primary_inactivity'
+                      ) && ` ${t('progress.issues.inactive')}`}
+                    </Text>
+                    {lockedPlan ? (
+                      <ConnectAction
+                        model={model}
+                        canConnect={false}
+                        label={t('reconnect.action')}
+                      />
+                    ) : view.canReconnect ? (
+                      <ConnectAction
+                        model={model}
+                        canConnect
+                        label={t('reconnect.action')}
+                      />
+                    ) : (
+                      <Text as="p" tone="subdued">
+                        {t(
+                          view.isOwner
+                            ? view.reconnectNeedsDisconnect
+                              ? 'banners.reconnectFirst'
+                              : 'progress.issues.unavailable'
+                            : 'banners.askOwner'
+                        )}
+                      </Text>
+                    )}
+                  </BlockStack>
+                </Box>
+              )}
+              {model.disconnect.result && view.state === 'disconnected' && (
+                <Banner tone="info" title={t('disconnect.done')}>
+                  <BlockStack gap="200">
+                    {model.disconnect.result.businessAppSteps.length > 0 && (
+                      <>
+                        <p>{t('disconnect.appStepsIntro')}</p>
+                        <List type="number">
+                          {model.disconnect.result.businessAppSteps.map(
+                            (step) => (
+                              <List.Item key={step}>
+                                {t.has('disconnect.appSteps.' + step)
+                                  ? t('disconnect.appSteps.' + step)
+                                  : t('disconnect.cleanupManual')}
+                              </List.Item>
+                            )
+                          )}
+                        </List>
+                      </>
+                    )}
+                    {model.disconnect.result.providerCleanup ===
+                      'manual_required' && (
+                      <p>{t('disconnect.cleanupManual')}</p>
+                    )}
+                  </BlockStack>
+                </Banner>
+              )}
               <Box
                 borderBlockStartWidth="025"
                 borderColor="border"
                 paddingBlockStart="400"
               >
+                <InlineStack
+                  align="space-between"
+                  blockAlign="center"
+                  gap="300"
+                >
+                  {view.state !== 'disconnected' ? (
+                    <InlineStack gap="300" blockAlign="center">
+                      <Button
+                        onClick={() => setConfirming(true)}
+                        disabled={
+                          !view.canDisconnect || model.disconnect.isPending
+                        }
+                      >
+                        {t('disconnect.action')}
+                      </Button>
+                      {!view.canDisconnect && (
+                        <Text as="span" tone="subdued" variant="bodySm">
+                          {t('connect.ownerOnly')}
+                        </Text>
+                      )}
+                    </InlineStack>
+                  ) : (
+                    <span />
+                  )}
+                  <Link url={helpUrl} target="_blank" monochrome>
+                    {t('help')}
+                  </Link>
+                </InlineStack>
+              </Box>
+            </BlockStack>
+            <Modal
+              open={confirming}
+              onClose={close}
+              title={t('disconnect.title')}
+              primaryAction={{
+                content: t('disconnect.confirm'),
+                destructive: true,
+                loading: model.disconnect.isPending,
+                onAction: async () => {
+                  if (await model.disconnect.run()) setConfirming(false)
+                },
+              }}
+              secondaryActions={[
+                {
+                  content: t('disconnect.keep'),
+                  disabled: model.disconnect.isPending,
+                  onAction: close,
+                },
+              ]}
+            >
+              <Modal.Section>
                 <BlockStack gap="300">
-                  <Text as="h3" variant="headingSm">
-                    {t('reconnect.title')}
+                  <Text as="p">
+                    {t('disconnect.body')}
+                    {view.signupPath === 'coexistence' && (
+                      <> {t('disconnect.coexistence')}</>
+                    )}
                   </Text>
                   <Text as="p" tone="subdued">
-                    <NoteText note={view.note} />
-                    {view.banners.some(
-                      (banner) => banner.key === 'disconnect.primary_inactivity'
-                    ) && ` ${t('progress.issues.inactive')}`}
+                    {t('disconnect.history')}
                   </Text>
-                  {view.canReconnect ? (
-                    <ConnectAction
-                      model={model}
-                      canConnect
-                      label={t('reconnect.action')}
-                    />
-                  ) : (
-                    <Text as="p" tone="subdued">
-                      {t(
-                        view.isOwner
-                          ? view.reconnectNeedsDisconnect
-                            ? 'banners.reconnectFirst'
-                            : 'progress.issues.unavailable'
-                          : 'banners.askOwner'
-                      )}
-                    </Text>
+                  {model.disconnect.error && (
+                    <Banner tone="critical">
+                      <p>
+                        {model.disconnect.error === 'ownerRequired'
+                          ? tErrors('ownerRequired')
+                          : t('disconnect.error')}
+                      </p>
+                    </Banner>
                   )}
                 </BlockStack>
-              </Box>
-            )}
-            {model.disconnect.result && view.state === 'disconnected' && (
-              <Banner tone="info" title={t('disconnect.done')}>
-                <BlockStack gap="200">
-                  {model.disconnect.result.businessAppSteps.length > 0 && (
-                    <>
-                      <p>{t('disconnect.appStepsIntro')}</p>
-                      <List type="number">
-                        {model.disconnect.result.businessAppSteps.map(
-                          (step) => (
-                            <List.Item key={step}>
-                              {t.has('disconnect.appSteps.' + step)
-                                ? t('disconnect.appSteps.' + step)
-                                : t('disconnect.cleanupManual')}
-                            </List.Item>
-                          )
-                        )}
-                      </List>
-                    </>
-                  )}
-                  {model.disconnect.result.providerCleanup ===
-                    'manual_required' && <p>{t('disconnect.cleanupManual')}</p>}
-                </BlockStack>
-              </Banner>
-            )}
-            <Box
-              borderBlockStartWidth="025"
-              borderColor="border"
-              paddingBlockStart="400"
-            >
-              <InlineStack align="space-between" blockAlign="center" gap="300">
-                {view.state !== 'disconnected' ? (
-                  <InlineStack gap="300" blockAlign="center">
-                    <Button
-                      onClick={() => setConfirming(true)}
-                      disabled={
-                        !view.canDisconnect || model.disconnect.isPending
-                      }
-                    >
-                      {t('disconnect.action')}
-                    </Button>
-                    {!view.canDisconnect && (
-                      <Text as="span" tone="subdued" variant="bodySm">
-                        {t('connect.ownerOnly')}
-                      </Text>
-                    )}
-                  </InlineStack>
-                ) : (
-                  <span />
-                )}
-                <Link url={helpUrl} target="_blank" monochrome>
-                  {t('help')}
-                </Link>
-              </InlineStack>
-            </Box>
-          </BlockStack>
-          <Modal
-            open={confirming}
-            onClose={close}
-            title={t('disconnect.title')}
-            primaryAction={{
-              content: t('disconnect.confirm'),
-              destructive: true,
-              loading: model.disconnect.isPending,
-              onAction: async () => {
-                if (await model.disconnect.run()) setConfirming(false)
-              },
-            }}
-            secondaryActions={[
-              {
-                content: t('disconnect.keep'),
-                disabled: model.disconnect.isPending,
-                onAction: close,
-              },
-            ]}
-          >
-            <Modal.Section>
-              <BlockStack gap="300">
-                <Text as="p">
-                  {t('disconnect.body')}
-                  {view.signupPath === 'coexistence' && (
-                    <> {t('disconnect.coexistence')}</>
-                  )}
-                </Text>
-                <Text as="p" tone="subdued">
-                  {t('disconnect.history')}
-                </Text>
-                {model.disconnect.error && (
-                  <Banner tone="critical">
-                    <p>
-                      {model.disconnect.error === 'ownerRequired'
-                        ? tErrors('ownerRequired')
-                        : t('disconnect.error')}
-                    </p>
-                  </Banner>
-                )}
-              </BlockStack>
-            </Modal.Section>
-          </Modal>
-        </>
-      )}
-    </Card>
+              </Modal.Section>
+            </Modal>
+          </>
+        )}
+      </Card>
+    </BlockStack>
   )
 }
 
@@ -368,10 +412,14 @@ function ConnectAction({
         >
           {label}
         </Button>
-        {!canConnect && (
-          <Text as="span" tone="subdued">
-            {t('tab.connect.ownerOnly')}
-          </Text>
+        {model.lockedPlan ? (
+          <PlanLockLine planId={model.lockedPlan} />
+        ) : (
+          !canConnect && (
+            <Text as="span" tone="subdued">
+              {t('tab.connect.ownerOnly')}
+            </Text>
+          )
         )}
       </InlineStack>
       {entry.status === 'opened' && (

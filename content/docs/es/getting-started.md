@@ -58,11 +58,14 @@ Elige el plan que corresponda a tu volumen mensual esperado de confirmaciones de
 | Plan | Confirmaciones incluidas | Ideal para |
 | --- | ---: | --- |
 | Starter | 40 | Probar Akeed por primera vez. |
+| Lite | 100 o 150 | Solo confirmaciones, USD 3.99 al mes. |
 | Basic | Hasta 400 | Tiendas pequeñas que confirman pedidos contra entrega con regularidad. |
-| Pro | 1,000 | Tiendas con volumen diario de pedidos contra entrega y necesidades de automatización. |
-| Scale | 2,500 | Operaciones de pago contra entrega de mayor volumen. |
+| Pro | Hasta 1,000 | Tiendas con volumen diario de pedidos contra entrega y necesidades de automatización. |
+| Scale | Hasta 2,500 | Operaciones de pago contra entrega de mayor volumen. |
 
-El cupo mensual de Basic depende de tu país: hasta 400 mensajes. La página de planes te muestra el tuyo antes de suscribirte.
+Lite cubre 150 pedidos al mes en Egipto, Turquía, India, Colombia y México, y 100 en los demás países. Basic cubre hasta 400 pedidos según tu país. Consulta tu cupo en **Configuración → Plan** antes de suscribirte. Cada confirmación entregada usa un mensaje. Cada recordatorio y cada agradecimiento usan un mensaje adicional.
+
+Starter incluye confirmaciones y recordatorios. Los mensajes de agradecimiento, los depósitos contra entrega y tu propio número de WhatsApp se incluyen desde Basic. Los avisos de envío se incluyen desde Pro. Si tu tienda ya tenía una de estas funciones activada en Starter, la conserva mientras siga en ese plan.
 
 > [!WARNING]
 > Cuando alcanzas el límite de confirmaciones incluidas, los nuevos envíos por WhatsApp pueden detenerse hasta que tu plan se renueve o lo mejores.

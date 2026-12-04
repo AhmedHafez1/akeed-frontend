@@ -81,13 +81,14 @@ Once your number is connected, your plan has two separate allowances:
 | Plan | Messages from Akeed's number | Messages from your number |
 | --- | --- | --- |
 | Starter (one-time) | 40 | 100 |
+| Lite | 100 or 150 | Unavailable |
 | Basic | Up to 400 | 2,000 |
-| Pro | 1,000 | 5,000 |
-| Scale | 2,500 | 20,000 |
+| Pro | 1,000 | Unlimited |
+| Scale | 2,500 | Unlimited |
 
-Basic's monthly allowance depends on your country: up to 400 messages. Your plan page shows yours before you subscribe.
+Connecting your own number requires Basic or higher. An existing Starter connection stays available while you remain on Starter. If you switch to Lite, your connection is saved and confirmations go from Akeed’s number.
 
-Both allowances reset together at the start of each billing period. Starter's are one-time and don't reset. A message from your number uses the own-number allowance; when that is used up, it uses 1 message from the Akeed allowance. When both are used up, sending stops until they reset.
+Paid plan allowances reset at the start of each billing period. Starter allowances are one-time. When your own-number allowance is exhausted, new messages from that number use the Akeed allowance.
 
 A backup message from Akeed's number uses the Akeed allowance, never your number's. When the Akeed allowance is used up, the backup isn't sent: the order waits with the status **Waiting to send**, like any order that arrives after your limit, and goes out once your allowances reset or you upgrade. Messages from your number keep going while their allowance lasts.
 

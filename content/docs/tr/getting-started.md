@@ -58,11 +58,14 @@ Aylık beklenen kapıda ödeme onay hacminize uygun planı seçin.
 | Plan | Dahil Onaylar | En Uygun Olduğu Durum |
 | --- | ---: | --- |
 | Starter | 40 | Akeed’i ilk kez deneyenler. |
+| Ekonomik (Lite) | 100 veya 150 | Yalnızca sipariş onayı, aylık 3,99 ABD doları. |
 | Basic | En fazla 400 | Kapıda ödeme siparişlerini düzenli olarak onaylayan küçük mağazalar. |
-| Pro | 1.000 | Günlük kapıda ödeme hacmi ve otomasyon ihtiyacı olan mağazalar. |
-| Scale | 2.500 | Daha yüksek hacimli kapıda ödeme operasyonları. |
+| Pro | En fazla 1.000 | Günlük kapıda ödeme hacmi ve otomasyon ihtiyacı olan mağazalar. |
+| Scale | En fazla 2.500 | Daha yüksek hacimli kapıda ödeme operasyonları. |
 
-Basic’in aylık kotası ülkenize göre değişir: en fazla 400 mesaj. Plan sayfası, abone olmadan önce sizinkini gösterir.
+Ekonomik plan Mısır, Türkiye, Hindistan, Kolombiya ve Meksika’da ayda 150, diğer ülkelerde 100 siparişi kapsar. Basic, ülkenize göre en fazla 400 siparişi kapsar. Abone olmadan önce kotanızı **Ayarlar → Plan** bölümünde görebilirsiniz. Teslim edilen her onay bir mesaj kullanır. Her hatırlatma ve teşekkür için birer mesaj daha kullanılır.
+
+Starter, sipariş onaylarını ve hatırlatmaları içerir. Teşekkür mesajları, kapıda ödeme kaporaları ve kendi WhatsApp numaranız Basic ve üstü planlarda kullanılabilir. Kargo bildirimleri Pro ve üstü planlarda kullanılabilir. Mağazanızın Starter’da önceden etkinleştirdiği bu özellikler, Starter’da kaldığınız sürece kullanılabilir.
 
 > [!WARNING]
 > Planınıza dahil onay sınırına ulaşıldığında, planınız yenilenene veya daha üst bir plana geçene kadar yeni WhatsApp gönderimleri durabilir.

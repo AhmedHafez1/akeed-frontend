@@ -1,5 +1,10 @@
 import type { MessageLanguage } from '@/shared/lib/messageLanguage'
 import type { TemplateMessage } from '@/shared/lib/templateMessage'
+import {
+  PLAN_IDS,
+  type PlanFeature,
+  type PlanId,
+} from '@/shared/types/planFeatures'
 
 export interface BillingManagement {
   mode: 'shopify' | 'manual'
@@ -316,15 +321,9 @@ export interface OnboardingSettingsPayload {
   merchantWhatsappPhone?: string
 }
 
-export const ONBOARDING_BILLING_PLAN_IDS = [
-  'starter',
-  'basic',
-  'pro',
-  'business',
-] as const
+export const ONBOARDING_BILLING_PLAN_IDS = PLAN_IDS
 
-export type OnboardingBillingPlanId =
-  (typeof ONBOARDING_BILLING_PLAN_IDS)[number]
+export type OnboardingBillingPlanId = PlanId
 
 export interface OnboardingBillingPlan {
   id: OnboardingBillingPlanId
@@ -348,6 +347,12 @@ export interface OnboardingBillingPlanConfig {
   includedVerifications: number
   /** The separate own-number allowance; absent from older API responses. */
   ownNumberIncludedVerifications?: number
+  /** The allowance was set for the store's country (Lite and Basic). */
+  allowanceVariesByCountry?: boolean
+  /** Features the plan unlocks; absent from an older backend. */
+  features?: PlanFeature[]
+  /** Own-number messages are shown as unlimited (Pro and Scale). */
+  ownNumberUnlimited?: boolean
 }
 
 export interface OnboardingBillingPlansResponse {

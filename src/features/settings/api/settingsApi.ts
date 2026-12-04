@@ -2,6 +2,7 @@
 
 import { api, fetchWithAuth } from '@/shared/lib/auth'
 import type { UsagePools } from '@/shared/types/usagePools'
+import type { PlanFeatureMap } from '@/shared/types/planFeatures'
 import { getErrorMessage, parseJsonResponse } from '@/shared/lib/http'
 import type {
   TemplateMessage,
@@ -71,6 +72,8 @@ export interface SettingsResponse {
   deposit?: DepositSettingsView
   /** The store's logo and banner. Absent from an older backend. */
   branding?: MerchantBranding
+  /** What the store's plan includes; absent from an older backend. */
+  planFeatures?: PlanFeatureMap
   billing: {
     plans: OnboardingBillingPlanConfig[]
     isFreePlanClaimed: boolean

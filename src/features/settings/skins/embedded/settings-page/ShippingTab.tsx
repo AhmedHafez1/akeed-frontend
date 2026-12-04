@@ -27,6 +27,7 @@ import {
 } from '@/features/settings/domain/shippingTags'
 import type { EmbeddedSettingsModel } from '@/features/settings/domain/useEmbeddedSettings'
 import { initialPreviewLanguage } from '@/features/settings/domain/useMessageStyles'
+import { lockedPlanFor } from '@/features/settings/domain/planLock'
 import { SettingsPhonePreview } from '@/features/settings/skins/shared/SettingsPhonePreview'
 import {
   getMessageLanguageDirection,
@@ -34,6 +35,7 @@ import {
   type MessageLanguage,
 } from '@/shared/lib/messageLanguage'
 import type { TemplateMessage } from '@/shared/lib/templateMessage'
+import { PlanLockLine } from './PlanLock'
 
 interface ShippingTabProps {
   model: EmbeddedSettingsModel
@@ -160,7 +162,8 @@ export function ShippingTab({ model, data, readOnly }: ShippingTabProps) {
   const values = model.values
   if (!values || values.shippingNotificationsEnabled === undefined) return null
 
-  const enabled = values.shippingNotificationsEnabled
+  const lock = lockedPlanFor(data.planFeatures, 'shipping')
+  const enabled = !lock && values.shippingNotificationsEnabled
   const fulfillment = values.shippingFulfillmentTriggerEnabled !== false
   const tags = values.shippingTags ?? []
   const storeLanguage = isMessageLanguage(values.defaultLanguage)
@@ -188,8 +191,9 @@ export function ShippingTab({ model, data, readOnly }: ShippingTabProps) {
         <Card>
           <Checkbox
             label={t('masterLabel')}
+            helpText={lock ? <PlanLockLine planId={lock} /> : undefined}
             checked={enabled}
-            disabled={readOnly}
+            disabled={readOnly || lock !== null}
             onChange={(checked) =>
               model.update({ shippingNotificationsEnabled: checked })
             }
@@ -231,28 +235,30 @@ export function ShippingTab({ model, data, readOnly }: ShippingTabProps) {
         </Layout.AnnotatedSection>
       )}
 
-      <Layout.AnnotatedSection
-        id="settings-shipping-message"
-        title={t('messageTitle')}
-        description={t('messageDescription')}
-      >
-        <Card>
-          <BlockStack gap="300">
-            <div className="mx-auto w-full max-w-85">
-              <SettingsPhonePreview
-                language={preview.language}
-                message={preview.message}
-                sample={sample}
-                label={t('previewLabel')}
-                emptyLabel={t('previewEmpty')}
-              />
-            </div>
-            <Text as="p" variant="bodySm" tone="subdued">
-              {t('billingLine')}
-            </Text>
-          </BlockStack>
-        </Card>
-      </Layout.AnnotatedSection>
+      {!lock && (
+        <Layout.AnnotatedSection
+          id="settings-shipping-message"
+          title={t('messageTitle')}
+          description={t('messageDescription')}
+        >
+          <Card>
+            <BlockStack gap="300">
+              <div className="mx-auto w-full max-w-85">
+                <SettingsPhonePreview
+                  language={preview.language}
+                  message={preview.message}
+                  sample={sample}
+                  label={t('previewLabel')}
+                  emptyLabel={t('previewEmpty')}
+                />
+              </div>
+              <Text as="p" variant="bodySm" tone="subdued">
+                {t('billingLine')}
+              </Text>
+            </BlockStack>
+          </Card>
+        </Layout.AnnotatedSection>
+      )}
     </Layout>
   )
 }

@@ -63,6 +63,9 @@ export function useWhatsappTab() {
   return {
     status,
     view,
+    lockedPlan: data.availability?.planLocked
+      ? (data.availability.requiredPlanId ?? 'basic')
+      : null,
     retry: data.retry,
     entry,
     disconnect: {

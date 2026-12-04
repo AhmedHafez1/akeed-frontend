@@ -64,6 +64,7 @@ export interface SettingsModelMessages extends Record<
   saveSuccess: string
   saveInvalid: string
   saveError: string
+  planFeatureLocked?: string
   acknowledgmentUnavailable?: string
   /** The store's three-button messages are not ready for its sender. */
   changeRequestsUnavailable?: string
@@ -237,9 +238,13 @@ export function useSettingsModel({
           ? fieldErrorFromApiCode(error.code, error.field)
           : null
       if (serverErrors) setErrors(serverErrors)
-      const message =
+      const planFeatureLocked =
         error instanceof ApiError &&
-        error.code === 'SETTINGS_ACKNOWLEDGMENT_UNAVAILABLE'
+        error.code === 'SETTINGS_PLAN_FEATURE_LOCKED'
+      const message = planFeatureLocked
+        ? (messages.planFeatureLocked ?? messages.saveError)
+        : error instanceof ApiError &&
+            error.code === 'SETTINGS_ACKNOWLEDGMENT_UNAVAILABLE'
           ? (messages.acknowledgmentUnavailable ?? messages.saveError)
           : error instanceof ApiError &&
               error.code === 'CHANGE_REQUEST_TEMPLATES_UNAVAILABLE'
@@ -254,6 +259,11 @@ export function useSettingsModel({
                   ? messages.readOnly
                   : messages.saveError
       setSaveError(message)
+      if (planFeatureLocked) {
+        void queryClient.invalidateQueries({
+          queryKey: queryKeys.settings.detail(),
+        })
+      }
       adapter.notifyError(message, 'save')
       return {
         ok: false,

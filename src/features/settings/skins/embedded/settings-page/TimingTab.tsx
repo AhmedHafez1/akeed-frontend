@@ -39,7 +39,9 @@ import {
   formatQuietTime,
   formatShortDuration,
 } from '@/features/settings/skins/shared/settingsFormatters'
+import { lockedPlanFor } from '@/features/settings/domain/planLock'
 import { AutomationTimelineCard } from './AutomationTimelineCard'
+import { PlanLockLine } from './PlanLock'
 import { SegmentedButtons } from './SegmentedButtons'
 
 interface TimingTabProps {
@@ -75,7 +77,19 @@ export function TimingTab({
 
   if (!values) return null
 
-  const timeline = buildAutomationTimeline(timelineInputFromForm(values))
+  const reminderLock = lockedPlanFor(data.planFeatures, 'reminder')
+  const followUpEnabled = !reminderLock && values.followUpEnabled
+  // The saved no-reply deadline is measured from the first message, even if
+  // the plan skips a reminder that remains enabled in the saved settings.
+  const escalationOffset =
+    reminderLock && values.followUpEnabled ? values.followUpDelayMinutes : 0
+  const timeline = buildAutomationTimeline(
+    timelineInputFromForm({
+      ...values,
+      followUpEnabled,
+      escalationGapMinutes: values.escalationGapMinutes + escalationOffset,
+    })
+  )
 
   const sendDelayMinutes = resolvedSendDelayMinutes(values)
   const sendChoices = sendDelayOptions(sendDelayMinutes).map((option) => ({
@@ -86,10 +100,14 @@ export function TimingTab({
         : formatShortDuration(t, option.minutes),
   }))
 
-  const hourOptions = (presets: readonly number[], currentMinutes: number) =>
+  const hourOptions = (
+    presets: readonly number[],
+    currentMinutes: number,
+    offset = 0
+  ) =>
     hourPresetOptions(presets, currentMinutes).map((option) => ({
       value: option.minutes,
-      label: formatShortDuration(t, option.minutes),
+      label: formatShortDuration(t, option.minutes + offset),
     }))
 
   const timeOptions = quietTimeValues(
@@ -168,13 +186,18 @@ export function TimingTab({
             <BlockStack gap="300">
               <Checkbox
                 label={t('reminderLabel')}
-                checked={values.followUpEnabled}
-                disabled={readOnly}
+                helpText={
+                  reminderLock ? (
+                    <PlanLockLine planId={reminderLock} />
+                  ) : undefined
+                }
+                checked={followUpEnabled}
+                disabled={readOnly || reminderLock !== null}
                 onChange={(checked) =>
                   model.update({ followUpEnabled: checked })
                 }
               />
-              {values.followUpEnabled && (
+              {followUpEnabled && (
                 <Box paddingInlineStart="800">
                   <BlockStack gap="200">
                     <InlineStack gap="200" blockAlign="center">
@@ -223,7 +246,8 @@ export function TimingTab({
                       label={t('alertGroup')}
                       options={hourOptions(
                         ESCALATION_PRESET_HOURS,
-                        values.escalationGapMinutes
+                        values.escalationGapMinutes,
+                        escalationOffset
                       )}
                       value={values.escalationGapMinutes}
                       disabled={readOnly}
@@ -232,7 +256,7 @@ export function TimingTab({
                       }
                     />
                     <Text as="span" tone="subdued">
-                      {values.followUpEnabled
+                      {followUpEnabled
                         ? t('fromReminder')
                         : t('fromFirstMessage')}
                     </Text>

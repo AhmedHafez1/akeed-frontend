@@ -18,6 +18,7 @@ import {
   templateFixture,
 } from '@/features/whatsapp-connect/testing/whatsappFixtures'
 import { WhatsappTab } from './WhatsappTab'
+import { PlanUpgradeProvider } from './PlanLock'
 
 vi.mock(
   '@/features/whatsapp-connect/api/whatsappConnectApi',
@@ -39,7 +40,7 @@ const thankYou = vi.mocked(updateWhatsappThankYou)
 const disconnect = vi.mocked(disconnectWhatsapp)
 const copy = en.whatsappConnect.tab
 
-function renderTab() {
+function renderTab(onUpgrade = vi.fn()) {
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
   })
@@ -47,7 +48,9 @@ function renderTab() {
     <QueryClientProvider client={client}>
       <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
         <AppProvider i18n={polaris}>
-          <WhatsappTab />
+          <PlanUpgradeProvider onUpgrade={onUpgrade}>
+            <WhatsappTab currentPlanId="lite" />
+          </PlanUpgradeProvider>
         </AppProvider>
       </NextIntlClientProvider>
     </QueryClientProvider>
@@ -62,6 +65,50 @@ beforeEach(() => {
 })
 
 describe('embedded WhatsApp tab', () => {
+  it('keeps Connect visible but disabled and links to the plan tab', async () => {
+    const upgrade = vi.fn()
+    connection.mockResolvedValue({ connection: null })
+    sender.mockResolvedValue(
+      availabilityFixture({
+        planLocked: true,
+        requiredPlanId: 'basic',
+        canConnect: false,
+      })
+    )
+    renderTab(upgrade)
+    expect(
+      (
+        await screen.findByRole('button', { name: copy.connect.action })
+      ).getAttribute('aria-disabled')
+    ).toBe('true')
+    expect(screen.getByText('Basic plan')).toBeTruthy()
+    expect(screen.queryByText(copy.connect.ownerOnly)).toBeNull()
+    fireEvent.click(screen.getByText('Upgrade'))
+    expect(upgrade).toHaveBeenCalledOnce()
+  })
+
+  it('explains paused sending and keeps the existing number manageable', async () => {
+    const upgrade = vi.fn()
+    sender.mockResolvedValue(
+      availabilityFixture({
+        planLocked: true,
+        requiredPlanId: 'basic',
+        canConnect: false,
+      })
+    )
+    renderTab(upgrade)
+    expect(
+      await screen.findByText('Your number is paused on Lite')
+    ).toBeTruthy()
+    expect(screen.queryByRole('list', { name: copy.progress.label })).toBeNull()
+    expect(
+      screen
+        .getByRole('button', { name: copy.disconnect.action })
+        .getAttribute('aria-disabled')
+    ).not.toBe('true')
+    fireEvent.click(screen.getByRole('button', { name: 'Upgrade to Basic' }))
+    expect(upgrade).toHaveBeenCalledOnce()
+  })
   it('shows a concise connect card before connecting', async () => {
     connection.mockResolvedValue({ connection: null })
     renderTab()

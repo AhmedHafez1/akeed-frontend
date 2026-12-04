@@ -81,13 +81,14 @@ Cuando tu número está conectado, tu plan tiene dos cupos separados:
 | Plan | Mensajes desde el número de Akeed | Mensajes desde tu número |
 | --- | --- | --- |
 | Starter (única vez) | 40 | 100 |
+| Lite | 100 o 150 | No disponible |
 | Basic | Hasta 400 | 2,000 |
-| Pro | 1,000 | 5,000 |
-| Scale | 2,500 | 20,000 |
+| Pro | 1,000 | Ilimitados |
+| Scale | 2,500 | Ilimitados |
 
-El cupo mensual de Basic depende de tu país: hasta 400 mensajes. La página de planes te muestra el tuyo antes de suscribirte.
+Para conectar tu propio número necesitas Basic o un plan superior. Si ya lo conectaste con Starter, sigue disponible mientras mantengas ese plan. Si cambias a Lite, se guarda la conexión y las confirmaciones salen del número de Akeed.
 
-Los dos cupos se renuevan juntos al inicio de cada período de facturación. Los de Starter son de una sola vez y no se renuevan. Un mensaje desde tu número usa el cupo de tu número; cuando se agota, usa 1 mensaje del cupo de Akeed. Cuando ambos se agotan, los envíos se detienen hasta que se renueven.
+Los cupos de los planes de pago se renuevan al inicio de cada período de facturación. Los cupos de Starter son de una sola vez. Cuando se agota el cupo de tu número, los mensajes nuevos de ese número se descuentan del cupo de Akeed.
 
 Un mensaje de respaldo desde el número de Akeed usa el cupo de Akeed, nunca el de tu número. Cuando el cupo de Akeed se agota, el respaldo no se envía: el pedido queda con el estado **En espera de envío**, como cualquier pedido que llega después de tu límite, y sale cuando tus cupos se renuevan o mejoras tu plan. Los mensajes desde tu número siguen saliendo mientras dure su cupo.
 
