@@ -1,7 +1,6 @@
 import { useId } from 'react'
 import { Badge, InlineStack } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
-import type { OwnNumberAllowance } from '@/features/billing/domain/planPresentation'
 import type {
   ShopifyPlanCard,
   ShopifyPlanId,
@@ -32,8 +31,8 @@ interface PlanCardProps {
   isSelected: boolean
   /** The plan the store pays for now. */
   isCurrent?: boolean
-  /** The plan's own-number pool, while the store's own number is offered. */
-  ownNumber?: OwnNumberAllowance | null
+  /** The store is offered its own number, so own-number lines show. */
+  showsOwnNumber: boolean
   onSelect: (planId: ShopifyPlanId) => void
 }
 
@@ -46,7 +45,7 @@ export function PlanCard({
   groupName,
   isSelected,
   isCurrent = false,
-  ownNumber = null,
+  showsOwnNumber,
   onSelect,
 }: PlanCardProps) {
   const t = useTranslations('billing.embeddedPlans')
@@ -60,11 +59,13 @@ export function PlanCard({
     >
       <PlanAllowanceSummary
         id={id}
+        planId={plan.id}
         name={plan.name}
         amount={plan.amount}
         currencyCode={plan.currencyCode}
         includedVerifications={plan.includedVerifications}
-        ownNumber={ownNumber}
+        ownNumberIncludedVerifications={plan.ownNumberIncludedVerifications}
+        showsOwnNumber={showsOwnNumber}
         variesByCountry={plan.allowanceVariesByCountry}
         trailing={
           <InlineStack gap="200" blockAlign="center" wrap={false}>

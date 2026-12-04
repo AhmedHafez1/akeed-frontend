@@ -9,7 +9,7 @@ slug: cod-deposits
 
 Quand un client confirme une commande en paiement à la livraison, Akeed peut lui demander sur WhatsApp de payer un acompte par InstaPay ou virement vers un portefeuille et d’envoyer le reçu. La commande attend que vous vérifiiez le reçu : vous n’expédiez que des commandes déjà payées en partie.
 
-Akeed n’encaisse ni ne vérifie l’argent. Vérifiez toujours que l’acompte est arrivé sur votre propre compte avant de l’accepter. Les acomptes sont disponibles pour les boutiques Shopify.
+Akeed n’encaisse ni ne vérifie l’argent. Vérifiez toujours que l’acompte est arrivé sur votre propre compte avant de l’accepter. Les boutiques Shopify avec Basic, Pro ou Scale peuvent utiliser les acomptes. Les boutiques qui les avaient déjà activés avec Starter les conservent tant qu’elles gardent ce forfait.
 
 ## Activer les acomptes
 

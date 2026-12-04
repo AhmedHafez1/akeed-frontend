@@ -81,13 +81,14 @@ Numaranız bağlandığında planınızda iki ayrı kota olur:
 | Plan | Akeed’in numarasından mesajlar | Sizin numaranızdan mesajlar |
 | --- | --- | --- |
 | Starter (tek seferlik) | 40 | 100 |
+| Lite | 100 veya 150 | Kullanılamaz |
 | Basic | En fazla 400 | 2.000 |
-| Pro | 1.000 | 5.000 |
-| Scale | 2.500 | 20.000 |
+| Pro | 1.000 | Sınırsız |
+| Scale | 2.500 | Sınırsız |
 
-Basic’in aylık kotası ülkenize göre değişir: en fazla 400 mesaj. Plan sayfası, abone olmadan önce sizinkini gösterir.
+Kendi numaranızı bağlamak için Basic veya daha üst bir plan gerekir. Starter’da bağlı bir numaranız varsa bu planda kaldığınız sürece numaranızı kullanabilirsiniz. Ekonomik plana geçerseniz bağlantınız kayıtlı kalır ve onaylar Akeed numarasından gönderilir.
 
-İki kota her fatura döneminin başında birlikte yenilenir. Starter kotaları tek seferliktir ve yenilenmez. Numaranızdan giden bir mesaj kendi numara kotanızdan düşer; bu kota bittiğinde Akeed kotasından 1 mesaj düşer. İkisi de bittiğinde gönderim, kotalar yenilenene kadar durur.
+Ücretli planların kotaları her fatura döneminin başında yenilenir. Starter kotaları tek seferliktir. Kendi numaranızın kotası dolduğunda, o numaradan gönderilen yeni mesajlar Akeed kotasından düşülür.
 
 Akeed’in numarasından giden bir yedek mesaj Akeed kotasından düşer, hiçbir zaman sizin numara kotanızdan düşmez. Akeed kotası bittiğinde yedek mesaj gönderilmez: sipariş, sınırınızdan sonra gelen her sipariş gibi **Gönderim bekliyor** durumunda bekler ve kotalarınız yenilendiğinde ya da planınızı yükselttiğinizde gönderilir. Numaranızdan giden mesajlar, kotaları yettiği sürece gitmeye devam eder.
 

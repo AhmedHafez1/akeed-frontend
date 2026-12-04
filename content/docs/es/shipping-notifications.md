@@ -9,7 +9,7 @@ slug: shipping-notifications
 
 Cuando envías un pedido contra reembolso, Akeed puede mandar al cliente un mensaje de WhatsApp. El mensaje dice que el pedido va en camino, pide al cliente tener listo el total en efectivo y mantener el teléfono encendido para el repartidor, incluye el número de seguimiento si lo agregas y ofrece tres botones, **Lo recibiré**, **No estaré disponible** y **Cambiar dirección**, seguidos de un botón **Rastrear pedido**.
 
-Los avisos de envío están disponibles para tiendas Shopify.
+Las tiendas Shopify con Pro o Scale pueden usar los avisos de envío. Las tiendas que ya los tenían activados en Starter los conservan mientras sigan en ese plan.
 
 ## Actívalo
 

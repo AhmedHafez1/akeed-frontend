@@ -1876,6 +1876,7 @@
     "planPricePerMonth": "{price}/month",
     "planVolumePerMonth": "Up to {count} WhatsApp confirmations/month",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planStarterPrice": "Free",
     "planStarterVolume": "40 WhatsApp confirmations (one-time)",
     "planBasicName": "Basic",
@@ -3518,6 +3519,15 @@
     "freePlanAlreadyClaimedTooltip": "You already used the free plan before. Free plan can only be selected once.",
     "freePlanAlreadyClaimedError": "The free plan was already used with this store or WhatsApp number. Please choose a paid plan.",
     "embedded": {
+      "planLock": {
+        "plan": "{plan} plan",
+        "upgrade": "Upgrade",
+        "saveError": "Your plan does not include one of these settings. Review your plan or discard your changes.",
+        "pausedTitle": "Your number is paused on {plan}",
+        "pausedBody": "Confirmations go from Akeed’s number. Your connection is saved.",
+        "pausedAction": "Upgrade to {plan}",
+        "error": "This feature needs the {plan} plan."
+      },
       "title": "Settings",
       "tabs": {
         "message": "Message",
@@ -3838,6 +3848,7 @@
     "freePlanPhoneRequiredError": "Add your WhatsApp number in Settings first to use the free plan.",
     "freePlanUsedBadge": "Used",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planBasicName": "Basic",
     "planProName": "Pro",
     "planBusinessName": "Scale"
@@ -4221,57 +4232,38 @@
       "own_number_messages_returned": "Refund for messages from your number"
     },
     "embeddedPlans": {
-      "heading": "Choose your monthly message allowance",
-      "sameFeatures": "Every plan includes the same features. The only difference is the number of messages.",
+      "heading": "Choose a plan",
       "plansLabel": "Plans",
       "countryNote": "Set for your country",
-      "allowance": "messages / month",
-      "perDay": "about {formatted} a day",
+      "upTo": "Up to",
+      "orders": "orders / month",
+      "unlimitedUsage": "{count} used · Unlimited",
+      "ownNumberLimitReached": "New messages from your number now use your Akeed allowance.",
+      "planFeatures": {
+        "plus": "Everything in {plan}, plus",
+        "confirmation": "Order confirmation",
+        "branding": "Your store name and logo on messages",
+        "tags": "Automatic order tags in Shopify",
+        "dashboard": "Confirmation dashboard",
+        "reminders": "Reminders",
+        "thankYou": "Thank-you messages",
+        "deposits": "COD deposits",
+        "ownNumber": "Your own WhatsApp number ({count} messages)",
+        "shipping": "Shipping notifications",
+        "unlimited": "Unlimited messages from your number",
+        "priority": "Priority support"
+      },
+      "rulesLine": "Each order uses one message for its confirmation. Reminders and thank-you messages use one more each. Resets every 30 days.",
       "perMonth": "/ month",
-      "perMessage": "about {price} per message",
       "usedOf": "of {limit} messages used",
       "remaining": "{count, plural, one {{formatted} message left} other {{formatted} messages left}}",
       "oneTime": "A one-time trial allowance that doesn't renew. When it runs out, confirmation messages stop for new orders until you subscribe to a plan.",
       "renews": "Your allowance resets to {limit} messages on {date}, then every 30 days. Unused messages don't carry over.",
       "fitsUsage": "Fits your usage",
       "fitsUsageReason": "You sent {count} messages in the last 30 days.",
-      "featuresTitle": "Every plan includes",
-      "features": {
-        "codConfirmation": "Automatic COD order confirmation on WhatsApp",
-        "followUp": "Automatic follow-up when the customer doesn't reply",
-        "orderUpdates": "Automatic order updates in Shopify",
-        "quietHours": "Quiet hours and scheduling in your store's time zone",
-        "officialNumber": "Akeed's official WhatsApp number, no setup",
-        "storeLogo": "Store logo on messages",
-        "dashboard": "Dashboard with confirmation metrics"
-      },
-      "rulesTitle": "How messages are counted",
-      "rules": {
-        "counted": {
-          "label": "What counts",
-          "body": "Each confirmation or follow-up reminder we send to your customer counts as one message."
-        },
-        "notCounted": {
-          "label": "What doesn't count",
-          "body": "Test messages, and messages that failed to send."
-        },
-        "renewal": {
-          "label": "Renewal",
-          "body": "Paid allowances reset every 30 days from the day you subscribe. Unused messages don't carry over."
-        },
-        "atLimit": {
-          "label": "When you run out",
-          "body": "Confirmation messages stop for new orders until renewal or an upgrade. There are no extra charges, and your orders and data stay as they are."
-        },
-        "planChange": {
-          "label": "Changing plans",
-          "body": "When you approve a new plan in Shopify, a new period starts right away with the new plan's full allowance."
-        }
-      },
       "footer": "Billed through your Shopify invoice. You can change your plan at any time.",
-      "modalRules": "Confirmations and follow-up reminders count. The allowance resets every 30 days, with no extra charges when it runs out.",
       "freeUsed": "This store has already used its free messages.",
-      "starterRow": "Starter: {count} free messages, one-time",
+      "starterRow": "Starter: {count} orders free, one-time",
       "starterCta": "Start free",
       "subscribeCta": "Subscribe to {plan} · {price} / month",
       "renewCta": "Renew {plan} now · {price} / month",
@@ -4282,14 +4274,7 @@
       "redirectNote": "You'll go to Shopify to approve the charge.",
       "cancel": "Cancel",
       "ownNumber": {
-        "extra": "{count} from your own number",
-        "opens": "Opens when you connect your number",
-        "connected": "Your number is connected",
         "note": "Messages from your own number are a separate allowance that resets with your plan. Meta bills your business separately for them."
-      },
-      "depositRule": {
-        "label": "Deposits",
-        "body": "Each deposit request and each deposit reply uses 1 message."
       }
     },
     "title": "Billing & balance",
@@ -5774,6 +5759,7 @@
     "expired": "This page has expired. In Akeed, go to Settings and choose Connect WhatsApp again.",
     "startAgain": "In Akeed, go to Settings and choose Connect WhatsApp to start again.",
     "errors": {
+      "planLocked": "Connecting your own number requires Basic or higher.",
       "ticketInvalid": "This link has expired or was already used.",
       "unavailable": "Connecting your own number isn't available for your account.",
       "ownerRequired": "Only the account owner can connect a WhatsApp number.",

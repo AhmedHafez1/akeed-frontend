@@ -159,6 +159,30 @@ describe('HeaderTools', () => {
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 
+  it('shows unlimited own-number usage without revealing its internal allowance', () => {
+    renderEmbedded(
+      <Harness
+        view={{
+          ...warning,
+          allowance: 'monthly',
+          ownNumberUnlimited: true,
+          pools: {
+            akeed: { used: 25, limit: 1000, remaining: 975 },
+            ownNumber: { used: 18, limit: 30000, remaining: 29982 },
+          },
+        }}
+      />,
+      'en'
+    )
+    expect(usageTrigger().textContent).toBe('Message usage')
+    fireEvent.click(usageTrigger())
+    const dialog = screen.getByRole('dialog', { name: 'Message usage' })
+    expect(within(dialog).getByText('18 used · Unlimited')).toBeTruthy()
+    expect(within(dialog).getAllByRole('progressbar')).toHaveLength(1)
+    expect(dialog.textContent).not.toContain('30,000')
+    expect(dialog.textContent).not.toContain('29,982')
+  })
+
   it('shows only the counts below the warning threshold', () => {
     renderEmbedded(
       <Harness

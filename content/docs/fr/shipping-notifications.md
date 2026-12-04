@@ -9,7 +9,7 @@ slug: shipping-notifications
 
 Quand vous expédiez une commande en paiement à la livraison, Akeed peut envoyer un message WhatsApp au client. Le message indique que la commande est en route, demande au client de préparer le montant en espèces et de garder son téléphone allumé pour le livreur, inclut le numéro de suivi si vous l’ajoutez, et propose trois boutons, **Je la recevrai**, **Je serai absent(e)** et **Changer d’adresse**, suivis d’un bouton **Suivre la commande**.
 
-Les notifications d’expédition sont disponibles pour les boutiques Shopify.
+Les boutiques Shopify avec Pro ou Scale peuvent utiliser les notifications d’expédition. Les boutiques qui les avaient déjà activées avec Starter les conservent tant qu’elles gardent ce forfait.
 
 ## L’activer
 

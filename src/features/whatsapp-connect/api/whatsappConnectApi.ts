@@ -3,6 +3,7 @@
 import { api, getApiBaseUrl } from '@/shared/lib/auth'
 import { ApiError, createApiError, parseJsonResponse } from '@/shared/lib/http'
 import type { SupportedLocale } from '@/shared/lib/locale'
+import type { PlanId } from '@/shared/types/planFeatures'
 import { NETWORK_ERROR_CODE } from '../model/signupErrors'
 
 /** A signup the server verified and saved. */
@@ -57,6 +58,10 @@ export interface WhatsappSenderAvailability {
   appId: string | null
   configId: string | null
   canConnect: boolean
+  /** The store's plan has no own number; absent from an older backend. */
+  planLocked?: boolean
+  /** The plan that unlocks it, while locked. */
+  requiredPlanId?: PlanId | null
 }
 
 export interface ConnectTicketIssued {

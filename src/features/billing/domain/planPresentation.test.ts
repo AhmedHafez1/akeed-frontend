@@ -1,56 +1,70 @@
 import { describe, expect, it } from 'vitest'
-import { formatPlanPrice } from '@/shared/lib/money'
 import {
-  COMPACT_FEATURE_KEYS,
-  PER_MESSAGE_PRICE_DIGITS,
-  SHARED_FEATURE_KEYS,
-  USAGE_RULE_KEYS,
+  PLAN_NAME_KEYS,
   formatMessageCount,
   isolateLtr,
-  messagesPerDay,
-  perMessagePrice,
+  planOffer,
 } from './planPresentation'
+import { SHOPIFY_PLAN_IDS } from './shopifyPlans'
 import ar from '../../../../public/messages/ar.json'
 import en from '../../../../public/messages/en.json'
 
-describe('perMessagePrice', () => {
-  it('rounds the price of one message to three decimals', () => {
-    expect(perMessagePrice(9.99, 300)).toBe(0.033)
-    expect(perMessagePrice(22.99, 1000)).toBe(0.023)
-    expect(perMessagePrice(49.99, 2500)).toBe(0.02)
+describe('plan offers', () => {
+  it('sells Lite as exact orders and the others as "up to"', () => {
+    expect(planOffer('lite', { showsOwnNumber: true })?.exact).toBe(true)
+    for (const id of ['basic', 'pro', 'business'] as const)
+      expect(planOffer(id, { showsOwnNumber: true })?.exact).toBe(false)
   })
 
-  it('prices the Akeed allowance alone, however many messages go from the merchant number', () => {
-    // Basic: 300 Akeed messages plus a separate own-number pool. Own-number
-    // messages carry no Akeed charge, so they never dilute the price shown.
-    expect(perMessagePrice(9.99, 300)).toBe(0.033)
-    expect(perMessagePrice(9.99, 300 + 1000)).not.toBe(
-      perMessagePrice(9.99, 300)
-    )
+  it('lists what each plan adds to the plan below it', () => {
+    expect(planOffer('lite', { showsOwnNumber: true })).toMatchObject({
+      includes: null,
+      items: ['confirmation', 'branding', 'tags', 'dashboard'],
+    })
+    expect(planOffer('basic', { showsOwnNumber: true })).toMatchObject({
+      includes: 'lite',
+      items: ['reminders', 'thankYou', 'deposits', 'ownNumber'],
+    })
+    expect(planOffer('pro', { showsOwnNumber: true })).toMatchObject({
+      includes: 'basic',
+      items: ['shipping', 'unlimited'],
+    })
+    expect(planOffer('business', { showsOwnNumber: true })).toMatchObject({
+      includes: 'pro',
+      items: ['priority', 'unlimited'],
+    })
+    expect(planOffer('starter', { showsOwnNumber: true })).toBeNull()
   })
 
-  it('is zero for a free plan or an empty allowance', () => {
-    expect(perMessagePrice(0, 30)).toBe(0)
-    expect(perMessagePrice(9.99, 0)).toBe(0)
+  it('leaves out own-number lines while the store is not offered its number', () => {
+    expect(planOffer('basic', { showsOwnNumber: false })?.items).toEqual([
+      'reminders',
+      'thankYou',
+      'deposits',
+    ])
+    expect(planOffer('business', { showsOwnNumber: false })?.items).toEqual([
+      'priority',
+    ])
   })
 
-  it('prints with all three decimals', () => {
-    expect(
-      formatPlanPrice(
-        perMessagePrice(49.99, 2500),
-        'USD',
-        PER_MESSAGE_PRICE_DIGITS
-      )
-    ).toBe('US$ 0.020')
-  })
-})
-
-describe('messagesPerDay', () => {
-  it('spreads the allowance over 30 days, rounded down', () => {
-    expect(messagesPerDay(300)).toBe(10)
-    expect(messagesPerDay(1000)).toBe(33)
-    expect(messagesPerDay(2500)).toBe(83)
-    expect(messagesPerDay(0)).toBe(0)
+  it.each([
+    ['ar', ar],
+    ['en', en],
+  ])('has %s copy for every plan name and feature line', (_, messages) => {
+    for (const id of SHOPIFY_PLAN_IDS) {
+      expect(
+        messages.embeddedOnboarding[
+          PLAN_NAME_KEYS[id] as keyof typeof messages.embeddedOnboarding
+        ]
+      ).toBeTruthy()
+      const offer = planOffer(id, { showsOwnNumber: true })
+      for (const item of offer?.items ?? [])
+        expect(
+          messages.billing.embeddedPlans.planFeatures[
+            item as keyof typeof messages.billing.embeddedPlans.planFeatures
+          ]
+        ).toBeTruthy()
+    }
   })
 })
 
@@ -64,27 +78,5 @@ describe('formatting', () => {
     expect(isolated.charCodeAt(0)).toBe(0x2066)
     expect(isolated.charCodeAt(isolated.length - 1)).toBe(0x2069)
     expect(isolated.slice(1, -1)).toBe('US$ 9.99')
-  })
-})
-
-describe('shared copy keys', () => {
-  it('lists seven features, four of them in the compact list', () => {
-    expect(SHARED_FEATURE_KEYS).toHaveLength(7)
-    expect(COMPACT_FEATURE_KEYS).toHaveLength(4)
-    for (const key of COMPACT_FEATURE_KEYS) {
-      expect(SHARED_FEATURE_KEYS).toContain(key)
-    }
-  })
-
-  it.each([
-    ['ar', ar.billing.embeddedPlans],
-    ['en', en.billing.embeddedPlans],
-  ])('has a %s message for every feature and rule', (_, messages) => {
-    expect(Object.keys(messages.features)).toEqual([...SHARED_FEATURE_KEYS])
-    expect(Object.keys(messages.rules)).toEqual([...USAGE_RULE_KEYS])
-    for (const rule of Object.values(messages.rules)) {
-      expect(rule.label).toBeTruthy()
-      expect(rule.body).toBeTruthy()
-    }
   })
 })

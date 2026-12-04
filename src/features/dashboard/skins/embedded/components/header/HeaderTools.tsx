@@ -70,9 +70,15 @@ export function HeaderTools({
   // screen readers still hear the full wording.
   const { mdUp } = useBreakpoints({ defaults: { mdUp: true } })
   const known = view.kind === 'known' && view.limit > 0
-  const usageCount = known
-    ? { count: view.remaining, formatted: formatCount(view.remaining, locale) }
-    : null
+  const unlimited =
+    known &&
+    view.ownNumberUnlimited &&
+    (view.pools?.ownNumber.remaining ?? 0) > 0
+  const remaining = known && !unlimited ? view.remaining : null
+  const usageCount =
+    remaining === null
+      ? null
+      : { count: remaining, formatted: formatCount(remaining, locale) }
   const usageFullLabel = usageCount
     ? t('usage.trigger', usageCount)
     : t('usage.triggerUnknown')

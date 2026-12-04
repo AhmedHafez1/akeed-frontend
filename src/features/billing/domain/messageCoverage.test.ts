@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
 import { coverageRates, messageCoverage } from './messageCoverage'
-import { ownNumberAllowance } from './planPresentation'
 
 const price = {
   unitPriceMinor: 50,
@@ -46,28 +45,5 @@ describe('message coverage', () => {
       ownNumber: 201,
     })
     expect(messageCoverage(-5, rates)).toEqual({ akeed: 0, ownNumber: 0 })
-  })
-})
-
-describe('own-number plan allowance', () => {
-  const plan = { ownNumberIncludedVerifications: 1000 }
-
-  it('shows the pool while the own number is offered', () => {
-    expect(
-      ownNumberAllowance(plan, { visible: true, connected: false })
-    ).toEqual({ messages: 1000, connected: false })
-    expect(
-      ownNumberAllowance(plan, { visible: true, connected: true })
-    ).toEqual({ messages: 1000, connected: true })
-  })
-
-  it('hides it while not offered, still loading, or missing from the API', () => {
-    expect(
-      ownNumberAllowance(plan, { visible: false, connected: false })
-    ).toBeNull()
-    expect(ownNumberAllowance(plan, null)).toBeNull()
-    expect(
-      ownNumberAllowance({}, { visible: true, connected: false })
-    ).toBeNull()
   })
 })

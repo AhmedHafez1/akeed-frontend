@@ -9,7 +9,7 @@ slug: shipping-notifications
 
 When you ship a COD order, Akeed can send the customer one WhatsApp message. It says the order is on its way, asks the customer to have the total ready in cash and keep their phone on for the courier, includes the tracking number when you add one, and offers three buttons, **I’ll receive it**, **Won’t be available** and **Change address**, followed by a **Track order** button.
 
-Shipping notifications are available for Shopify stores.
+Shopify stores on Pro and Scale can use shipping notifications. Starter stores that already had them enabled keep them while they stay on Starter.
 
 ## Switch It On
 

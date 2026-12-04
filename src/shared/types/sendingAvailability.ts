@@ -1,3 +1,5 @@
+import type { PlanId } from './planFeatures'
+
 /** Shopify-only read-only readiness reported by the existing onboarding API. */
 export interface SendingAvailability {
   available: boolean
@@ -10,8 +12,8 @@ export interface SendingAvailability {
     | 'frozen'
     | 'paid_through'
     | 'inactive'
-  currentPlanId: 'starter' | 'basic' | 'pro' | 'business' | null
-  lastPlanId: 'starter' | 'basic' | 'pro' | 'business' | null
+  currentPlanId: PlanId | null
+  lastPlanId: PlanId | null
   lastPlanName: string | null
   cancelledAt: string | null
   paidThroughAt: string | null

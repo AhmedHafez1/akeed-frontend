@@ -9,7 +9,7 @@ slug: shipping-notifications
 
 Kapıda ödemeli bir siparişi kargoya verdiğinizde Akeed müşteriye tek bir WhatsApp mesajı gönderebilir. Mesaj siparişin yolda olduğunu söyler, müşteriden tutarı nakit olarak hazır bulundurmasını ve kurye için telefonunu açık tutmasını ister, eklediyseniz takip numarasını içerir ve üç düğme sunar: **Teslim alacağım**, **Müsait olmayacağım** ve **Adresi değiştir**; ardından bir **Siparişi takip et** düğmesi gelir.
 
-Kargo bildirimleri Shopify mağazaları için kullanılabilir.
+Shopify mağazaları Pro ve Scale planlarında kargo bildirimlerini kullanabilir. Bu bildirimleri Starter’da daha önce etkinleştiren mağazalar, Starter’da kaldıkları sürece kullanmaya devam edebilir.
 
 ## Açın
 

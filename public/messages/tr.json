@@ -654,6 +654,7 @@
     "planPricePerMonth": "{price}/ay",
     "planVolumePerMonth": "Ayda en fazla {count} WhatsApp onayı",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planStarterPrice": "Ücretsiz",
     "planStarterVolume": "40 WhatsApp onayı (tek seferlik)",
     "planBasicName": "Basic",
@@ -2296,6 +2297,15 @@
     "freePlanAlreadyClaimedTooltip": "Ücretsiz planı daha önce kullandınız. Ücretsiz plan yalnızca bir kez seçilebilir.",
     "freePlanAlreadyClaimedError": "Ücretsiz plan bu mağaza veya WhatsApp numarasıyla daha önce kullanıldı. Lütfen ücretli bir plan seçin.",
     "embedded": {
+      "planLock": {
+        "plan": "{plan} planı",
+        "upgrade": "Planı yükselt",
+        "saveError": "Planınız bu ayarlardan birini kapsamıyor. Planınızı inceleyin veya değişikliklerinizi iptal edin.",
+        "pausedTitle": "Numaranız {plan} planında duraklatıldı",
+        "pausedBody": "Onaylar Akeed numarasından gider. Bağlantınız kayıtlı.",
+        "pausedAction": "{plan} planına yükselt",
+        "error": "Bu özellik {plan} planını gerektirir."
+      },
       "title": "Ayarlar",
       "tabs": {
         "message": "Mesaj",
@@ -2616,6 +2626,7 @@
     "freePlanPhoneRequiredError": "Ücretsiz planı kullanmak için önce Ayarlar’dan WhatsApp numaranızı ekleyin.",
     "freePlanUsedBadge": "Kullanıldı",
     "planStarterName": "Starter",
+    "planLiteName": "Lite",
     "planBasicName": "Basic",
     "planProName": "Pro",
     "planBusinessName": "Scale"
@@ -2999,57 +3010,38 @@
       "own_number_messages_returned": "Numaranızdan gönderilen mesajlar için iade"
     },
     "embeddedPlans": {
-      "heading": "Aylık mesaj hakkınızı seçin",
-      "sameFeatures": "Her plan aynı özellikleri içerir. Tek fark mesaj sayısıdır.",
+      "heading": "Bir plan seçin",
       "plansLabel": "Planlar",
       "countryNote": "Ülkenize göre belirlenir",
-      "allowance": "mesaj / ay",
-      "perDay": "günde yaklaşık {formatted}",
+      "upTo": "En fazla",
+      "orders": "sipariş / ay",
+      "unlimitedUsage": "{count} kullanıldı · Sınırsız",
+      "ownNumberLimitReached": "Numaranızdan gönderilen yeni mesajlar artık Akeed kotanızdan düşülür.",
+      "planFeatures": {
+        "plus": "{plan} planındaki her şey, ayrıca",
+        "confirmation": "Sipariş onayı",
+        "branding": "Mesajlarda mağaza adınız ve logonuz",
+        "tags": "Shopify’da otomatik sipariş etiketleri",
+        "dashboard": "Onay paneli",
+        "reminders": "Hatırlatmalar",
+        "thankYou": "Teşekkür mesajları",
+        "deposits": "Kapora",
+        "ownNumber": "Kendi WhatsApp numaranız ({count} mesaj)",
+        "shipping": "Kargo bildirimleri",
+        "unlimited": "Numaranızdan sınırsız mesaj",
+        "priority": "Öncelikli destek"
+      },
+      "rulesLine": "Her sipariş, onayı için bir mesaj kullanır. Her hatırlatma ve teşekkür mesajı bir mesaj daha kullanır. Her 30 günde yenilenir.",
       "perMonth": "/ ay",
-      "perMessage": "mesaj başına yaklaşık {price}",
       "usedOf": "/ {limit} mesaj kullanıldı",
       "remaining": "{count, plural, one {{formatted} mesaj kaldı} other {{formatted} mesaj kaldı}}",
       "oneTime": "Yenilenmeyen, tek seferlik bir deneme hakkı. Bittiğinde, bir plana abone olana kadar yeni siparişler için onay mesajları durur.",
       "renews": "Hakkınız {date} tarihinde {limit} mesaja sıfırlanır, ardından her 30 günde bir yenilenir. Kullanılmayan mesajlar devretmez.",
       "fitsUsage": "Kullanımınıza uygun",
       "fitsUsageReason": "Son 30 günde {count} mesaj gönderdiniz.",
-      "featuresTitle": "Her planda bulunanlar",
-      "features": {
-        "codConfirmation": "WhatsApp’ta otomatik kapıda ödeme sipariş onayı",
-        "followUp": "Müşteri yanıt vermediğinde otomatik takip",
-        "orderUpdates": "Shopify’da otomatik sipariş güncellemeleri",
-        "quietHours": "Mağazanızın saat diliminde sessiz saatler ve zamanlama",
-        "officialNumber": "Akeed’in resmî WhatsApp numarası, kurulum gerektirmez",
-        "storeLogo": "Mesajlarda mağaza logosu",
-        "dashboard": "Onay metriklerini gösteren panel"
-      },
-      "rulesTitle": "Mesajlar nasıl sayılır",
-      "rules": {
-        "counted": {
-          "label": "Sayılanlar",
-          "body": "Müşterinize gönderdiğimiz her onay veya takip hatırlatması bir mesaj sayılır."
-        },
-        "notCounted": {
-          "label": "Sayılmayanlar",
-          "body": "Test mesajları ve gönderilemeyen mesajlar."
-        },
-        "renewal": {
-          "label": "Yenileme",
-          "body": "Ücretli haklar, abone olduğunuz günden itibaren her 30 günde bir sıfırlanır. Kullanılmayan mesajlar devretmez."
-        },
-        "atLimit": {
-          "label": "Mesajlarınız bittiğinde",
-          "body": "Yenilemeye veya plan yükseltmeye kadar yeni siparişler için onay mesajları durur. Ek ücret alınmaz; siparişleriniz ve verileriniz olduğu gibi kalır."
-        },
-        "planChange": {
-          "label": "Plan değiştirme",
-          "body": "Shopify’da yeni bir planı onayladığınızda, yeni planın hakkının tamamıyla hemen yeni bir dönem başlar."
-        }
-      },
       "footer": "Shopify faturanız üzerinden faturalandırılır. Planınızı dilediğiniz zaman değiştirebilirsiniz.",
-      "modalRules": "Onaylar ve takip hatırlatmaları sayılır. Hak her 30 günde bir sıfırlanır; bittiğinde ek ücret alınmaz.",
       "freeUsed": "Bu mağaza ücretsiz mesajlarını zaten kullandı.",
-      "starterRow": "Starter: {count} ücretsiz mesaj, tek seferlik",
+      "starterRow": "Starter: {count} sipariş ücretsiz, tek seferlik",
       "starterCta": "Ücretsiz başla",
       "subscribeCta": "Abone ol: {plan} · {price} / ay",
       "renewCta": "{plan} planını şimdi yenile · {price} / ay",
@@ -3060,14 +3052,7 @@
       "redirectNote": "Ücreti onaylamak için Shopify’a yönlendirileceksiniz.",
       "cancel": "Vazgeç",
       "ownNumber": {
-        "extra": "Kendi numaranızdan {count}",
-        "opens": "Numaranızı bağladığınızda açılır",
-        "connected": "Numaranız bağlı",
         "note": "Kendi numaranızdan gönderilen mesajlar, planınızla birlikte yenilenen ayrı bir kotadır. Meta bu mesajlar için işletmenizi ayrıca faturalandırır."
-      },
-      "depositRule": {
-        "label": "Kaporalar",
-        "body": "Her kapora talebi ve her kapora yanıtı 1 mesaj kullanır."
       }
     },
     "title": "Faturalandırma ve bakiye",
@@ -4169,6 +4154,7 @@
     "expired": "Bu sayfanın süresi doldu. Akeed’de Ayarlar’a gidin ve WhatsApp’ı bağla’yı yeniden seçin.",
     "startAgain": "Yeniden başlamak için Akeed’de Ayarlar’a gidin ve WhatsApp’ı bağla’yı seçin.",
     "errors": {
+      "planLocked": "Kendi numaranızı bağlamak için Temel veya daha üst bir plan gerekir.",
       "ticketInvalid": "Bu bağlantının süresi doldu veya daha önce kullanıldı.",
       "unavailable": "Kendi numaranızı bağlama özelliği hesabınızda kullanılamıyor.",
       "ownerRequired": "Yalnızca hesap sahibi bir WhatsApp numarası bağlayabilir.",

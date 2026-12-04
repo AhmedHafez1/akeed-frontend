@@ -9,7 +9,7 @@ slug: cod-deposits
 
 After a customer confirms a COD order, Akeed can ask them on WhatsApp to pay a deposit by InstaPay or wallet transfer and send the receipt. The order waits until you review the receipt, so you only ship orders with money behind them.
 
-Akeed does not collect or check money. Always check that the deposit reached your own account before you accept it. COD deposits are available for Shopify stores.
+Akeed does not collect or check money. Always check that the deposit reached your own account before you accept it. Shopify stores on Basic, Pro and Scale can use COD deposits. Starter stores that already had deposits enabled keep them while they stay on Starter.
 
 ## Switch It On
 

@@ -31,6 +31,7 @@ export function UsagePanel({
   onChoosePlan,
 }: UsagePanelProps) {
   const t = useTranslations('dashboard.headerTools.usage')
+  const tPlans = useTranslations('billing.embeddedPlans')
   const { locale } = useLocaleInfo()
 
   const retry = (
@@ -90,6 +91,27 @@ export function UsagePanel({
         </Text>
         {rows.map(({ key, pool }) => {
           const label = t(`pools.${key}`)
+          if (key === 'ownNumber' && view.ownNumberUnlimited) {
+            return (
+              <BlockStack key={key} gap="100">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <Text as="p">{label}</Text>
+                  {pool.remaining > 0 && (
+                    <Text as="p" tone="subdued">
+                      {tPlans('unlimitedUsage', {
+                        count: formatCount(pool.used, locale),
+                      })}
+                    </Text>
+                  )}
+                </div>
+                {pool.remaining <= 0 && (
+                  <Text as="p" tone="caution">
+                    {tPlans('ownNumberLimitReached')}
+                  </Text>
+                )}
+              </BlockStack>
+            )
+          }
           const text = t('usedOf', {
             used: formatCount(pool.used, locale),
             limit: formatCount(pool.limit, locale),

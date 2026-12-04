@@ -39,6 +39,7 @@ import { MessagePreviewCard } from './MessagePreviewCard'
 import { StoreLogoField } from './StoreLogoField'
 import { SettingsHelp } from './SettingsHelp'
 import { ChangeRequestsCard } from './ChangeRequestsCard'
+import { lockedPlanFor } from '@/features/settings/domain/planLock'
 import { ThankYouMessagesCard } from './ThankYouMessagesCard'
 
 /** Choice values that are not a template style. */
@@ -399,6 +400,7 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
           style={isAuto ? null : selectedVariant}
           sample={sample}
           automaticStyle={isAuto}
+          lockedPlan={lockedPlanFor(data.planFeatures, 'thank_you')}
         />
         {values.changeRequestsEnabled !== undefined && (
           <ChangeRequestsCard

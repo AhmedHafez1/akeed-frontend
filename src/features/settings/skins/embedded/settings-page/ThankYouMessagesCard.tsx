@@ -8,8 +8,15 @@ import {
   thankYouPreview,
   type ThankYouMessagesProps,
 } from '@/features/settings/domain/thankYouPreview'
+import type { PlanId } from '@/shared/types/planFeatures'
+import { PlanLockLine } from './PlanLock'
 
-export function ThankYouMessagesCard(props: ThankYouMessagesProps) {
+export function ThankYouMessagesCard(
+  props: ThankYouMessagesProps & {
+    /** The plan that includes thank-you messages, while this one does not. */
+    lockedPlan?: PlanId | null
+  }
+) {
   const t = useTranslations('settings.thankYou')
   const tLanguages = useTranslations('settings.embedded.message.languageNames')
   const locale = useLocale()
@@ -17,6 +24,7 @@ export function ThankYouMessagesCard(props: ThankYouMessagesProps) {
   const preview = thankYouPreview(props)
   if (!props.acknowledgment) return null
   const available = props.acknowledgment.available
+  const lock = props.lockedPlan ?? null
   return (
     <Card>
       <BlockStack gap="400">
@@ -26,15 +34,18 @@ export function ThankYouMessagesCard(props: ThankYouMessagesProps) {
         <BlockStack gap="200">
           <Checkbox
             label={t('label')}
-            checked={props.checked}
+            checked={!lock && props.checked}
             onChange={props.onChange}
-            disabled={props.readOnly || (!available && !props.checked)}
+            helpText={lock ? <PlanLockLine planId={lock} /> : undefined}
+            disabled={
+              props.readOnly || lock !== null || (!available && !props.checked)
+            }
             ariaDescribedBy={
               id +
               '-description ' +
               id +
               '-cost' +
-              (!available ? ' ' + id + '-unavailable' : '')
+              (!available && !lock ? ' ' + id + '-unavailable' : '')
             }
           />
           <span id={id + '-description'} className="sr-only">
@@ -101,7 +112,7 @@ export function ThankYouMessagesCard(props: ThankYouMessagesProps) {
             </Box>
           </details>
         </Box>
-        {!available && (
+        {!available && !lock && (
           <div id={id + '-unavailable'} role="status">
             <Banner tone="warning">{t('unavailable')}</Banner>
           </div>

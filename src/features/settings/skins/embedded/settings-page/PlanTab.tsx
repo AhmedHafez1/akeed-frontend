@@ -17,11 +17,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import {
   PLAN_NAME_KEYS,
   PlanAllowanceSummary,
-  SharedFeaturesList,
-  UsageRulesCard,
   formatMessageCount,
-  ownNumberAllowance,
-  type OwnNumberAllowance,
 } from '@/features/billing'
 import type {
   OnboardingBillingPlanConfig,
@@ -128,10 +124,6 @@ export function PlanTab({
   const canSubscribe = state.permissions.canUpdateConfiguration
   const sentLast30Days = billing.messagesSentLast30Days ?? 0
   const paidPlans = billing.plans.filter((plan) => plan.amount > 0)
-  const ownNumberPresence = ownNumber
-  const showsOwnNumber = paidPlans.some((plan) =>
-    Boolean(ownNumberAllowance(plan, ownNumberPresence))
-  )
   const usagePools = billing.usage.pools
   // Each candidate plan is sized with its own pools, from the API.
   const byPool =
@@ -272,7 +264,11 @@ export function PlanTab({
           )}
           {currentPlanId &&
             (pools ? (
-              <PoolMeters pools={pools} note={poolNote} />
+              <PoolMeters
+                pools={pools}
+                note={poolNote}
+                ownNumberUnlimited={currentPlan?.ownNumberUnlimited === true}
+              />
             ) : (
               <>
                 {billing.usage.pools && (
@@ -342,16 +338,11 @@ export function PlanTab({
       {isShopifyBilled ? (
         <>
           <div id="settings-plan-options" tabIndex={-1}>
-            <BlockStack gap="100">
-              <Text as="h2" variant="headingLg">
-                {tPlans('heading')}
-              </Text>
-              <Text as="p" tone="subdued">
-                {tPlans('sameFeatures')}
-              </Text>
-            </BlockStack>
+            <Text as="h2" variant="headingLg">
+              {tPlans('heading')}
+            </Text>
           </div>
-          <InlineGrid columns={{ xs: 1, md: 3 }} gap="400">
+          <InlineGrid columns={{ xs: 1, md: 2, lg: 4 }} gap="400">
             {paidPlans.map((plan) => (
               <PlanCard
                 key={plan.id}
@@ -363,7 +354,7 @@ export function PlanTab({
                 canRenew={plan.id === renewablePlanId}
                 isRecommended={plan.id === recommendedId}
                 isPrimary={plan.id === primaryId}
-                ownNumber={ownNumberAllowance(plan, ownNumberPresence)}
+                showsOwnNumber={ownNumber.visible}
                 sentLast30Days={sentLast30Days}
                 isSubscribing={model.subscribingPlanId === plan.id}
                 isBusy={!canSubscribe || model.subscribingPlanId !== null}
@@ -372,13 +363,12 @@ export function PlanTab({
               />
             ))}
           </InlineGrid>
-          <Card>
-            <SharedFeaturesList />
-          </Card>
-          <UsageRulesCard showDepositRule={data.deposit !== undefined} />
+          <Text as="p" tone="subdued">
+            {tPlans('rulesLine')}
+          </Text>
           <Text as="p" tone="subdued">
             {tPlans('footer')}
-            {showsOwnNumber && ` ${tPlans('ownNumber.note')}`}
+            {ownNumber.visible && ` ${tPlans('ownNumber.note')}`}
           </Text>
         </>
       ) : (
@@ -391,7 +381,15 @@ export function PlanTab({
 }
 
 /** The Akeed and own-number pools, side by side, for one billing period. */
-function PoolMeters({ pools, note }: { pools: UsagePools; note: string }) {
+function PoolMeters({
+  pools,
+  note,
+  ownNumberUnlimited,
+}: {
+  pools: UsagePools
+  note: string
+  ownNumberUnlimited: boolean
+}) {
   const t = useTranslations('settings.embedded.plan.pools')
   const tPlans = useTranslations('billing.embeddedPlans')
   const rows = [
@@ -403,6 +401,26 @@ function PoolMeters({ pools, note }: { pools: UsagePools; note: string }) {
       <InlineGrid columns={{ xs: 1, md: 2 }} gap="400">
         {rows.map(({ key, pool }) => {
           const labelId = `settings-pool-${key}`
+          if (key === 'ownNumber' && ownNumberUnlimited) {
+            return (
+              <BlockStack key={key} gap="200">
+                <Text as="p" tone="subdued">
+                  {t(key)}
+                </Text>
+                {pool.remaining <= 0 ? (
+                  <Text as="p" tone="caution">
+                    {tPlans('ownNumberLimitReached')}
+                  </Text>
+                ) : (
+                  <Text as="p">
+                    {tPlans('unlimitedUsage', {
+                      count: formatMessageCount(pool.used),
+                    })}
+                  </Text>
+                )}
+              </BlockStack>
+            )
+          }
           return (
             <BlockStack key={key} gap="200">
               <Text as="p" tone="subdued" id={labelId}>
@@ -448,7 +466,7 @@ interface PlanCardProps {
   canRenew: boolean
   isRecommended: boolean
   isPrimary: boolean
-  ownNumber: OwnNumberAllowance | null
+  showsOwnNumber: boolean
   sentLast30Days: number
   isSubscribing: boolean
   isBusy: boolean
@@ -463,7 +481,7 @@ function PlanCard({
   canRenew,
   isRecommended,
   isPrimary,
-  ownNumber,
+  showsOwnNumber,
   sentLast30Days,
   isSubscribing,
   isBusy,
@@ -475,7 +493,7 @@ function PlanCard({
 
   return (
     <div
-      className="flex h-full flex-col gap-4"
+      className="h-full"
       style={{
         background: 'var(--p-color-bg-surface)',
         borderRadius: 'var(--p-border-radius-300)',
@@ -486,53 +504,58 @@ function PlanCard({
       }}
     >
       <PlanAllowanceSummary
+        planId={plan.id}
         name={name}
         amount={plan.amount}
         currencyCode={plan.currencyCode}
         includedVerifications={plan.includedVerifications}
-        ownNumber={ownNumber}
+        ownNumberIncludedVerifications={plan.ownNumberIncludedVerifications}
+        showsOwnNumber={showsOwnNumber}
+        variesByCountry={plan.allowanceVariesByCountry}
         trailing={
           isRecommended && <Badge tone="info">{tPlans('fitsUsage')}</Badge>
         }
-      />
-      {isRecommended && (
-        <Text as="p" tone="subdued">
-          {tPlans('fitsUsageReason', {
-            count: formatMessageCount(sentLast30Days),
-          })}
-        </Text>
-      )}
-      <div className="mt-auto">
-        {isCurrent && canRenew ? (
-          <BlockStack gap="200">
+        note={
+          isRecommended && (
+            <Text as="p" tone="subdued">
+              {tPlans('fitsUsageReason', {
+                count: formatMessageCount(sentLast30Days),
+              })}
+            </Text>
+          )
+        }
+        action={
+          isCurrent && canRenew ? (
+            <BlockStack gap="200">
+              <Button
+                fullWidth
+                loading={isSubscribing}
+                disabled={isBusy && !isSubscribing}
+                onClick={onRenew}
+              >
+                {t('renew', { plan: name })}
+              </Button>
+              <Text as="p" variant="bodySm" tone="subdued">
+                {tPlans('renewNote')}
+              </Text>
+            </BlockStack>
+          ) : isCurrent ? (
+            <Button fullWidth disabled>
+              {t('currentPlanButton')}
+            </Button>
+          ) : (
             <Button
               fullWidth
+              variant={isPrimary ? 'primary' : 'secondary'}
               loading={isSubscribing}
               disabled={isBusy && !isSubscribing}
-              onClick={onRenew}
+              onClick={onSubscribe}
             >
-              {t('renew', { plan: name })}
+              {t('subscribe', { plan: name })}
             </Button>
-            <Text as="p" variant="bodySm" tone="subdued">
-              {tPlans('renewNote')}
-            </Text>
-          </BlockStack>
-        ) : isCurrent ? (
-          <Button fullWidth disabled>
-            {t('currentPlanButton')}
-          </Button>
-        ) : (
-          <Button
-            fullWidth
-            variant={isPrimary ? 'primary' : 'secondary'}
-            loading={isSubscribing}
-            disabled={isBusy && !isSubscribing}
-            onClick={onSubscribe}
-          >
-            {t('subscribe', { plan: name })}
-          </Button>
-        )}
-      </div>
+          )
+        }
+      />
     </div>
   )
 }

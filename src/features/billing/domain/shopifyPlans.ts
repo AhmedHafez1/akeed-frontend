@@ -1,12 +1,14 @@
+import { PLAN_IDS, type PlanId } from '@/shared/types/planFeatures'
+
 /**
  * Shopify subscription plans as the embedded app offers them. Onboarding no
  * longer picks a plan (Starter is granted at setup), so these live with
  * billing and are shown from the dashboard when usage or a reinstall calls for
  * them.
  */
-export const SHOPIFY_PLAN_IDS = ['starter', 'basic', 'pro', 'business'] as const
+export const SHOPIFY_PLAN_IDS = PLAN_IDS
 
-export type ShopifyPlanId = (typeof SHOPIFY_PLAN_IDS)[number]
+export type ShopifyPlanId = PlanId
 
 export interface ShopifyPlanConfig {
   id: ShopifyPlanId
@@ -21,6 +23,8 @@ export interface ShopifyPlanConfig {
    * already set `includedVerifications` to this store's own.
    */
   allowanceVariesByCountry?: boolean
+  /** Own-number messages are shown as unlimited (Pro and Scale). */
+  ownNumberUnlimited?: boolean
 }
 
 export interface ShopifyPlansResponse {

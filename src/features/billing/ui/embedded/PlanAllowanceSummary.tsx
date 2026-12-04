@@ -4,119 +4,133 @@ import type { ReactNode } from 'react'
 import { BlockStack, Divider, InlineStack, Text } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
 import {
-  PER_MESSAGE_PRICE_DIGITS,
+  PLAN_NAME_KEYS,
   formatMessageCount,
-  isolateLtr,
-  messagesPerDay,
-  perMessagePrice,
-  type OwnNumberAllowance,
+  planOffer,
 } from '@/features/billing/domain/planPresentation'
+import type { ShopifyPlanId } from '@/features/billing/domain/shopifyPlans'
 import { formatPlanPrice } from '@/shared/lib/money'
+import { FeatureRow } from './FeatureRow'
 
 interface PlanAllowanceSummaryProps {
+  planId: ShopifyPlanId
   name: string
   amount: number
   currencyCode: string
   includedVerifications: number
+  /** The plan's own-number messages, shown on Basic. */
+  ownNumberIncludedVerifications?: number
+  /** The store is offered its own number, so own-number lines show. */
+  showsOwnNumber: boolean
   /** Prefix for the name (`-name`) and figures (`-details`) element ids. */
   id?: string
   /** Sits at the end of the name row: a badge, or the card's radio. */
   trailing?: ReactNode
-  /** The separate pool from the merchant's own number, when offered. */
-  ownNumber?: OwnNumberAllowance | null
   /** The allowance was set for the store's country. */
   variesByCountry?: boolean
+  /** Between the features and the price, such as why a plan fits. */
+  note?: ReactNode
+  /** Under the price, such as the card's button. */
+  action?: ReactNode
 }
 
 /**
- * What a plan is, in the terms plans differ by: how many messages a month and
- * what that costs. Prices and counts come from the API plan.
+ * One plan card's content: the orders it covers each month, what it adds to
+ * the plan below it, and its price at the bottom. Fills its card's height so
+ * prices line up across a row.
  */
 export function PlanAllowanceSummary({
+  planId,
   name,
   amount,
   currencyCode,
   includedVerifications,
+  ownNumberIncludedVerifications,
+  showsOwnNumber,
   id,
   trailing,
-  ownNumber = null,
   variesByCountry = false,
+  note,
+  action,
 }: PlanAllowanceSummaryProps) {
   const t = useTranslations('billing.embeddedPlans')
-  const perDay = messagesPerDay(includedVerifications)
+  const tNames = useTranslations('embeddedOnboarding')
+  const offer = planOffer(planId, { showsOwnNumber })
+  const itemLabel = (item: string) =>
+    item === 'ownNumber'
+      ? t('planFeatures.ownNumber', {
+          count: formatMessageCount(ownNumberIncludedVerifications ?? 0),
+        })
+      : t(`planFeatures.${item}`)
 
   return (
-    <BlockStack gap="400">
-      <InlineStack align="space-between" blockAlign="center" gap="200">
+    <div className="flex h-full flex-col gap-4">
+      <InlineStack
+        align="space-between"
+        blockAlign="center"
+        gap="200"
+        wrap={false}
+      >
         <Text as="h3" variant="headingMd" id={id && `${id}-name`}>
           {name}
         </Text>
         {trailing}
       </InlineStack>
       <div id={id && `${id}-details`}>
-        <BlockStack gap="300">
-          <BlockStack gap="200">
-            <BlockStack gap="050">
-              <Text as="p" variant="heading2xl">
-                <bdi>{formatMessageCount(includedVerifications)}</bdi>
-              </Text>
-              <Text as="p" tone="subdued">
-                {t('allowance')}
-                {' · '}
-                {t('perDay', {
-                  count: perDay,
-                  formatted: formatMessageCount(perDay),
-                })}
-              </Text>
-              {variesByCountry && (
-                <Text as="p" variant="bodySm" tone="subdued">
-                  {t('countryNote')}
-                </Text>
-              )}
-            </BlockStack>
-            {ownNumber && (
-              <BlockStack gap="025">
-                <Text as="p" fontWeight="semibold" tone="success">
-                  {t('ownNumber.extra', {
-                    count: isolateLtr(
-                      `+${formatMessageCount(ownNumber.messages)}`
-                    ),
-                  })}
-                </Text>
-                <Text as="p" variant="bodySm" tone="subdued">
-                  {t(
-                    ownNumber.connected
-                      ? 'ownNumber.connected'
-                      : 'ownNumber.opens'
-                  )}
-                </Text>
-              </BlockStack>
-            )}
-          </BlockStack>
-          <Divider />
+        <BlockStack gap="400">
           <BlockStack gap="050">
-            <InlineStack gap="150" blockAlign="baseline">
-              <Text as="p" variant="headingMd">
-                <bdi dir="ltr">{formatPlanPrice(amount, currencyCode)}</bdi>
-              </Text>
-              <Text as="span" tone="subdued">
-                {t('perMonth')}
-              </Text>
-            </InlineStack>
+            {/* Lite's figure is exact; the line keeps the cards aligned. */}
             <Text as="p" variant="bodySm" tone="subdued">
-              {t('perMessage', {
-                price: isolateLtr(
-                  formatPlanPrice(
-                    perMessagePrice(amount, includedVerifications),
-                    currencyCode,
-                    PER_MESSAGE_PRICE_DIGITS
-                  )
-                ),
-              })}
+              {offer?.exact ? ' ' : t('upTo')}
+            </Text>
+            <Text as="p" variant="heading2xl">
+              <bdi>{formatMessageCount(includedVerifications)}</bdi>
+            </Text>
+            <Text as="p" tone="subdued">
+              {t('orders')}
+            </Text>
+            <Text as="p" variant="bodySm" tone="subdued">
+              {variesByCountry ? t('countryNote') : ' '}
             </Text>
           </BlockStack>
+          {offer && (
+            <>
+              <Divider />
+              <BlockStack gap="200">
+                {offer.includes && (
+                  <Text as="p" variant="bodySm" tone="subdued">
+                    {t('planFeatures.plus', {
+                      plan: tNames(PLAN_NAME_KEYS[offer.includes]),
+                    })}
+                  </Text>
+                )}
+                <ul className="m-0 grid list-none gap-2 p-0">
+                  {offer.items.map((item) => (
+                    <li key={item}>
+                      <FeatureRow feature={itemLabel(item)} />
+                    </li>
+                  ))}
+                </ul>
+              </BlockStack>
+            </>
+          )}
         </BlockStack>
       </div>
-    </BlockStack>
+      {note}
+      <div className="mt-auto">
+        <BlockStack gap="300">
+          <Divider />
+          <InlineStack gap="150" blockAlign="baseline">
+            <Text as="p" variant="headingMd">
+              <bdi dir="ltr">{formatPlanPrice(amount, currencyCode)}</bdi>
+            </Text>
+            <Text as="span" tone="subdued">
+              {t('perMonth')}
+            </Text>
+          </InlineStack>
+          {action}
+        </BlockStack>
+      </div>
+    </div>
   )
 }

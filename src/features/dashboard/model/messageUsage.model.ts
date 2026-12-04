@@ -25,9 +25,10 @@ export type MessageUsageView =
        * number is offered or has paid for sends; null otherwise.
        */
       pools: UsagePools | null
+      ownNumberUnlimited?: boolean
     }
 
-const PAID_PLAN_IDS = new Set(['basic', 'pro', 'business'])
+const PAID_PLAN_IDS = new Set(['lite', 'basic', 'pro', 'business'])
 
 /**
  * Starter is the one-time free allowance; the paid plans renew monthly. An
@@ -68,19 +69,38 @@ export function toMessageUsageView(input: {
   ) {
     return { kind: 'unavailable' }
   }
-  const percent = Number.isFinite(usage.percent) ? usage.percent : 0
+  const planId = input.billingPlanId
+  const ownNumberUnlimited = planId === 'pro' || planId === 'business'
+  const ownPool = usage.pools?.ownNumber
+  const pools =
+    planId &&
+    planId !== 'lite' &&
+    ownPool &&
+    ((input.showPools && ownPool.limit > 0) || ownPool.used > 0)
+      ? (usage.pools ?? null)
+      : null
+  // Combined totals can include the internal own-number allowance.
+  const visibleUsage =
+    ownNumberUnlimited || !planId || planId === 'lite'
+      ? (usage.pools?.akeed ?? usage)
+      : usage
+  const { used, limit } = visibleUsage
+  const percent =
+    visibleUsage === usage
+      ? Number.isFinite(usage.percent)
+        ? usage.percent
+        : 0
+      : (used / Math.max(1, limit)) * 100
   return {
     kind: 'known',
-    used: usage.used,
-    limit: usage.limit,
-    remaining: Math.max(0, usage.limit - usage.used),
+    used,
+    limit,
+    remaining: Math.max(0, limit - used),
     fill: Math.min(100, Math.max(0, percent)),
     state: usage.state,
-    allowance: resolveAllowanceKind(input.billingPlanId),
+    allowance: resolveAllowanceKind(planId),
     stale: input.isError,
-    pools:
-      usage.pools && (input.showPools || usage.pools.ownNumber.used > 0)
-        ? usage.pools
-        : null,
+    pools,
+    ownNumberUnlimited,
   }
 }

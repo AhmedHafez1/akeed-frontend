@@ -1,16 +1,12 @@
 'use client'
 
 import { useId } from 'react'
-import { BlockStack, Box, InlineGrid, Spinner, Text } from '@shopify/polaris'
+import { BlockStack, InlineGrid, Spinner, Text } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
-import {
-  formatMessageCount,
-  ownNumberAllowance,
-} from '@/features/billing/domain/planPresentation'
+import { formatMessageCount } from '@/features/billing/domain/planPresentation'
 import type { useShopifyPlanUpgrade } from '@/features/billing/domain/useShopifyPlanUpgrade'
 import { BillingErrorBanner } from './BillingErrorBanner'
 import { PlanCard, RADIO_SURFACE_CLASS, radioSurface } from './PlanCard'
-import { SharedFeaturesList } from './SharedFeaturesList'
 
 /** One Shopify picker shared by onboarding and the existing upgrade modal. */
 export function ShopifyPlanPicker({
@@ -24,9 +20,6 @@ export function ShopifyPlanPicker({
   const t = useTranslations('embeddedOnboarding')
   const tPlans = useTranslations('billing.embeddedPlans')
   const starter = upgrade.isFreePlanClaimed ? null : upgrade.starterPlan
-  const showsOwnNumber = upgrade.paidPlans.some((plan) =>
-    Boolean(ownNumberAllowance(plan, ownNumberPresence))
-  )
   if (upgrade.isLoading)
     return <Spinner accessibilityLabel={tPlans('heading')} />
   if (upgrade.loadError)
@@ -50,17 +43,12 @@ export function ShopifyPlanPicker({
         <Text as="p">{t('billingManagementUnavailable')}</Text>
       ) : (
         <>
-          <BlockStack gap="100">
-            <Text as="h2" variant="headingLg">
-              {tPlans('heading')}
-            </Text>
-            <Text as="p" tone="subdued">
-              {tPlans('sameFeatures')}
-            </Text>
-          </BlockStack>
+          <Text as="h2" variant="headingLg">
+            {tPlans('heading')}
+          </Text>
           <div role="radiogroup" aria-label={tPlans('plansLabel')}>
             <BlockStack gap="300">
-              <InlineGrid columns={{ xs: 1, md: 3 }} gap="300">
+              <InlineGrid columns={{ xs: 1, md: 2, lg: 4 }} gap="300">
                 {upgrade.paidPlans.map((plan) => (
                   <PlanCard
                     key={plan.id}
@@ -68,7 +56,7 @@ export function ShopifyPlanPicker({
                     groupName={groupName}
                     isSelected={upgrade.selectedPlanId === plan.id}
                     isCurrent={upgrade.currentPlanId === plan.id}
-                    ownNumber={ownNumberAllowance(plan, ownNumberPresence)}
+                    showsOwnNumber={ownNumberPresence.visible}
                     onSelect={upgrade.setSelectedPlanId}
                   />
                 ))}
@@ -96,17 +84,9 @@ export function ShopifyPlanPicker({
               )}
             </BlockStack>
           </div>
-          <Box
-            background="bg-surface-secondary"
-            borderRadius="300"
-            padding="400"
-          >
-            <SharedFeaturesList compact />
-          </Box>
           {upgrade.isRenewal && <Text as="p">{tPlans('renewNote')}</Text>}
           <Text as="p" tone="subdued">
-            {tPlans('modalRules')}
-            {showsOwnNumber && ` ${tPlans('ownNumber.note')}`}
+            {tPlans('rulesLine')}
             {upgrade.isFreePlanClaimed && ` ${tPlans('freeUsed')}`}
           </Text>
         </>
