@@ -89,11 +89,13 @@ function plansResponse(
 async function renderModal(
   isFreePlanClaimed = true,
   currentPlanId: ShopifyPlansResponse['currentPlanId'] = null,
-  withOwnPools = true
+  withOwnPools = true,
+  extra: Partial<ShopifyPlansResponse> = {}
 ) {
-  api.fetchShopifyPlans.mockResolvedValue(
-    plansResponse(isFreePlanClaimed, currentPlanId, withOwnPools)
-  )
+  api.fetchShopifyPlans.mockResolvedValue({
+    ...plansResponse(isFreePlanClaimed, currentPlanId, withOwnPools),
+    ...extra,
+  })
   const onClose = vi.fn()
   const client = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -286,6 +288,51 @@ describe('UpgradePlansModal', () => {
     expect(
       screen.getByRole('button', { name: /^جدِّد باقة المتقدمة الآن/ })
     ).toBeTruthy()
+  })
+
+  it('shows the reset date on the current hosted plan and checks out another plan', async () => {
+    await renderModal(true, 'business', true, {
+      billingCheckoutMode: 'hosted',
+      periodEnd: '2026-10-21',
+    })
+
+    expect(radio('المتقدمة').checked).toBe(true)
+    expect(
+      screen.getByText(/يتجدد رصيدك إلى .* في 21 أكتوبر 2026/)
+    ).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /جدِّد|اشترك/ })).toBeNull()
+    expect(api.createShopifySubscription).not.toHaveBeenCalled()
+
+    fireEvent.click(radio('الاحترافية'))
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole('button', { name: /اشترك في الاحترافية/ })
+      )
+    })
+    expect(api.createShopifySubscription).toHaveBeenCalledWith(
+      'pro',
+      'host-1',
+      {
+        renew: false,
+      }
+    )
+  })
+
+  it('waits until the existing paid period ends before starting hosted checkout', async () => {
+    await renderModal(true, 'pro', true, {
+      billingCheckoutMode: 'hosted',
+      paidThroughAt: '2027-01-10T12:00:00Z',
+    })
+    fireEvent.click(radio('الاحترافية'))
+
+    expect(screen.getByText(/^فترتك المدفوعة سابقًا مستمرة حتى/)).toBeTruthy()
+    expect(
+      screen.queryByRole('button', { name: /احتفظ|جدِّد|اشترك/ })
+    ).toBeNull()
+
+    fireEvent.click(radio('المتقدمة'))
+    expect(screen.queryByRole('button', { name: /اشترك/ })).toBeNull()
+    expect(api.createShopifySubscription).not.toHaveBeenCalled()
   })
 
   it('cancels through the secondary action', async () => {

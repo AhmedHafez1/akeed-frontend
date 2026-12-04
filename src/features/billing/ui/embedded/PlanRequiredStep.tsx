@@ -69,35 +69,36 @@ export function PlanRequiredStep({
       />
       {!canSubscribe && <Text as="p">{t('ownerRequired')}</Text>}
       <InlineStack gap="300">
-        <Button
-          variant="primary"
-          loading={upgrade.isActivating}
-          disabled={
-            !canSubscribe ||
-            !selected ||
-            !upgrade.canManageBilling ||
-            upgrade.loadError
-          }
-          onClick={() => void upgrade.activate()}
-        >
-          {selected
-            ? selected.amount === 0
-              ? tPlans('starterCta')
-              : tPlans('subscribeCta', {
-                  plan: selected.name,
-                  price: isolateLtr(
-                    formatPlanPrice(selected.amount, selected.currencyCode)
-                  ),
-                })
-            : t('choosePlan')}
-        </Button>
+        {!upgrade.checkoutBlocked && (
+          <Button
+            variant="primary"
+            loading={upgrade.isActivating}
+            disabled={
+              !canSubscribe || !upgrade.canActivate || upgrade.loadError
+            }
+            onClick={() => void upgrade.activate()}
+          >
+            {selected
+              ? selected.amount === 0
+                ? tPlans('starterCta')
+                : tPlans('subscribeCta', {
+                    plan: selected.name,
+                    price: isolateLtr(
+                      formatPlanPrice(selected.amount, selected.currencyCode)
+                    ),
+                  })
+              : t('choosePlan')}
+          </Button>
+        )}
         <Button disabled={upgrade.isActivating} onClick={onChooseLater}>
           {t('chooseLater')}
         </Button>
       </InlineStack>
-      <Text as="p" tone="subdued">
-        {tPlans('redirectNote')}
-      </Text>
+      {!upgrade.checkoutBlocked && (
+        <Text as="p" tone="subdued">
+          {tPlans('redirectNote')}
+        </Text>
+      )}
     </BlockStack>
   )
 }

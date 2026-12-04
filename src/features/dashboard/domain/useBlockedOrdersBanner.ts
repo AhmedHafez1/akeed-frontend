@@ -61,7 +61,8 @@ export function hasBlockedOrders(
  */
 export function useBlockedOrdersBanner(
   capacity: CapacitySummary | null | undefined,
-  timeZone: string
+  timeZone: string,
+  allowEarlyRenew = true
 ): BlockedOrdersBannerView | null {
   const t = useTranslations('dashboard.blockedOrders')
   const tPlans = useTranslations('embeddedOnboarding')
@@ -89,7 +90,9 @@ export function useBlockedOrdersBanner(
         }).format(resetAt)
       : null
   const renewPlanId =
-    capacity.mode === 'plan' ? (capacity.renew_plan_id ?? null) : null
+    allowEarlyRenew && capacity.mode === 'plan'
+      ? (capacity.renew_plan_id ?? null)
+      : null
   const bodyKey =
     (renewPlanId && RENEW_BODY_KEYS[capacity.action]) ||
     BODY_KEYS[capacity.action]

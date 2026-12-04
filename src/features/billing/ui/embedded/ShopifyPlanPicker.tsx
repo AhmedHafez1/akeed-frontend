@@ -2,9 +2,10 @@
 
 import { useId } from 'react'
 import { BlockStack, InlineGrid, Spinner, Text } from '@shopify/polaris'
-import { useTranslations } from 'next-intl'
+import { useFormatter, useLocale, useTranslations } from 'next-intl'
 import { formatMessageCount } from '@/features/billing/domain/planPresentation'
 import type { useShopifyPlanUpgrade } from '@/features/billing/domain/useShopifyPlanUpgrade'
+import { getFormatLocale } from '@/shared/lib/locale'
 import { BillingErrorBanner } from './BillingErrorBanner'
 import { PlanCard, RADIO_SURFACE_CLASS, radioSurface } from './PlanCard'
 
@@ -19,7 +20,21 @@ export function ShopifyPlanPicker({
   const groupName = useId()
   const t = useTranslations('embeddedOnboarding')
   const tPlans = useTranslations('billing.embeddedPlans')
+  const format = useFormatter()
+  const locale = useLocale()
   const starter = upgrade.isFreePlanClaimed ? null : upgrade.starterPlan
+  const selectedPlan = upgrade.paidPlans.find(
+    (plan) => plan.id === upgrade.selectedPlanId
+  )
+  const resetDate =
+    upgrade.waitForReset &&
+    upgrade.periodEnd &&
+    Number.isFinite(Date.parse(upgrade.periodEnd))
+      ? new Intl.DateTimeFormat(`${getFormatLocale(locale)}-u-nu-latn`, {
+          dateStyle: 'long',
+          timeZone: 'UTC',
+        }).format(new Date(upgrade.periodEnd))
+      : null
   if (upgrade.isLoading)
     return <Spinner accessibilityLabel={tPlans('heading')} />
   if (upgrade.loadError)
@@ -85,6 +100,23 @@ export function ShopifyPlanPicker({
             </BlockStack>
           </div>
           {upgrade.isRenewal && <Text as="p">{tPlans('renewNote')}</Text>}
+          {resetDate && selectedPlan && (
+            <Text as="p">
+              {tPlans('renews', {
+                date: resetDate,
+                limit: formatMessageCount(selectedPlan.includedVerifications),
+              })}
+            </Text>
+          )}
+          {upgrade.paidCheckoutDeferred && upgrade.paidThroughAt && (
+            <Text as="p">
+              {tPlans('paidThroughCheckoutDeferred', {
+                date: format.dateTime(new Date(upgrade.paidThroughAt), {
+                  dateStyle: 'long',
+                }),
+              })}
+            </Text>
+          )}
           <Text as="p" tone="subdued">
             {tPlans('rulesLine')}
             {upgrade.isFreePlanClaimed && ` ${tPlans('freeUsed')}`}

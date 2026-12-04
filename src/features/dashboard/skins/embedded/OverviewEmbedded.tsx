@@ -55,6 +55,7 @@ function OverviewSkeleton() {
 interface OverviewEmbeddedProps {
   availability?: import('@/shared/types/sendingAvailability').SendingAvailability
   canSubscribe?: boolean
+  allowEarlyRenew?: boolean
   period: DashboardStatsDateRange
   periodOptions: ReadonlyArray<DateRangeFilterOption>
   onPeriodChange: (period: DashboardStatsDateRange) => void
@@ -77,6 +78,7 @@ interface OverviewEmbeddedProps {
 export function OverviewEmbedded({
   availability,
   canSubscribe,
+  allowEarlyRenew,
   period,
   periodOptions,
   onPeriodChange,
@@ -121,6 +123,7 @@ export function OverviewEmbedded({
       <BlockedOrdersBanner
         availability={availability}
         canSubscribe={canSubscribe}
+        allowEarlyRenew={allowEarlyRenew}
         capacity={overview?.capacity}
         timeZone={overview?.reporting_timezone ?? 'UTC'}
         hostParam={embeddedContext.hostParam}

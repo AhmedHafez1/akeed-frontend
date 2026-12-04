@@ -163,6 +163,37 @@ describe('embedded gate and dashboard cache integration', () => {
     client.clear()
   })
 
+  it('refreshes subscription state at the app entry even with warm auth caches', async () => {
+    const client = new QueryClient({
+      defaultOptions: { queries: { staleTime: 30_000 } },
+    })
+    const dashboard = render(tree(client))
+    await screen.findByText('ready:false')
+    dashboard.unmount()
+    const freshState = {
+      state: { ...response.state, billingCheckoutMode: 'hosted' },
+    }
+    vi.mocked(fetchOnboardingState).mockResolvedValue(freshState as never)
+    window.history.replaceState(
+      null,
+      '',
+      '/ar?shop=synthetic.myshopify.com&host=host-a'
+    )
+
+    render(tree(client, 'landing'))
+
+    await waitFor(() =>
+      expect(router.replace).toHaveBeenCalledWith(
+        '/ar/dashboard?shop=synthetic.myshopify.com&host=host-a'
+      )
+    )
+    expect(fetchOnboardingState).toHaveBeenCalledTimes(2)
+    expect(client.getQueryData(queryKeys.onboarding.state())).toEqual(
+      freshState
+    )
+    client.clear()
+  })
+
   it('redirects pending stores without mounting dashboard consumers', async () => {
     vi.mocked(fetchOnboardingState).mockResolvedValue({
       state: { onboardingStatus: 'pending' },

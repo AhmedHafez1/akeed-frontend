@@ -250,6 +250,30 @@ describe('BlockedOrdersBanner (embedded)', () => {
     expect(screen.queryByRole('button', { name: 'Upgrade plan' })).toBeNull()
   })
 
+  it.each(['upgrade', 'wait_reset'] as const)(
+    'shows the reset date without early renewal during hosted checkout (%s)',
+    (action) => {
+      renderEmbedded(
+        <EmbeddedBlockedOrdersBanner
+          capacity={{ ...plan, action, renew_plan_id: 'business' }}
+          timeZone="UTC"
+          hostParam="host-1"
+          onChoosePlan={vi.fn()}
+          allowEarlyRenew={false}
+        />,
+        'en'
+      )
+
+      expect(
+        screen.getByText(/go out automatically when your allowance renews on/)
+      ).toBeTruthy()
+      expect(screen.queryByRole('button', { name: /Renew .* now/ })).toBeNull()
+      expect(
+        Boolean(screen.queryByRole('button', { name: 'Upgrade plan' }))
+      ).toBe(action === 'upgrade')
+    }
+  )
+
   it('says why a renewal could not start', async () => {
     billingApi.createShopifySubscription.mockRejectedValueOnce(
       new Error('down')

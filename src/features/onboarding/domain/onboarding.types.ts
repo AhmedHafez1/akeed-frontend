@@ -1,5 +1,6 @@
 import type { MessageLanguage } from '@/shared/lib/messageLanguage'
 import type { TemplateMessage } from '@/shared/lib/templateMessage'
+import type { BillingCheckoutMode } from '@/shared/types/billingCheckout'
 import {
   PLAN_IDS,
   type PlanFeature,
@@ -140,6 +141,7 @@ export interface IntegrationOnboardingState {
    */
   paidThroughAt?: string | null
   billingManagement?: BillingManagement
+  billingCheckoutMode?: BillingCheckoutMode
   followUpEnabled: boolean
   followUpDelayMinutes: number
   escalationEnabled: boolean

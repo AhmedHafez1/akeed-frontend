@@ -1,3 +1,5 @@
+import type { BillingCheckoutMode } from '@/shared/types/billingCheckout'
+
 /** The slice of `/api/onboarding/state` the first-run dashboard reads. */
 export interface DashboardActivationState {
   integrationId?: string
@@ -8,6 +10,7 @@ export interface DashboardActivationState {
   quietHoursStart: string | null
   quietHoursEnd: string | null
   billingPlanId: string | null
+  billingCheckoutMode?: BillingCheckoutMode
   activation?: {
     setupCompletedAt: string | null
     testSentAt: string | null

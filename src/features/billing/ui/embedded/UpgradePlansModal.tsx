@@ -24,7 +24,7 @@ interface UpgradePlansModalProps {
  * the free messages, or when a reinstalled store has no free plan left. Plans
  * differ only in their monthly allowance, so it is
  * a radio group of three allowances; Starter is a row under them while the store can still claim it.
- * The current paid plan is marked, and choosing it renews it now.
+ * The current paid plan is marked, and legacy checkout can renew it early.
  */
 export function UpgradePlansModal({
   open,
@@ -48,7 +48,6 @@ export function UpgradePlansModal({
   const selectedPlan = upgrade.plans.find(
     (plan) => plan.id === upgrade.selectedPlanId
   )
-  const canSubscribe = upgrade.canManageBilling && Boolean(selectedPlan)
 
   return (
     <Modal
@@ -57,7 +56,7 @@ export function UpgradePlansModal({
       title={title}
       size="large"
       primaryAction={
-        upgrade.canManageBilling && selectedPlan
+        upgrade.canActivate && selectedPlan
           ? {
               content:
                 selectedPlan.amount === 0
@@ -89,7 +88,7 @@ export function UpgradePlansModal({
       }
       secondaryActions={[{ content: tPlans('cancel'), onAction: onClose }]}
       footer={
-        canSubscribe ? (
+        upgrade.canActivate ? (
           <Text as="p" tone="subdued">
             {tPlans('redirectNote')}
           </Text>
@@ -107,7 +106,7 @@ export function UpgradePlansModal({
             upgrade={upgrade}
             ownNumberPresence={ownNumberPresence}
           />
-          {paidThroughDate && (
+          {paidThroughDate && !upgrade.paidCheckoutDeferred && (
             <Text as="p">
               {tPlans('paidThroughNote', { date: paidThroughDate })}
             </Text>

@@ -14,10 +14,9 @@ import { useShopifySubscribe } from './useShopifySubscribe'
  * translated names, the store's current plan and free-plan eligibility, and
  * activation through Shopify's approval page. The next plan up from the
  * current one is selected until the merchant picks another (the cheapest paid
- * plan with none, the current one on the top plan). Choosing the current paid
- * plan renews it, except during a paid-through period: there is no live
- * subscription to renew, so choosing it subscribes to keep the plan, charged
- * from the end of the paid days.
+ * plan with none, the current one on the top plan). Legacy checkout can
+ * renew the current paid plan early. During a paid-through period, choosing
+ * that plan starts a subscription rather than renewing a live one.
  */
 export function useShopifyPlanUpgrade(options: {
   enabled: boolean
@@ -75,15 +74,26 @@ export function useShopifyPlanUpgrade(options: {
       ? options.preferredPlanId
       : null
   const selectedPlanId = chosenPlanId ?? preferred ?? defaultPlanId ?? null
-  const isRenewal =
+  const selectedLivePaidPlan =
     !paidThroughAt && currentPaidIndex >= 0 && selectedPlanId === currentPlanId
+  const checkoutMode = response?.billingCheckoutMode ?? 'legacy'
+  const isRenewal = selectedLivePaidPlan && checkoutMode === 'legacy'
+  const waitForReset = selectedLivePaidPlan && checkoutMode !== 'legacy'
+  const paidCheckoutDeferred =
+    Boolean(paidThroughAt) && checkoutMode !== 'legacy'
+  const checkoutBlocked =
+    waitForReset || (paidCheckoutDeferred && selectedPlanId !== 'starter')
+  const canActivate =
+    canManageBilling && Boolean(selectedPlanId) && !checkoutBlocked
   const isKeepingPaidPlan =
-    Boolean(paidThroughAt) && selectedPlanId === currentPlanId
+    Boolean(paidThroughAt) &&
+    selectedPlanId === currentPlanId &&
+    checkoutMode === 'legacy'
 
   const activate = useCallback(async () => {
-    if (!selectedPlanId) return
+    if (!canActivate || !selectedPlanId) return
     await subscribe(selectedPlanId, { renew: isRenewal })
-  }, [isRenewal, selectedPlanId, subscribe])
+  }, [canActivate, isRenewal, selectedPlanId, subscribe])
 
   return {
     plans,
@@ -94,12 +104,17 @@ export function useShopifyPlanUpgrade(options: {
     retryPlans: () => void plansQuery.refetch(),
     isFreePlanClaimed,
     canManageBilling,
+    canActivate,
+    checkoutBlocked,
     currentPlanId,
+    periodEnd: response?.periodEnd ?? null,
     paidThroughAt,
+    paidCheckoutDeferred,
     isKeepingPaidPlan,
     selectedPlanId,
     setSelectedPlanId,
     isRenewal,
+    waitForReset,
     isActivating: isSubscribing,
     error,
     clearError,

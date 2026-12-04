@@ -162,11 +162,11 @@ export function EmbeddedAuthGate({
         }
 
         if (onboardingGate !== 'none') {
-          // Try cache first — only 'completed' is cached so 'pending'
-          // always triggers a fresh fetch (avoids stale-redirect loops).
+          // Loading from the Shopify entry point refreshes subscription state.
+          // Internal navigation can use cached onboarding completion.
           let onboardingStatus = getCachedOnboardingStatus()
 
-          if (!onboardingStatus) {
+          if (!onboardingStatus || onboardingGate === 'landing') {
             const response = await fetchEmbeddedOnboardingState()
             if (!isCurrent()) return
             onboardingStatus = response.state.onboardingStatus
