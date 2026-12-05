@@ -58,12 +58,12 @@ Choose the plan that matches your expected monthly COD confirmation volume.
 | Plan | Included Confirmations | Best For |
 | --- | ---: | --- |
 | Starter | 40 | Trying Akeed for the first time. |
-| Lite | 100 or 150 | Confirmation only, $3.99 per month. |
+| Lite | 60, 120 or 150 | Confirmation only, $3.99 per month. |
 | Basic | Up to 400 | Small stores confirming COD orders regularly. |
 | Pro | Up to 1,000 | Stores with daily COD volume and automation needs. |
 | Scale | Up to 2,500 | Higher-volume COD operations. |
 
-Lite covers 150 orders a month in Egypt, Turkey, India, Colombia and Mexico, and 100 elsewhere. Basic covers up to 400 orders depending on your country. **Settings → Plan** shows your allowance before you subscribe. One delivered confirmation uses one message. Reminders and thank-you messages each use an additional message.
+Lite covers 150 orders a month in Algeria, Brazil, Colombia, Egypt, India, Iraq, Mexico and Türkiye, 60 in Kuwait, and 120 elsewhere. Basic covers up to 400 orders depending on your country. **Settings → Plan** shows your allowance before you subscribe. One delivered confirmation uses one message. Reminders and thank-you messages each use an additional message.
 
 Starter includes confirmations and reminders. Thank-you messages, COD deposits and your own WhatsApp number start on Basic. Shipping notifications start on Pro. If your store already had one of these features enabled on Starter, it stays available while you remain on Starter.
 

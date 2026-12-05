@@ -58,12 +58,12 @@ Aylık beklenen kapıda ödeme onay hacminize uygun planı seçin.
 | Plan | Dahil Onaylar | En Uygun Olduğu Durum |
 | --- | ---: | --- |
 | Starter | 40 | Akeed’i ilk kez deneyenler. |
-| Ekonomik (Lite) | 100 veya 150 | Yalnızca sipariş onayı, aylık 3,99 ABD doları. |
+| Ekonomik (Lite) | 60, 120 veya 150 | Yalnızca sipariş onayı, aylık 3,99 ABD doları. |
 | Basic | En fazla 400 | Kapıda ödeme siparişlerini düzenli olarak onaylayan küçük mağazalar. |
 | Pro | En fazla 1.000 | Günlük kapıda ödeme hacmi ve otomasyon ihtiyacı olan mağazalar. |
 | Scale | En fazla 2.500 | Daha yüksek hacimli kapıda ödeme operasyonları. |
 
-Ekonomik plan Mısır, Türkiye, Hindistan, Kolombiya ve Meksika’da ayda 150, diğer ülkelerde 100 siparişi kapsar. Basic, ülkenize göre en fazla 400 siparişi kapsar. Abone olmadan önce kotanızı **Ayarlar → Plan** bölümünde görebilirsiniz. Teslim edilen her onay bir mesaj kullanır. Her hatırlatma ve teşekkür için birer mesaj daha kullanılır.
+Ekonomik plan Cezayir, Brezilya, Kolombiya, Mısır, Hindistan, Irak, Meksika ve Türkiye’de ayda 150, Kuveyt’te 60, diğer ülkelerde ise 120 siparişi kapsar. Basic, ülkenize göre en fazla 400 siparişi kapsar. Abone olmadan önce kotanızı **Ayarlar → Plan** bölümünde görebilirsiniz. Teslim edilen her onay bir mesaj kullanır. Her hatırlatma ve teşekkür için birer mesaj daha kullanılır.
 
 Starter, sipariş onaylarını ve hatırlatmaları içerir. Teşekkür mesajları, kapıda ödeme kaporaları ve kendi WhatsApp numaranız Basic ve üstü planlarda kullanılabilir. Kargo bildirimleri Pro ve üstü planlarda kullanılabilir. Mağazanızın Starter’da önceden etkinleştirdiği bu özellikler, Starter’da kaldığınız sürece kullanılabilir.
 
