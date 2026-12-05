@@ -2586,6 +2586,7 @@
           "deposit_overdue": "لم يُدفع العربون في موعده",
           "deposit_discount_failed": "لم يُحدَّث طلب Shopify",
           "deposit_cod_handoff_required": "اضبط مبلغ التحصيل في نظام الشحن",
+          "deposit_reconciliation_required": "راجع دفعة العربون",
           "deposit_refund_check": "وصل إيصال بعد الإلغاء",
           "deposit_request_failed": "لم يُرسل طلب العربون"
         },
@@ -2746,6 +2747,8 @@
           "awaiting": "في انتظار العربون",
           "review": "إيصال للمراجعة",
           "handoff": "أكّد مبلغ التحصيل",
+          "received": "تم تأكيد العربون",
+          "reconciliation": "راجع دفعة العربون",
           "overdue": "العربون لم يُدفع",
           "failed": "لم يُرسل طلب العربون",
           "sync": "تعذّر تحديث Shopify",
@@ -3009,6 +3012,7 @@
       "refund": "وصل إيصال بعد إلغاء الطلب. راجعه أو ردّ المبلغ خارج أكيد.",
       "syncFailed": "تعذّر تحديث طلب Shopify. أعد المحاولة، أو اضبط مبلغ التحصيل في نظام الشحن الخاص بك.",
       "stale": "تغيّر إجمالي الطلب في Shopify. راجع مبلغ التحصيل قبل الشحن.",
+      "reconciliation": "يظهر الطلب في <ltr>Shopify</ltr> على أنه مدفوع. تحقّق من دفعة العربون قبل الشحن.",
       "handoffTitle": "اضبط مبلغ التحصيل في نظام الشحن",
       "handoffBody": "أدخل {amount} حيث يقرأ المندوب مبلغ التحصيل، ثم أكّد.",
       "failed": {

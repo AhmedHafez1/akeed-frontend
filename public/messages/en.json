@@ -2586,6 +2586,7 @@
           "deposit_overdue": "Deposit not paid by the deadline",
           "deposit_discount_failed": "Shopify order not updated",
           "deposit_cod_handoff_required": "Set the COD amount in your shipping workflow",
+          "deposit_reconciliation_required": "Reconcile deposit",
           "deposit_refund_check": "Receipt arrived after cancellation",
           "deposit_request_failed": "Deposit request not sent"
         },
@@ -2746,6 +2747,8 @@
           "awaiting": "Waiting for deposit",
           "review": "Receipt to review",
           "handoff": "Confirm COD amount",
+          "received": "Deposit confirmed",
+          "reconciliation": "Reconcile deposit",
           "overdue": "Deposit not paid",
           "failed": "Deposit request not sent",
           "sync": "Shopify update failed",
@@ -3009,6 +3012,7 @@
       "refund": "A receipt arrived after the order was canceled. Check or refund it outside Akeed.",
       "syncFailed": "Couldn’t update the Shopify order. Try again, or set the COD amount in your shipping workflow.",
       "stale": "The order total changed in Shopify. Review the COD amount before you ship.",
+      "reconciliation": "<ltr>Shopify</ltr> shows this order as paid. Reconcile the deposit payment before shipping.",
       "handoffTitle": "Set the COD amount in your shipping workflow",
       "handoffBody": "Enter {amount} where your courier reads the COD amount, then confirm.",
       "failed": {

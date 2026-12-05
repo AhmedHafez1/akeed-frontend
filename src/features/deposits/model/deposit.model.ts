@@ -25,6 +25,7 @@ export type DepositHandoffState =
   | 'manual_required'
   | 'edit_failed'
   | 'review_required'
+  | 'reconciliation_required'
   | 'reviewing'
   | 'manual_confirmed'
   | 'ready'
@@ -97,6 +98,7 @@ export const DEPOSIT_NEEDS_ACTION_REASONS = [
   'deposit_refund_check',
   'deposit_discount_failed',
   'deposit_cod_handoff_required',
+  'deposit_reconciliation_required',
   'deposit_receipt_review',
   'deposit_overdue',
   'deposit_request_failed',
@@ -118,6 +120,8 @@ export type DepositStatusKind =
   | 'awaiting'
   | 'review'
   | 'handoff'
+  | 'received'
+  | 'reconciliation'
   | 'overdue'
   | 'failed'
   | 'sync'
@@ -127,21 +131,27 @@ const KIND_BY_REASON: Record<DepositNeedsActionReason, DepositStatusKind> = {
   deposit_refund_check: 'refund',
   deposit_discount_failed: 'sync',
   deposit_cod_handoff_required: 'handoff',
+  deposit_reconciliation_required: 'reconciliation',
   deposit_receipt_review: 'review',
   deposit_overdue: 'overdue',
   deposit_request_failed: 'failed',
 }
 
 /**
- * The deposit status of a row, or null when the row's own status says it
- * (confirmed after a settled deposit, a plain cancellation). The server's
- * needs-action reason wins; an open deposit without one is waiting.
+ * An accepted deposit keeps its label while collection work is tracked by
+ * the server's action reason. Cancellation and refund keep their own status.
  */
 export function depositStatusKind(row: {
   status: string
   action_reason?: string | null
   deposit?: DepositSummary | null
 }): DepositStatusKind | null {
+  if (
+    row.deposit?.state === 'received' &&
+    row.status !== 'canceled' &&
+    row.action_reason !== 'deposit_refund_check'
+  )
+    return 'received'
   if (isDepositReason(row.action_reason))
     return KIND_BY_REASON[row.action_reason]
   if (row.status === 'awaiting_deposit') return 'awaiting'

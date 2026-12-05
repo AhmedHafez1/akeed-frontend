@@ -47,6 +47,12 @@ const DEPOSIT_STATUS: Record<
   awaiting: { tone: 'neutral', kind: 'pending', embeddedTone: 'info' },
   review: { tone: 'warning', kind: 'needsAction', embeddedTone: 'attention' },
   handoff: { tone: 'warning', kind: 'needsAction', embeddedTone: 'attention' },
+  received: { tone: 'success', kind: 'confirmed' },
+  reconciliation: {
+    tone: 'warning',
+    kind: 'needsAction',
+    embeddedTone: 'warning',
+  },
   overdue: { tone: 'warning', kind: 'needsAction', embeddedTone: 'warning' },
   failed: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },
   sync: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },

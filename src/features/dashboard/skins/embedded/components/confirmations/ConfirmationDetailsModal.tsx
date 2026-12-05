@@ -226,7 +226,10 @@ export function ConfirmationDetailsModal({
   // A deposit order wears its status beside the number, as in the list.
   const status =
     verification && deposit.active && !deposit.title
-      ? resolveRowStatus(verification, { showStoreCancellation: true })
+      ? resolveRowStatus(
+          { ...verification, deposit: deposit.deposit ?? verification.deposit },
+          { showStoreCancellation: true }
+        )
       : null
   const title = status ? (
     <InlineStack gap="200" blockAlign="center">

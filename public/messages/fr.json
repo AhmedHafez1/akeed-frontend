@@ -1364,6 +1364,7 @@
           "deposit_overdue": "Acompte non payé à temps",
           "deposit_discount_failed": "Commande Shopify non mise à jour",
           "deposit_cod_handoff_required": "Indiquez le montant à encaisser dans votre outil d’expédition",
+          "deposit_reconciliation_required": "Rapprocher l’acompte",
           "deposit_refund_check": "Reçu arrivé après l’annulation",
           "deposit_request_failed": "Demande d’acompte non envoyée"
         },
@@ -1524,6 +1525,8 @@
           "awaiting": "En attente de l’acompte",
           "review": "Reçu à vérifier",
           "handoff": "Confirmez le montant à encaisser",
+          "received": "Acompte confirmé",
+          "reconciliation": "Rapprocher l’acompte",
           "overdue": "Acompte non payé",
           "failed": "Demande d’acompte non envoyée",
           "sync": "Échec de la mise à jour Shopify",
@@ -1787,6 +1790,7 @@
       "refund": "Un reçu est arrivé après l’annulation de la commande. Vérifiez-le ou remboursez-le en dehors d’Akeed.",
       "syncFailed": "Impossible de mettre à jour la commande Shopify. Réessayez, ou indiquez le montant à encaisser dans votre outil d’expédition.",
       "stale": "Le total de la commande a changé dans Shopify. Vérifiez le montant à encaisser avant l’expédition.",
+      "reconciliation": "<ltr>Shopify</ltr> indique que la commande est payée. Vérifiez le paiement de l’acompte avant l’expédition.",
       "handoffTitle": "Indiquez le montant à encaisser dans votre outil d’expédition",
       "handoffBody": "Saisissez {amount} là où votre livreur lit le montant à encaisser, puis confirmez.",
       "failed": {

@@ -180,4 +180,55 @@ describe('ConfirmationDetailsModal with a deposit', () => {
     ).toBeTruthy()
     expect(screen.getAllByText('إيصال للمراجعة').length).toBeGreaterThan(0)
   })
+
+  it('shows the verified COD amount and deposit status after Shopify sync', async () => {
+    fetchDeposit.mockResolvedValue(
+      detail({
+        state: 'received',
+        orderTotalMinor: 102500,
+        receivedAmountMinor: 8000,
+        codToCollectMinor: 94500,
+        handoffState: 'ready',
+        syncState: 'synced',
+        allowedActions: [],
+      })
+    )
+    renderDeposit()
+
+    const title = await screen.findByRole('heading', {
+      name: /Deposit confirmed/,
+    })
+    expect(
+      title.querySelector('.Polaris-Badge--toneSuccess')?.textContent
+    ).toContain('Deposit confirmed')
+    expect(screen.getByText(/945\.00/)).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Copy the COD amount' })
+    ).toBeTruthy()
+    expect(
+      screen.queryByRole('button', { name: 'Review COD amount' })
+    ).toBeNull()
+  })
+
+  it('keeps the deposit confirmed label and hides collection review when Shopify reports paid', async () => {
+    fetchDeposit.mockResolvedValue(
+      detail({
+        state: 'received',
+        orderTotalMinor: 102500,
+        receivedAmountMinor: 8000,
+        handoffState: 'reconciliation_required',
+        syncState: 'synced',
+        allowedActions: [],
+      })
+    )
+    renderDeposit({ action_reason: 'deposit_reconciliation_required' }, 'ar')
+
+    const status = await screen.findByText('تم تأكيد العربون')
+    expect(status.closest('.Polaris-Badge--toneSuccess')).toBeTruthy()
+    expect(screen.getByText(/تحقّق من دفعة العربون قبل الشحن/)).toBeTruthy()
+    expect(screen.queryByText('مبلغ التحصيل')).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'راجع مبلغ التحصيل' })
+    ).toBeNull()
+  })
 })

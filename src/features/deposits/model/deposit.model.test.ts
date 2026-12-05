@@ -39,6 +39,7 @@ describe('depositStatusKind', () => {
     expect(kind('deposit_receipt_review')).toBe('review')
     expect(kind('deposit_overdue')).toBe('overdue')
     expect(kind('deposit_cod_handoff_required')).toBe('handoff')
+    expect(kind('deposit_reconciliation_required')).toBe('reconciliation')
     expect(kind('deposit_discount_failed')).toBe('sync')
     expect(kind('deposit_request_failed')).toBe('failed')
     expect(kind('deposit_refund_check')).toBe('refund')
@@ -59,6 +60,25 @@ describe('depositStatusKind', () => {
     expect(
       depositStatusKind({ status: 'canceled', action_reason: null })
     ).toBeNull()
+  })
+
+  it('keeps an accepted deposit visible while its balance needs reconciliation', () => {
+    const deposit = depositSummary({ state: 'received' })
+    expect(
+      depositStatusKind({
+        status: 'awaiting_deposit',
+        action_reason: 'deposit_reconciliation_required',
+        deposit,
+      })
+    ).toBe('received')
+    expect(depositStatusKind({ status: 'confirmed', deposit })).toBe('received')
+    expect(
+      depositStatusKind({
+        status: 'canceled',
+        action_reason: 'deposit_refund_check',
+        deposit,
+      })
+    ).toBe('refund')
   })
 })
 

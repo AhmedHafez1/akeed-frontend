@@ -24,6 +24,11 @@ export function useDeposit(verificationId: string | null) {
     queryFn: () => fetchDeposit(verificationId as string),
     enabled: Boolean(verificationId),
     staleTime: 0,
+    refetchInterval: ({ state: { data } }) =>
+      data?.syncState === 'pending' &&
+      (data.state === 'received' || data.state === 'waived')
+        ? 5_000
+        : false,
   })
 }
 
