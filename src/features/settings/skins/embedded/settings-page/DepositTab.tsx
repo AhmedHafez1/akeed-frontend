@@ -9,16 +9,13 @@ import {
   Checkbox,
   ChoiceList,
   Divider,
-  Icon,
   InlineGrid,
-  InlineStack,
   Layout,
   Select,
   SkeletonBodyText,
   Text,
   TextField,
 } from '@shopify/polaris'
-import { AlertTriangleIcon } from '@shopify/polaris-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import type { SettingsResponse } from '@/features/settings/api/settingsApi'
 import {
@@ -79,52 +76,44 @@ function DepositPreviewCard({
   const t = useTranslations('settings.embedded.deposit')
   const tPhone = useTranslations('onboarding.test.phone')
   const { preview, problem, isLoading } = useDepositPreview(form, language)
-  const shownLanguage = preview?.language ?? language
 
   if (isLoading && !preview) return <SkeletonBodyText lines={6} />
+  if (problem) {
+    return (
+      <Text as="p" variant="bodySm" tone="caution">
+        {t(problem === 'incomplete' ? 'previewIncomplete' : 'previewError')}
+      </Text>
+    )
+  }
+  if (!preview) return null
 
-  const lines = preview?.body.split('\n').filter((line) => line.trim()) ?? []
+  const lines = preview.body.split('\n').filter((line) => line.trim())
   return (
-    <BlockStack gap="300">
-      {problem && (
-        <Text as="p" variant="bodySm" tone="caution">
-          {t(problem === 'incomplete' ? 'previewIncomplete' : 'previewError')}
-        </Text>
-      )}
-      <div
-        className="mx-auto w-full max-w-85"
-        role="img"
-        aria-label={t('previewLabel')}
-      >
-        <WhatsAppPhonePreview
-          senderName={tPhone('senderName')}
-          senderStatus={tPhone('senderStatus')}
-          avatarAlt=""
-          dayLabel={tPhone('today')}
-          paragraphs={
-            lines.length === 0
-              ? [
-                  <span key="empty" className="opacity-70">
-                    {t('previewEmpty')}
-                  </span>,
-                ]
-              : lines.map((line, index) => (
-                  <span key={index} dir="auto">
-                    {line}
-                  </span>
-                ))
-          }
-          timeLabel={getMessagePreviewTimestamp(shownLanguage)}
-          buttons={
-            preview?.button
-              ? [{ label: preview.button.label, tone: 'cancel', link: true }]
-              : []
-          }
-          messageDir={getMessageLanguageDirection(shownLanguage)}
-          messageLang={shownLanguage}
-        />
-      </div>
-    </BlockStack>
+    <div
+      className="mx-auto w-full max-w-85"
+      role="img"
+      aria-label={t('previewLabel')}
+    >
+      <WhatsAppPhonePreview
+        senderName={tPhone('senderName')}
+        senderStatus={tPhone('senderStatus')}
+        avatarAlt=""
+        dayLabel={tPhone('today')}
+        paragraphs={lines.map((line, index) => (
+          <span key={index} dir="auto">
+            {line}
+          </span>
+        ))}
+        timeLabel={getMessagePreviewTimestamp(preview.language)}
+        buttons={
+          preview.button
+            ? [{ label: preview.button.label, tone: 'cancel', link: true }]
+            : []
+        }
+        messageDir={getMessageLanguageDirection(preview.language)}
+        messageLang={preview.language}
+      />
+    </div>
   )
 }
 
@@ -172,27 +161,15 @@ export function DepositTab({ model, data, readOnly }: DepositTabProps) {
         description={t('mainDescription')}
       >
         <Card>
-          <BlockStack gap="300">
-            <Checkbox
-              id={DEPOSIT_FIELD_ID.depositOther}
-              label={t('enableLabel')}
-              helpText={lock ? <PlanLockLine planId={lock} /> : t('enableHelp')}
-              checked={!lock && form.enabled}
-              disabled={readOnly || lock !== null}
-              error={fieldError(errors.depositOther)}
-              onChange={(checked) => update({ enabled: checked })}
-            />
-            {!lock && (
-              <InlineStack gap="200" blockAlign="start" wrap={false}>
-                <span>
-                  <Icon source={AlertTriangleIcon} tone="caution" />
-                </span>
-                <Text as="p" variant="bodyMd" fontWeight="medium">
-                  {t('safety')}
-                </Text>
-              </InlineStack>
-            )}
-          </BlockStack>
+          <Checkbox
+            id={DEPOSIT_FIELD_ID.depositOther}
+            label={t('enableLabel')}
+            helpText={lock ? <PlanLockLine planId={lock} /> : t('enableHelp')}
+            checked={!lock && form.enabled}
+            disabled={readOnly || lock !== null}
+            error={fieldError(errors.depositOther)}
+            onChange={(checked) => update({ enabled: checked })}
+          />
         </Card>
       </Layout.AnnotatedSection>
 

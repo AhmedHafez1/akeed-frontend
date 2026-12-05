@@ -22,6 +22,7 @@ import {
   settingsResponseFixture,
 } from '../../../testing/settingsFixture'
 import { templateMessageFixture } from '@/shared/lib/templateMessageFixture'
+import { ApiError } from '@/shared/lib/http'
 import { SettingsEmbeddedPage } from './SettingsEmbeddedPage'
 import type { resolvePlanNumber } from '@/features/settings/domain/planNumber'
 import { availabilityFixture } from '@/features/whatsapp-connect/testing/whatsappFixtures'
@@ -36,6 +37,7 @@ const nav = vi.hoisted(() => ({
 const api = vi.hoisted(() => ({
   fetchSettings: vi.fn(),
   saveSettings: vi.fn(),
+  previewDepositMessage: vi.fn(),
 }))
 
 const onboarding = vi.hoisted(() => ({ sendOnboardingTest: vi.fn() }))
@@ -158,6 +160,41 @@ beforeEach(() => {
 })
 
 describe('SettingsEmbeddedPage', () => {
+  it.each([
+    ['SETTINGS_DEPOSIT_PAYEE_REQUIRED', 'previewIncomplete'],
+    ['SETTINGS_DEPOSIT_PREVIEW_UNAVAILABLE', 'previewError'],
+  ] as const)(
+    'shows a single deposit preview notice for %s',
+    async (code, notice) => {
+      const copy = ar.settings.embedded.deposit
+      const data = settingsResponseFixture()
+      data.deposit = {
+        currency: 'EGP',
+        enabled: true,
+        amountType: 'fixed',
+        amountValue: 80,
+        minimumOrderTotal: null,
+        accountHolderName: 'Test Account',
+        instapayUrl: null,
+        walletNumber: null,
+        note: null,
+        overdueHours: 24,
+        sendReplies: true,
+        autoCancelUnpaid: false,
+        autoCancelRestock: true,
+        autoCancelNotifyCustomer: false,
+        discountOrder: true,
+      }
+      api.fetchSettings.mockResolvedValue(data)
+      api.previewDepositMessage.mockRejectedValue(new ApiError(code, 400, code))
+
+      renderPage('deposit')
+
+      expect(await screen.findByText(copy[notice])).toBeTruthy()
+      expect(screen.queryByRole('img', { name: copy.previewLabel })).toBeNull()
+    }
+  )
+
   it('shows a saved reminder as off on Lite and opens Plan from the lock line', async () => {
     const data = settingsResponseFixture({
       state: { billingPlanId: 'lite', followUpEnabled: true },
