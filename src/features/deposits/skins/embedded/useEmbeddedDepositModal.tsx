@@ -60,6 +60,7 @@ export interface EmbeddedDepositOrder {
 export interface EmbeddedDepositModal {
   /** False while the order has no deposit: the modal stays as it was. */
   active: boolean
+  deposit?: DepositDetail
   /** Replaces the title on a confirm step. */
   title?: string
   /** Shown above the rest of the details; on a confirm step, the only body. */
@@ -116,6 +117,11 @@ function MoneyStrip({
         ? null
         : Math.max(0, total - deposit.requestedAmountMinor)
       : (deposit.codToCollectMinor ?? (stage === 'waived' ? total : null))
+  const showCod =
+    deposit.handoffState !== 'reconciliation_required' &&
+    deposit.handoffState !== 'review_required' &&
+    deposit.handoffState !== 'reviewing' &&
+    (stage === 'pending' || cod !== null)
   const depositLabel =
     stage === 'pending'
       ? t('depositRequested')
@@ -141,43 +147,45 @@ function MoneyStrip({
     <div className={styles.strip}>
       {cell(t('orderTotal'), money(total))}
       {cell(depositLabel, money(depositMinor), '−')}
-      <div
-        className={`${styles.cell} ${styles.cod} ${stage === 'pending' ? styles.codPending : ''}`}
-      >
-        <InlineStack
-          align="space-between"
-          blockAlign="center"
-          gap="200"
-          wrap={false}
+      {showCod && (
+        <div
+          className={`${styles.cell} ${styles.cod} ${stage === 'pending' ? styles.codPending : ''}`}
         >
-          <BlockStack gap="050">
-            <Text as="p" variant="bodySm" tone="subdued">
-              {stage === 'pending'
-                ? `${t('cod')} · ${t('ifAccepted')}`
-                : t('cod')}
-            </Text>
-            <Text
-              as="p"
-              variant="headingLg"
-              tone={stage === 'pending' ? 'subdued' : undefined}
-            >
-              <span className={styles.op} aria-hidden="true">
-                =
-              </span>
-              <bdi>{money(cod)}</bdi>
-            </Text>
-          </BlockStack>
-          {stage !== 'pending' && cod !== null && (
-            <Button
-              icon={ClipboardIcon}
-              accessibilityLabel={t('copyCod')}
-              onClick={() => void copy(plainAmount(cod))}
-            >
-              {copied ? t('copied') : t('copy')}
-            </Button>
-          )}
-        </InlineStack>
-      </div>
+          <InlineStack
+            align="space-between"
+            blockAlign="center"
+            gap="200"
+            wrap={false}
+          >
+            <BlockStack gap="050">
+              <Text as="p" variant="bodySm" tone="subdued">
+                {stage === 'pending'
+                  ? `${t('cod')} · ${t('ifAccepted')}`
+                  : t('cod')}
+              </Text>
+              <Text
+                as="p"
+                variant="headingLg"
+                tone={stage === 'pending' ? 'subdued' : undefined}
+              >
+                <span className={styles.op} aria-hidden="true">
+                  =
+                </span>
+                <bdi>{money(cod)}</bdi>
+              </Text>
+            </BlockStack>
+            {stage !== 'pending' && cod !== null && (
+              <Button
+                icon={ClipboardIcon}
+                accessibilityLabel={t('copyCod')}
+                onClick={() => void copy(plainAmount(cod))}
+              >
+                {copied ? t('copied') : t('copy')}
+              </Button>
+            )}
+          </InlineStack>
+        </div>
+      )}
     </div>
   )
 }
@@ -339,6 +347,8 @@ function alertFor(
     return { tone: 'critical', body: t('decisionFailed') }
   if (order.canceled && deposit.allowedActions.includes('mark_refund_reviewed'))
     return { tone: 'warning', body: t('refund') }
+  if (deposit.handoffState === 'reconciliation_required')
+    return { tone: 'warning', body: t.rich('reconciliation', { ltr }) }
   if (deposit.syncState === 'failed' || deposit.handoffState === 'edit_failed')
     return { tone: 'critical', body: t.rich('syncFailed', { ltr }) }
   if (deposit.handoffState === 'review_required')
@@ -638,6 +648,7 @@ export function useEmbeddedDepositModal(
   if (!order.canWrite || deposit.allowedActions.length === 0)
     return {
       active: true,
+      deposit,
       exclusive: false,
       body,
       footer: !order.canWrite ? (
@@ -649,6 +660,7 @@ export function useEmbeddedDepositModal(
 
   return {
     active: true,
+    deposit,
     exclusive: false,
     body,
     primaryAction: footer.primary

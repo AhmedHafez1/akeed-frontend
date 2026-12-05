@@ -1364,6 +1364,7 @@
           "deposit_overdue": "Depósito no pagado a tiempo",
           "deposit_discount_failed": "Pedido de Shopify no actualizado",
           "deposit_cod_handoff_required": "Define el monto contra entrega en tu flujo de envío",
+          "deposit_reconciliation_required": "Conciliar el anticipo",
           "deposit_refund_check": "Comprobante recibido después de la cancelación",
           "deposit_request_failed": "Solicitud de depósito no enviada"
         },
@@ -1524,6 +1525,8 @@
           "awaiting": "Esperando depósito",
           "review": "Comprobante por revisar",
           "handoff": "Confirma el monto contra entrega",
+          "received": "Anticipo confirmado",
+          "reconciliation": "Conciliar el anticipo",
           "overdue": "Depósito no pagado",
           "failed": "Solicitud de depósito no enviada",
           "sync": "Falló la actualización en Shopify",
@@ -1787,6 +1790,7 @@
       "refund": "Llegó un comprobante después de cancelar el pedido. Revísalo o reembólsalo fuera de Akeed.",
       "syncFailed": "No se pudo actualizar el pedido de Shopify. Inténtalo de nuevo o define el monto contra entrega en tu flujo de envío.",
       "stale": "El total del pedido cambió en Shopify. Revisa el monto contra entrega antes de enviar.",
+      "reconciliation": "<ltr>Shopify</ltr> muestra el pedido como pagado. Concilia el pago del anticipo antes de enviar.",
       "handoffTitle": "Define el monto contra entrega en tu flujo de envío",
       "handoffBody": "Ingresa {amount} donde tu mensajero lee el monto contra entrega y luego confirma.",
       "failed": {

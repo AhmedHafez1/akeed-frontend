@@ -1364,6 +1364,7 @@
           "deposit_overdue": "Kapora süresinde ödenmedi",
           "deposit_discount_failed": "Shopify siparişi güncellenmedi",
           "deposit_cod_handoff_required": "Kapıda tahsilat tutarını gönderim akışınızda ayarlayın",
+          "deposit_reconciliation_required": "Kapora ödemesini kontrol edin",
           "deposit_refund_check": "Dekont iptalden sonra geldi",
           "deposit_request_failed": "Kapora talebi gönderilmedi"
         },
@@ -1524,6 +1525,8 @@
           "awaiting": "Kapora bekleniyor",
           "review": "İncelenecek dekont",
           "handoff": "Kapıda tahsilat tutarını onaylayın",
+          "received": "Kapora onaylandı",
+          "reconciliation": "Kapora ödemesini kontrol edin",
           "overdue": "Kapora ödenmedi",
           "failed": "Kapora talebi gönderilmedi",
           "sync": "Shopify güncellenemedi",
@@ -1787,6 +1790,7 @@
       "refund": "Sipariş iptal edildikten sonra bir dekont geldi. Akeed dışında kontrol edin veya iade edin.",
       "syncFailed": "Shopify siparişi güncellenemedi. Tekrar deneyin ya da kapıda tahsilat tutarını gönderim akışınızda ayarlayın.",
       "stale": "Sipariş toplamı Shopify’da değişti. Göndermeden önce kapıda tahsilat tutarını inceleyin.",
+      "reconciliation": "<ltr>Shopify</ltr> bu siparişi ödenmiş olarak gösteriyor. Göndermeden önce kapora ödemesini kontrol edin.",
       "handoffTitle": "Kapıda tahsilat tutarını gönderim akışınızda ayarlayın",
       "handoffBody": "Kuryenizin kapıda tahsilat tutarını okuduğu yere {amount} girin, sonra onaylayın.",
       "failed": {
