@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { NextIntlClientProvider } from 'next-intl'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useBillingSummary } from '@/features/billing'
+import { useDashboardOrderActions } from '@/features/orders'
 import ar from '../../../../../../../public/messages/ar.json'
 import { useDashboardOverview } from '@/features/dashboard/domain/useDashboardOverview'
 import { useStandaloneFirstRun } from '@/features/dashboard/domain/useStandaloneFirstRun'
@@ -23,6 +24,10 @@ vi.mock('@/features/billing', async () => {
 })
 vi.mock('@/features/orders', () => ({
   ManualOrderAction: () => <button type="button">تأكيد طلب</button>,
+  ExistingEasyOrdersAction: () => (
+    <button type="button">التحقق من طلب موجود</button>
+  ),
+  useDashboardOrderActions: vi.fn(),
 }))
 vi.mock('@/features/dashboard/domain/useDashboardOverview', () => ({
   useDashboardOverview: vi.fn(),
@@ -54,6 +59,7 @@ function mockCredits(availableCredits: number) {
   vi.mocked(useBillingSummary).mockReturnValue({
     summary: {
       availableCredits,
+      bulkImportEnabled: true,
       price: {
         unitPriceMinor: 50,
         messagePriceMinor: 100,
@@ -97,9 +103,37 @@ beforeEach(() => {
     retry: vi.fn(),
   })
   mockCredits(30)
+  vi.mocked(useDashboardOrderActions).mockReturnValue({
+    easyOrders: false,
+    standalone: true,
+  })
 })
 
 describe('Standalone dashboard first run', () => {
+  it('offers EasyOrders lookup before the first order even with zero credits', () => {
+    mockFirstRun('first-run')
+    mockCredits(0)
+    vi.mocked(useDashboardOrderActions).mockReturnValue({
+      easyOrders: true,
+      standalone: false,
+    })
+    renderSkin(skin)
+    expect(
+      screen.getByRole('button', { name: 'التحقق من طلب موجود' })
+    ).toBeTruthy()
+    expect(screen.queryByRole('link', { name: 'استيراد من ملف' })).toBeNull()
+  })
+
+  it('hides both standalone actions from the WooCommerce first-order card', () => {
+    mockFirstRun('first-run')
+    vi.mocked(useDashboardOrderActions).mockReturnValue({
+      easyOrders: false,
+      standalone: false,
+    })
+    renderSkin(skin)
+    expect(screen.queryByRole('button', { name: 'تأكيد طلب' })).toBeNull()
+    expect(screen.queryByRole('link', { name: 'استيراد من ملف' })).toBeNull()
+  })
   it('replaces the KPIs with the greeting and the first-order card', () => {
     mockFirstRun('first-run')
     renderSkin(skin)

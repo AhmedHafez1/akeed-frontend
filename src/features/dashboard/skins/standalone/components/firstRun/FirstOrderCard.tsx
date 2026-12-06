@@ -5,8 +5,15 @@ import Link from 'next/link'
 import { useLocale, useTranslations } from 'next-intl'
 import { Package, Upload, Wallet } from 'lucide-react'
 import { useBillingSummary, useCreditMoney } from '@/features/billing'
-import { importModalPath } from '@/features/order-imports'
-import { ManualOrderAction } from '@/features/orders'
+import {
+  importModalPath,
+  useBulkImportAvailability,
+} from '@/features/order-imports'
+import {
+  ExistingEasyOrdersAction,
+  ManualOrderAction,
+  useDashboardOrderActions,
+} from '@/features/orders'
 import { formatBalance } from '@/shared/lib/balanceMoney'
 import { withLocale, type SupportedLocale } from '@/shared/lib/locale'
 import { cn } from '@/shared/lib/utils'
@@ -18,16 +25,18 @@ interface FirstOrderCardProps {
 }
 
 /**
- * The first-run dashboard's one job: get the first real order in, by hand or
- * from a file. With no credits left both would be rejected, so the card says
- * so and points to billing instead.
+ * First-order actions follow the account's source. Standalone creation needs
+ * credits. EasyOrders lookup remains available at a zero balance.
  */
 export function FirstOrderCard({ banner }: FirstOrderCardProps) {
   const t = useTranslations('dashboard.firstRun.firstOrder')
   const tImport = useTranslations('orderImport.entry')
+  const tEasyOrders = useTranslations('existingEasyOrders')
   const locale = useLocale() as SupportedLocale
   const { summary } = useBillingSummary()
   const money = useCreditMoney()
+  const orderActions = useDashboardOrderActions()
+  const canImport = useBulkImportAvailability() === 'enabled'
   const isOutOfCredits = summary?.availableCredits === 0
   const messagePrice = formatBalance(
     summary?.price.akeedMessagePriceMinor ??
@@ -77,8 +86,17 @@ export function FirstOrderCard({ banner }: FirstOrderCardProps) {
             </Link>
           </Button>
         </div>
-      ) : (
-        <div className="grid gap-4 sm:grid-cols-2">
+      ) : null}
+      {orderActions.easyOrders && (
+        <div className="border-brand-line bg-brand-soft rounded-panel space-y-3 border p-5 sm:p-6">
+          <p className="text-ink-muted text-sm">
+            {tEasyOrders('firstOrderHint')}
+          </p>
+          <ExistingEasyOrdersAction variant="tile" />
+        </div>
+      )}
+      {!isOutOfCredits && orderActions.standalone && (
+        <div className={cn('grid gap-4', canImport && 'sm:grid-cols-2')}>
           <div className="border-brand-line bg-brand-soft rounded-panel flex flex-col gap-3 border p-5 sm:p-6">
             <Package aria-hidden="true" className="text-brand-ink size-7" />
             <div className="flex flex-1 items-start gap-1">
@@ -90,23 +108,27 @@ export function FirstOrderCard({ banner }: FirstOrderCardProps) {
             <ManualOrderAction variant="tile" />
           </div>
 
-          <div className="border-line bg-card rounded-panel flex flex-col gap-3 border p-5 sm:p-6">
-            <Upload aria-hidden="true" className="text-ink-muted size-7" />
-            <div className="flex flex-1 items-start gap-1">
-              <h3 className="text-ink text-lg font-bold">{t('file.title')}</h3>
-              <InfoHint label={t('file.title')} content={t('file.body')} />
+          {canImport && (
+            <div className="border-line bg-card rounded-panel flex flex-col gap-3 border p-5 sm:p-6">
+              <Upload aria-hidden="true" className="text-ink-muted size-7" />
+              <div className="flex flex-1 items-start gap-1">
+                <h3 className="text-ink text-lg font-bold">
+                  {t('file.title')}
+                </h3>
+                <InfoHint label={t('file.title')} content={t('file.body')} />
+              </div>
+              <Button
+                asChild
+                variant="outline"
+                className="h-11 w-full gap-2 text-base font-semibold"
+              >
+                <Link href={withLocale(importModalPath('new'), locale)}>
+                  <Upload aria-hidden="true" />
+                  {tImport('newImport')}
+                </Link>
+              </Button>
             </div>
-            <Button
-              asChild
-              variant="outline"
-              className="h-11 w-full gap-2 text-base font-semibold"
-            >
-              <Link href={withLocale(importModalPath('new'), locale)}>
-                <Upload aria-hidden="true" />
-                {tImport('newImport')}
-              </Link>
-            </Button>
-          </div>
+          )}
         </div>
       )}
     </section>

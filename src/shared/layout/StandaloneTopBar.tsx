@@ -10,7 +10,11 @@ import {
 } from '@/features/order-imports'
 import { CreditBalanceChip } from '@/features/billing'
 import { useStandaloneFirstRun } from '@/features/dashboard'
-import { ManualOrderTopBarAction } from '@/features/orders'
+import {
+  ExistingEasyOrdersAction,
+  ManualOrderTopBarAction,
+  useDashboardOrderActions,
+} from '@/features/orders'
 import { getLocaleFromPathname, withLocale } from '@/shared/lib/locale'
 import { ThemeToggle } from '@/shared/theme'
 import { LocaleToggle } from './LocaleToggle'
@@ -20,10 +24,10 @@ interface StandaloneTopBarProps {
 }
 
 /**
- * Breadcrumb on the start; the balance, the two order actions and display
- * controls on the end. Below 640px the actions are 44px icons and theme and
- * language move into the navigation menu. Until the first real order the
- * dashboard's first-order card owns Import and Confirm order, so they stay
+ * The breadcrumb sits opposite the balance, order actions and display controls.
+ * On phones the standalone order actions use icons and display controls move
+ * into navigation. EasyOrders keeps its action label visible. Until the first
+ * real order the dashboard's first-order card owns order actions, so they stay
  * hidden here (also while that is still loading, so they never flash). On
  * Billing, Pay is the page's primary action, so Confirm order steps down to
  * secondary. The payment return page sits under Billing, so its breadcrumb
@@ -33,6 +37,7 @@ export function StandaloneTopBar({ onOpenNavigation }: StandaloneTopBarProps) {
   const t = useTranslations('appHeader')
   useImportOutcomeSync()
   const { status: firstRunStatus } = useStandaloneFirstRun()
+  const orderActions = useDashboardOrderActions()
   const showOrderActions = firstRunStatus === 'active'
   const pathname = usePathname() ?? ''
   const routeName = pathname.split('/')[2] ?? 'dashboard'
@@ -85,13 +90,18 @@ export function StandaloneTopBar({ onOpenNavigation }: StandaloneTopBarProps) {
 
       <div className="flex shrink-0 items-center gap-2">
         <CreditBalanceChip />
-        {showOrderActions && (
+        {showOrderActions && orderActions.standalone && (
           <>
             <ImportTopBarAction />
             <ManualOrderTopBarAction
               emphasis={routeName === 'billing' ? 'secondary' : 'primary'}
             />
           </>
+        )}
+        {showOrderActions && orderActions.easyOrders && (
+          <ExistingEasyOrdersAction
+            emphasis={routeName === 'billing' ? 'secondary' : 'primary'}
+          />
         )}
         <span
           aria-hidden="true"

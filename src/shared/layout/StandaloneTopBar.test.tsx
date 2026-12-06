@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { useStandaloneFirstRun } from '@/features/dashboard'
+import { useDashboardOrderActions } from '@/features/orders'
 import { StandaloneTopBar } from './StandaloneTopBar'
 
 const route = vi.hoisted(() => ({ pathname: '/ar/dashboard' }))
@@ -17,6 +18,10 @@ vi.mock('@/features/order-imports', () => ({
 }))
 
 vi.mock('@/features/orders', () => ({
+  ExistingEasyOrdersAction: () => (
+    <button type="button">Verify Existing Order</button>
+  ),
+  useDashboardOrderActions: vi.fn(),
   ManualOrderTopBarAction: ({ emphasis }: { emphasis?: string }) => (
     <button type="button" data-emphasis={emphasis}>
       Verify order
@@ -40,6 +45,10 @@ function mockFirstRun(status: 'loading' | 'first-run' | 'active') {
 beforeEach(() => {
   route.pathname = '/ar/dashboard'
   mockFirstRun('active')
+  vi.mocked(useDashboardOrderActions).mockReturnValue({
+    easyOrders: false,
+    standalone: true,
+  })
 })
 
 describe('StandaloneTopBar', () => {
@@ -76,6 +85,22 @@ describe('StandaloneTopBar', () => {
     expect(screen.getByRole('button', { name: 'Import orders' })).toBeTruthy()
     expect(screen.getByRole('button', { name: 'Verify order' })).toBeTruthy()
     expect(screen.queryByRole('status')).toBeNull()
+  })
+
+  it.each([
+    ['EasyOrders', true],
+    ['WooCommerce', false],
+  ])('keeps standalone actions hidden for %s', (_source, easyOrders) => {
+    vi.mocked(useDashboardOrderActions).mockReturnValue({
+      easyOrders,
+      standalone: false,
+    })
+    render(<StandaloneTopBar onOpenNavigation={vi.fn()} />)
+    expect(screen.queryByRole('button', { name: 'Import orders' })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Verify order' })).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'Verify Existing Order' }) !== null
+    ).toBe(easyOrders)
   })
 
   it('keeps Verify order primary, except on billing where Pay is primary', () => {
