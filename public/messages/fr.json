@@ -10,7 +10,7 @@
     "order": "Commande",
     "customer": "Client",
     "phone": "Numéro WhatsApp",
-    "total": "Total",
+    "total": "Montant total",
     "payment": "Paiement",
     "cod": "Paiement à la livraison",
     "lookingUp": "Recherche de la commande…",

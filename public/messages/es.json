@@ -10,7 +10,7 @@
     "order": "Pedido",
     "customer": "Cliente",
     "phone": "Número de WhatsApp",
-    "total": "Total",
+    "total": "Importe total",
     "payment": "Pago",
     "cod": "Pago contra entrega",
     "lookingUp": "Buscando pedido…",
