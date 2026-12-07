@@ -36,6 +36,7 @@ const nav = vi.hoisted(() => ({
 
 const api = vi.hoisted(() => ({
   fetchSettings: vi.fn(),
+  fetchChangeRequestReadiness: vi.fn(),
   saveSettings: vi.fn(),
   previewDepositMessage: vi.fn(),
 }))
@@ -152,6 +153,7 @@ beforeEach(() => {
     document.body
   )
   vi.clearAllMocks()
+  api.fetchChangeRequestReadiness.mockResolvedValue({ ready: false })
   api.fetchSettings.mockResolvedValue(settingsResponseFixture())
   api.saveSettings.mockImplementation(async (payload) =>
     settingsResponseFixture({ state: { storeName: payload.storeName } })
@@ -602,11 +604,11 @@ describe('SettingsEmbeddedPage message improvements', () => {
   })
 
   it('adds Request a change to the preview while the box is checked', async () => {
+    api.fetchChangeRequestReadiness.mockResolvedValue({ ready: true })
     api.fetchSettings.mockResolvedValue(
       settingsResponseFixture({
         state: {
           changeRequestsEnabled: false,
-          changeRequestReadiness: { ready: true },
         },
       })
     )
@@ -619,6 +621,10 @@ describe('SettingsEmbeddedPage message improvements', () => {
     const box = () =>
       screen.getByRole('checkbox', { name: ar.settings.changeRequests.label })
     expect(within(bubble()).queryByText('طلب تعديل')).toBeNull()
+    // Readiness arrives on its own request after the settings.
+    await waitFor(() =>
+      expect((box() as HTMLInputElement).disabled).toBe(false)
+    )
 
     fireEvent.click(box())
     expect(within(bubble()).getByText('طلب تعديل')).toBeTruthy()
@@ -628,10 +634,10 @@ describe('SettingsEmbeddedPage message improvements', () => {
   })
 
   it('cannot check Request a change for a style without its template', async () => {
+    api.fetchChangeRequestReadiness.mockResolvedValue({ ready: true })
     const response = settingsResponseFixture({
       state: {
         changeRequestsEnabled: false,
-        changeRequestReadiness: { ready: true },
       },
     })
     response.template.variants.ar[0].changeRequest = false
