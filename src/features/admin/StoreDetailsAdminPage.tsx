@@ -446,7 +446,6 @@ function ProfileCard({ store }: { store: AdminStoreDetail }) {
       <DetailList
         items={[
           ['Organization', store.organization_name],
-          ['Owner', store.owner_email ?? 'Unknown'],
           ['Contact', <StoreContact key="contact" store={store} />],
           ['Platform', platformLabel(store.platform)],
           ['Country', store.country_code ?? 'Unknown'],
@@ -458,6 +457,13 @@ function ProfileCard({ store }: { store: AdminStoreDetail }) {
           ],
           ['Onboarding', titleCase(store.onboarding_status)],
           ['Last activity', formatDateTime(store.last_activity_at)],
+          [
+            'Last opened Akeed',
+            store.last_opened_at
+              ? formatDateTime(store.last_opened_at)
+              : 'Never',
+          ],
+          ['Opened (last 30 days)', `${store.opened_days_30} of 30 days`],
         ]}
       />
     </DetailCard>

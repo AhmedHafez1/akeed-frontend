@@ -86,7 +86,6 @@ export interface AdminStore {
   store_name: string
   shop_domain: string | null
   source_identity: string
-  owner_email: string | null
   merchant_whatsapp_phone: string | null
   /** When a paying store is next charged; null without a live recurring plan. */
   next_charge_at: string | null
@@ -106,6 +105,10 @@ export interface AdminStore {
   first_eligible_real_order_at: string | null
   activated_at: string | null
   last_activity_at: string | null
+  /** When the merchant last opened Akeed; null if never since tracking began. */
+  last_opened_at: string | null
+  /** UTC days in the last 30 the merchant opened Akeed. */
+  opened_days_30: number
   /** Whether staff may delete this store and its whole organization. */
   can_delete?: boolean
   health: {
@@ -237,23 +240,12 @@ export interface AdminStoreDetail extends AdminStore {
   }
 }
 
-/** One image-header twin staff registered for a text template. */
-export interface AdminImageTwin {
-  twin_of_key: string
-  twin_of_template_name: string
-  template_name: string
-  language_code: string
-  is_active: boolean
-  review_status: string | null
-}
-
 /** The store's logo, banner and logo-header switch. */
 export interface AdminStoreLogoHeader {
   enabled: boolean
   logo_url: string | null
   banner_url: string | null
   updated_at: string | null
-  image_twins: AdminImageTwin[]
 }
 
 export type AdminReviewPromptEventName =
