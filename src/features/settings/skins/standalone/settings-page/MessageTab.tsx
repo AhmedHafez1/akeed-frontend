@@ -21,6 +21,7 @@ import {
   useMessageStyles,
 } from '@/features/settings/domain/useMessageStyles'
 import { useMerchantLogo } from '@/features/settings/domain/useMerchantLogo'
+import { useChangeRequestReadiness } from '@/features/settings/domain/useChangeRequestReadiness'
 import type { StandaloneSettingsModel } from '@/features/settings/domain/useStandaloneSettings'
 import { useTestPhonePrompt } from '@/features/settings/domain/useTestPhonePrompt'
 import { cn } from '@/shared/lib/utils'
@@ -103,6 +104,9 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
     saveTestPhone: model.saveTestPhone,
   })
   const values = model.values
+  const changeRequestReadiness = useChangeRequestReadiness(
+    values?.changeRequestsEnabled !== undefined
+  )
   if (!values || !styles) return null
   const {
     previewLanguage,
@@ -447,9 +451,9 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
         {values.changeRequestsEnabled !== undefined && (
           <ChangeRequestsCard
             checked={values.changeRequestsEnabled}
-            ready={data.state.changeRequestReadiness?.ready === true}
+            ready={changeRequestReadiness?.ready === true}
             styleReady={styles.changeRequestAvailable}
-            variants={data.state.changeRequestReadiness?.variants}
+            variants={changeRequestReadiness?.variants}
             onChange={(changeRequestsEnabled) =>
               model.update({ changeRequestsEnabled })
             }

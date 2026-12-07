@@ -29,6 +29,7 @@ const nav = vi.hoisted(() => ({
 
 const api = vi.hoisted(() => ({
   fetchSettings: vi.fn(),
+  fetchChangeRequestReadiness: vi.fn(),
   saveSettings: vi.fn(),
 }))
 
@@ -145,6 +146,7 @@ const previewIn = (language: string) =>
 
 beforeEach(() => {
   vi.clearAllMocks()
+  api.fetchChangeRequestReadiness.mockResolvedValue({ ready: false })
   whatsapp.sender.mockResolvedValue({
     available: false,
     appId: null,
@@ -825,18 +827,28 @@ describe('SettingsStandalonePage message improvements', () => {
   })
 
   it('adds Request a change to the preview while the switch is on', async () => {
+    api.fetchChangeRequestReadiness.mockResolvedValue({ ready: true })
     api.fetchSettings.mockResolvedValue(
       settingsResponseFixture({
         state: {
           source: standaloneSource,
           changeRequestsEnabled: false,
-          changeRequestReadiness: { ready: true },
         },
       })
     )
     renderPage()
     await storeNameInput()
     expect(within(preview()).queryByText('طلب تعديل')).toBeNull()
+    // Readiness arrives on its own request after the settings.
+    await waitFor(() =>
+      expect(
+        (
+          screen.getByRole('switch', {
+            name: ar.settings.changeRequests.label,
+          }) as HTMLButtonElement
+        ).disabled
+      ).toBe(false)
+    )
 
     fireEvent.click(
       screen.getByRole('switch', { name: ar.settings.changeRequests.label })
@@ -850,11 +862,11 @@ describe('SettingsStandalonePage message improvements', () => {
   })
 
   it('cannot turn on Request a change for a style without its template', async () => {
+    api.fetchChangeRequestReadiness.mockResolvedValue({ ready: true })
     const response = settingsResponseFixture({
       state: {
         source: standaloneSource,
         changeRequestsEnabled: false,
-        changeRequestReadiness: { ready: true },
       },
     })
     response.template.variants.ar[0].changeRequest = false

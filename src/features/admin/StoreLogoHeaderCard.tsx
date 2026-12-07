@@ -3,7 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- the merchant's own upload, served from storage */
 
 import { useId, useState } from 'react'
-import { Badge, Switch } from '@/shared/ui'
+import { Switch } from '@/shared/ui'
 import type { AdminStoreLogoHeader } from './admin.model'
 import { setAdminStoreLogoHeader, type AdminApiError } from './adminApi'
 import { AdminErrorPanel } from './AdminErrorPanel'
@@ -12,8 +12,7 @@ import { toAdminApiError } from './useStandaloneBillingAccount'
 
 /**
  * The store's logo, its banner and the staff switch (on by default) that
- * sends the banner as the image header. Lists every image twin staff registered: a template
- * without an active, approved twin keeps going out as text.
+ * sends the banner as the image header.
  */
 export function StoreLogoHeaderCard({
   integrationId,
@@ -26,9 +25,6 @@ export function StoreLogoHeaderCard({
   const [state, setState] = useState(initial)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<AdminApiError | null>(null)
-  const sendable = state.image_twins.filter(
-    (twin) => twin.is_active && twin.review_status === 'approved'
-  )
 
   const toggle = async (enabled: boolean) => {
     setSaving(true)
@@ -107,52 +103,6 @@ export function StoreLogoHeaderCard({
             </p>
           )}
         </div>
-      </div>
-
-      <div className="border-border mt-4 border-t pt-4">
-        <h3 className="text-foreground text-xs font-semibold">
-          Image twins ({sendable.length} sendable of {state.image_twins.length})
-        </h3>
-        {state.image_twins.length === 0 ? (
-          <p className="text-muted-foreground mt-1 text-xs">
-            None registered. Every message goes out as text. See the WhatsApp
-            template runbook, section 10.
-          </p>
-        ) : (
-          <ul className="divide-border mt-2 divide-y">
-            {state.image_twins.map((twin) => (
-              <li
-                key={twin.template_name}
-                className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs"
-              >
-                <span className="min-w-0">
-                  <span className="text-foreground font-mono" dir="ltr">
-                    {twin.template_name}
-                  </span>
-                  <span className="text-muted-foreground">
-                    {' '}
-                    · twin of{' '}
-                    <span className="font-mono" dir="ltr">
-                      {twin.twin_of_key}
-                    </span>
-                  </span>
-                </span>
-                <span className="flex gap-1.5">
-                  <Badge variant={twin.is_active ? 'success' : 'neutral'}>
-                    {twin.is_active ? 'Active' : 'Inactive'}
-                  </Badge>
-                  <Badge
-                    variant={
-                      twin.review_status === 'approved' ? 'success' : 'warning'
-                    }
-                  >
-                    {twin.review_status ?? 'Not synced'}
-                  </Badge>
-                </span>
-              </li>
-            ))}
-          </ul>
-        )}
       </div>
     </section>
   )

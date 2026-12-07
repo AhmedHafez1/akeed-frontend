@@ -228,6 +228,9 @@ export function useSettingsModel({
     try {
       const response = await saveSettings(toSettingsPayload(values))
       queryClient.setQueryData(queryKeys.settings.detail(), response)
+      void queryClient.invalidateQueries({
+        queryKey: queryKeys.settings.changeRequestReadiness(),
+      })
       applyResponse(response)
       adapter.notifySuccess(messages.saveSuccess)
       return { ok: true }

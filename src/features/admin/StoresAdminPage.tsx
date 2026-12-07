@@ -30,6 +30,7 @@ import {
   WhatsappCell,
   formatDate,
   formatDateTime,
+  formatOpened,
   formatNextCharge,
   HealthBadge,
   isInstalledPlatform,
@@ -89,6 +90,7 @@ const sortOptions = [
   { value: 'installed_at', label: 'Installed date' },
   { value: 'store_name', label: 'Store name' },
   { value: 'last_activity', label: 'Last activity' },
+  { value: 'last_opened', label: 'Last opened' },
   { value: 'usage_percent', label: 'Usage' },
   { value: 'next_charge', label: 'Next charge' },
   { value: 'activation_date', label: 'Activation date' },
@@ -829,6 +831,13 @@ function StoresResults({
                   onSort={onSort}
                 />
                 <SortableHeader
+                  label="Opened"
+                  sortKey="last_opened"
+                  activeSort={sort}
+                  direction={direction}
+                  onSort={onSort}
+                />
+                <SortableHeader
                   label="Health"
                   sortKey="health"
                   activeSort={sort}
@@ -893,6 +902,9 @@ function StoresResults({
                       <td className="text-foreground/70 px-4 py-4 text-xs whitespace-nowrap">
                         {formatDateTime(store.last_activity_at)}
                       </td>
+                      <td className="text-foreground/70 px-4 py-4 text-xs whitespace-nowrap">
+                        {formatOpened(store)}
+                      </td>
                       <td className="px-4 py-4">
                         <HealthBadge status={store.health.status} />
                         <SignalSummary store={store} />
@@ -918,7 +930,7 @@ function StoresResults({
                     </tr>
                     {isExpanded && (
                       <tr id={detailId}>
-                        <td colSpan={11} className="bg-muted/50 px-5 py-5">
+                        <td colSpan={12} className="bg-muted/50 px-5 py-5">
                           <StoreDetails
                             store={store}
                             href={storeHref(store)}
@@ -1011,6 +1023,12 @@ function StoresResults({
                   <p className="text-muted-foreground">Last activity</p>
                   <p className="text-foreground mt-1 font-medium">
                     {formatDate(store.last_activity_at)}
+                  </p>
+                </div>
+                <div>
+                  <p className="text-muted-foreground">Opened</p>
+                  <p className="text-foreground mt-1 font-medium">
+                    {formatOpened(store)}
                   </p>
                 </div>
               </div>

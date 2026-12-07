@@ -113,6 +113,8 @@ function store(
     first_eligible_real_order_at: null,
     activated_at: null,
     last_activity_at: null,
+    last_opened_at: '2026-11-12T08:15:00Z',
+    opened_days_30: 9,
     health: {
       status: 'healthy',
       top_signal: null,
@@ -120,7 +122,6 @@ function store(
       signals: [],
     },
     data_quality: [],
-    owner_email: 'owner@example.test',
     merchant_whatsapp_phone: null,
     next_charge_at: '2026-12-01T10:00:00Z',
     created_at: null,
@@ -207,6 +208,18 @@ describe('admin store automation visibility', () => {
       expect(api.store).toHaveBeenCalledWith('store-1')
     }
   )
+
+  it('shows when the merchant last opened Akeed, and no owner email', async () => {
+    api.store.mockResolvedValue(response(store()))
+    render(<StoreDetailsAdminPage integrationId="store-1" />)
+    await screen.findByText('Thank-you messages')
+    expect(row('Opened (last 30 days)').textContent).toBe(
+      'Opened (last 30 days)9 of 30 days'
+    )
+    expect(row('Last opened Akeed').textContent).toContain('Nov 12, 2026')
+    expect(screen.queryByText('Owner')).toBeNull()
+    expect(screen.queryByRole('link', { name: /^Email/ })).toBeNull()
+  })
 
   it('shows when the store is next charged, or a dash without a live plan', async () => {
     api.store.mockResolvedValue(response(store()))

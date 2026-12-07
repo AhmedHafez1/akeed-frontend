@@ -21,14 +21,26 @@ export function activationStateOptions() {
     // The first real confirmation arrives by webhook, so coming back to the
     // tab re-reads it instead of trusting a fresh-looking cache.
     refetchOnWindowFocus: 'always',
-    refetchInterval: (query) => {
-      const status = query.state.data?.state.sendingAvailability
-      const expires = status?.paidThroughAt
-        ? Date.parse(status.paidThroughAt) - Date.now()
-        : null
-      return expires !== null && expires > 0
-        ? Math.min(expires + 100, 30_000)
-        : 30_000
-    },
+    refetchInterval: (query) =>
+      activationRefetchInterval(
+        query.state.data?.state.sendingAvailability?.paidThroughAt
+      ),
   })
+}
+
+// setInterval overflows above ~24.8 days and would fire at once.
+const MAX_REFETCH_DELAY_MS = 24 * 60 * 60 * 1000
+
+/**
+ * Re-read only when a paid period ends, so the banner flips on time. Anything
+ * else that changes the state invalidates the query, so there is no poll.
+ */
+export function activationRefetchInterval(
+  paidThroughAt: string | null | undefined,
+  now: number = Date.now()
+): number | false {
+  if (!paidThroughAt) return false
+  const expires = Date.parse(paidThroughAt) - now
+  if (!Number.isFinite(expires) || expires <= 0) return false
+  return Math.min(expires + 100, MAX_REFETCH_DELAY_MS)
 }
