@@ -129,6 +129,29 @@ export interface SettingsResponse {
   }
 }
 
+/**
+ * Whether the store's sender has an approved three-button message for the
+ * selected languages and styles. Only `ready` is shown.
+ */
+export interface ChangeRequestReadiness {
+  ready: boolean
+  variants?: {
+    ready: boolean
+    reason: string | null
+    sender: string
+    branding_supported?: boolean
+  }[]
+}
+
+/** Read on its own route: it checks the template catalog, so only Settings asks. */
+export async function fetchChangeRequestReadiness(): Promise<ChangeRequestReadiness> {
+  const { readiness } = await api.get<{ readiness: ChangeRequestReadiness }>(
+    '/api/onboarding/change-request-readiness',
+    { cache: 'no-store' }
+  )
+  return readiness
+}
+
 export async function fetchSettings(): Promise<SettingsResponse> {
   const response = await fetchWithAuth('/api/settings', {
     method: 'GET',

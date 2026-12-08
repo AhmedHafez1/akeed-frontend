@@ -13,10 +13,10 @@ export function whatsappChatUrl(phone: string | null): string | null {
 export interface ContactChipsLabels {
   /** Accessible name of the WhatsApp chip. */
   whatsapp: string
-  /** Accessible name of the email chip. */
-  emailTo: string
-  /** Visible text of the email chip. */
-  email: string
+  /** Accessible name of the email chip; needed only with an email. */
+  emailTo?: string
+  /** Visible text of the email chip; needed only with an email. */
+  email?: string
   /** Shown when there is neither a usable number nor an email. */
   none: string
 }
@@ -33,7 +33,7 @@ export function ContactChips({
   className,
 }: {
   phone: string | null
-  email: string | null
+  email?: string | null
   labels: ContactChipsLabels
   className?: string
 }) {

@@ -4,7 +4,7 @@ import { queryKeys } from '@/shared/query/keys'
 
 interface ManualOrderContextResponse {
   page_context?: {
-    source?: { status?: string }
+    source?: { status?: string; platform_type?: string | null }
     permissions?: { can_create_manual_order?: boolean }
     usage?: {
       limit?: number
@@ -20,6 +20,7 @@ export type ManualOrderAvailability =
       status: 'ready'
       canCreate: boolean
       sourceConnected: boolean
+      sourcePlatform: string | null
       isAtPlanLimit: boolean
       creditDenial?: string | null
     }
@@ -49,6 +50,7 @@ export function manualOrderAvailabilityOptions() {
           context.permissions?.can_create_manual_order === true &&
           !context.usage?.credit_denial,
         sourceConnected: context.source?.status === 'connected',
+        sourcePlatform: context.source?.platform_type ?? null,
         isAtPlanLimit:
           (context.usage?.limit ?? 0) > 0 &&
           (context.usage?.remaining ?? 1) <= 0,

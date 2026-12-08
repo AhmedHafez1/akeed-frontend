@@ -9,7 +9,10 @@ import {
   isPublicRoute,
   isWhatsappConnectRoute,
 } from '@/shared/lib/locale'
-import { ManualOrderReconciler } from '@/features/orders'
+import {
+  ExistingEasyOrdersDialog,
+  ManualOrderReconciler,
+} from '@/features/orders'
 import {
   Dialog,
   DialogContent,
@@ -116,14 +119,16 @@ export function StandaloneLayout({ children }: StandaloneLayoutProps) {
       <StandaloneShellProvider>
         <div className="akeed-app-canvas text-foreground flex min-h-screen">
           <StandaloneSidebar className="sticky top-0 hidden h-screen lg:flex" />
-          <div className="flex min-w-0 flex-1 flex-col">
-            <StandaloneTopBar
-              onOpenNavigation={() => setIsNavigationOpen(true)}
-            />
-            <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
-            <StandaloneToaster />
-            <ManualOrderReconciler />
-          </div>
+          <ExistingEasyOrdersDialog>
+            <div className="flex min-w-0 flex-1 flex-col">
+              <StandaloneTopBar
+                onOpenNavigation={() => setIsNavigationOpen(true)}
+              />
+              <main className="flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
+              <StandaloneToaster />
+              <ManualOrderReconciler />
+            </div>
+          </ExistingEasyOrdersDialog>
 
           <Dialog open={isNavigationOpen} onOpenChange={setIsNavigationOpen}>
             <DialogContent

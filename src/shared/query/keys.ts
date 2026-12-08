@@ -57,6 +57,8 @@ export const queryKeys = {
     all: ['settings'] as const,
     detail: () => [...queryKeys.settings.all, 'detail'] as const,
     sourceHealth: () => [...queryKeys.settings.all, 'source-health'] as const,
+    changeRequestReadiness: () =>
+      [...queryKeys.settings.all, 'change-request-readiness'] as const,
     depositPreview: (draft: string, language: string) =>
       [...queryKeys.settings.all, 'deposit-preview', draft, language] as const,
   },

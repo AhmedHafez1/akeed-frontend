@@ -27,7 +27,6 @@ function store(overrides: Partial<AdminStore> = {}): AdminStore {
     store_name: 'Cairo Fashion House',
     shop_domain: 'cairo-fashion.example.test',
     source_identity: 'cairo-fashion.example.test',
-    owner_email: 'owner@cairo-fashion.example.test',
     merchant_whatsapp_phone: '+20 100 000 0101',
     next_charge_at: '2026-12-01T10:00:00Z',
     country_code: 'EG',
@@ -50,6 +49,8 @@ function store(overrides: Partial<AdminStore> = {}): AdminStore {
     first_eligible_real_order_at: null,
     activated_at: null,
     last_activity_at: '2026-11-12T09:40:00Z',
+    last_opened_at: '2026-11-12T08:15:00Z',
+    opened_days_30: 9,
     health: {
       status: 'critical',
       top_signal: 'orders_not_eligible',
@@ -75,8 +76,9 @@ function store(overrides: Partial<AdminStore> = {}): AdminStore {
 const healthy = store({
   integration_id: 'store-2',
   store_name: 'Alexandria Kids',
-  owner_email: null,
   merchant_whatsapp_phone: null,
+  last_opened_at: null,
+  opened_days_30: 0,
   next_charge_at: null,
   health: {
     status: 'healthy',
@@ -118,7 +120,7 @@ describe('admin store list signals', () => {
     expect(within(quiet).queryByText(/more$/)).toBeNull()
   })
 
-  it('opens a WhatsApp chat and an email from the contact chips', async () => {
+  it('opens a WhatsApp chat from the contact chip, with no email chip', async () => {
     render(<StoresAdminPage />)
 
     const table = await screen.findByRole('table')
@@ -128,17 +130,22 @@ describe('admin store list signals', () => {
     })
     expect(chat.getAttribute('href')).toBe('https://wa.me/201000000101')
     expect(chat.getAttribute('target')).toBe('_blank')
-    expect(
-      within(cairo)
-        .getByRole('link', {
-          name: 'Email Cairo Fashion House at owner@cairo-fashion.example.test',
-        })
-        .getAttribute('href')
-    ).toBe('mailto:owner@cairo-fashion.example.test')
+    expect(within(cairo).queryByRole('link', { name: /^Email/ })).toBeNull()
 
     const quiet = within(table).getByText('Alexandria Kids').closest('tr')!
     expect(within(quiet).queryByRole('link', { name: /WhatsApp/ })).toBeNull()
     expect(within(quiet).getByText('No contact details')).toBeTruthy()
+  })
+
+  it('shows when the merchant last opened Akeed and on how many days', async () => {
+    render(<StoresAdminPage />)
+
+    const table = await screen.findByRole('table')
+    const cairo = within(table).getByText('Cairo Fashion House').closest('tr')!
+    expect(within(cairo).getByText('Nov 12, 2026 · 9/30 days')).toBeTruthy()
+    const quiet = within(table).getByText('Alexandria Kids').closest('tr')!
+    expect(within(quiet).getByText('Never')).toBeTruthy()
+    expect(within(table).getByRole('button', { name: /Opened/ })).toBeTruthy()
   })
 
   it('shows when a paying store is next charged and a dash when it is not', async () => {

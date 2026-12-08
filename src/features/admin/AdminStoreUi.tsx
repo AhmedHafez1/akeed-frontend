@@ -22,6 +22,14 @@ export const formatDate = (value: string | null) =>
 export const formatNextCharge = (value: string | null) =>
   value ? formatDate(value) : '—'
 
+/** When the merchant last opened Akeed and on how many of the last 30 days. */
+export const formatOpened = (
+  store: Pick<AdminStore, 'last_opened_at' | 'opened_days_30'>
+) =>
+  store.last_opened_at
+    ? `${formatDate(store.last_opened_at)} · ${store.opened_days_30}/30 days`
+    : 'Never'
+
 export const formatDateTime = (value: string | null) =>
   value
     ? new Intl.DateTimeFormat('en', {
@@ -405,23 +413,17 @@ export function PlanCell({ store }: { store: AdminStore }) {
   )
 }
 
-/** The merchant's WhatsApp and email chips on the stores list and detail. */
+/** The merchant's WhatsApp chip on the stores list and detail. */
 export function StoreContact({
   store,
 }: {
-  store: Pick<
-    AdminStore,
-    'store_name' | 'owner_email' | 'merchant_whatsapp_phone'
-  >
+  store: Pick<AdminStore, 'store_name' | 'merchant_whatsapp_phone'>
 }) {
   return (
     <ContactChips
       phone={store.merchant_whatsapp_phone}
-      email={store.owner_email}
       labels={{
         whatsapp: `Message ${store.store_name} on WhatsApp`,
-        emailTo: `Email ${store.store_name} at ${store.owner_email ?? ''}`,
-        email: 'Email',
         none: 'No contact details',
       }}
     />

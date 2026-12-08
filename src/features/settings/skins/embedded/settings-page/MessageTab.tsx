@@ -34,6 +34,7 @@ import {
 import type { EmbeddedSettingsModel } from '@/features/settings/domain/useEmbeddedSettings'
 import { useTestPhonePrompt } from '@/features/settings/domain/useTestPhonePrompt'
 import { useMerchantLogo } from '@/features/settings/domain/useMerchantLogo'
+import { useChangeRequestReadiness } from '@/features/settings/domain/useChangeRequestReadiness'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
 import { MessagePreviewCard } from './MessagePreviewCard'
 import { StoreLogoField } from './StoreLogoField'
@@ -65,6 +66,9 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
     onRemoved: () => shopify?.toast.show(tLogo('removed')),
   })
   const values = model.values
+  const changeRequestReadiness = useChangeRequestReadiness(
+    values?.changeRequestsEnabled !== undefined
+  )
   const styles = useMessageStyles({ data, values, update: model.update })
   const phonePrompt = useTestPhonePrompt({
     savedPhone: data.state.merchantWhatsappPhone ?? null,
@@ -405,9 +409,9 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
         {values.changeRequestsEnabled !== undefined && (
           <ChangeRequestsCard
             checked={values.changeRequestsEnabled}
-            ready={data.state.changeRequestReadiness?.ready === true}
+            ready={changeRequestReadiness?.ready === true}
             styleReady={styles.changeRequestAvailable}
-            variants={data.state.changeRequestReadiness?.variants}
+            variants={changeRequestReadiness?.variants}
             onChange={(changeRequestsEnabled) =>
               model.update({ changeRequestsEnabled })
             }
