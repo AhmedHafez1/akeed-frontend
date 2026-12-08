@@ -63,14 +63,16 @@ function plansResponse(
         name: 'Akeed Pro',
         amount: 22.99,
         currencyCode: 'USD',
-        includedVerifications: 1000,
+        includedVerifications: 1500,
+        allowanceVariesByCountry: true,
       },
       {
         id: 'business',
         name: 'Akeed Scale',
         amount: 49.99,
         currencyCode: 'USD',
-        includedVerifications: 2500,
+        includedVerifications: 3000,
+        allowanceVariesByCountry: true,
       },
     ],
     isFreePlanClaimed,
@@ -137,8 +139,8 @@ describe('UpgradePlansModal', () => {
     expect(radio('الاحترافية').checked).toBe(false)
     expect(radio('المتقدمة').checked).toBe(false)
     expect(screen.getByText(FREE_USED, { exact: false })).toBeTruthy()
-    // Lite and Basic vary by country; Lite's figure is exact, the rest "up to".
-    expect(screen.getAllByText('محدد حسب دولتك')).toHaveLength(2)
+    // Every paid plan varies by country; Lite's figure is exact, the rest "up to".
+    expect(screen.getAllByText('محدد حسب دولتك')).toHaveLength(4)
     expect(screen.getAllByText('حتى')).toHaveLength(3)
     expect(screen.getAllByText('طلب / شهريًا')).toHaveLength(4)
     expect(screen.getByText('150')).toBeTruthy()
@@ -161,6 +163,28 @@ describe('UpgradePlansModal', () => {
       })
     ).toBeTruthy()
     expect(screen.queryByText('موصى بها')).toBeNull()
+  })
+
+  it("shows the store's own Pro and Scale allowances from the API", async () => {
+    // A Moroccan store: the backend already resolved its country figures.
+    const own: Record<string, number> = {
+      lite: 120,
+      basic: 300,
+      pro: 800,
+      business: 2000,
+    }
+    const base = plansResponse(true)
+    await renderModal(true, null, true, {
+      plans: base.plans.map((plan) => ({
+        ...plan,
+        includedVerifications: own[plan.id] ?? plan.includedVerifications,
+      })),
+    })
+
+    expect(screen.getByText('800')).toBeTruthy()
+    expect(screen.getByText('2,000')).toBeTruthy()
+    expect(screen.queryByText('1,500')).toBeNull()
+    expect(screen.queryByText('3,000')).toBeNull()
   })
 
   it('names the selected plan and its price on the primary action', async () => {

@@ -81,10 +81,10 @@ Once your number is connected, your plan has two separate allowances:
 | Plan | Messages from Akeed's number | Messages from your number |
 | --- | --- | --- |
 | Starter (one-time) | 40 | 100 |
-| Lite | 100 or 150 | Unavailable |
+| Lite | 60, 120 or 150 | Unavailable |
 | Basic | Up to 400 | 2,000 |
-| Pro | 1,000 | Unlimited |
-| Scale | 2,500 | Unlimited |
+| Pro | Up to 1,500 | Unlimited |
+| Scale | Up to 3,000 | Unlimited |
 
 Connecting your own number requires Basic or higher. An existing Starter connection stays available while you remain on Starter. If you switch to Lite, your connection is saved and confirmations go from Akeed’s number.
 

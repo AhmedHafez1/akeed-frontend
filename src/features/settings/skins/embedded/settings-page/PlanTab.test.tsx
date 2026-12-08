@@ -94,6 +94,29 @@ describe('PlanTab', () => {
     ).toBeTruthy()
   })
 
+  it('shows a Pro store the 1,000 its subscription keeps, as the API reports it', () => {
+    // A Moroccan Pro store from before the Pro change: the API resolves its
+    // plan at 1,000 (new Moroccan Pro stores get 800) and its usage limit too.
+    renderTab({
+      state: { billingPlanId: 'pro' },
+      billing: {
+        currentPlanId: 'pro',
+        usage: {
+          used: 400,
+          limit: 1000,
+          periodStart: '2026-12-01',
+          periodEnd: '2026-12-31',
+        },
+        messagesSentLast30Days: 400,
+      },
+    })
+
+    expect(screen.getByText('باقتك الحالية: الاحترافية')).toBeTruthy()
+    expect(screen.getByText('متبقي 600 رسالة')).toBeTruthy()
+    expect(screen.getByText('1,000')).toBeTruthy()
+    expect(screen.queryByText('800')).toBeNull()
+  })
+
   it('shows a paid plan near its limit with the renewal date and one recommendation', () => {
     renderTab(PAID_NEAR_LIMIT)
 

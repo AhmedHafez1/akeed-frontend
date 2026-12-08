@@ -205,6 +205,8 @@ export function settingsResponseFixture(
       ...overrides.state,
     },
     billing: {
+      // Figures as the API returns them for this store; the paid plans'
+      // allowances depend on its country.
       plans: [
         {
           id: 'starter',
@@ -219,6 +221,7 @@ export function settingsResponseFixture(
           amount: 9.99,
           currencyCode: 'USD',
           includedVerifications: 300,
+          allowanceVariesByCountry: true,
         },
         {
           id: 'pro',
@@ -226,6 +229,7 @@ export function settingsResponseFixture(
           amount: 22.99,
           currencyCode: 'USD',
           includedVerifications: 1000,
+          allowanceVariesByCountry: true,
         },
         {
           id: 'business',
@@ -233,6 +237,7 @@ export function settingsResponseFixture(
           amount: 49.99,
           currencyCode: 'USD',
           includedVerifications: 2500,
+          allowanceVariesByCountry: true,
         },
       ],
       isFreePlanClaimed: true,
