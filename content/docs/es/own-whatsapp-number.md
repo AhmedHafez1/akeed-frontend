@@ -81,10 +81,10 @@ Cuando tu número está conectado, tu plan tiene dos cupos separados:
 | Plan | Mensajes desde el número de Akeed | Mensajes desde tu número |
 | --- | --- | --- |
 | Starter (única vez) | 40 | 100 |
-| Lite | 100 o 150 | No disponible |
+| Lite | 60, 120 o 150 | No disponible |
 | Basic | Hasta 400 | 2,000 |
-| Pro | 1,000 | Ilimitados |
-| Scale | 2,500 | Ilimitados |
+| Pro | Hasta 1,500 | Ilimitados |
+| Scale | Hasta 3,000 | Ilimitados |
 
 Para conectar tu propio número necesitas Basic o un plan superior. Si ya lo conectaste con Starter, sigue disponible mientras mantengas ese plan. Si cambias a Lite, se guarda la conexión y las confirmaciones salen del número de Akeed.
 

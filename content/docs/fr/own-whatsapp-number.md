@@ -81,10 +81,10 @@ Une fois votre numéro connecté, votre forfait comporte deux quotas distincts 
 | Forfait | Messages depuis le numéro d’Akeed | Messages depuis votre numéro |
 | --- | --- | --- |
 | Starter (une seule fois) | 40 | 100 |
-| Lite | 100 ou 150 | Indisponible |
+| Lite | 60, 120 ou 150 | Indisponible |
 | Basic | Jusqu’à 400 | 2 000 |
-| Pro | 1 000 | Illimités |
-| Scale | 2 500 | Illimités |
+| Pro | Jusqu’à 1 500 | Illimités |
+| Scale | Jusqu’à 3 000 | Illimités |
 
 Pour connecter votre propre numéro, il faut le forfait Basic ou un forfait supérieur. Si vous l’avez déjà connecté avec Starter, il reste disponible tant que vous gardez ce forfait. Si vous passez à Lite, la connexion est conservée et les confirmations partent du numéro d’Akeed.
 
