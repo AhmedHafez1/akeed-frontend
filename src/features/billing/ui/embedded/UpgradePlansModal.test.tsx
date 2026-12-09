@@ -342,21 +342,21 @@ describe('UpgradePlansModal', () => {
     )
   })
 
-  it('waits until the existing paid period ends before starting hosted checkout', async () => {
+  it('lets a store subscribe again during paid-through days, saying Shopify charges today', async () => {
     await renderModal(true, 'pro', true, {
       billingCheckoutMode: 'hosted',
       paidThroughAt: '2027-01-10T12:00:00Z',
     })
     fireEvent.click(radio('الاحترافية'))
 
-    expect(screen.getByText(/^فترتك المدفوعة سابقًا مستمرة حتى/)).toBeTruthy()
-    expect(
-      screen.queryByRole('button', { name: /احتفظ|جدِّد|اشترك/ })
-    ).toBeNull()
-
-    fireEvent.click(radio('المتقدمة'))
-    expect(screen.queryByRole('button', { name: /اشترك/ })).toBeNull()
-    expect(api.createShopifySubscription).not.toHaveBeenCalled()
+    expect(screen.getByText(/^أيامك المدفوعة مستمرة حتى/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /احتفظ/ })).toBeNull()
+    await act(async () => {
+      fireEvent.click(
+        screen.getByRole('button', { name: /اشترك في الاحترافية/ })
+      )
+    })
+    expect(api.createShopifySubscription).toHaveBeenCalledTimes(1)
   })
 
   it('cancels through the secondary action', async () => {

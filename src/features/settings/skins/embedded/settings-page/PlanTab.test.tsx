@@ -230,7 +230,7 @@ describe('PlanTab', () => {
     expect(subscribe).toHaveBeenCalledWith('pro')
   })
 
-  it('disables the hosted plan change until the existing paid period expires', () => {
+  it('lets a hosted store change plan during paid-through days, saying Shopify charges today', () => {
     const { subscribe } = renderTab({
       ...PAID_NEAR_LIMIT,
       state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
@@ -240,9 +240,9 @@ describe('PlanTab', () => {
       },
     })
 
-    expect(screen.getByText(/^فترتك المدفوعة سابقًا مستمرة حتى/)).toBeTruthy()
-    expect(button('تغيير الباقة').getAttribute('aria-disabled')).toBe('true')
-    expect(subscribe).not.toHaveBeenCalled()
+    expect(screen.getByText(/^أيامك المدفوعة مستمرة حتى/)).toBeTruthy()
+    fireEvent.click(button('تغيير الباقة'))
+    expect(subscribe).toHaveBeenCalledWith('basic')
   })
 
   it('offers the lapsed plan again and hides its old usage', () => {

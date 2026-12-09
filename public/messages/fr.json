@@ -3138,7 +3138,7 @@
       "renewCta": "Renouveler {plan} maintenant · {price} / mois",
       "renewNote": "Le renouvellement démarre aujourd’hui une nouvelle période de 30 jours avec le quota complet. Les messages restants de la période en cours ne sont pas reportés.",
       "paidThroughNote": "Vos jours payés avant la réinstallation durent jusqu’au {date}. Abonnez-vous maintenant pour garder un forfait ensuite : Shopify ne vous facture qu’à partir du {date}.",
-      "paidThroughCheckoutDeferred": "La période que vous avez déjà payée se termine le {date}. Vous pourrez ensuite choisir un forfait payant.",
+      "paidThroughChargesNow": "Vos jours payés durent jusqu’au {date}. Si vous vous abonnez maintenant, Shopify vous facture aujourd’hui et un nouveau mois avec tous vos messages commence aujourd’hui.",
       "keepCta": "Garder {plan} · {price} / mois à partir du {date}",
       "currentPlan": "Forfait actuel",
       "redirectNote": "Vous serez redirigé vers Shopify pour approuver le prélèvement.",
