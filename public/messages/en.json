@@ -3728,6 +3728,7 @@
         "usageAria": "Messages used",
         "subscribe": "Subscribe to {plan}",
         "currentPlanButton": "Your current plan",
+        "changePlan": "Change plan",
         "renew": "Renew {plan} now",
         "billingManaged": "Your plan is managed by the Akeed team. Contact support to change it.",
         "subscribeError": "We couldn't open Shopify's approval page. Try again.",
@@ -4251,6 +4252,72 @@
     "billingLink": "Open billing & balance"
   },
   "billing": {
+    "extraMessages": {
+      "title": "Extra messages",
+      "status": {
+        "on": "On",
+        "off": "Off",
+        "paused": "Paused"
+      },
+      "offBody": "Keep confirming orders after your plan's messages run out. {rate} per message, billed by Shopify, up to a monthly limit you set.",
+      "switchOn": "Switch on",
+      "onBody": "{rate} per message, up to {cap} each period.",
+      "period": "This period",
+      "usage": "{count, plural, one {{formatted} extra message} other {{formatted} extra messages}}, {spent} of {cap}",
+      "changeLimit": "Change limit",
+      "switchOff": "Switch off",
+      "limitLabel": "Monthly spending limit",
+      "limitHelp": "Between {min} and {max}. About {formatted} extra messages.",
+      "limitErrors": {
+        "missing": "Enter a limit in dollars, like 25.",
+        "belowMinimum": "Enter a limit of {min} or more.",
+        "aboveMax": "Enter a limit of {max} or less.",
+        "cents": "Use whole cents, like 12.50."
+      },
+      "save": "Save limit",
+      "cancel": "Cancel",
+      "saveError": "We couldn't save this. Try again.",
+      "rateTitle": "Your new plan's rate is {rate} per message",
+      "rateBody": "Extra messages are paused until you accept it.",
+      "rateAction": "Accept {rate} per message",
+      "trial": "Extra messages start after your free trial ends on {date}.",
+      "viewer": "Only the store owner or an admin can change this.",
+      "loadError": "Extra messages aren't available right now.",
+      "retry": "Retry",
+      "modal": {
+        "title": "Switch on extra messages",
+        "rate": "{rate} per extra message",
+        "held": "{count, plural, one {{formatted} waiting order will be sent now.} other {{formatted} waiting orders will be sent now.}}",
+        "billing": "Shopify adds the charges to your Akeed bill.",
+        "confirm": "Switch on"
+      },
+      "planRate": "Then {rate} per extra message",
+      "panel": {
+        "label": "Extra messages",
+        "usage": "{formatted}, {spent} of {cap}"
+      },
+      "banners": {
+        "offerTitle": "Keep confirming when your messages run out",
+        "offerBody": "Switch on extra messages at {rate} each, up to a limit you set.",
+        "later": "Maybe later",
+        "held": "{count, plural, one {{formatted} order is waiting.} other {{formatted} orders are waiting.}}",
+        "offTitle": "You've used all your messages",
+        "offBody": "Confirmations are paused.",
+        "offWays": "Switch on extra messages or upgrade your plan.",
+        "offWaysTop": "Switch on extra messages to keep confirming.",
+        "offAction": "Switch on extra messages",
+        "upgrade": "Upgrade plan",
+        "nearTitle": "You've spent {spent} of your {cap} limit",
+        "nearBody": "Raise your limit to keep confirming this period.",
+        "capTitle": "Extra messages paused at your {cap} limit",
+        "capWays": "Raise your limit, upgrade, or wait until {date}.",
+        "capWaysTop": "Raise your limit or wait until {date}.",
+        "raise": "Raise limit",
+        "rateTitle": "Accept the new rate to keep confirming",
+        "rateBody": "Your plan's rate is now {rate} per extra message.",
+        "rateAction": "Accept {rate}"
+      }
+    },
     "ledgerReasons": {
       "own_number_messages": "Messages from your number",
       "own_number_messages_returned": "Refund for messages from your number"

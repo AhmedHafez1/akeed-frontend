@@ -2506,6 +2506,7 @@
         "usageAria": "Messages utilisés",
         "subscribe": "S’abonner à {plan}",
         "currentPlanButton": "Votre forfait actuel",
+        "changePlan": "Changer de forfait",
         "renew": "Renouveler {plan} maintenant",
         "billingManaged": "Votre forfait est géré par l’équipe Akeed. Contactez l’assistance pour le modifier.",
         "subscribeError": "Nous n’avons pas pu ouvrir la page d’approbation de Shopify. Réessayez.",
@@ -3029,6 +3030,72 @@
     "billingLink": "Ouvrir la facturation et le solde"
   },
   "billing": {
+    "extraMessages": {
+      "title": "Messages supplémentaires",
+      "status": {
+        "on": "Activés",
+        "off": "Désactivés",
+        "paused": "En pause"
+      },
+      "offBody": "Continuez à confirmer les commandes une fois les messages de votre forfait épuisés. {rate} par message, facturé par Shopify, jusqu’à une limite mensuelle que vous choisissez.",
+      "switchOn": "Activer",
+      "onBody": "{rate} par message, jusqu’à {cap} par période.",
+      "period": "Cette période",
+      "usage": "{count, plural, one {{formatted} message supplémentaire} other {{formatted} messages supplémentaires}}, {spent} sur {cap}",
+      "changeLimit": "Modifier la limite",
+      "switchOff": "Désactiver",
+      "limitLabel": "Limite de dépenses mensuelle",
+      "limitHelp": "Entre {min} et {max}. Environ {formatted} messages supplémentaires.",
+      "limitErrors": {
+        "missing": "Saisissez une limite en dollars, par exemple 25.",
+        "belowMinimum": "Saisissez une limite d’au moins {min}.",
+        "aboveMax": "Saisissez une limite de {max} au plus.",
+        "cents": "Utilisez des cents entiers, par exemple 12.50."
+      },
+      "save": "Enregistrer la limite",
+      "cancel": "Annuler",
+      "saveError": "Impossible d’enregistrer. Réessayez.",
+      "rateTitle": "Le tarif de votre nouveau forfait est de {rate} par message",
+      "rateBody": "Les messages supplémentaires sont en pause jusqu’à ce que vous l’acceptiez.",
+      "rateAction": "Accepter {rate} par message",
+      "trial": "Les messages supplémentaires commencent à la fin de votre essai gratuit, le {date}.",
+      "viewer": "Seul le propriétaire de la boutique ou un administrateur peut modifier ce réglage.",
+      "loadError": "Les messages supplémentaires ne sont pas disponibles pour le moment.",
+      "retry": "Réessayer",
+      "modal": {
+        "title": "Activer les messages supplémentaires",
+        "rate": "{rate} par message supplémentaire",
+        "held": "{count, plural, one {{formatted} commande en attente sera envoyée maintenant.} other {{formatted} commandes en attente seront envoyées maintenant.}}",
+        "billing": "Shopify ajoute les frais à votre facture Akeed.",
+        "confirm": "Activer"
+      },
+      "planRate": "Puis {rate} par message supplémentaire",
+      "panel": {
+        "label": "Messages supplémentaires",
+        "usage": "{formatted}, {spent} sur {cap}"
+      },
+      "banners": {
+        "offerTitle": "Continuez à confirmer quand vos messages sont épuisés",
+        "offerBody": "Activez les messages supplémentaires à {rate} l’unité, jusqu’à la limite de votre choix.",
+        "later": "Plus tard",
+        "held": "{count, plural, one {{formatted} commande est en attente.} other {{formatted} commandes sont en attente.}}",
+        "offTitle": "Vous avez utilisé tous vos messages",
+        "offBody": "Les confirmations sont en pause.",
+        "offWays": "Activez les messages supplémentaires ou passez à un forfait supérieur.",
+        "offWaysTop": "Activez les messages supplémentaires pour continuer à confirmer.",
+        "offAction": "Activer les messages supplémentaires",
+        "upgrade": "Passer au forfait supérieur",
+        "nearTitle": "Vous avez dépensé {spent} sur votre limite de {cap}",
+        "nearBody": "Augmentez votre limite pour continuer à confirmer cette période.",
+        "capTitle": "Messages supplémentaires en pause à votre limite de {cap}",
+        "capWays": "Augmentez votre limite, changez de forfait ou attendez le {date}.",
+        "capWaysTop": "Augmentez votre limite ou attendez le {date}.",
+        "raise": "Augmenter la limite",
+        "rateTitle": "Acceptez le nouveau tarif pour continuer à confirmer",
+        "rateBody": "Le tarif de votre forfait est désormais de {rate} par message supplémentaire.",
+        "rateAction": "Accepter {rate}"
+      }
+    },
     "ledgerReasons": {
       "own_number_messages": "Messages depuis votre numéro",
       "own_number_messages_returned": "Remboursement de messages depuis votre numéro"
