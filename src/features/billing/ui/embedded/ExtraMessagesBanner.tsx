@@ -134,6 +134,19 @@ export function ExtraMessagesBanner({
       )
       break
     }
+    case 'waiting':
+      banner = (
+        <Banner
+          tone="warning"
+          title={t('banners.waitingTitle')}
+          action={
+            canUpgrade ? action(t('banners.upgrade'), onUpgrade) : undefined
+          }
+        >
+          <p>{[t('banners.waitingBody'), held].filter(Boolean).join(' ')}</p>
+        </Banner>
+      )
+      break
     case 'rate': {
       const keep = view.capMicros ?? view.capLimits?.defaultMicros ?? 0
       banner = (

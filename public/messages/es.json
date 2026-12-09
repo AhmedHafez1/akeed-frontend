@@ -2504,6 +2504,7 @@
         "warningTitleFree": "{remaining, plural, one {Queda # mensaje gratis} other {Quedan # mensajes gratis}}",
         "warningBody": "Cuando se agoten, los mensajes de confirmación se detienen para los pedidos nuevos. Tus pedidos y tus datos quedan como están.",
         "warningBodyRenews": "Cuando se agoten, los mensajes de confirmación se detienen para los pedidos nuevos hasta que tu asignación se renueve el {date} o hasta que pases a un plan más grande. Tus pedidos y tus datos quedan como están.",
+        "warningBodyExtra": "Cuando se acaben, los mensajes adicionales continúan a {rate} cada uno, hasta {cap} en este periodo.",
         "criticalTitle": "Usaste todos tus mensajes",
         "criticalBody": "Los mensajes de confirmación están en pausa para los pedidos nuevos. Tus pedidos y tus datos se conservan. Elige un plan para reanudarlos.",
         "currentPlan": "Tu plan actual: {plan}",
@@ -3042,11 +3043,13 @@
       "status": {
         "on": "Activados",
         "off": "Desactivados",
-        "paused": "En pausa"
+        "paused": "En pausa",
+        "waiting": "Esperando a Shopify"
       },
       "offBody": "Sigue confirmando pedidos cuando se acaben los mensajes de tu plan. {rate} por mensaje, facturado por Shopify, hasta un límite mensual que tú eliges.",
       "switchOn": "Activar",
       "onBody": "{rate} por mensaje, hasta {cap} por periodo.",
+      "waitingBody": "Shopify aún no ha confirmado los mensajes adicionales en tu suscripción. Hasta que lo haga, los pedidos esperan cuando se acaben los mensajes de tu plan.",
       "period": "Este periodo",
       "usage": "{count, plural, one {{formatted} mensaje adicional} other {{formatted} mensajes adicionales}}, {spent} de {cap}",
       "changeLimit": "Cambiar límite",
@@ -3087,6 +3090,8 @@
         "later": "Más tarde",
         "held": "{count, plural, one {{formatted} pedido está en espera.} other {{formatted} pedidos están en espera.}}",
         "offTitle": "Usaste todos tus mensajes",
+        "waitingTitle": "Los mensajes adicionales esperan la confirmación de Shopify",
+        "waitingBody": "Se acabaron los mensajes de tu plan. Los pedidos se enviarán como mensajes adicionales en cuanto Shopify los confirme en tu suscripción.",
         "offBody": "Las confirmaciones están en pausa.",
         "offWays": "Activa los mensajes adicionales o mejora tu plan.",
         "offWaysTop": "Activa los mensajes adicionales para seguir confirmando.",

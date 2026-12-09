@@ -2504,6 +2504,7 @@
         "warningTitleFree": "{remaining, plural, one {# message gratuit restant} other {# messages gratuits restants}}",
         "warningBody": "Une fois épuisés, les messages de confirmation s’arrêtent pour les nouvelles commandes. Vos commandes et vos données restent telles quelles.",
         "warningBodyRenews": "Une fois épuisés, les messages de confirmation s’arrêtent pour les nouvelles commandes jusqu’à la remise à zéro de votre quota le {date}, ou jusqu’à ce que vous passiez à un forfait supérieur. Vos commandes et vos données restent telles quelles.",
+        "warningBodyExtra": "Une fois épuisés, les messages supplémentaires continuent à {rate} l’unité, jusqu’à {cap} sur cette période.",
         "criticalTitle": "Vous avez utilisé tous vos messages",
         "criticalBody": "Les messages de confirmation sont suspendus pour les nouvelles commandes. Vos commandes et vos données sont conservées. Choisissez un forfait pour reprendre.",
         "currentPlan": "Votre forfait actuel : {plan}",
@@ -3042,11 +3043,13 @@
       "status": {
         "on": "Activés",
         "off": "Désactivés",
-        "paused": "En pause"
+        "paused": "En pause",
+        "waiting": "En attente de Shopify"
       },
       "offBody": "Continuez à confirmer les commandes une fois les messages de votre forfait épuisés. {rate} par message, facturé par Shopify, jusqu’à une limite mensuelle que vous choisissez.",
       "switchOn": "Activer",
       "onBody": "{rate} par message, jusqu’à {cap} par période.",
+      "waitingBody": "Shopify n’a pas encore confirmé les messages supplémentaires sur votre abonnement. D’ici là, les commandes attendent une fois les messages de votre forfait épuisés.",
       "period": "Cette période",
       "usage": "{count, plural, one {{formatted} message supplémentaire} other {{formatted} messages supplémentaires}}, {spent} sur {cap}",
       "changeLimit": "Modifier la limite",
@@ -3087,6 +3090,8 @@
         "later": "Plus tard",
         "held": "{count, plural, one {{formatted} commande est en attente.} other {{formatted} commandes sont en attente.}}",
         "offTitle": "Vous avez utilisé tous vos messages",
+        "waitingTitle": "Les messages supplémentaires attendent la confirmation de Shopify",
+        "waitingBody": "Les messages de votre forfait sont épuisés. Les commandes partiront en messages supplémentaires dès que Shopify les aura confirmés sur votre abonnement.",
         "offBody": "Les confirmations sont en pause.",
         "offWays": "Activez les messages supplémentaires ou passez à un forfait supérieur.",
         "offWaysTop": "Activez les messages supplémentaires pour continuer à confirmer.",

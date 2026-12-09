@@ -15,7 +15,12 @@ export { ExtraMessagesCard } from './ui/embedded/ExtraMessagesCard'
 export { ExtraMessagesBanner } from './ui/embedded/ExtraMessagesBanner'
 export { ExtraMessagesMeter } from './ui/embedded/ExtraMessagesMeter'
 export { useExtraMessages } from './domain/useExtraMessages'
-export { extraMessagesBanner, isPausedBanner } from './domain/extraMessages'
+export {
+  extraMessagesBanner,
+  extraMessagesCarryOn,
+  isPausedBanner,
+} from './domain/extraMessages'
+export { useExtraMessagesFormat } from './domain/useExtraMessagesFormat'
 export type {
   ExtraMessagesBannerKind,
   ExtraMessagesView,

@@ -18,8 +18,10 @@ import {
   ExtraMessagesCard,
   PLAN_NAME_KEYS,
   PlanAllowanceSummary,
+  extraMessagesCarryOn,
   formatMessageCount,
   useExtraMessages,
+  useExtraMessagesFormat,
 } from '@/features/billing'
 import type {
   OnboardingBillingPlanConfig,
@@ -133,6 +135,12 @@ export function PlanTab({
     Boolean(currentPlanId) &&
     !isFree
   const extraMessages = useExtraMessages({ enabled: isShopifyBilled })
+  const extraFormat = useExtraMessagesFormat()
+  // Extra messages carry on past the plan, so its "run out" warning would
+  // mislead: the low banner says so and the used-up one gives way to the card.
+  const carryOn = extraMessagesCarryOn(extraMessages.view)
+  const shownBanner =
+    banner && !(carryOn && banner.kind === 'exhausted') ? banner : null
   const changePlan = () => {
     if (currentPlanId) void model.subscribe(currentPlanId)
   }
@@ -212,9 +220,14 @@ export function PlanTab({
   const bannerBody = !banner
     ? ''
     : banner.kind === 'low'
-      ? renewalDate
-        ? t('warningBodyRenews', { date: renewalDate })
-        : t('warningBody')
+      ? carryOn && extraMessages.view
+        ? t('warningBodyExtra', {
+            rate: extraFormat.money(extraMessages.view.rateMicros ?? 0),
+            cap: extraFormat.money(extraMessages.view.capMicros ?? 0),
+          })
+        : renewalDate
+          ? t('warningBodyRenews', { date: renewalDate })
+          : t('warningBody')
       : banner.kind === 'exhausted'
         ? t('criticalBody')
         : banner.kind === 'connect'
@@ -246,9 +259,9 @@ export function PlanTab({
           </p>
         </Banner>
       )}
-      {banner && (
+      {shownBanner && (
         <Banner
-          tone={banner.tone}
+          tone={shownBanner.tone}
           title={bannerTitle}
           action={billingAction ?? numberAction}
           secondaryAction={billingAction ? numberAction : undefined}

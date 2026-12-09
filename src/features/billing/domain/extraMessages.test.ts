@@ -2,7 +2,9 @@ import { describe, expect, it } from 'vitest'
 import {
   capInputText,
   extraMessagesBanner,
+  extraMessagesCarryOn,
   formatUsdMicros,
+  isExtraMessagesWaiting,
   isPausedBanner,
   messagesForCap,
   parseCapInput,
@@ -57,6 +59,22 @@ describe('extraMessagesBanner', () => {
     expect(
       extraMessagesBanner(extraMessagesView({ inTrial: true }, usedUp))
     ).toBeNull()
+  })
+
+  it('says held orders wait for Shopify when switched on before the meter shows', () => {
+    const on = { enabled: true, capMicros: 10_000_000, metered: false }
+    expect(isExtraMessagesWaiting(extraMessagesView(on))).toBe(true)
+    expect(extraMessagesCarryOn(extraMessagesView(on))).toBe(false)
+    expect(
+      extraMessagesBanner(extraMessagesView(on, { allowanceUsed: 1000 }))
+    ).toBe('waiting')
+    expect(
+      extraMessagesBanner(extraMessagesView(on, { allowanceUsed: 900 }))
+    ).toBeNull()
+    expect(isPausedBanner('waiting')).toBe(true)
+    const confirmed = { ...on, metered: true }
+    expect(isExtraMessagesWaiting(extraMessagesView(confirmed))).toBe(false)
+    expect(extraMessagesCarryOn(extraMessagesView(confirmed))).toBe(true)
   })
 
   it('offers from 80% while off, once per period', () => {
