@@ -30,8 +30,8 @@ Akeed supports Arabic, English, Urdu, Spanish and French templates with multiple
 
 | Language | Available styles |
 | --- | --- |
-| Arabic | Modern Standard, Egyptian, Gulf, Short |
-| English | Friendly, Professional, Direct, Short |
+| Arabic | Modern Standard, Egyptian, Gulf, Short, No opening before delivery |
+| English | Friendly, Professional, Direct, Short, No opening before delivery |
 | Urdu | Standard, Short |
 | Spanish | Standard, Short |
 | French | Standard, Short |
@@ -73,6 +73,10 @@ If your settings offer **Automatic by country**, choose it to let the customer's
 - **Friendly**: conversational tone.
 - **Professional**: formal business tone.
 - **Direct**: concise and action-first.
+
+### Stores that don't allow opening the shipment
+
+Choose **No opening before delivery** if customers can't open the shipment before accepting delivery. The message tells them so before they confirm, and that they can exchange or return the order if needed, so pick it only if your store offers that. It is available in Arabic and English; choose it for each language. To repeat the notice in the reminder, leave the reminder on **Same as the first message**.
 
 > [!INFO]
 > If you are unsure, start with Modern Standard (Arabic) and Friendly (English), then optimize based on response metrics.

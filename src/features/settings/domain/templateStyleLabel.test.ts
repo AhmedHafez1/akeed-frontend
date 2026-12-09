@@ -51,6 +51,17 @@ describe('templateStyleLabel', () => {
     )
   })
 
+  it('names the no-opening style without its version in both locales', () => {
+    for (const locale of ['ar', 'en'] as const) {
+      const messages = locale === 'ar' ? ar : en
+      expect(
+        templateStyleLabel(translators[locale], 'no_open_v1', locale, [
+          'no_open_v1',
+        ])
+      ).toBe(messages.settings.embedded.message.variantLabels.no_open)
+    }
+  })
+
   it('names the standard style after Arabic only for an Arabic message', () => {
     const labels = en.settings.embedded.message.variantLabels
     expect(templateStyleLabel(translators.en, 'standard_v1', 'ar')).toBe(

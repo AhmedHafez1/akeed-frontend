@@ -30,8 +30,8 @@ Akeed ofrece plantillas en árabe, inglés, urdu, español y francés con varios
 
 | Idioma | Estilos disponibles |
 | --- | --- |
-| Árabe | Estándar moderno, Egipcio, Del Golfo, Breve |
-| Inglés | Amigable, Profesional, Directo, Breve |
+| Árabe | Estándar moderno, Egipcio, Del Golfo, Breve, Sin abrir antes de la entrega |
+| Inglés | Amigable, Profesional, Directo, Breve, Sin abrir antes de la entrega |
 | Urdu | Estándar, Breve |
 | Español | Estándar, Breve |
 | Francés | Estándar, Breve |
@@ -73,6 +73,10 @@ Si tu configuración ofrece **Automático por país**, elígelo para que decida 
 - **Amigable**: tono conversacional.
 - **Profesional**: tono formal de negocios.
 - **Directo**: conciso y centrado en la acción.
+
+### Tiendas que no permiten abrir el paquete
+
+Elige **Sin abrir antes de la entrega** si tus clientes no pueden abrir el paquete antes de aceptar la entrega. El mensaje se lo avisa antes de que confirmen, y les dice que pueden cambiar o devolver el pedido si lo necesitan, así que elígelo solo si tu tienda lo ofrece. Está disponible en árabe e inglés; elígelo para cada idioma. Para repetir el aviso en el recordatorio, deja el recordatorio en **Igual que el primer mensaje**.
 
 > [!INFO]
 > Si tienes dudas, empieza con Estándar moderno (árabe) y Amigable (inglés), y luego optimiza según las métricas de respuesta.

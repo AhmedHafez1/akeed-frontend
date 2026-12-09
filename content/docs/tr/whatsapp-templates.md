@@ -30,8 +30,8 @@ Akeed; Arapça, İngilizce, Urduca, İspanyolca ve Fransızca şablonları farkl
 
 | Dil | Kullanılabilir üsluplar |
 | --- | --- |
-| Arapça | Modern Standart, Mısır, Körfez, Kısa |
-| İngilizce | Samimi, Profesyonel, Doğrudan, Kısa |
+| Arapça | Modern Standart, Mısır, Körfez, Kısa, Teslimden önce açılmaz |
+| İngilizce | Samimi, Profesyonel, Doğrudan, Kısa, Teslimden önce açılmaz |
 | Urduca | Standart, Kısa |
 | İspanyolca | Standart, Kısa |
 | Fransızca | Standart, Kısa |
@@ -73,6 +73,10 @@ Ayarlarınız **Ülkeye göre otomatik** seçeneğini sunuyorsa, müşterinin te
 - **Samimi**: sohbet havasında bir ton.
 - **Profesyonel**: resmî, kurumsal bir ton.
 - **Doğrudan**: kısa ve işlemi öne çıkaran.
+
+### Paketin açılmasına izin vermeyen mağazalar
+
+Müşteriler teslim almadan önce paketi açamıyorsa **Teslimden önce açılmaz** üslubunu seçin. Mesaj bunu müşteriye onaylamadan önce bildirir ve gerekirse siparişi değiştirebileceğini ya da iade edebileceğini söyler; bu yüzden yalnızca mağazanız bunu sunuyorsa seçin. Arapça ve İngilizce olarak kullanılabilir; her dil için ayrı seçin. Uyarının hatırlatmada da yer alması için hatırlatmayı **İlk mesajla aynı** olarak bırakın.
 
 > [!INFO]
 > Emin değilseniz Modern Standart (Arapça) ve Samimi (İngilizce) ile başlayın, ardından yanıt metriklerine göre iyileştirin.
