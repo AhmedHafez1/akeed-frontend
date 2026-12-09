@@ -17,6 +17,7 @@ export const ADMIN_SIGNALS = [
   'usage_attention',
   'failed_verification_rate',
   'webhook_failures',
+  'extra_messages_billing',
   'subscription_blocked',
   'credits_exhausted',
   'credits_low',
@@ -36,6 +37,7 @@ const signalLabels: Record<string, string> = {
   usage_attention: 'Plan usage above 80%',
   failed_verification_rate: 'High failed verification rate (24h)',
   webhook_failures: 'Webhook delivery failures (1h)',
+  extra_messages_billing: 'Extra messages not billed correctly',
   auto_confirmation_disabled: 'Auto-confirmation is disabled',
   subscription_blocked: 'Subscription is blocked',
   credits_exhausted: 'No credits left',
@@ -181,6 +183,23 @@ export function signalDetail(
     case 'webhook_failures': {
       const d = details.webhook_failures
       return d ? `${d.count} failed in the last hour` : null
+    }
+    case 'extra_messages_billing': {
+      const d = details.extra_messages_billing
+      if (!d) return null
+      const counted =
+        d.akeed_count !== null &&
+        d.shopify_count !== null &&
+        d.akeed_count !== d.shopify_count
+      const checked = ago(d.checked_at, now)
+      return join([
+        d.failed_reports > 0 &&
+          `${d.failed_reports} report${d.failed_reports === 1 ? '' : 's'} refused by Shopify`,
+        d.overdue_reports > 0 &&
+          `${d.overdue_reports} report${d.overdue_reports === 1 ? '' : 's'} overdue`,
+        counted &&
+          `Akeed ${d.akeed_count}, Shopify ${d.shopify_count}${checked ? ` (checked ${checked})` : ''}`,
+      ])
     }
     case 'credits_exhausted':
     case 'credits_low': {
