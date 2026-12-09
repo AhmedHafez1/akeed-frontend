@@ -175,6 +175,9 @@
   --otc-waiting: #eda42b;
   --otc-waiting-ink: #8f5206;
   --otc-waiting-symbol: #3a2200;
+  --otc-change: #3a7ec7;
+  --otc-change-ink: #1f5fa6;
+  --otc-change-symbol: #ffffff;
 
   --radius: 0.75rem;
 
@@ -339,6 +342,9 @@
   --otc-waiting: #f0b45e;
   --otc-waiting-ink: #f0b45e;
   --otc-waiting-symbol: #2e1b02;
+  --otc-change: #7ab4ee;
+  --otc-change-ink: #8fc0f2;
+  --otc-change-symbol: #0c2238;
 
   /*
    * Elevation on a dark surface: the light-mode shadows are tinted slate at
@@ -1582,6 +1588,21 @@
     --art-paper-fold: #f9e9c5;
     --art-paper-line: #edcd8d;
     --art-paper-mark: #9a5b08;
+  }
+  .otc-item[data-tone='change'] {
+    --otc-tone: var(--otc-change);
+    --otc-ink: var(--otc-change-ink);
+    --otc-symbol: var(--otc-change-symbol);
+    --art-paper-edge: #c3daf2;
+    --art-paper-fold: #deebf8;
+    --art-paper-line: #b6d1ee;
+    --art-paper-mark: #1f5fa6;
+  }
+  .dark .otc-item[data-tone='change'] {
+    --art-paper: #e9f3fc;
+    --art-paper-edge: #e9f3fc;
+    --art-paper-fold: #c5dcf3;
+    --art-paper-line: #9fc2e6;
   }
   .dark .otc-item[data-tone='canceled'] {
     --art-paper: #fcebe9;

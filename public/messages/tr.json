@@ -140,7 +140,7 @@
     }
   },
   "outcomes": {
-    "section_title": "Üç olası sonuç",
+    "section_title": "Dört olası sonuç",
     "main_title": "Her sipariş için net bir karar.",
     "description": "Müşteriniz ne yanıt verirse versin, sıradaki adımı bilirsiniz.",
     "request": "Onay isteği",
@@ -158,6 +158,11 @@
       "title": "Yanıt yok",
       "result": "Hatırlatma, sonra karar sizin",
       "description": "Göndermeden önce takip edin"
+    },
+    "change_requested": {
+      "title": "Değişiklik istendi",
+      "result": "Müşteriyle iletişime geçin",
+      "description": "Göndermeden önce değişikliği netleştirin"
     }
   },
   "trust": {
@@ -477,7 +482,7 @@
   "legal": {
     "termsEyebrow": "Yasal",
     "termsTitle": "Hizmet Koşulları",
-    "termsLastUpdated": "Son güncelleme: Mart 2026",
+    "termsLastUpdated": "Son güncelleme: Aralık 2026",
     "termsIntro": "Akeed’i kullanarak aşağıdaki hüküm ve koşulları kabul etmiş olursunuz.",
     "termsSection1Title": "1. Hizmetin Tanımı",
     "termsSection1Body": "Akeed, kapıda ödeme modeliyle çalışan e-ticaret mağazalarına WhatsApp tabanlı otomatik sipariş doğrulama hizmeti sunar.",
@@ -489,6 +494,8 @@
     "termsSection4Body": "Akeed \"olduğu gibi\" esasıyla sunulur. Hizmetin kesintisiz olacağını garanti etmeyiz ve hizmetin kullanımından doğan dolaylı zararlardan sorumlu değiliz.",
     "termsSection5Title": "5. Koşullarda Değişiklik",
     "termsSection5Body": "Bu koşulları dilediğimiz zaman değiştirme hakkımız saklıdır. Hizmeti kullanmaya devam etmeniz, güncellenmiş koşulları kabul ettiğiniz anlamına gelir.",
+    "termsSection6Title": "6. Yasaklı Faaliyetler",
+    "termsSection6Body": "Akeed’in, hukuka aykırı veya hileli her türlü faaliyette, İslam hukukuna (şeriat) veya genel ahlaka aykırı faaliyetlerde kullanılması yasaktır; buna İslam hukukunca haram kılınan ürün veya hizmetlerin satışı, pazarlanması veya tanıtımı da dahildir.\n\nİstenmeyen mesaj (spam) göndermek, gerekli izinleri almadan müşterilerle iletişime geçmek, yanıltıcı veya hakaret içeren içerik yayımlamak ve fikri mülkiyet haklarını ya da veri gizliliğini ihlal etmek de yasaktır.\n\nKullanıcı, WhatsApp, Meta ve Shopify politikalarına ile yürürlükteki yasa ve düzenlemelere uymakla yükümlüdür.\n\nAkeed, bu koşulları ihlal eden herhangi bir kullanıcıya hizmet vermeyi reddetme veya hesabını önceden bildirimde bulunmaksızın askıya alma ya da sonlandırma hakkını, yürürlükteki yasaların izin verdiği ölçüde saklı tutar.",
     "privacyEyebrow": "Gizlilik",
     "privacyTitle": "Gizlilik Politikası",
     "privacyLastUpdated": "Son güncelleme: 3 Aralık 2026",

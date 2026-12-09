@@ -1,21 +1,22 @@
 import type { OutcomeTone } from './outcomeTone'
 
-/** From one point to the middle of each third of the width. */
+/** From one point to the middle of each quarter of the width. */
 const BRANCHES: ReadonlyArray<{ tone: OutcomeTone; d: string }> = [
-  { tone: 'confirmed', d: 'M300 0C300 44 100 28 100 72' },
-  { tone: 'canceled', d: 'M300 0V72' },
-  { tone: 'waiting', d: 'M300 0C300 44 500 28 500 72' },
+  { tone: 'confirmed', d: 'M400 0C400 44 100 28 100 72' },
+  { tone: 'canceled', d: 'M400 0C400 44 300 28 300 72' },
+  { tone: 'waiting', d: 'M400 0C400 44 500 28 500 72' },
+  { tone: 'change', d: 'M400 0C400 44 700 28 700 72' },
 ]
 
 /**
- * The three curves of the side-by-side tree. Drawn left to right; the
+ * The four curves of the side-by-side tree. Drawn left to right; the
  * stylesheet flips the whole drawing for right-to-left.
  */
 export function OutcomeFan() {
   return (
     <svg
       className="otc-fan hidden md:block"
-      viewBox="0 0 600 72"
+      viewBox="0 0 800 72"
       preserveAspectRatio="none"
       fill="none"
       focusable="false"

@@ -9,16 +9,17 @@ import { OutcomeFan } from './OutcomeFan'
 import type { OutcomeTone } from './outcomeTone'
 
 const OUTCOMES: ReadonlyArray<{
-  key: 'confirmed' | 'canceled' | 'no_reply'
+  key: 'confirmed' | 'canceled' | 'no_reply' | 'change_requested'
   tone: OutcomeTone
 }> = [
   { key: 'confirmed', tone: 'confirmed' },
   { key: 'canceled', tone: 'canceled' },
   { key: 'no_reply', tone: 'waiting' },
+  { key: 'change_requested', tone: 'change' },
 ]
 
 /**
- * One request branching into three answers. It only reports when it is on
+ * One request branching into four answers. It only reports when it is on
  * screen; the one-time motion lives in the `.otc-*` rules of `globals.css`.
  */
 export function OutcomeTree({ isRTL }: { isRTL: boolean }) {
@@ -53,8 +54,8 @@ export function OutcomeTree({ isRTL }: { isRTL: boolean }) {
         <span />
       </div>
       <OutcomeFan />
-      {/* No column gap: the curves end at 1/6, 1/2 and 5/6 of the width. */}
-      <ul className="grid md:mt-2 md:grid-cols-3">
+      {/* No column gap: the curves end at 1/8, 3/8, 5/8 and 7/8 of the width. */}
+      <ul className="grid md:mt-2 md:grid-cols-4">
         {OUTCOMES.map(({ key, tone }, index) => (
           <OutcomeBranch
             key={key}

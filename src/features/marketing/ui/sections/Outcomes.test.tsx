@@ -24,17 +24,23 @@ const titles = () =>
 describe('Outcomes', () => {
   afterEach(() => vi.unstubAllGlobals())
 
-  it('names the request, the three answers and what to do next', () => {
+  it('names the request, the four answers and what to do next', () => {
     renderMarketing(<Outcomes />, 'en')
 
     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe(
       'Every order. A clear decision.'
     )
     expect(screen.getByText('Confirmation request')).toBeTruthy()
-    expect(titles()).toEqual(['Confirmed', 'Canceled', 'No response'])
+    expect(titles()).toEqual([
+      'Confirmed',
+      'Canceled',
+      'No response',
+      'Change requested',
+    ])
     expect(outcomes()[0].textContent).toContain('Ready to ship')
     expect(outcomes()[1].textContent).toContain('Do not ship')
     expect(outcomes()[2].textContent).toContain('Remind, then decide')
+    expect(outcomes()[3].textContent).toContain('Contact the customer')
   })
 
   it('presents alternatives, not numbered steps', () => {
@@ -55,9 +61,14 @@ describe('Outcomes', () => {
   it('renders in Arabic', () => {
     renderMarketing(<Outcomes />, 'ar')
 
-    expect(screen.getByText('ثلاث نتائج محتملة')).toBeTruthy()
+    expect(screen.getByText('أربع نتائج محتملة')).toBeTruthy()
     expect(screen.getByText('طلب التأكيد')).toBeTruthy()
-    expect(titles()).toEqual(['تم التأكيد', 'تم الإلغاء', 'لا يوجد رد'])
+    expect(titles()).toEqual([
+      'تم التأكيد',
+      'تم الإلغاء',
+      'لا يوجد رد',
+      'طلب تعديل',
+    ])
   })
 
   it('holds the tree until it is on screen', () => {

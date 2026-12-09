@@ -19,6 +19,12 @@ function Stroke({ d, order = 0 }: { d: string; order?: number }) {
 
 /** Each symbol is drawn around the badge centre at 134, 104. */
 const SYMBOLS: Record<OutcomeTone, ReactNode> = {
+  change: (
+    <>
+      <Stroke d="M124 114L125.5 107L141 91.5L146.5 97L131 112.5Z" />
+      <Stroke d="M137.5 95L143 100.5" order={1} />
+    </>
+  ),
   confirmed: <Stroke d="M122.5 104.5L130.5 112.5L146 96" />,
   canceled: (
     <>

@@ -49,9 +49,14 @@ export function LegalDocumentPage({
               <h2 className="text-foreground text-lg font-bold">
                 {section.title}
               </h2>
-              <p className="text-foreground/70 mt-3 text-sm leading-relaxed sm:text-base sm:leading-8">
-                {section.body}
-              </p>
+              {section.body.split('\n\n').map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-foreground/70 mt-3 text-sm leading-relaxed sm:text-base sm:leading-8"
+                >
+                  {paragraph}
+                </p>
+              ))}
             </section>
           ))}
         </div>

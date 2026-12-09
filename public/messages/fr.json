@@ -140,7 +140,7 @@
     }
   },
   "outcomes": {
-    "section_title": "Trois issues possibles",
+    "section_title": "Quatre issues possibles",
     "main_title": "Chaque commande, une décision claire.",
     "description": "Quelle que soit la réponse du client, vous savez quoi faire ensuite.",
     "request": "Demande de confirmation",
@@ -158,6 +158,11 @@
       "title": "Pas de réponse",
       "result": "Rappel, puis vous décidez",
       "description": "Relancez avant d’expédier"
+    },
+    "change_requested": {
+      "title": "Modification demandée",
+      "result": "Contactez le client",
+      "description": "Convenez de la modification avant l’expédition"
     }
   },
   "trust": {
@@ -477,7 +482,7 @@
   "legal": {
     "termsEyebrow": "Mentions légales",
     "termsTitle": "Conditions d’utilisation",
-    "termsLastUpdated": "Dernière mise à jour : mars 2026",
+    "termsLastUpdated": "Dernière mise à jour : décembre 2026",
     "termsIntro": "En utilisant Akeed, vous acceptez les conditions générales suivantes.",
     "termsSection1Title": "1. Description du service",
     "termsSection1Body": "Akeed fournit un service automatisé de vérification des commandes par WhatsApp aux boutiques en ligne qui proposent le paiement à la livraison.",
@@ -489,6 +494,8 @@
     "termsSection4Body": "Akeed est fourni « en l’état ». Nous ne garantissons pas un service ininterrompu et ne sommes pas responsables des dommages indirects résultant de l’utilisation du service.",
     "termsSection5Title": "5. Modification des conditions",
     "termsSection5Body": "Nous nous réservons le droit de modifier ces conditions à tout moment. La poursuite de l’utilisation du service vaut acceptation des conditions mises à jour.",
+    "termsSection6Title": "6. Activités interdites",
+    "termsSection6Body": "Il est interdit d’utiliser Akeed pour toute activité illégale ou frauduleuse, ou contraire à la loi islamique (charia) ou aux bonnes mœurs, y compris la vente, la commercialisation ou la promotion de produits ou de services interdits par la charia islamique.\n\nIl est également interdit d’envoyer des messages indésirables (spam), de contacter des clients sans le consentement requis, de publier un contenu trompeur ou injurieux, et de porter atteinte aux droits de propriété intellectuelle ou à la confidentialité des données.\n\nL’utilisateur s’engage à respecter les politiques de WhatsApp, de Meta et de Shopify, ainsi que les lois et règlements applicables.\n\nAkeed se réserve le droit de refuser le service à tout utilisateur qui enfreint ces conditions, ou de suspendre ou de résilier son compte, sans préavis, dans la mesure permise par la loi applicable.",
     "privacyEyebrow": "Confidentialité",
     "privacyTitle": "Politique de confidentialité",
     "privacyLastUpdated": "Dernière mise à jour : 3 décembre 2026",
