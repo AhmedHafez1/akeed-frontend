@@ -11,6 +11,15 @@ export { PlanRequiredStep } from './ui/embedded/PlanRequiredStep'
 export { useShopifySubscribe } from './domain/useShopifySubscribe'
 export type { ShopifySubscribeFailure } from './domain/useShopifySubscribe'
 export { PlanAllowanceSummary } from './ui/embedded/PlanAllowanceSummary'
+export { ExtraMessagesCard } from './ui/embedded/ExtraMessagesCard'
+export { ExtraMessagesBanner } from './ui/embedded/ExtraMessagesBanner'
+export { ExtraMessagesMeter } from './ui/embedded/ExtraMessagesMeter'
+export { useExtraMessages } from './domain/useExtraMessages'
+export { extraMessagesBanner, isPausedBanner } from './domain/extraMessages'
+export type {
+  ExtraMessagesBannerKind,
+  ExtraMessagesView,
+} from './domain/extraMessages'
 export {
   PLAN_NAME_KEYS,
   formatMessageCount,
