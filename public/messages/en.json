@@ -3625,6 +3625,7 @@
           "direct": "Direct",
           "short": "Short",
           "detailed": "Detailed",
+          "no_open": "No opening before delivery",
           "auto": "Automatic by country"
         },
         "previewHeading": "Preview",

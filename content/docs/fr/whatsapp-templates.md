@@ -30,8 +30,8 @@ Akeed propose des modèles en arabe, anglais, ourdou, espagnol et français, dan
 
 | Langue | Styles disponibles |
 | --- | --- |
-| Arabe | Arabe standard moderne, Égyptien, Golfe, Court |
-| Anglais | Chaleureux, Professionnel, Direct, Court |
+| Arabe | Arabe standard moderne, Égyptien, Golfe, Court, Sans ouverture avant réception |
+| Anglais | Chaleureux, Professionnel, Direct, Court, Sans ouverture avant réception |
 | Ourdou | Standard, Court |
 | Espagnol | Standard, Court |
 | Français | Standard, Court |
@@ -73,6 +73,10 @@ Si vos paramètres proposent **Automatique selon le pays**, choisissez cette opt
 - **Chaleureux** : un ton conversationnel.
 - **Professionnel** : un ton formel et professionnel.
 - **Direct** : concis, centré sur l’action.
+
+### Boutiques qui n’autorisent pas l’ouverture du colis
+
+Choisissez **Sans ouverture avant réception** si vos clients ne peuvent pas ouvrir le colis avant d’accepter la livraison. Le message les en informe avant qu’ils confirment, et précise qu’ils peuvent échanger ou retourner la commande si besoin : ne le choisissez que si votre boutique le propose. Il existe en arabe et en anglais ; choisissez-le pour chaque langue. Pour répéter cet avis dans le rappel, laissez le rappel sur **Identique au premier message**.
 
 > [!INFO]
 > En cas de doute, commencez par Arabe standard moderne (arabe) et Chaleureux (anglais), puis optimisez d’après les indicateurs de réponse.
