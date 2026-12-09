@@ -101,6 +101,39 @@ export type ExtraMessagesBannerKind =
   | 'cap'
   /** On, but paused until the merchant accepts a raised rate. */
   | 'rate'
+  /** On, plan used up, but Shopify has not listed the meter yet: orders wait. */
+  | 'waiting'
+
+/**
+ * Switched on by the merchant but not yet usable: Shopify has not listed the
+ * extra-message meter on the subscription, so the plan's limit still applies.
+ */
+export function isExtraMessagesWaiting(
+  view: ExtraMessagesView | null | undefined
+): boolean {
+  return Boolean(
+    view?.offered &&
+    view.enabled &&
+    !view.needsConsent &&
+    !view.metered &&
+    !view.inTrial
+  )
+}
+
+/** Extra messages will carry on once the plan's messages run out. */
+export function extraMessagesCarryOn(
+  view: ExtraMessagesView | null | undefined
+): boolean {
+  return Boolean(
+    view?.offered &&
+    view.enabled &&
+    !view.needsConsent &&
+    view.metered &&
+    !view.inTrial &&
+    view.rateMicros !== null &&
+    view.capMicros !== null
+  )
+}
 
 /** The share of the plan after which the offer appears, as today's warning. */
 const OFFER_FROM_PERCENT = 80
@@ -108,12 +141,19 @@ const NEAR_CAP_PERCENT = 90
 
 /**
  * Which extra-message banner the dashboard shows, if any. Stores that cannot
- * bill extra messages yet (outside the rollout, in a trial, without the
- * Shopify meter) see none and keep today's plan banners.
+ * bill extra messages yet (outside the rollout, in a trial) see none and keep
+ * today's plan banners. A store that switched them on before Shopify listed
+ * the meter is told its held orders are waiting for Shopify.
  */
 export function extraMessagesBanner(
   view: ExtraMessagesView | null | undefined
 ): ExtraMessagesBannerKind | null {
+  if (isExtraMessagesWaiting(view) && view?.period) {
+    const { allowanceUsed, allowanceLimit } = view.period
+    return allowanceLimit > 0 && allowanceUsed >= allowanceLimit
+      ? 'waiting'
+      : null
+  }
   if (!view?.offered || !view.metered || view.inTrial || !view.period)
     return null
   if (view.rateMicros === null) return null
@@ -139,5 +179,7 @@ export function extraMessagesBanner(
 
 /** The banners that mean confirmations are paused, in place of the plan's. */
 export function isPausedBanner(kind: ExtraMessagesBannerKind | null) {
-  return kind === 'off' || kind === 'cap' || kind === 'rate'
+  return (
+    kind === 'off' || kind === 'cap' || kind === 'rate' || kind === 'waiting'
+  )
 }

@@ -14,6 +14,7 @@ import {
 import { useTranslations } from 'next-intl'
 import {
   capInputText,
+  isExtraMessagesWaiting,
   parseCapInput,
   type CapInputProblem,
   type ExtraMessagesView,
@@ -87,7 +88,14 @@ export function ExtraMessagesCard({
   const limits = view.capLimits
   const rate = format.money(rateMicros)
   const paused = view.enabled && view.needsConsent
-  const status = paused ? 'paused' : view.enabled ? 'on' : 'off'
+  const waiting = isExtraMessagesWaiting(view)
+  const status = paused
+    ? 'paused'
+    : waiting
+      ? 'waiting'
+      : view.enabled
+        ? 'on'
+        : 'off'
   const run = async (change: () => Promise<unknown>) => {
     setFailed(false)
     try {
@@ -115,7 +123,7 @@ export function ExtraMessagesCard({
       </Text>
       <Badge
         tone={
-          status === 'paused'
+          status === 'paused' || status === 'waiting'
             ? 'warning'
             : status === 'on'
               ? 'success'
@@ -206,6 +214,11 @@ export function ExtraMessagesCard({
         <BlockStack gap="200">
           {header}
           <Text as="p">{t('onBody', { rate, cap: format.money(cap) })}</Text>
+          {waiting && (
+            <Text as="p" tone="caution">
+              {t('waitingBody')}
+            </Text>
+          )}
         </BlockStack>
         {trialDate ? (
           <Text as="p" tone="subdued">

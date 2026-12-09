@@ -2504,6 +2504,7 @@
         "warningTitleFree": "{remaining, plural, one {# ücretsiz mesaj kaldı} other {# ücretsiz mesaj kaldı}}",
         "warningBody": "Mesajlar bittiğinde yeni siparişler için onay mesajları durur. Siparişleriniz ve verileriniz olduğu gibi kalır.",
         "warningBodyRenews": "Mesajlar bittiğinde, hakkınız {date} tarihinde yenilenene veya daha büyük bir plana geçene kadar yeni siparişler için onay mesajları durur. Siparişleriniz ve verileriniz olduğu gibi kalır.",
+        "warningBodyExtra": "Bittiğinde ek mesajlar mesaj başına {rate} ücretle, bu dönemde en fazla {cap} olacak şekilde devam eder.",
         "criticalTitle": "Tüm mesajlarınızı kullandınız",
         "criticalBody": "Yeni siparişler için onay mesajları duraklatıldı. Siparişleriniz ve verileriniz korunur. Devam etmek için bir plan seçin.",
         "currentPlan": "Mevcut planınız: {plan}",
@@ -3042,11 +3043,13 @@
       "status": {
         "on": "Açık",
         "off": "Kapalı",
-        "paused": "Duraklatıldı"
+        "paused": "Duraklatıldı",
+        "waiting": "Shopify bekleniyor"
       },
       "offBody": "Planınızın mesajları bittikten sonra da siparişleri onaylamaya devam edin. Mesaj başına {rate}, Shopify üzerinden faturalanır, belirlediğiniz aylık limite kadar.",
       "switchOn": "Aç",
       "onBody": "Mesaj başına {rate}, her dönem en fazla {cap}.",
+      "waitingBody": "Shopify, aboneliğinizdeki ek mesajları henüz onaylamadı. Onaylayana kadar paketinizin mesajları bittiğinde siparişler bekler.",
       "period": "Bu dönem",
       "usage": "{count, plural, one {{formatted} ek mesaj} other {{formatted} ek mesaj}}, {spent} / {cap}",
       "changeLimit": "Limiti değiştir",
@@ -3087,6 +3090,8 @@
         "later": "Daha sonra",
         "held": "{count, plural, one {{formatted} sipariş bekliyor.} other {{formatted} sipariş bekliyor.}}",
         "offTitle": "Tüm mesajlarınızı kullandınız",
+        "waitingTitle": "Ek mesajlar Shopify onayını bekliyor",
+        "waitingBody": "Paketinizin mesajları bitti. Shopify aboneliğinizde onayladığı anda siparişler ek mesaj olarak gönderilecek.",
         "offBody": "Onaylar duraklatıldı.",
         "offWays": "Ek mesajları açın veya planınızı yükseltin.",
         "offWaysTop": "Onaylamaya devam etmek için ek mesajları açın.",

@@ -3726,6 +3726,7 @@
         "warningTitleFree": "{remaining, plural, one {# free message left} other {# free messages left}}",
         "warningBody": "When they run out, confirmation messages stop for new orders. Your orders and data stay as they are.",
         "warningBodyRenews": "When they run out, confirmation messages stop for new orders until your allowance resets on {date}, or until you move to a larger plan. Your orders and data stay as they are.",
+        "warningBodyExtra": "When they run out, extra messages carry on at {rate} each, up to {cap} this period.",
         "criticalTitle": "You've used all your messages",
         "criticalBody": "Confirmation messages are paused for new orders. Your orders and data are kept. Choose a plan to resume.",
         "currentPlan": "Your current plan: {plan}",
@@ -4264,11 +4265,13 @@
       "status": {
         "on": "On",
         "off": "Off",
-        "paused": "Paused"
+        "paused": "Paused",
+        "waiting": "Waiting for Shopify"
       },
       "offBody": "Keep confirming orders after your plan's messages run out. {rate} per message, billed by Shopify, up to a monthly limit you set.",
       "switchOn": "Switch on",
       "onBody": "{rate} per message, up to {cap} each period.",
+      "waitingBody": "Shopify hasn't confirmed extra messages on your subscription yet. Until it does, orders wait once your plan's messages run out.",
       "period": "This period",
       "usage": "{count, plural, one {{formatted} extra message} other {{formatted} extra messages}}, {spent} of {cap}",
       "changeLimit": "Change limit",
@@ -4309,6 +4312,8 @@
         "later": "Maybe later",
         "held": "{count, plural, one {{formatted} order is waiting.} other {{formatted} orders are waiting.}}",
         "offTitle": "You've used all your messages",
+        "waitingTitle": "Extra messages are waiting for Shopify",
+        "waitingBody": "Your plan's messages have run out. Orders will send as extra messages once Shopify confirms them on your subscription.",
         "offBody": "Confirmations are paused.",
         "offWays": "Switch on extra messages or upgrade your plan.",
         "offWaysTop": "Switch on extra messages to keep confirming.",
