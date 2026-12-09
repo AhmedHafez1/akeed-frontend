@@ -47,6 +47,7 @@ function Harness({
   onDismiss = vi.fn(),
   onChoosePlan = vi.fn(),
   extraMeter,
+  extraCarriesOn,
 }: {
   view?: MessageUsageView
   initialCards?: TipCardView[]
@@ -55,6 +56,7 @@ function Harness({
   onDismiss?: (id: string) => void
   onChoosePlan?: () => void
   extraMeter?: React.ReactNode
+  extraCarriesOn?: boolean
 }) {
   const panels = useHeaderPanels('metrics')
   const [cards, setCards] = useState(initialCards)
@@ -90,6 +92,7 @@ function Harness({
         }}
         onChoosePlan={onChoosePlan}
         extraMeter={extraMeter}
+        extraCarriesOn={extraCarriesOn}
       />
       <button type="button">Outside</button>
     </div>
@@ -209,6 +212,26 @@ describe('HeaderTools', () => {
     expect(
       within(dialog).queryByRole('button', { name: 'Choose a plan' })
     ).toBeNull()
+  })
+
+  it('keeps the indicator calm while extra messages carry on, red once they pause', () => {
+    const exhausted: MessageUsageView = {
+      ...warning,
+      used: 30,
+      remaining: 0,
+      fill: 100,
+      state: 'exhausted',
+    }
+    const critical = 'var(--p-color-bg-surface-critical)'
+    const { unmount } = renderEmbedded(
+      <Harness view={exhausted} extraCarriesOn />,
+      'en'
+    )
+    expect(usageTrigger().style.background).not.toBe(critical)
+    unmount()
+
+    renderEmbedded(<Harness view={exhausted} />, 'en')
+    expect(usageTrigger().style.background).toBe(critical)
   })
 
   it('shows only the counts below the warning threshold', () => {

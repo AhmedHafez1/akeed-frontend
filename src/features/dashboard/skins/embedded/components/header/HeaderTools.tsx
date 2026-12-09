@@ -35,11 +35,16 @@ export interface HeaderToolsProps {
   onChoosePlan: () => void
   /** Extra messages this period, under the allowance. */
   extraMeter?: ReactNode
+  /** Extra messages keep confirmations going past the plan. */
+  extraCarriesOn?: boolean
 }
 
-function usageTone(view: MessageUsageView): HeaderTriggerTone {
+function usageTone(
+  view: MessageUsageView,
+  extraCarriesOn: boolean
+): HeaderTriggerTone {
   if (view.kind !== 'known') return 'neutral'
-  if (view.state === 'exhausted') return 'critical'
+  if (view.state === 'exhausted') return extraCarriesOn ? 'neutral' : 'critical'
   if (view.state === 'warning') return 'warning'
   return 'neutral'
 }
@@ -54,6 +59,7 @@ export function HeaderTools({
   tips,
   onChoosePlan,
   extraMeter,
+  extraCarriesOn = false,
 }: HeaderToolsProps) {
   const t = useTranslations('dashboard.headerTools')
   const { locale } = useLocaleInfo()
@@ -131,7 +137,7 @@ export function HeaderTools({
         accessibilityLabel={
           usageLabel === usageFullLabel ? undefined : usageFullLabel
         }
-        tone={usageTone(view)}
+        tone={usageTone(view, extraCarriesOn)}
         loading={view.kind === 'loading'}
         expanded={openPanel === 'usage'}
         controls={usagePanelId}

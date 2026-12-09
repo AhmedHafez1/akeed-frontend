@@ -164,6 +164,7 @@ export function MainEmbeddedSkin() {
         onDismiss: tips.onDismiss,
       }}
       extraMeter={extraMeter}
+      extraCarriesOn={Boolean(extraMeter) && !extraPausesConfirmations}
       onChoosePlan={() => choosePlan(panels.usageTriggerRef.current)}
     />
   )
