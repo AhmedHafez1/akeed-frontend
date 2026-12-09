@@ -1,6 +1,6 @@
 'use client'
 
-import { useId } from 'react'
+import { useId, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useBreakpoints } from '@shopify/polaris'
 import { GaugeIcon, LightbulbIcon } from '@shopify/polaris-icons'
@@ -33,6 +33,8 @@ export interface HeaderToolsProps {
   }
   /** Opens the plan picker; focus comes back to the usage trigger. */
   onChoosePlan: () => void
+  /** Extra messages this period, under the allowance. */
+  extraMeter?: ReactNode
 }
 
 function usageTone(view: MessageUsageView): HeaderTriggerTone {
@@ -51,6 +53,7 @@ export function HeaderTools({
   usage,
   tips,
   onChoosePlan,
+  extraMeter,
 }: HeaderToolsProps) {
   const t = useTranslations('dashboard.headerTools')
   const { locale } = useLocaleInfo()
@@ -147,6 +150,7 @@ export function HeaderTools({
             view={view}
             isRefreshing={usage.isRefreshing}
             onRetry={usage.retry}
+            extraMeter={extraMeter}
             onChoosePlan={() => {
               close()
               onChoosePlan()
