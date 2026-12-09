@@ -30,6 +30,41 @@ describe('admin signal labels and facts', () => {
     )
   })
 
+  it('says which extra-message reports failed and how the counts differ', () => {
+    const detail = (d: {
+      failed_reports: number
+      overdue_reports: number
+      akeed_count: number | null
+      shopify_count: number | null
+    }) =>
+      signalDetail(
+        'extra_messages_billing',
+        {
+          extra_messages_billing: {
+            ...d,
+            checked_at: '2026-11-12T09:00:00Z',
+          },
+        },
+        now
+      )
+    expect(
+      detail({
+        failed_reports: 1,
+        overdue_reports: 2,
+        akeed_count: 5,
+        shopify_count: 5,
+      })
+    ).toBe('1 report refused by Shopify · 2 reports overdue')
+    expect(
+      detail({
+        failed_reports: 0,
+        overdue_reports: 0,
+        akeed_count: 3,
+        shopify_count: 2,
+      })
+    ).toBe('Akeed 3, Shopify 2 (checked 3h ago)')
+  })
+
   it('says which paid plan was lost and how many paid days are left', () => {
     expect(
       signalDetail(

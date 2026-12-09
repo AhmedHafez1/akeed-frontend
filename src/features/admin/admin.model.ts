@@ -150,6 +150,14 @@ export interface AdminSignalDetails {
   usage_attention?: AdminSignalUsageDetail
   failed_verification_rate?: { failed: number; total: number }
   webhook_failures?: { count: number }
+  extra_messages_billing?: {
+    failed_reports: number
+    overdue_reports: number
+    /** The last daily comparison with Shopify; null until one ran. */
+    akeed_count: number | null
+    shopify_count: number | null
+    checked_at: string | null
+  }
   credits_exhausted?: AdminSignalCreditDetail
   credits_low?: AdminSignalCreditDetail
   onboarding_incomplete?: { since: string | null }
