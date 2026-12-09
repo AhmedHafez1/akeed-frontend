@@ -339,6 +339,11 @@ const WHATSAPP_SENDER_FIXTURE = {
 }
 
 export const api = {
+  async put<T>(url: string, data?: unknown): Promise<T> {
+    if (isEmbeddedDashboardFixture())
+      return embeddedDashboardRequest<T>('PUT', url, data)
+    throw new Error(`Blocked fixture PUT: ${url}`)
+  },
   async patch<T>(url: string, data?: unknown): Promise<T> {
     if (isWhatsappSenderUrl(url) && usesWhatsappFixture())
       return whatsappSenderRequest<T>('PATCH', url, data)

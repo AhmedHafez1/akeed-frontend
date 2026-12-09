@@ -46,6 +46,8 @@ function Harness({
   onSeen = vi.fn(),
   onDismiss = vi.fn(),
   onChoosePlan = vi.fn(),
+  extraMeter,
+  extraCarriesOn,
 }: {
   view?: MessageUsageView
   initialCards?: TipCardView[]
@@ -53,6 +55,8 @@ function Harness({
   onSeen?: (id: string) => void
   onDismiss?: (id: string) => void
   onChoosePlan?: () => void
+  extraMeter?: React.ReactNode
+  extraCarriesOn?: boolean
 }) {
   const panels = useHeaderPanels('metrics')
   const [cards, setCards] = useState(initialCards)
@@ -87,6 +91,8 @@ function Harness({
           },
         }}
         onChoosePlan={onChoosePlan}
+        extraMeter={extraMeter}
+        extraCarriesOn={extraCarriesOn}
       />
       <button type="button">Outside</button>
     </div>
@@ -181,6 +187,51 @@ describe('HeaderTools', () => {
     expect(within(dialog).getAllByRole('progressbar')).toHaveLength(1)
     expect(dialog.textContent).not.toContain('30,000')
     expect(dialog.textContent).not.toContain('29,982')
+  })
+
+  it('shows only the two meters while extra messages carry on past the plan', () => {
+    renderEmbedded(
+      <Harness
+        view={{
+          ...warning,
+          used: 30,
+          remaining: 0,
+          fill: 100,
+          state: 'exhausted',
+        }}
+        extraMeter={<p>Extra messages meter</p>}
+      />,
+      'en'
+    )
+    fireEvent.click(usageTrigger())
+
+    const dialog = screen.getByRole('dialog', { name: 'Message usage' })
+    expect(within(dialog).getByText('30 / 30 used')).toBeTruthy()
+    expect(within(dialog).getByText('Extra messages meter')).toBeTruthy()
+    expect(within(dialog).queryByText(/messages remaining/)).toBeNull()
+    expect(
+      within(dialog).queryByRole('button', { name: 'Choose a plan' })
+    ).toBeNull()
+  })
+
+  it('keeps the indicator calm while extra messages carry on, red once they pause', () => {
+    const exhausted: MessageUsageView = {
+      ...warning,
+      used: 30,
+      remaining: 0,
+      fill: 100,
+      state: 'exhausted',
+    }
+    const critical = 'var(--p-color-bg-surface-critical)'
+    const { unmount } = renderEmbedded(
+      <Harness view={exhausted} extraCarriesOn />,
+      'en'
+    )
+    expect(usageTrigger().style.background).not.toBe(critical)
+    unmount()
+
+    renderEmbedded(<Harness view={exhausted} />, 'en')
+    expect(usageTrigger().style.background).toBe(critical)
   })
 
   it('shows only the counts below the warning threshold', () => {

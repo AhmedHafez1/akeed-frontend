@@ -1,10 +1,18 @@
 'use client'
 
 import { useCallback, useMemo, useState } from 'react'
-import { BlockStack, Page } from '@shopify/polaris'
+import { Banner, BlockStack, Page } from '@shopify/polaris'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
-import { UpgradePlansModal } from '@/features/billing'
+import {
+  ExtraMessagesBanner,
+  ExtraMessagesMeter,
+  UpgradePlansModal,
+  extraMessagesBanner,
+  isPausedBanner,
+  useExtraMessages,
+  useShopifySubscribe,
+} from '@/features/billing'
 import { TipBannerEmbedded, useTipCards } from '@/features/tips'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
@@ -100,6 +108,41 @@ export function MainEmbeddedSkin() {
           ? document.activeElement
           : null),
     })
+  // A paid store on Shopify's own plan page chooses its plan there; showing
+  // Akeed's cards first would make it choose twice.
+  const state = activation.state
+  const canSubscribe = state?.permissions?.canUpdateConfiguration
+  const hostedPricing = state?.billingCheckoutMode === 'hosted'
+  const paidPlanId = state?.sendingAvailability?.currentPlanId
+  const shopifyPlans = useShopifySubscribe(hostParam)
+  const choosePlan = (target?: HTMLElement | null) => {
+    if (hostedPricing && paidPlanId && paidPlanId !== 'starter')
+      void shopifyPlans.subscribe(paidPlanId)
+    else openPlans(target)
+  }
+  const extra = useExtraMessages({ enabled: hostedPricing })
+  const extraKind =
+    state?.sendingAvailability?.reason === 'billing_not_active'
+      ? null
+      : extraMessagesBanner(extra.view)
+  const extraBanner =
+    extraKind && extra.view ? (
+      <ExtraMessagesBanner
+        kind={extraKind}
+        view={extra.view}
+        isSaving={extra.isSaving}
+        canEdit={canSubscribe === true}
+        onSwitchOn={extra.switchOn}
+        onDismiss={extra.dismissPrompt}
+        onChangeLimit={activation.openPlanSettings}
+        onUpgrade={() => choosePlan()}
+      />
+    ) : null
+  const extraPausesConfirmations = isPausedBanner(extraKind)
+  const extraMeter =
+    extra.view?.enabled && !extra.view.inTrial ? (
+      <ExtraMessagesMeter view={extra.view} />
+    ) : undefined
   const closePlans = () => {
     const target = plansReturnFocus?.target
     setPlansReturnFocus(null)
@@ -120,7 +163,9 @@ export function MainEmbeddedSkin() {
         onAction: tips.onAction,
         onDismiss: tips.onDismiss,
       }}
-      onChoosePlan={() => openPlans(panels.usageTriggerRef.current)}
+      extraMeter={extraMeter}
+      extraCarriesOn={Boolean(extraMeter) && !extraPausesConfirmations}
+      onChoosePlan={() => choosePlan(panels.usageTriggerRef.current)}
     />
   )
 
@@ -168,6 +213,11 @@ export function MainEmbeddedSkin() {
             onAction={tips.onAction}
             onDismiss={tips.onDismiss}
           />
+          {shopifyPlans.error && (
+            <Banner tone="critical" onDismiss={shopifyPlans.clearError}>
+              <p>{shopifyPlans.error}</p>
+            </Banner>
+          )}
           {(activation.showLiveBanner || activation.showPausedBanner) && (
             <DashboardActivationSection activation={activation} />
           )}
@@ -183,7 +233,7 @@ export function MainEmbeddedSkin() {
                   }
                   timeZone="UTC"
                   hostParam={hostParam}
-                  onChoosePlan={() => openPlans()}
+                  onChoosePlan={() => choosePlan()}
                 />
                 <EmbeddedPageHeader
                   title={renderTitle(null)}
@@ -207,7 +257,9 @@ export function MainEmbeddedSkin() {
                 renderTitle={renderTitle}
                 headerActions={headerActions}
                 afterHeader={reviewPromptCard}
-                onChoosePlan={() => openPlans()}
+                extraMessagesBanner={extraBanner}
+                hideCapacityWarning={extraPausesConfirmations}
+                onChoosePlan={() => choosePlan()}
                 onEditSettings={activation.openQuietHours}
                 onViewNeedsAction={(reason) =>
                   updateParams({
@@ -245,7 +297,9 @@ export function MainEmbeddedSkin() {
               title={renderTitle(null)}
               headerActions={headerActions}
               afterHeader={reviewPromptCard}
-              onChoosePlan={() => openPlans()}
+              extraMessagesBanner={extraBanner}
+              hideCapacityWarning={extraPausesConfirmations}
+              onChoosePlan={() => choosePlan()}
               tab={confirmationsTab}
               reason={needsActionReason}
               onEditSettings={activation.openQuietHours}

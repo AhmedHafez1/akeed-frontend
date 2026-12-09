@@ -5,6 +5,8 @@ import type {
   VerificationItem,
 } from '@/features/dashboard/model/dashboard.model'
 import { ApiError } from '@/shared/lib/http'
+import type { ExtraMessagesView } from '@/features/billing/domain/extraMessages'
+import { extraMessagesView } from '@/features/billing/testing/extraMessagesFixture'
 
 /*
  * The embedded dashboard and confirmations list over synthetic data shaped
@@ -17,6 +19,11 @@ import { ApiError } from '@/shared/lib/http'
  * which the banner and plan picker offer to renew; add `&free=available` to
  * show an unclaimed Starter), `race` (the customer
  * settles every change request before the merchant's action lands).
+ *
+ * `extra=` makes the shop a Pro store on Shopify's plan page and picks its
+ * extra-message state: `offer` (80% used, off), `off` (used up, 12 orders
+ * waiting), `on`, `near` (90% of the limit), `cap` (limit reached, 3
+ * waiting), `rate` (a raised rate to accept) or `trial`.
  *
  * Three orders carry an open change request: one whose customer was told,
  * one told nothing (no balance) whose updated confirmation failed for the
@@ -230,13 +237,93 @@ let loadedScenario = ''
 const requests: string[] = []
 
 function ensureScenario() {
-  if (loadedScenario === scenario()) return
-  loadedScenario = scenario()
-  rows = loadedScenario === 'empty' ? [] : buildRows()
+  const key = `${scenario()}|${extraParam()}`
+  if (loadedScenario === key) return
+  loadedScenario = key
+  rows = scenario() === 'empty' ? [] : buildRows()
+  extraState = initialExtraMessages()
+}
+
+function extraParam() {
+  if (typeof window === 'undefined') return ''
+  return new URLSearchParams(window.location.search).get('extra') ?? ''
+}
+
+const EXTRA_ON = {
+  enabled: true,
+  capMicros: 25_000_000,
+  consentedRateMicros: 25_000,
+}
+const USED_UP = { allowanceUsed: 1000 }
+
+function initialExtraMessages(): ExtraMessagesView {
+  switch (extraParam()) {
+    case 'offer':
+      return extraMessagesView({}, { allowanceUsed: 850 })
+    case 'off':
+      return extraMessagesView(
+        { heldOrders: 12, promptDismissedAt: '2026-12-05T10:00:00.000Z' },
+        USED_UP
+      )
+    case 'on':
+      return extraMessagesView(EXTRA_ON, {
+        ...USED_UP,
+        count: 120,
+        micros: 3_000_000,
+      })
+    case 'near':
+      return extraMessagesView(EXTRA_ON, {
+        ...USED_UP,
+        count: 900,
+        micros: 22_500_000,
+      })
+    case 'cap':
+      return extraMessagesView(
+        { ...EXTRA_ON, heldOrders: 3 },
+        { ...USED_UP, count: 1000, micros: 25_000_000 }
+      )
+    case 'rate':
+      return extraMessagesView(
+        { ...EXTRA_ON, consentedRateMicros: 20_000, needsConsent: true },
+        USED_UP
+      )
+    case 'trial':
+      return extraMessagesView({
+        ...EXTRA_ON,
+        inTrial: true,
+        trialEndsAt: '2026-12-20T00:00:00.000Z',
+      })
+    default:
+      return extraMessagesView({ offered: false, rateMicros: null })
+  }
+}
+
+let extraState = initialExtraMessages()
+
+function updateExtraMessages(
+  method: 'PUT' | 'POST',
+  body: unknown
+): ExtraMessagesView {
+  if (method === 'POST')
+    extraState = { ...extraState, promptDismissedAt: new Date().toISOString() }
+  else {
+    const request = body as { enabled: boolean; capMicros?: number }
+    extraState = request.enabled
+      ? {
+          ...extraState,
+          enabled: true,
+          capMicros: request.capMicros ?? null,
+          consentedRateMicros: extraState.rateMicros,
+          needsConsent: false,
+        }
+      : { ...extraState, enabled: false }
+  }
+  return extraState
 }
 
 /** The paid plan a blocked scenario runs out on. */
-function blockedPlan(): 'basic' | 'business' | null {
+function blockedPlan(): 'basic' | 'pro' | 'business' | null {
+  if (extraParam()) return 'pro'
   if (scenario() === 'blocked-basic') return 'basic'
   if (scenario() === 'blocked-scale') return 'business'
   return null
@@ -244,7 +331,7 @@ function blockedPlan(): 'basic' | 'business' | null {
 
 function capacity(): CapacitySummary | null {
   const plan = blockedPlan()
-  if (!plan) return null
+  if (!plan || extraParam()) return null
   return {
     blocked_count: 1,
     mode: 'plan',
@@ -287,6 +374,7 @@ function shopifyPlans() {
     isFreePlanClaimed:
       new URLSearchParams(window.location.search).get('free') !== 'available',
     currentPlanId: blockedPlan() ?? 'starter',
+    ...(extraParam() ? { billingCheckoutMode: 'hosted' } : {}),
   }
 }
 
@@ -302,8 +390,15 @@ function overview(): DashboardOverview {
   const sent = empty ? 0 : 28
   const pct = (value: number) =>
     sent ? Number(((value / sent) * 100).toFixed(1)) : null
-  const used =
-    scenario() === 'limit' ? STARTER_LIMIT : scenario() === 'quiet' ? 12 : 54
+  const extraPlan = Boolean(extraParam())
+  const planLimit = extraPlan ? 1000 : STARTER_LIMIT
+  const used = extraPlan
+    ? (extraState.period?.allowanceUsed ?? 0)
+    : scenario() === 'limit'
+      ? STARTER_LIMIT
+      : scenario() === 'quiet'
+        ? 12
+        : 54
   return {
     date_range: 'last_30_days',
     reporting_timezone: 'Africa/Cairo',
@@ -322,12 +417,12 @@ function overview(): DashboardOverview {
     },
     usage: {
       used,
-      limit: STARTER_LIMIT,
-      percent: Math.round((used / STARTER_LIMIT) * 100),
+      limit: planLimit,
+      percent: Math.round((used / planLimit) * 100),
       state:
-        used >= STARTER_LIMIT
+        used >= planLimit
           ? 'exhausted'
-          : used >= STARTER_LIMIT * 0.8
+          : used >= planLimit * 0.8
             ? 'warning'
             : 'ok',
     },
@@ -472,7 +567,7 @@ const onboardingState = {
 }
 
 export async function embeddedDashboardRequest<T>(
-  method: 'GET' | 'POST',
+  method: 'GET' | 'POST' | 'PUT',
   path: string,
   body?: unknown
 ): Promise<T> {
@@ -485,7 +580,51 @@ export async function embeddedDashboardRequest<T>(
   if (scenario() === 'error' && url.pathname !== '/api/onboarding/state')
     throw new Error('Synthetic read failure')
   if (method === 'GET' && url.pathname === '/api/onboarding/state')
-    return onboardingState as T
+    return (
+      extraParam()
+        ? {
+            state: {
+              ...onboardingState.state,
+              billingPlanId: 'pro',
+              billingCheckoutMode: 'hosted',
+              permissions: {
+                canUpdateConfiguration: scenario() !== 'viewer',
+                canCompleteOnboarding: true,
+              },
+              sendingAvailability: {
+                available: true,
+                reason: null,
+                billingStatus: 'active',
+                planState: 'active',
+                currentPlanId: 'pro',
+                lastPlanId: 'pro',
+                lastPlanName: 'Akeed Pro',
+                cancelledAt: null,
+                paidThroughAt: null,
+                missedOrders: null,
+              },
+              usage: {
+                used: extraState.period?.allowanceUsed ?? 0,
+                limit: 1000,
+                remaining: Math.max(
+                  0,
+                  1000 - (extraState.period?.allowanceUsed ?? 0)
+                ),
+              },
+            },
+          }
+        : onboardingState
+    ) as T
+  if (method === 'GET' && url.pathname === '/api/onboarding/extra-messages')
+    return { extraMessages: extraState } as T
+  if (
+    (method === 'PUT' && url.pathname === '/api/onboarding/extra-messages') ||
+    (method === 'POST' &&
+      url.pathname === '/api/onboarding/extra-messages/dismiss')
+  )
+    return {
+      extraMessages: updateExtraMessages(method, body),
+    } as T
   if (method === 'GET' && url.pathname === '/api/verifications/overview')
     return { overview: overview() } as T
   if (method === 'GET' && url.pathname === '/api/verifications')
@@ -503,7 +642,12 @@ export async function embeddedDashboardRequest<T>(
     /^\/api\/verifications\/([^/]+)\/change-request(?:\/(confirm|cancel|resend))?$/.exec(
       url.pathname
     )
-  if (change) return changeRequestAction(method, change[1], change[2]) as T
+  if (change)
+    return changeRequestAction(
+      method === 'GET' ? 'GET' : 'POST',
+      change[1],
+      change[2]
+    ) as T
   const confirmMatch = /^\/api\/verifications\/([^/]+)\/confirm$/.exec(
     url.pathname
   )

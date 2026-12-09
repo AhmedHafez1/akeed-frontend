@@ -10,6 +10,7 @@ import {
 } from '@/features/billing/domain/planPresentation'
 import type { ShopifyPlanId } from '@/features/billing/domain/shopifyPlans'
 import { formatPlanPrice } from '@/shared/lib/money'
+import { useExtraMessagesFormat } from '@/features/billing/domain/useExtraMessagesFormat'
 import { FeatureRow } from './FeatureRow'
 
 interface PlanAllowanceSummaryProps {
@@ -28,6 +29,8 @@ interface PlanAllowanceSummaryProps {
   trailing?: ReactNode
   /** The allowance was set for the store's country. */
   variesByCountry?: boolean
+  /** The plan's price per extra message, in USD micro-dollars. */
+  extraMessageRateMicros?: number
   /** Between the features and the price, such as why a plan fits. */
   note?: ReactNode
   /** Under the price, such as the card's button. */
@@ -50,11 +53,14 @@ export function PlanAllowanceSummary({
   id,
   trailing,
   variesByCountry = false,
+  extraMessageRateMicros,
   note,
   action,
 }: PlanAllowanceSummaryProps) {
   const t = useTranslations('billing.embeddedPlans')
   const tNames = useTranslations('embeddedOnboarding')
+  const tExtra = useTranslations('billing.extraMessages')
+  const format = useExtraMessagesFormat()
   const offer = planOffer(planId, { showsOwnNumber })
   const itemLabel = (item: string) =>
     item === 'ownNumber'
@@ -128,6 +134,13 @@ export function PlanAllowanceSummary({
               {t('perMonth')}
             </Text>
           </InlineStack>
+          {extraMessageRateMicros !== undefined && (
+            <Text as="p" variant="bodySm" tone="subdued">
+              {tExtra('planRate', {
+                rate: format.money(extraMessageRateMicros),
+              })}
+            </Text>
+          )}
           {action}
         </BlockStack>
       </div>

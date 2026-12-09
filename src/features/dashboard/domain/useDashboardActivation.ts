@@ -69,6 +69,7 @@ export function useDashboardActivation() {
     freeMessagesLeft: resolveFreeMessagesLeft(state),
     openSettings: () => navigate('/settings', { tab: 'message' }),
     openQuietHours: () => navigate('/settings', { tab: 'timing' }),
+    openPlanSettings: () => navigate('/settings', { tab: 'plan' }),
     openTest: () => navigate('/onboarding', { step: 'test' }),
   }
 }

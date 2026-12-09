@@ -53,6 +53,10 @@ interface ConfirmationsEmbeddedProps {
   canSubscribe?: boolean
   allowEarlyRenew?: boolean
   period: DashboardStatsDateRange
+  /** The extra-message banner, shown where capacity warnings go. */
+  extraMessagesBanner?: ReactNode
+  /** The extra-message banner already says confirmations are paused. */
+  hideCapacityWarning?: boolean
   periodOptions: ReadonlyArray<DateRangeFilterOption>
   onPeriodChange: (period: DashboardStatsDateRange) => void
   /** The main tabs, standing in for the page title. */
@@ -79,6 +83,8 @@ export function ConfirmationsEmbedded({
   canSubscribe,
   allowEarlyRenew,
   period,
+  extraMessagesBanner,
+  hideCapacityWarning = false,
   periodOptions,
   onPeriodChange,
   title,
@@ -344,15 +350,18 @@ export function ConfirmationsEmbedded({
 
       {afterHeader}
 
-      <BlockedOrdersBanner
-        availability={availability}
-        canSubscribe={canSubscribe}
-        allowEarlyRenew={allowEarlyRenew}
-        capacity={list.capacity}
-        timeZone={list.reportingTimezone}
-        hostParam={embeddedContext.hostParam}
-        onChoosePlan={onChoosePlan}
-      />
+      {extraMessagesBanner}
+      {!hideCapacityWarning && (
+        <BlockedOrdersBanner
+          availability={availability}
+          canSubscribe={canSubscribe}
+          allowEarlyRenew={allowEarlyRenew}
+          capacity={list.capacity}
+          timeZone={list.reportingTimezone}
+          hostParam={embeddedContext.hostParam}
+          onChoosePlan={onChoosePlan}
+        />
+      )}
 
       {shownFeedback && (
         <Banner

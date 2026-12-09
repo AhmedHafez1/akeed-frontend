@@ -67,6 +67,10 @@ interface OverviewEmbeddedProps {
   afterHeader?: ReactNode
   onChoosePlan: () => void
   onEditSettings: () => void
+  /** The extra-message banner, shown where capacity warnings go. */
+  extraMessagesBanner?: ReactNode
+  /** The extra-message banner already says confirmations are paused. */
+  hideCapacityWarning?: boolean
   /** Opens the Needs action list, narrowed to a reason when one is chosen. */
   onViewNeedsAction: (reason?: NeedsActionReasonFilter) => void
   onHandleChangeRequest: (verificationId: string) => void
@@ -87,6 +91,8 @@ export function OverviewEmbedded({
   afterHeader,
   onChoosePlan,
   onEditSettings,
+  extraMessagesBanner,
+  hideCapacityWarning = false,
   onViewNeedsAction,
   onHandleChangeRequest,
   onOpenNeedsAction,
@@ -120,15 +126,18 @@ export function OverviewEmbedded({
       />
 
       {afterHeader}
-      <BlockedOrdersBanner
-        availability={availability}
-        canSubscribe={canSubscribe}
-        allowEarlyRenew={allowEarlyRenew}
-        capacity={overview?.capacity}
-        timeZone={overview?.reporting_timezone ?? 'UTC'}
-        hostParam={embeddedContext.hostParam}
-        onChoosePlan={onChoosePlan}
-      />
+      {extraMessagesBanner}
+      {!hideCapacityWarning && (
+        <BlockedOrdersBanner
+          availability={availability}
+          canSubscribe={canSubscribe}
+          allowEarlyRenew={allowEarlyRenew}
+          capacity={overview?.capacity}
+          timeZone={overview?.reporting_timezone ?? 'UTC'}
+          hostParam={embeddedContext.hostParam}
+          onChoosePlan={onChoosePlan}
+        />
+      )}
 
       {confirmation.feedback && (
         <Banner

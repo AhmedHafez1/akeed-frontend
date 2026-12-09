@@ -342,6 +342,8 @@ export interface OnboardingBillingPlanConfig {
   features?: PlanFeature[]
   /** Own-number messages are shown as unlimited (Pro and Scale). */
   ownNumberUnlimited?: boolean
+  /** The price of one extra message, in USD micro-dollars; paid plans only. */
+  extraMessageRateMicros?: number
 }
 
 export interface OnboardingBillingPlansResponse {

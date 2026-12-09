@@ -2506,6 +2506,7 @@
         "usageAria": "Mensajes usados",
         "subscribe": "Suscribirme a {plan}",
         "currentPlanButton": "Tu plan actual",
+        "changePlan": "Cambiar plan",
         "renew": "Renovar {plan} ahora",
         "billingManaged": "El equipo de Akeed administra tu plan. Contacta al soporte para cambiarlo.",
         "subscribeError": "No pudimos abrir la página de aprobación de Shopify. Inténtalo de nuevo.",
@@ -3029,6 +3030,72 @@
     "billingLink": "Abrir facturación y saldo"
   },
   "billing": {
+    "extraMessages": {
+      "title": "Mensajes adicionales",
+      "status": {
+        "on": "Activados",
+        "off": "Desactivados",
+        "paused": "En pausa"
+      },
+      "offBody": "Sigue confirmando pedidos cuando se acaben los mensajes de tu plan. {rate} por mensaje, facturado por Shopify, hasta un límite mensual que tú eliges.",
+      "switchOn": "Activar",
+      "onBody": "{rate} por mensaje, hasta {cap} por periodo.",
+      "period": "Este periodo",
+      "usage": "{count, plural, one {{formatted} mensaje adicional} other {{formatted} mensajes adicionales}}, {spent} de {cap}",
+      "changeLimit": "Cambiar límite",
+      "switchOff": "Desactivar",
+      "limitLabel": "Límite de gasto mensual",
+      "limitHelp": "Entre {min} y {max}. Unos {formatted} mensajes adicionales.",
+      "limitErrors": {
+        "missing": "Escribe un límite en dólares, por ejemplo 25.",
+        "belowMinimum": "Escribe un límite de {min} o más.",
+        "aboveMax": "Escribe un límite de {max} o menos.",
+        "cents": "Usa centavos enteros, por ejemplo 12.50."
+      },
+      "save": "Guardar límite",
+      "cancel": "Cancelar",
+      "saveError": "No pudimos guardarlo. Inténtalo de nuevo.",
+      "rateTitle": "La tarifa de tu nuevo plan es {rate} por mensaje",
+      "rateBody": "Los mensajes adicionales están en pausa hasta que la aceptes.",
+      "rateAction": "Aceptar {rate} por mensaje",
+      "trial": "Los mensajes adicionales empiezan cuando termine tu prueba gratuita, el {date}.",
+      "viewer": "Solo el propietario de la tienda o un administrador puede cambiar esto.",
+      "loadError": "Los mensajes adicionales no están disponibles ahora.",
+      "retry": "Reintentar",
+      "modal": {
+        "title": "Activar mensajes adicionales",
+        "rate": "{rate} por mensaje adicional",
+        "held": "{count, plural, one {Se enviará ahora {formatted} pedido en espera.} other {Se enviarán ahora {formatted} pedidos en espera.}}",
+        "billing": "Shopify añade los cargos a tu factura de Akeed.",
+        "confirm": "Activar"
+      },
+      "planRate": "Luego {rate} por mensaje adicional",
+      "panel": {
+        "label": "Mensajes adicionales",
+        "usage": "{formatted}, {spent} de {cap}"
+      },
+      "banners": {
+        "offerTitle": "Sigue confirmando cuando se acaben tus mensajes",
+        "offerBody": "Activa los mensajes adicionales a {rate} cada uno, hasta un límite que tú eliges.",
+        "later": "Más tarde",
+        "held": "{count, plural, one {{formatted} pedido está en espera.} other {{formatted} pedidos están en espera.}}",
+        "offTitle": "Usaste todos tus mensajes",
+        "offBody": "Las confirmaciones están en pausa.",
+        "offWays": "Activa los mensajes adicionales o mejora tu plan.",
+        "offWaysTop": "Activa los mensajes adicionales para seguir confirmando.",
+        "offAction": "Activar mensajes adicionales",
+        "upgrade": "Mejorar plan",
+        "nearTitle": "Gastaste {spent} de tu límite de {cap}",
+        "nearBody": "Sube tu límite para seguir confirmando este periodo.",
+        "capTitle": "Mensajes adicionales en pausa en tu límite de {cap}",
+        "capWays": "Sube tu límite, mejora tu plan o espera hasta el {date}.",
+        "capWaysTop": "Sube tu límite o espera hasta el {date}.",
+        "raise": "Subir límite",
+        "rateTitle": "Acepta la nueva tarifa para seguir confirmando",
+        "rateBody": "La tarifa de tu plan ahora es {rate} por mensaje adicional.",
+        "rateAction": "Aceptar {rate}"
+      }
+    },
     "ledgerReasons": {
       "own_number_messages": "Mensajes desde tu número",
       "own_number_messages_returned": "Reembolso de mensajes desde tu número"

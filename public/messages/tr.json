@@ -2506,6 +2506,7 @@
         "usageAria": "Kullanılan mesajlar",
         "subscribe": "Abone ol: {plan}",
         "currentPlanButton": "Mevcut planınız",
+        "changePlan": "Planı değiştir",
         "renew": "{plan} planını şimdi yenile",
         "billingManaged": "Planınız Akeed ekibi tarafından yönetiliyor. Değiştirmek için destek ekibine ulaşın.",
         "subscribeError": "Shopify’ın onay sayfasını açamadık. Tekrar deneyin.",
@@ -3029,6 +3030,72 @@
     "billingLink": "Faturalandırma ve bakiyeyi aç"
   },
   "billing": {
+    "extraMessages": {
+      "title": "Ek mesajlar",
+      "status": {
+        "on": "Açık",
+        "off": "Kapalı",
+        "paused": "Duraklatıldı"
+      },
+      "offBody": "Planınızın mesajları bittikten sonra da siparişleri onaylamaya devam edin. Mesaj başına {rate}, Shopify üzerinden faturalanır, belirlediğiniz aylık limite kadar.",
+      "switchOn": "Aç",
+      "onBody": "Mesaj başına {rate}, her dönem en fazla {cap}.",
+      "period": "Bu dönem",
+      "usage": "{count, plural, one {{formatted} ek mesaj} other {{formatted} ek mesaj}}, {spent} / {cap}",
+      "changeLimit": "Limiti değiştir",
+      "switchOff": "Kapat",
+      "limitLabel": "Aylık harcama limiti",
+      "limitHelp": "{min} ile {max} arasında. Yaklaşık {formatted} ek mesaj.",
+      "limitErrors": {
+        "missing": "Dolar cinsinden bir limit girin, örneğin 25.",
+        "belowMinimum": "En az {min} olan bir limit girin.",
+        "aboveMax": "En fazla {max} olan bir limit girin.",
+        "cents": "Tam sent kullanın, örneğin 12.50."
+      },
+      "save": "Limiti kaydet",
+      "cancel": "İptal",
+      "saveError": "Kaydedilemedi. Tekrar deneyin.",
+      "rateTitle": "Yeni planınızın ücreti mesaj başına {rate}",
+      "rateBody": "Kabul edene kadar ek mesajlar duraklatıldı.",
+      "rateAction": "Mesaj başına {rate} ücretini kabul et",
+      "trial": "Ek mesajlar, ücretsiz denemeniz {date} tarihinde bittikten sonra başlar.",
+      "viewer": "Bunu yalnızca mağaza sahibi veya bir yönetici değiştirebilir.",
+      "loadError": "Ek mesajlar şu anda kullanılamıyor.",
+      "retry": "Tekrar dene",
+      "modal": {
+        "title": "Ek mesajları aç",
+        "rate": "Ek mesaj başına {rate}",
+        "held": "{count, plural, one {Bekleyen {formatted} sipariş şimdi gönderilecek.} other {Bekleyen {formatted} sipariş şimdi gönderilecek.}}",
+        "billing": "Shopify ücretleri Akeed faturanıza ekler.",
+        "confirm": "Aç"
+      },
+      "planRate": "Sonra ek mesaj başına {rate}",
+      "panel": {
+        "label": "Ek mesajlar",
+        "usage": "{formatted}, {spent} / {cap}"
+      },
+      "banners": {
+        "offerTitle": "Mesajlarınız bittiğinde onaylamaya devam edin",
+        "offerBody": "Ek mesajları tanesi {rate} ücretle, belirlediğiniz limite kadar açın.",
+        "later": "Daha sonra",
+        "held": "{count, plural, one {{formatted} sipariş bekliyor.} other {{formatted} sipariş bekliyor.}}",
+        "offTitle": "Tüm mesajlarınızı kullandınız",
+        "offBody": "Onaylar duraklatıldı.",
+        "offWays": "Ek mesajları açın veya planınızı yükseltin.",
+        "offWaysTop": "Onaylamaya devam etmek için ek mesajları açın.",
+        "offAction": "Ek mesajları aç",
+        "upgrade": "Planı yükselt",
+        "nearTitle": "{cap} limitinizin {spent} kadarını harcadınız",
+        "nearBody": "Bu dönem onaylamaya devam etmek için limitinizi artırın.",
+        "capTitle": "Ek mesajlar {cap} limitinizde duraklatıldı",
+        "capWays": "Limitinizi artırın, planınızı yükseltin veya {date} tarihine kadar bekleyin.",
+        "capWaysTop": "Limitinizi artırın veya {date} tarihine kadar bekleyin.",
+        "raise": "Limiti artır",
+        "rateTitle": "Onaylamaya devam etmek için yeni ücreti kabul edin",
+        "rateBody": "Planınızın ücreti artık ek mesaj başına {rate}.",
+        "rateAction": "{rate} ücretini kabul et"
+      }
+    },
     "ledgerReasons": {
       "own_number_messages": "Kendi numaranızdan mesajlar",
       "own_number_messages_returned": "Numaranızdan gönderilen mesajlar için iade"

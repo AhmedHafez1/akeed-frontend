@@ -1,9 +1,17 @@
-import { describe, expect, it, vi } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { fireEvent, screen } from '@testing-library/react'
 import { renderEmbedded } from '@/features/dashboard/skins/embedded/components/embeddedTestUtils'
 import type { EmbeddedSettingsModel } from '@/features/settings/domain/useEmbeddedSettings'
 import { settingsResponseFixture } from '@/features/settings/testing/settingsFixture'
+import { extraMessagesView } from '@/features/billing/testing/extraMessagesFixture'
 import { PlanTab } from './PlanTab'
+
+const extraMessagesApi = vi.hoisted(() => ({
+  fetchExtraMessages: vi.fn(),
+  updateExtraMessages: vi.fn(),
+  dismissExtraMessagesPrompt: vi.fn(),
+}))
+vi.mock('@/features/billing/api/extraMessagesApi', () => extraMessagesApi)
 
 type FixtureOverrides = NonNullable<
   Parameters<typeof settingsResponseFixture>[0]
@@ -54,6 +62,12 @@ const PAID_NEAR_LIMIT: FixtureOverrides = {
 }
 
 describe('PlanTab', () => {
+  beforeEach(() => {
+    extraMessagesApi.fetchExtraMessages.mockResolvedValue(
+      extraMessagesView({ offered: false, rateMicros: null, capLimits: null })
+    )
+  })
+
   it('shows the free plan as a one-time allowance, with no recommendation', () => {
     renderTab({
       billing: {
@@ -151,7 +165,7 @@ describe('PlanTab', () => {
     expect(subscribe).toHaveBeenCalledWith('pro')
   })
 
-  it('shows the hosted allowance reset and only allows checkout for another plan', () => {
+  it("sends a paid store on Shopify's plan page there, with no plan cards", () => {
     const { subscribe } = renderTab({
       ...PAID_NEAR_LIMIT,
       state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
@@ -161,9 +175,35 @@ describe('PlanTab', () => {
       screen.getByText(/يتجدد رصيدك إلى .* في 21 أكتوبر 2026/)
     ).toBeTruthy()
     expect(screen.queryByRole('button', { name: /جدِّد باقة/ })).toBeNull()
-    expect(button('باقتك الحالية').getAttribute('aria-disabled')).toBe('true')
+    expect(screen.queryByRole('button', { name: 'باقتك الحالية' })).toBeNull()
+    expect(
+      screen.queryByRole('button', { name: 'اشترك في الاحترافية' })
+    ).toBeNull()
+    fireEvent.click(button('تغيير الباقة'))
+    expect(subscribe).toHaveBeenCalledWith('basic')
+  })
+
+  it("keeps the plan cards for a Starter store on Shopify's plan page", () => {
+    const { subscribe } = renderTab({
+      state: { billingPlanId: 'starter', billingCheckoutMode: 'hosted' },
+    })
+
+    expect(screen.queryByRole('button', { name: 'تغيير الباقة' })).toBeNull()
     fireEvent.click(button('اشترك في الاحترافية'))
     expect(subscribe).toHaveBeenCalledWith('pro')
+  })
+
+  it('shows the extra-message switch to a store that is offered it', async () => {
+    extraMessagesApi.fetchExtraMessages.mockResolvedValue(
+      extraMessagesView({ planId: 'basic', rateMicros: 30_000 })
+    )
+    renderTab({
+      ...PAID_NEAR_LIMIT,
+      state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
+    })
+
+    expect(await screen.findByText('الرسائل الإضافية')).toBeTruthy()
+    expect(button('تفعيل')).toBeTruthy()
   })
 
   it('offers to keep the plan during a paid-through period, with no renewal', () => {
@@ -190,7 +230,7 @@ describe('PlanTab', () => {
     expect(subscribe).toHaveBeenCalledWith('pro')
   })
 
-  it('lets a hosted store subscribe during paid-through days, saying Shopify charges today', () => {
+  it('lets a hosted store change plan during paid-through days, saying Shopify charges today', () => {
     const { subscribe } = renderTab({
       ...PAID_NEAR_LIMIT,
       state: { ...PAID_NEAR_LIMIT.state, billingCheckoutMode: 'hosted' },
@@ -201,9 +241,8 @@ describe('PlanTab', () => {
     })
 
     expect(screen.getByText(/^أيامك المدفوعة مستمرة حتى/)).toBeTruthy()
-    expect(screen.queryByRole('button', { name: 'باقتك الحالية' })).toBeNull()
-    fireEvent.click(button('اشترك في الاحترافية'))
-    expect(subscribe).toHaveBeenCalledWith('pro')
+    fireEvent.click(button('تغيير الباقة'))
+    expect(subscribe).toHaveBeenCalledWith('basic')
   })
 
   it('offers the lapsed plan again and hides its old usage', () => {
