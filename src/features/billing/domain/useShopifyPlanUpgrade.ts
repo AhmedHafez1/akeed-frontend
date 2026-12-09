@@ -79,10 +79,11 @@ export function useShopifyPlanUpgrade(options: {
   const checkoutMode = response?.billingCheckoutMode ?? 'legacy'
   const isRenewal = selectedLivePaidPlan && checkoutMode === 'legacy'
   const waitForReset = selectedLivePaidPlan && checkoutMode !== 'legacy'
-  const paidCheckoutDeferred =
+  // Shopify's plan page charges from the day of subscribing, even while
+  // paid-through days remain; the merchant may still choose to.
+  const paidThroughChargesNow =
     Boolean(paidThroughAt) && checkoutMode !== 'legacy'
-  const checkoutBlocked =
-    waitForReset || (paidCheckoutDeferred && selectedPlanId !== 'starter')
+  const checkoutBlocked = waitForReset
   const canActivate =
     canManageBilling && Boolean(selectedPlanId) && !checkoutBlocked
   const isKeepingPaidPlan =
@@ -109,7 +110,7 @@ export function useShopifyPlanUpgrade(options: {
     currentPlanId,
     periodEnd: response?.periodEnd ?? null,
     paidThroughAt,
-    paidCheckoutDeferred,
+    paidThroughChargesNow,
     isKeepingPaidPlan,
     selectedPlanId,
     setSelectedPlanId,

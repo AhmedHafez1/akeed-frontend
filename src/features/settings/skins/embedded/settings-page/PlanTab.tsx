@@ -133,7 +133,7 @@ export function PlanTab({
   const recommendedId = recommendPlan(billing.plans, sentLast30Days, byPool)
   // Early renewal is a legacy action and requires a live paid subscription.
   const allowEarlyRenew = (state.billingCheckoutMode ?? 'legacy') === 'legacy'
-  const paidCheckoutDeferred = Boolean(paidThroughDate) && !allowEarlyRenew
+  const paidThroughChargesNow = Boolean(paidThroughDate) && !allowEarlyRenew
   const renewablePlanId =
     allowEarlyRenew && !paidThroughDate ? (billing.currentPlanId ?? null) : null
   const primaryId = resolvePrimaryPlanId(
@@ -148,7 +148,6 @@ export function PlanTab({
     banner?.tone === 'critical' &&
     !ownNumber.connected &&
     isShopifyBilled &&
-    !paidCheckoutDeferred &&
     canSubscribe
       ? {
           content:
@@ -224,8 +223,8 @@ export function PlanTab({
         <Banner tone="info">
           <p>
             {tPlans(
-              paidCheckoutDeferred
-                ? 'paidThroughCheckoutDeferred'
+              paidThroughChargesNow
+                ? 'paidThroughChargesNow'
                 : 'paidThroughNote',
               { date: paidThroughDate }
             )}
@@ -358,21 +357,14 @@ export function PlanTab({
                 name={planName(plan.id)}
                 // During a paid-through period the plan can be subscribed to,
                 // so its card offers that rather than a disabled "current".
-                isCurrent={
-                  plan.id === currentPlanId &&
-                  (!paidThroughDate || paidCheckoutDeferred)
-                }
+                isCurrent={plan.id === currentPlanId && !paidThroughDate}
                 canRenew={plan.id === renewablePlanId}
                 isRecommended={plan.id === recommendedId}
                 isPrimary={plan.id === primaryId}
                 showsOwnNumber={ownNumber.visible}
                 sentLast30Days={sentLast30Days}
                 isSubscribing={model.subscribingPlanId === plan.id}
-                isBusy={
-                  paidCheckoutDeferred ||
-                  !canSubscribe ||
-                  model.subscribingPlanId !== null
-                }
+                isBusy={!canSubscribe || model.subscribingPlanId !== null}
                 onSubscribe={() => void model.subscribe(plan.id)}
                 onRenew={() => void model.subscribe(plan.id, { renew: true })}
               />

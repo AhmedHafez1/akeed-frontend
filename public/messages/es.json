@@ -3071,7 +3071,7 @@
       "renewCta": "Renovar {plan} ahora · {price} / mes",
       "renewNote": "Renovar empieza hoy un nuevo periodo de 30 días con la asignación completa. Los mensajes que quedan del periodo actual no se acumulan.",
       "paidThroughNote": "Tus días pagados de antes de reinstalar duran hasta el {date}. Suscríbete ahora para seguir con un plan después: Shopify solo te cobra a partir del {date}.",
-      "paidThroughCheckoutDeferred": "Tu período ya pagado dura hasta el {date}. Puedes elegir un plan de pago una vez que termine.",
+      "paidThroughChargesNow": "Tus días pagados duran hasta el {date}. Si te suscribes ahora, Shopify te cobra hoy y hoy empieza un mes nuevo con todos tus mensajes.",
       "keepCta": "Mantener {plan} · {price} / mes desde el {date}",
       "currentPlan": "Plan actual",
       "redirectNote": "Irás a Shopify para aprobar el cargo.",
