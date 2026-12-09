@@ -15,9 +15,11 @@ import {
 import { InfoIcon, RefreshIcon } from '@shopify/polaris-icons'
 import { useLocale, useTranslations } from 'next-intl'
 import {
+  ExtraMessagesCard,
   PLAN_NAME_KEYS,
   PlanAllowanceSummary,
   formatMessageCount,
+  useExtraMessages,
 } from '@/features/billing'
 import type {
   OnboardingBillingPlanConfig,
@@ -122,6 +124,18 @@ export function PlanTab({
     state.billingManagement?.mode === 'shopify' &&
     state.billingManagement.canManageBilling === true
   const canSubscribe = state.permissions.canUpdateConfiguration
+  // On Shopify's own plan page a paid store picks its plan there, so the
+  // cards would only make it choose twice; Starter and planless stores keep
+  // them to compare plans first.
+  const opensShopifyPlans =
+    isShopifyBilled &&
+    state.billingCheckoutMode === 'hosted' &&
+    Boolean(currentPlanId) &&
+    !isFree
+  const extraMessages = useExtraMessages({ enabled: isShopifyBilled })
+  const changePlan = () => {
+    if (currentPlanId) void model.subscribe(currentPlanId)
+  }
   const sentLast30Days = billing.messagesSentLast30Days ?? 0
   const paidPlans = billing.plans.filter((plan) => plan.amount > 0)
   const usagePools = billing.usage.pools
@@ -155,11 +169,14 @@ export function PlanTab({
             canRenew && currentPlanId
               ? t('renew', { plan: planName(currentPlanId) })
               : tRequired('choosePlan'),
-          disabled: model.subscribingPlanId !== null,
+          disabled:
+            model.subscribingPlanId !== null ||
+            (opensShopifyPlans && paidCheckoutDeferred),
           loading: canRenew && model.subscribingPlanId === currentPlanId,
           onAction: () => {
             if (canRenew && currentPlanId)
               void model.subscribe(currentPlanId, { renew: true })
+            else if (opensShopifyPlans) changePlan()
             else {
               const heading = document.getElementById('settings-plan-options')
               heading?.scrollIntoView({ block: 'start' })
@@ -245,14 +262,25 @@ export function PlanTab({
 
       <Card>
         <BlockStack gap="300">
-          <InlineStack gap="200" blockAlign="center">
-            <Text as="h2" variant="headingMd">
-              {currentPlanId
-                ? t('currentPlan', { plan: planName(currentPlanId) })
-                : tRequired('noPlan')}
-            </Text>
-            {currentPlanId && (
-              <Badge>{isFree ? t('badgeFree') : t('badgeMonthly')}</Badge>
+          <InlineStack align="space-between" blockAlign="center" gap="200">
+            <InlineStack gap="200" blockAlign="center">
+              <Text as="h2" variant="headingMd">
+                {currentPlanId
+                  ? t('currentPlan', { plan: planName(currentPlanId) })
+                  : tRequired('noPlan')}
+              </Text>
+              {currentPlanId && (
+                <Badge>{isFree ? t('badgeFree') : t('badgeMonthly')}</Badge>
+              )}
+            </InlineStack>
+            {opensShopifyPlans && canSubscribe && (
+              <Button
+                loading={model.subscribingPlanId !== null}
+                disabled={paidCheckoutDeferred}
+                onClick={changePlan}
+              >
+                {t('changePlan')}
+              </Button>
             )}
           </InlineStack>
           {!currentPlanId && (
@@ -337,13 +365,26 @@ export function PlanTab({
         </BlockStack>
       </Card>
 
+      {isShopifyBilled && (
+        <ExtraMessagesCard
+          view={extraMessages.view}
+          isLoading={extraMessages.isLoading}
+          isError={extraMessages.isError}
+          isSaving={extraMessages.isSaving}
+          canEdit={canSubscribe}
+          onRetry={extraMessages.retry}
+          onSwitchOn={extraMessages.switchOn}
+          onSwitchOff={extraMessages.switchOff}
+        />
+      )}
+
       {model.planError && (
         <Banner tone="critical" onDismiss={model.dismissPlanError}>
           <p>{model.planError}</p>
         </Banner>
       )}
 
-      {isShopifyBilled ? (
+      {opensShopifyPlans ? null : isShopifyBilled ? (
         <>
           <div id="settings-plan-options" tabIndex={-1}>
             <Text as="h2" variant="headingLg">
@@ -527,6 +568,7 @@ function PlanCard({
         ownNumberIncludedVerifications={plan.ownNumberIncludedVerifications}
         showsOwnNumber={showsOwnNumber}
         variesByCountry={plan.allowanceVariesByCountry}
+        extraMessageRateMicros={plan.extraMessageRateMicros}
         trailing={
           isRecommended && <Badge tone="info">{tPlans('fitsUsage')}</Badge>
         }
