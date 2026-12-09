@@ -106,7 +106,7 @@ export function UpgradePlansModal({
             upgrade={upgrade}
             ownNumberPresence={ownNumberPresence}
           />
-          {paidThroughDate && !upgrade.paidCheckoutDeferred && (
+          {paidThroughDate && !upgrade.paidThroughChargesNow && (
             <Text as="p">
               {tPlans('paidThroughNote', { date: paidThroughDate })}
             </Text>

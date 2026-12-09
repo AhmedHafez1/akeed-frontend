@@ -108,9 +108,9 @@ export function ShopifyPlanPicker({
               })}
             </Text>
           )}
-          {upgrade.paidCheckoutDeferred && upgrade.paidThroughAt && (
+          {upgrade.paidThroughChargesNow && upgrade.paidThroughAt && (
             <Text as="p">
-              {tPlans('paidThroughCheckoutDeferred', {
+              {tPlans('paidThroughChargesNow', {
                 date: format.dateTime(new Date(upgrade.paidThroughAt), {
                   dateStyle: 'long',
                 }),
