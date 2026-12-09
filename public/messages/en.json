@@ -1362,7 +1362,7 @@
     }
   },
   "outcomes": {
-    "section_title": "Three possible outcomes",
+    "section_title": "Four possible outcomes",
     "main_title": "Every order. A clear decision.",
     "description": "Whatever your customer’s response, you know what to do next.",
     "request": "Confirmation request",
@@ -1380,6 +1380,11 @@
       "title": "No response",
       "result": "Remind, then decide",
       "description": "Follow up before shipping"
+    },
+    "change_requested": {
+      "title": "Change requested",
+      "result": "Contact the customer",
+      "description": "Agree the change before shipping"
     }
   },
   "trust": {
@@ -1699,7 +1704,7 @@
   "legal": {
     "termsEyebrow": "Legal",
     "termsTitle": "Terms of Service",
-    "termsLastUpdated": "Last updated: March 2026",
+    "termsLastUpdated": "Last updated: December 2026",
     "termsIntro": "By using Akeed, you agree to the following terms and conditions.",
     "termsSection1Title": "1. Service Description",
     "termsSection1Body": "Akeed provides automated WhatsApp-based order verification for e-commerce stores operating with cash-on-delivery payment models.",
@@ -1711,6 +1716,8 @@
     "termsSection4Body": "Akeed is provided on an \"as-is\" basis. We do not guarantee uninterrupted service and are not liable for indirect damages arising from use of the service.",
     "termsSection5Title": "5. Changes to Terms",
     "termsSection5Body": "We reserve the right to modify these terms at any time. Continued use of the service constitutes acceptance of the updated terms.",
+    "termsSection6Title": "6. Prohibited Activities",
+    "termsSection6Body": "Akeed may not be used for any unlawful or fraudulent activity, or any activity contrary to Islamic Sharia or public morals, including selling, marketing or promoting products or services prohibited under Islamic Sharia.\n\nSending spam, contacting customers without the required consent, publishing misleading or abusive content, and infringing intellectual property or data privacy rights are also prohibited.\n\nUsers must comply with the policies of WhatsApp, Meta and Shopify and with applicable laws and regulations.\n\nAkeed reserves the right to refuse service to, or suspend or terminate the account of, any user who violates these terms, without prior notice, to the extent permitted by applicable law.",
     "privacyEyebrow": "Privacy",
     "privacyTitle": "Privacy Policy",
     "privacyLastUpdated": "Last updated: December 3, 2026",
