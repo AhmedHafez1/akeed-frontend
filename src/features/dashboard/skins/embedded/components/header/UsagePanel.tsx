@@ -82,8 +82,11 @@ export function UsagePanel({
   // Below the warning threshold the counts are all a merchant needs; the
   // consequence and the plan action appear from 80%.
   const needsPlan = view.state !== 'ok'
-  // With extra messages on, confirmations carry on past the allowance.
-  const showConsequence = needsPlan && !extraMeter
+  // With extra messages on, confirmations carry on past the allowance, so
+  // the panel shows the two meters only: no warning and no plan action.
+  const carriesOn = Boolean(extraMeter)
+  const showConsequence = needsPlan && !carriesOn
+  const showChoosePlan = needsPlan && !carriesOn
 
   if (view.pools) {
     const rows = [
@@ -173,7 +176,7 @@ export function UsagePanel({
             {retry}
           </div>
         )}
-        {needsPlan && choosePlan}
+        {showChoosePlan && choosePlan}
       </BlockStack>
     )
   }
@@ -210,7 +213,7 @@ export function UsagePanel({
           </div>
         )}
       </BlockStack>
-      {hasLimit && (
+      {hasLimit && !carriesOn && (
         <Text
           as="p"
           fontWeight="semibold"
@@ -242,7 +245,7 @@ export function UsagePanel({
           {retry}
         </div>
       )}
-      {needsPlan && choosePlan}
+      {showChoosePlan && choosePlan}
     </BlockStack>
   )
 }
