@@ -1,5 +1,14 @@
 'use client'
 
+import {
+  configureStartupReport,
+  recordStartupReportStage,
+  recordStartupRetry,
+  recordStartupTokenSource,
+  sendStartupReport,
+  startupFailureReason,
+} from '@/shared/lib/startup-report'
+
 type StartupStage =
   | 'embedded-layout-ready'
   | 'dashboard-confirmations-painted'
@@ -113,7 +122,10 @@ export function resolveBuildLabel(commit: string | undefined): string {
 }
 const BUILD = resolveBuildLabel(process.env.NEXT_PUBLIC_GIT_COMMIT_SHA)
 
-/** This flag is deliberately neither persisted nor sent to a telemetry service. */
+/**
+ * This flag is not persisted. It enables the detailed console diagnostics;
+ * the anonymous startup report (`startup-report.ts`) is separate.
+ */
 export function isStartupPerformanceEnabled(): boolean {
   return (
     typeof window !== 'undefined' &&
@@ -172,16 +184,33 @@ function emit(
   })
 }
 
+configureStartupReport(() => ({ path: sanitizedStartupPath(), build: BUILD }))
+
+/** The open is usable: send the anonymous startup report once. */
+export function reportStartupReady(): void {
+  sendStartupReport('ready')
+}
+
+/** The open failed after its retries: send the report with a coarse reason. */
+export function reportStartupFailure(error: unknown): void {
+  sendStartupReport('failed', startupFailureReason(error))
+}
+
+export { recordStartupRetry, recordStartupTokenSource }
+
 export function startStartupStage(
   stage: StartupStage
 ): (success?: boolean) => void {
-  if (!isStartupPerformanceEnabled()) return () => undefined
+  if (typeof performance === 'undefined') return () => undefined
   const start = performance.now()
   let finished = false
   return (success = true) => {
     if (finished) return
     finished = true
-    emit(stage, performance.now() - start, {
+    const duration = performance.now() - start
+    // Durations feed the anonymous startup report; console output stays opt-in.
+    recordStartupReportStage(stage, duration, success)
+    emit(stage, duration, {
       outcome: success ? 'success' : 'failure',
     })
   }

@@ -10,7 +10,10 @@ import type {
 } from '@/features/onboarding/domain/onboarding.types'
 import { resolveEmbeddedContextFromWindow } from '@/shared/lib/embedded-context'
 import { primeShopifySessionToken } from '@/shared/lib/auth'
-import { measureStartup } from '@/shared/lib/startup-performance'
+import {
+  measureStartup,
+  recordStartupTokenSource,
+} from '@/shared/lib/startup-performance'
 import { createLogger } from '@/shared/lib/logger'
 import type { ShopifyGlobal } from '@/shared/types/window.model'
 
@@ -79,6 +82,89 @@ function assertScope(expected: EmbeddedAuthScope) {
   if (!isCurrentEmbeddedAuthScope(expected)) {
     throw new DOMException('Embedded context changed.', 'AbortError')
   }
+}
+
+/** App Bridge loads before the app's own scripts; allow a slow frame. */
+const APP_BRIDGE_TIMEOUT_MS = 5_000
+const SESSION_TOKEN_TIMEOUT_MS = 8_000
+/** Each startup request; the gate retries the whole check after a timeout. */
+const STARTUP_REQUEST_TIMEOUT_MS = 10_000
+/** A token this close to expiry is not worth a request. */
+const URL_TOKEN_MIN_REMAINING_MS = 10_000
+
+function timeoutError(): DOMException {
+  return new DOMException('Embedded startup step timed out.', 'TimeoutError')
+}
+
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(timeoutError()), timeoutMs)
+    Promise.resolve(promise).then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (error: unknown) => {
+        clearTimeout(timer)
+        reject(error)
+      }
+    )
+  })
+}
+
+function withRequestTimeout(signal: AbortSignal): AbortSignal {
+  return AbortSignal.any([
+    signal,
+    AbortSignal.timeout(STARTUP_REQUEST_TIMEOUT_MS),
+  ])
+}
+
+/** Resolves App Bridge, or null when it never appears. */
+function waitForAppBridge(): Promise<ShopifyGlobal | null> {
+  return new Promise((resolve) => {
+    const start = Date.now()
+    const check = () => {
+      if (window.shopify) resolve(window.shopify)
+      else if (Date.now() - start >= APP_BRIDGE_TIMEOUT_MS) resolve(null)
+      else setTimeout(check, 50)
+    }
+    check()
+  })
+}
+
+function jwtExpiryMs(token: string): number | null {
+  try {
+    const payload = token.split('.')[1]
+    if (!payload) return null
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'))
+    const { exp } = JSON.parse(json) as { exp?: unknown }
+    return typeof exp === 'number' ? exp * 1000 : null
+  } catch {
+    return null
+  }
+}
+
+let consumedUrlToken: string | null = null
+
+/**
+ * Shopify signs a session token into the frame's address. Using it starts the
+ * exchange without a round trip to Shopify Admin. Each token is tried once.
+ */
+function takeUrlSessionToken(): string | null {
+  const token = normalizeToken(
+    new URLSearchParams(window.location.search).get('id_token')
+  )
+  if (!token || token === consumedUrlToken) return null
+  const expiresAt = jwtExpiryMs(token)
+  if (!expiresAt || expiresAt - Date.now() < URL_TOKEN_MIN_REMAINING_MS)
+    return null
+  consumedUrlToken = token
+  return token
+}
+
+function normalizeToken(value: string | null): string | null {
+  const trimmed = value?.trim()
+  return trimmed ? trimmed : null
 }
 
 /** Install status is stable — cache for 5 minutes. */
@@ -162,41 +248,71 @@ export function ensureEmbeddedInstall(
   if (getCachedInstallStatus(shopDomain) === true) return Promise.resolve(true)
   if (installRequest) return installRequest
   const signal = scopeAbort.signal
+  const exchange = async (token: string): Promise<boolean> => {
+    primeShopifySessionToken(token)
+    if (
+      options.prefetchOnboarding &&
+      !speculativeOnboarding &&
+      !getCachedOnboardingStatus()
+    ) {
+      const early = fetchEmbeddedOnboardingState({ speculative: true })
+      speculativeOnboarding = early
+      void early.catch(() => {
+        if (speculativeOnboarding === early) speculativeOnboarding = null
+      })
+    }
+    const result = await measureStartup(
+      'token-exchange',
+      () => performTokenExchange(token, withRequestTimeout(signal)),
+      Boolean
+    )
+    assertScope(expected)
+    return result
+  }
+  const attempt = async (
+    run: () => Promise<boolean>,
+    source: 'url' | 'app-bridge'
+  ): Promise<boolean> => {
+    try {
+      return await run()
+    } catch (error) {
+      assertScope(expected)
+      logger.warn('Token exchange failed, trying the next session source', {
+        source,
+        errorName:
+          error instanceof Error || error instanceof DOMException
+            ? error.name
+            : 'UnknownError',
+      })
+      return false
+    }
+  }
   const request = (async () => {
     let installed = false
-    if (shopify) {
-      try {
+    // The frame's own token first: it needs no round trip to Shopify Admin.
+    const urlToken = takeUrlSessionToken()
+    if (urlToken) {
+      recordStartupTokenSource('url')
+      installed = await attempt(() => exchange(urlToken), 'url')
+    }
+    if (!installed) {
+      installed = await attempt(async () => {
+        const bridge = shopify ?? (await waitForAppBridge())
+        assertScope(expected)
+        if (!bridge) return false
         const token = await measureStartup('session-token', () =>
-          shopify.idToken()
+          withTimeout(bridge.idToken(), SESSION_TOKEN_TIMEOUT_MS)
         )
         assertScope(expected)
-        if (token) {
-          primeShopifySessionToken(token)
-          if (options.prefetchOnboarding && !getCachedOnboardingStatus()) {
-            const early = fetchEmbeddedOnboardingState({ speculative: true })
-            speculativeOnboarding = early
-            void early.catch(() => {
-              if (speculativeOnboarding === early) speculativeOnboarding = null
-            })
-          }
-          installed = await measureStartup(
-            'token-exchange',
-            () => performTokenExchange(token, signal),
-            Boolean
-          )
-          assertScope(expected)
-        }
-      } catch (error) {
-        assertScope(expected)
-        logger.warn('Token exchange failed, falling back to install check', {
-          errorName: error instanceof Error ? error.name : 'UnknownError',
-        })
-      }
+        if (!token) return false
+        recordStartupTokenSource('app-bridge')
+        return exchange(token)
+      }, 'app-bridge')
     }
     if (!installed) {
       installed = await measureStartup(
         'install-check',
-        () => checkEmbeddedInstall(shopDomain, signal),
+        () => checkEmbeddedInstall(shopDomain, withRequestTimeout(signal)),
         Boolean
       )
       assertScope(expected)
@@ -328,6 +444,9 @@ export async function checkEmbeddedInstall(
  * Identifies onboarding fetch errors that are likely transient and worth retrying.
  */
 function isRetryableOnboardingError(error: unknown): boolean {
+  if (error instanceof DOMException && error.name === 'TimeoutError') {
+    return true
+  }
   // 5xx here is usually the dev proxy failing while the backend restarts.
   if (error instanceof OnboardingApiError && error.status >= 500) {
     return true
@@ -357,7 +476,7 @@ async function fetchOnboardingStateWithRetry(
     assertScope(expected)
     try {
       const response = await measureStartup('onboarding-request', () =>
-        fetchOnboardingState(signal)
+        fetchOnboardingState(withRequestTimeout(signal))
       )
       assertScope(expected)
       return response

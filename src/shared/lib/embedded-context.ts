@@ -36,8 +36,15 @@ function readPersistedEmbeddedContext(): {
   hostParam: string
 } | null {
   if (typeof window === 'undefined') return null
+  return parsePersistedEmbeddedContext(
+    window.sessionStorage.getItem(EMBEDDED_CONTEXT_STORAGE_KEY)
+  )
+}
 
-  const raw = window.sessionStorage.getItem(EMBEDDED_CONTEXT_STORAGE_KEY)
+function parsePersistedEmbeddedContext(raw: string | null): {
+  shopDomain: string
+  hostParam: string
+} | null {
   if (!raw) return null
 
   try {
@@ -66,9 +73,19 @@ function resolveFromSearchParams(searchParams: URLSearchParams): {
   }
 }
 
+/**
+ * The persisted context of a Shopify frame, as a stable string for
+ * `useSyncExternalStore`. Null outside a frame and on the server.
+ */
+export function readPersistedEmbeddedContextSnapshot(): string | null {
+  if (!isInIframe()) return null
+  return window.sessionStorage.getItem(EMBEDDED_CONTEXT_STORAGE_KEY)
+}
+
 export function resolveEmbeddedContextFromSearch(
   searchParams: URLSearchParams,
-  persist = true
+  persist = true,
+  persistedSnapshot?: string | null
 ): EmbeddedContext {
   const fromUrl = resolveFromSearchParams(searchParams)
   if (fromUrl.shopDomain && fromUrl.hostParam) {
@@ -80,8 +97,11 @@ export function resolveEmbeddedContextFromSearch(
     }
   }
 
-  if (isInIframe()) {
-    const persisted = readPersistedEmbeddedContext()
+  const useSnapshot = persistedSnapshot !== undefined
+  if (useSnapshot || isInIframe()) {
+    const persisted = useSnapshot
+      ? parsePersistedEmbeddedContext(persistedSnapshot)
+      : readPersistedEmbeddedContext()
     if (persisted) {
       return {
         shopDomain: persisted.shopDomain,

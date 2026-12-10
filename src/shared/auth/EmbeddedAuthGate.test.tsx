@@ -1,4 +1,5 @@
-import { StrictMode } from 'react'
+import { Component, StrictMode, type ReactNode } from 'react'
+import { resetStartupReport } from '@/shared/lib/startup-report'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import {
   QueryClient,
@@ -78,10 +79,108 @@ function tree(
     </QueryClientProvider>
   )
 }
+class Boundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false }
+  static getDerivedStateFromError() {
+    return { failed: true }
+  }
+  render() {
+    return this.state.failed ? <div>error-page</div> : this.props.children
+  }
+}
+function gatedWithFallback(client: QueryClient) {
+  return (
+    <QueryClientProvider client={client}>
+      <Boundary>
+        <EmbeddedAuthGate
+          onboardingGate="dashboard"
+          fallback={<div>skeleton</div>}
+        >
+          <Activation />
+        </EmbeddedAuthGate>
+      </Boundary>
+    </QueryClientProvider>
+  )
+}
+describe('embedded gate startup', () => {
+  let beacon: ReturnType<typeof vi.fn>
+  beforeEach(() => {
+    vi.clearAllMocks()
+    resetStartupReport()
+    bridge.idToken.mockResolvedValue('synthetic-token')
+    vi.stubGlobal('shopify', bridge)
+    beacon = vi.fn().mockReturnValue(true)
+    Object.defineProperty(navigator, 'sendBeacon', {
+      configurable: true,
+      value: beacon,
+    })
+    window.history.replaceState(
+      null,
+      '',
+      '/ar/dashboard?shop=synthetic.myshopify.com&host=host-a'
+    )
+    clearEmbeddedAuthCaches()
+    vi.spyOn(globalThis, 'fetch').mockImplementation(
+      async () => new Response(JSON.stringify({ installed: true }))
+    )
+    vi.mocked(api.get).mockResolvedValue(response)
+  })
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
+
+  it('shows the page skeleton on the first render of a cold open and reports once', async () => {
+    vi.mocked(fetchOnboardingState).mockResolvedValue(response as never)
+    const client = new QueryClient()
+    render(gatedWithFallback(client))
+    expect(screen.getByText('skeleton')).toBeTruthy()
+    await screen.findByText('ready:false')
+    expect(beacon).toHaveBeenCalledTimes(1)
+    const [url, body] = beacon.mock.calls[0] as [string, Blob]
+    expect(url).toBe('/api/client-startup')
+    const report = JSON.parse(await body.text()) as Record<string, unknown>
+    expect(report).toMatchObject({ outcome: 'ready', path: '/ar/dashboard' })
+    expect(JSON.stringify(report)).not.toMatch(/synthetic|host-a|myshopify/)
+    client.clear()
+  })
+
+  it('retries a failed check, keeps the skeleton, then hands over to the error page', async () => {
+    vi.mocked(fetchOnboardingState).mockRejectedValue(new Error('unavailable'))
+    const client = new QueryClient()
+    render(gatedWithFallback(client))
+    expect(screen.getByText('skeleton')).toBeTruthy()
+    await screen.findByText('error-page', undefined, { timeout: 8_000 })
+    // One check and two retries, each starting with its own token exchange.
+    const exchanges = vi
+      .mocked(globalThis.fetch)
+      .mock.calls.filter(([url]) => url === '/api/auth/shopify/token-exchange')
+    expect(exchanges).toHaveLength(3)
+    const report = JSON.parse(
+      await (beacon.mock.calls[0][1] as Blob).text()
+    ) as Record<string, unknown>
+    expect(report).toMatchObject({ outcome: 'failed', retries: 2 })
+    client.clear()
+  }, 15_000)
+
+  it('recovers on a retry without showing the error page', async () => {
+    vi.mocked(fetchOnboardingState)
+      .mockRejectedValueOnce(new Error('unavailable'))
+      .mockResolvedValue(response as never)
+    const client = new QueryClient()
+    render(gatedWithFallback(client))
+    await screen.findByText('ready:false', undefined, { timeout: 4_000 })
+    expect(screen.queryByText('error-page')).toBeNull()
+    client.clear()
+  })
+})
+
 describe('embedded gate and dashboard cache integration', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     bridge.idToken.mockResolvedValue('synthetic-token')
+    // App Bridge installs itself on window before the app's scripts run.
+    vi.stubGlobal('shopify', bridge)
     window.history.replaceState(
       null,
       '',
@@ -94,7 +193,10 @@ describe('embedded gate and dashboard cache integration', () => {
     vi.mocked(fetchOnboardingState).mockResolvedValue(response as never)
     vi.mocked(api.get).mockResolvedValue(response)
   })
-  afterEach(() => vi.restoreAllMocks())
+  afterEach(() => {
+    vi.restoreAllMocks()
+    vi.unstubAllGlobals()
+  })
 
   it.each(['ar', 'en'])(
     'seeds full state before %s dashboard mounts, including StrictMode replay',

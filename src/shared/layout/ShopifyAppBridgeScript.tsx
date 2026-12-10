@@ -1,15 +1,13 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
-import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
+import { useEmbeddedContext } from '@/shared/hooks/useEmbeddedContext'
 import { Suspense } from 'react'
 
 const appBridgeApiKey =
   process.env.NEXT_PUBLIC_SHOPIFY_API_KEY || process.env.SHOPIFY_API_KEY || ''
 
 function ShopifyAppBridgeScriptInner() {
-  const searchParams = useSearchParams()
-  const isEmbedded = resolveEmbeddedContextFromSearch(searchParams).isEmbedded
+  const { isEmbedded } = useEmbeddedContext()
 
   if (!appBridgeApiKey || !isEmbedded) {
     return null

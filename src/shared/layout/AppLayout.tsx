@@ -9,12 +9,10 @@ import { useStartupPerformance } from '@/shared/hooks/useStartupPerformance'
 import { QueryProvider } from '@/shared/query/QueryProvider'
 import { StandaloneLayout } from './StandaloneLayout'
 
-const EmbeddedLayout = dynamic(
-  () => import('./EmbeddedLayout').then((mod) => mod.EmbeddedLayout),
-  {
-    ssr: false,
-    loading: () => null,
-  }
+// A separate chunk keeps Polaris out of standalone pages. It is rendered on
+// the server, so a Shopify frame shows the page skeleton in its first HTML.
+const EmbeddedLayout = dynamic(() =>
+  import('./EmbeddedLayout').then((mod) => mod.EmbeddedLayout)
 )
 
 /**
