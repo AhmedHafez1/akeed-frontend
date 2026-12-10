@@ -127,6 +127,45 @@ beforeEach(() => {
   window.shopify = shopify as unknown as typeof window.shopify
 })
 
+it('saves an explicit Shopify cancellation choice without enabling unanswered-order cancellation', async () => {
+  await renderTiming('en', {
+    customerCancellationMode: 'tag_order',
+    autoCancelEnabled: false,
+  })
+  const tag = screen.getByRole<HTMLInputElement>('radio', {
+    name: 'Tag the order',
+  })
+  expect(tag.checked).toBe(true)
+  fireEvent.click(screen.getByRole('radio', { name: 'Cancel in Shopify' }))
+  await act(async () => {
+    fireEvent.click(screen.getByText('Save'))
+  })
+  expect(api.saveSettings).toHaveBeenCalledWith(
+    expect.objectContaining({
+      customerCancellationMode: 'cancel_in_shopify',
+      autoCancelEnabled: false,
+    })
+  )
+})
+
+it('shows the selected Shopify choice read-only for viewers', async () => {
+  const permissions = settingsResponseFixture().state.permissions
+  await renderTiming('ar', {
+    customerCancellationMode: 'cancel_in_shopify',
+    permissions: { ...permissions, canUpdateConfiguration: false },
+  })
+  const choices = screen
+    .getAllByRole<HTMLInputElement>('radio')
+    .filter((radio) => radio.name === 'customerCancellationMode')
+  expect(
+    choices.map(({ checked, disabled }) => ({ checked, disabled }))
+  ).toEqual([
+    { checked: false, disabled: true },
+    { checked: true, disabled: true },
+  ])
+  expect(api.saveSettings).not.toHaveBeenCalled()
+})
+
 const EXPECTED = {
   ar: {
     allOn: ['فورًا', 'بعد 6 ساعات', 'بعد 12 ساعة'],

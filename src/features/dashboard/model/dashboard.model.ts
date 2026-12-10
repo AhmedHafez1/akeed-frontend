@@ -159,6 +159,10 @@ export type VerificationItem = {
    * unanswered orders automatically and nothing was decided for it.
    */
   auto_cancel?: AutoCancelView | null
+  customer_cancellation?: {
+    status: 'pending' | 'verified' | 'failed' | 'stopped'
+    reason: string | null
+  } | null
   /**
    * The customer's open change request: the order must not ship until the
    * merchant settles it or the customer answers. Null when none is open.

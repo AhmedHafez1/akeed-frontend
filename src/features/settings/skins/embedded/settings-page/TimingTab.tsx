@@ -11,6 +11,7 @@ import {
   InlineGrid,
   InlineStack,
   Layout,
+  RadioButton,
   Select,
   Text,
 } from '@shopify/polaris'
@@ -59,6 +60,7 @@ export function TimingTab({
   onPreviewMessage,
 }: TimingTabProps) {
   const t = useTranslations('settings.embedded.timing')
+  const tCancellation = useTranslations('customerCancellation')
   const tSettings = useTranslations('settings')
   const values = model.values
   const shopTimezone = data.state.shopTimezone ?? null
@@ -267,6 +269,50 @@ export function TimingTab({
           </Box>
         </Card>
       </Layout.AnnotatedSection>
+
+      {values.customerCancellationMode !== undefined && (
+        <Layout.AnnotatedSection
+          id="settings-customer-cancellation"
+          title={tCancellation('heading')}
+          description={tCancellation('help')}
+        >
+          <Card>
+            <fieldset style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}>
+              <legend>
+                <Text as="span" visuallyHidden>
+                  {tCancellation('heading')}
+                </Text>
+              </legend>
+              <BlockStack gap="200">
+                <RadioButton
+                  id="settings-customer-cancellation-tag"
+                  name="customerCancellationMode"
+                  label={tCancellation('choices.tag_order')}
+                  checked={values.customerCancellationMode === 'tag_order'}
+                  disabled={readOnly}
+                  onChange={() =>
+                    model.update({ customerCancellationMode: 'tag_order' })
+                  }
+                />
+                <RadioButton
+                  id="settings-customer-cancellation-shopify"
+                  name="customerCancellationMode"
+                  label={tCancellation('choices.cancel_in_shopify')}
+                  checked={
+                    values.customerCancellationMode === 'cancel_in_shopify'
+                  }
+                  disabled={readOnly}
+                  onChange={() =>
+                    model.update({
+                      customerCancellationMode: 'cancel_in_shopify',
+                    })
+                  }
+                />
+              </BlockStack>
+            </fieldset>
+          </Card>
+        </Layout.AnnotatedSection>
+      )}
 
       <Layout.AnnotatedSection
         id="settings-auto-cancel-section"
