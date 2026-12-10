@@ -1,8 +1,7 @@
 'use client'
 
 import { useEffect, useState, useMemo, useCallback } from 'react'
-import { useSearchParams } from 'next/navigation'
-import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
+import { useEmbeddedContext } from '@/shared/hooks/useEmbeddedContext'
 import { createLogger } from '@/shared/lib/logger'
 import type { ShopifyGlobal } from '@/shared/types/window.model'
 import { startStartupStage } from '@/shared/lib/startup-performance'
@@ -91,13 +90,7 @@ const STANDALONE_STATE: ResolvedState = { shopify: null, ready: true }
  * Core hook for runtime mode detection
  */
 export function useAkeedMode(): AkeedModeContext {
-  const searchParams = useSearchParams()
-  const resolvedContext = useMemo(
-    () => resolveEmbeddedContextFromSearch(searchParams),
-    [searchParams]
-  )
-
-  const { shopDomain, hostParam, isEmbedded } = resolvedContext
+  const { shopDomain, hostParam, isEmbedded } = useEmbeddedContext()
 
   const mode: AkeedMode = useMemo(() => {
     return isEmbedded ? 'EMBEDDED' : 'STANDALONE'

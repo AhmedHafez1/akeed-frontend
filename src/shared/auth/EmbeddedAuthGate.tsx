@@ -20,7 +20,13 @@ import {
 import { createLogger } from '@/shared/lib/logger'
 import { getLocaleFromPathname, withLocale } from '@/shared/lib/locale'
 import { queryKeys } from '@/shared/query/keys'
-import { startStartupStage } from '@/shared/lib/startup-performance'
+import {
+  recordStartupRetry,
+  reportStartupFailure,
+  reportStartupReady,
+  startStartupStage,
+} from '@/shared/lib/startup-performance'
+import { SKELETON_VISIBILITY_DELAY_MS } from '@/shared/config/loading'
 import {
   confirmationsListOptions,
   verificationOverviewOptions,
@@ -28,6 +34,9 @@ import {
 import { resolveDashboardRange } from '@/features/dashboard/domain/confirmationsUrlState'
 
 const logger = createLogger('EmbeddedAuthGate')
+/** Each step has its own timeout; these retry the whole check after a failure. */
+const AUTH_GATE_RETRY_DELAYS_MS = [1_000, 3_000] as const
+const AUTH_GATE_RETRIES = AUTH_GATE_RETRY_DELAYS_MS.length
 const queryScopes = new WeakMap<
   QueryClient,
   ReturnType<typeof getEmbeddedAuthScope>
@@ -79,8 +88,7 @@ export function EmbeddedAuthGate({
   fallback = null,
   onboardingGate = 'none',
 }: EmbeddedAuthGateProps) {
-  const { isEmbedded, shopDomain, hostParam, shopify, isLoading } =
-    useAkeedMode()
+  const { isEmbedded, shopDomain, hostParam } = useAkeedMode()
   const router = useRouter()
   const queryClient = useQueryClient()
   const scope = getEmbeddedAuthScope()
@@ -94,24 +102,30 @@ export function EmbeddedAuthGate({
 
   // Initialise as ready when caches are warm — avoids skeleton flash on
   // subsequent navigations within the same embedded session.
+  const [startsWarm] = useState(
+    () => isEmbedded && canSatisfyFromCache(shopDomain, onboardingGate)
+  )
   const [ready, setReady] = useState(() =>
-    isEmbedded && canSatisfyFromCache(shopDomain, onboardingGate)
-      ? { scope, onboardingGate }
-      : null
+    startsWarm ? { scope, onboardingGate } : null
   )
   const isEmbeddedReady =
     ready?.scope === scope && ready.onboardingGate === onboardingGate
+  // Failed checks are retried; the last failure goes to the error page.
+  const [attempt, setAttempt] = useState(0)
+  const [failure, setFailure] = useState<unknown>(null)
 
   // Show native Shopify top-bar progress while auth gate is checking
   useAppBridgeLoading(isEmbedded && !isEmbeddedReady)
-  const shouldShowGateFallback = isLoading || (isEmbedded && !isEmbeddedReady)
-  const showGateFallback = useDelayedBoolean(shouldShowGateFallback)
+  // A cold open shows the skeleton from its first HTML; warm navigation keeps
+  // the short delay that avoids a flash.
+  const showGateFallback = useDelayedBoolean(
+    isEmbedded && !isEmbeddedReady,
+    SKELETON_VISIBILITY_DELAY_MS,
+    !startsWarm
+  )
 
   useEffect(() => {
-    if (isLoading) return
-
     if (!isEmbedded || !shopDomain) return
-    if (onboardingGate !== 'none' && !shopify) return
     const scope = getEmbeddedAuthScope()
     if (scope.key !== JSON.stringify([shopDomain, hostParam])) return
 
@@ -151,7 +165,9 @@ export function EmbeddedAuthGate({
       }
 
       try {
-        const isInstalled = await ensureEmbeddedInstall(shopDomain, shopify, {
+        // App Bridge is resolved inside, only when the frame's token is not
+        // enough, so the check starts as soon as the page runs.
+        const isInstalled = await ensureEmbeddedInstall(shopDomain, null, {
           prefetchOnboarding: onboardingGate !== 'none',
         })
         if (!isCurrent()) return
@@ -214,6 +230,7 @@ export function EmbeddedAuthGate({
 
         if (isCurrent()) {
           finish()
+          reportStartupReady()
           setReady({ scope, onboardingGate })
         }
       } catch (error) {
@@ -222,24 +239,34 @@ export function EmbeddedAuthGate({
         logger.error('Failed embedded auth checks', error, {
           shopDomain,
           onboardingGate,
+          attempt,
         })
-        if (isCurrent()) {
-          clearEmbeddedAuthCaches()
-          setReady(null)
+        clearEmbeddedAuthCaches()
+        setReady(null)
+        if (attempt >= AUTH_GATE_RETRIES) {
+          reportStartupFailure(error)
+          setFailure(error ?? new Error('Embedded startup failed'))
+          return
         }
+        recordStartupRetry()
+        retryTimer = window.setTimeout(
+          () => setAttempt((current) => current + 1),
+          AUTH_GATE_RETRY_DELAYS_MS[attempt] ?? 0
+        )
       }
     }
 
+    let retryTimer: number | undefined
     void runChecks()
 
     return () => {
       active = false
+      window.clearTimeout(retryTimer)
     }
   }, [
-    shopify,
+    attempt,
     hostParam,
     isEmbedded,
-    isLoading,
     locale,
     onboardingGate,
     pathname,
@@ -249,7 +276,8 @@ export function EmbeddedAuthGate({
     shopDomain,
   ])
 
-  if (isLoading) return showGateFallback ? fallback : null
+  // The nearest error page shows "Try again", which mounts a fresh gate.
+  if (failure) throw failure
   if (!isEmbedded) return children
   if (!isEmbeddedReady) return showGateFallback ? fallback : null
 

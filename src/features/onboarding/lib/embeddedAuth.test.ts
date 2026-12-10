@@ -276,6 +276,76 @@ describe('embedded startup request ownership', () => {
     expect(getCachedInstallStatus('synthetic.myshopify.com')).toBeNull()
   })
 
+  describe('session token source', () => {
+    let tokenCount = 0
+    function syntheticJwt(expiresInMs: number) {
+      const encode = (value: object) =>
+        btoa(JSON.stringify(value))
+          .replace(/\+/g, '-')
+          .replace(/\//g, '_')
+          .replace(/=+$/, '')
+      return `${encode({ alg: 'HS256' })}.${encode({
+        exp: Math.floor((Date.now() + expiresInMs) / 1000),
+        jti: `synthetic-${(tokenCount += 1)}`,
+      })}.synthetic-signature`
+    }
+    function navigateWithToken(token: string) {
+      window.history.replaceState(
+        null,
+        '',
+        `/ar/dashboard?shop=synthetic.myshopify.com&host=host-a&id_token=${token}`
+      )
+    }
+    const exchangeBody = () =>
+      JSON.parse(String(fetchMock.mock.calls[0][1].body)) as {
+        sessionToken?: string
+      }
+
+    it('exchanges the frame token without asking App Bridge', async () => {
+      const token = syntheticJwt(60_000)
+      navigateWithToken(token)
+      expect(
+        await ensureEmbeddedInstall('synthetic.myshopify.com', bridge)
+      ).toBe(true)
+      expect(bridge.idToken).not.toHaveBeenCalled()
+      expect(primeShopifySessionToken).toHaveBeenCalledWith(token)
+      expect(JSON.stringify(exchangeBody())).toContain(token)
+    })
+
+    it('skips a frame token that is about to expire', async () => {
+      navigateWithToken(syntheticJwt(2_000))
+      await ensureEmbeddedInstall('synthetic.myshopify.com', bridge)
+      expect(bridge.idToken).toHaveBeenCalledTimes(1)
+      expect(primeShopifySessionToken).toHaveBeenCalledWith('synthetic-token')
+    })
+
+    it('asks App Bridge after the frame token is refused, and tries it once', async () => {
+      navigateWithToken(syntheticJwt(60_000))
+      fetchMock.mockImplementation(
+        async () => new Response(JSON.stringify({ installed: true }))
+      )
+      fetchMock.mockResolvedValueOnce(new Response('{}', { status: 401 }))
+      expect(
+        await ensureEmbeddedInstall('synthetic.myshopify.com', bridge)
+      ).toBe(true)
+      expect(bridge.idToken).toHaveBeenCalledTimes(1)
+      clearEmbeddedAuthCaches()
+      await ensureEmbeddedInstall('synthetic.myshopify.com', bridge)
+      expect(bridge.idToken).toHaveBeenCalledTimes(2)
+    })
+
+    it('falls back to the install check when App Bridge never answers', async () => {
+      vi.useFakeTimers()
+      vi.mocked(bridge.idToken).mockReturnValueOnce(new Promise(() => {}))
+      const installed = ensureEmbeddedInstall('synthetic.myshopify.com', bridge)
+      await vi.advanceTimersByTimeAsync(8_000)
+      expect(await installed).toBe(true)
+      expect(fetchMock.mock.calls.map((call) => call[0])).toEqual([
+        '/api/auth/shopify/check?shop=synthetic.myshopify.com',
+      ])
+    })
+  })
+
   it('discards an installation result after reset', async () => {
     const response = deferred<Response>()
     fetchMock.mockReturnValueOnce(response.promise)

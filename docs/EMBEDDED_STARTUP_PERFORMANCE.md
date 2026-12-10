@@ -1,6 +1,14 @@
 # Embedded startup performance
 
-Append `akeed_perf=1` to an embedded app URL, preserving its existing Shopify parameters, to enable local diagnostics. Remove it to disable them. Native sidebar links preserve this flag only when enabled; they do not copy the other query parameters. The flag is not stored and no diagnostic endpoint or telemetry upload is added. Enable Debug/Verbose console messages and filter on `[Akeed performance]`.
+Append `akeed_perf=1` to an embedded app URL, preserving its existing Shopify parameters, to enable local diagnostics. Remove it to disable them. Native sidebar links preserve this flag only when enabled; they do not copy the other query parameters. The flag is not stored and does not change what is sent anywhere. Enable Debug/Verbose console messages and filter on `[Akeed performance]`.
+
+Separately from the flag, every cold open in the Shopify frame sends one anonymous startup report (see [Startup report](#startup-report)).
+
+## First paint and recovery
+
+- The embedded layout is a separate chunk, so Polaris stays out of standalone pages, but it is rendered on the server. A cold open shows the page's existing Polaris skeleton in its first HTML; warm client navigation keeps the short skeleton delay that avoids a flash.
+- Authentication starts as soon as the page's script runs. It first exchanges the session token that Shopify signs into the frame's `id_token` parameter, if it has at least ten seconds left. Each frame token is tried once. If it is missing, expiring or refused, the gate waits up to five seconds for App Bridge and asks it for a fresh token, then falls back to the install check.
+- Every startup step has a timeout: eight seconds for an App Bridge token and ten seconds for each request. A failed or timed-out check is retried twice, after one and three seconds, while the skeleton and Shopify's loader stay on screen. After that, the gate throws to the locale error page; its "Try again" mounts a fresh gate.
 
 ## Reading the timings
 
@@ -70,13 +78,13 @@ Report implementation, synthetic verification, deployment and live verification 
 
 Embedded root requests (`/` or a locale root) with nonempty `shop` and `host` redirect on the server to the locale dashboard. If `embedded` is supplied it must equal `1`. Query parameters survive the redirect; ordinary website entry is unchanged. The dashboard gate still sends pending stores to onboarding, and the client landing gate remains a fallback.
 
-After the App Bridge token is primed, onboarding starts alongside token exchange. The gate confirms installation before consuming the full onboarding response or populating its query cache. Fast speculative responses are retained until consumption, failed speculative reads can be retried after installation, and context changes abort obsolete transports and fence their late results. Dashboard destinations start confirmations and overview prefetches before rendering or redirecting. They use the mounted hooks' exact query options and 30-second provider freshness; normal focus and polling refreshes remain active. Embedded verification links preserve their query parameters while redirecting to confirmations.
+After a session token (from the frame or App Bridge) is primed, onboarding starts alongside token exchange. The gate confirms installation before consuming the full onboarding response or populating its query cache. Fast speculative responses are retained until consumption, failed speculative reads can be retried after installation, and context changes abort obsolete transports and fence their late results. Dashboard destinations start confirmations and overview prefetches before rendering or redirecting. They use the mounted hooks' exact query options and 30-second provider freshness; normal focus and polling refreshes remain active. Embedded verification links preserve their query parameters while redirecting to confirmations.
 
 Additional opt-in diagnostics:
 
 | Metric | Meaning |
 | --- | --- |
-| `embedded-layout-ready` | The dynamically loaded embedded layout has mounted. |
+| `embedded-layout-ready` | The embedded layout chunk has mounted. |
 | `navigation-start` | Sidebar pointer/keyboard activation; paired with `route-transition` using a numeric `navigationId`. A paired transition's value is elapsed milliseconds, while an unpaired initial transition remains navigation-relative. |
 | `api-request` | One same-origin API resource: duration, `ttfbMs` (responseStart minus requestStart), allowlisted route and numeric `serverTiming` values. Unknown API routes become `/api/other`; query strings, identifiers and timing descriptions are omitted. |
 | `dashboard-confirmations-painted` | A frame-scheduled marker after successful confirmations content commits, separate from the query-success marker. It is an approximation of paint opportunity, not a field Web Vital. |
@@ -87,3 +95,18 @@ Backend `Server-Timing` fields are `auth`, `handler`, `total`, `db`, `dbmax`, `d
 Keep readiness targets separate from Shopify's rolling 28-day field report: cold dashboard readiness p75 at most 2.5 seconds, warm reload at most 1.5 seconds, paired cached navigation at most 200 ms; field LCP at most 2.5 seconds, INP at most 200 ms and CLS at most 0.1. Compare at least five equivalent cold, warm-reload and sidebar runs in English and Arabic, report sample counts, and retain the final LCP locator. Match the capture window to backend onboarding/list/overview and boot-probe logs. Single runs and synthetic fixture improvements do not establish production targets.
 
 The server-free profiler now mounts real confirmations/overview query options alongside activation and records request starts. Its baseline comparison substitutes the baseline gate/auth helpers only; it does not reproduce Next.js server proxy/RSC/chunk latency, real Shopify framing or backend network distance. The locale-root proxy behavior is covered separately by routing tests. Output is stored as `.tmp/startup-performance/round2-browser-comparison.json`.
+
+## Startup report
+
+Each document in the Shopify frame sends at most one report with `navigator.sendBeacon` to `/api/client-startup`, a route in the frontend Worker. It is sent when the gate is ready (`outcome: ready`), when it gives up after its retries (`failed`, with a coarse `reason`: `timeout`, `network`, `http`, `server` or `unknown`), or when the page is hidden or closed first (`left`). Standalone pages send nothing.
+
+| Field | Meaning |
+| --- | --- |
+| `path`, `build` | The route without ids or query, and the public build SHA (`local` otherwise). |
+| `atMs` | Milliseconds from navigation to the report. |
+| `responseMs`, `domInteractiveMs` | From the browser's navigation entry. |
+| `stages` | The last duration of `app-bridge`, `session-token`, `token-exchange`, `install-check`, `onboarding-request` and `auth-gate`. |
+| `failed`, `retries` | Stages that failed at least once, and how many gate retries ran. |
+| `tokenSource` | `url` (the frame's token) or `app-bridge`, for the last exchange attempted. |
+
+The report has no shop, user, token, address or content. The route rebuilds it from these fields only, rejects bodies over 2 KB or anything outside the whitelist, stores nothing and writes one `console.log` line with `event: "embedded-startup"`. Read them in the Worker's observability logs. The browser's `Referer` header on same-origin requests carries the frame's full address, including its short-lived `id_token`; don't copy it into reports.
