@@ -76,6 +76,7 @@ export interface SettingsFormValues {
   escalationEnabled: boolean
   escalationGapMinutes: number
   autoCancelEnabled: boolean
+  customerCancellationMode?: IntegrationOnboardingState['customerCancellationMode']
   autoCancelRestock: boolean
   autoCancelNotifyCustomer: boolean
   quietHoursEnabled: boolean
@@ -126,6 +127,9 @@ export function formFromSettings(
       followUpDelayMinutes: state.followUpDelayMinutes,
     }),
     autoCancelEnabled: state.autoCancelEnabled === true,
+    ...(state.customerCancellationMode === undefined
+      ? {}
+      : { customerCancellationMode: state.customerCancellationMode }),
     autoCancelRestock: state.autoCancelRestock !== false,
     autoCancelNotifyCustomer: state.autoCancelNotifyCustomer === true,
     quietHoursEnabled: state.quietHoursEnabled,
@@ -208,7 +212,8 @@ export function timelineInputFromForm(
  * checkbox that is off, so turning one back on restores the same values.
  */
 export function toSettingsPayload(
-  values: SettingsFormValues
+  values: SettingsFormValues,
+  saved?: SettingsFormValues | null
 ): OnboardingSettingsPayload {
   return {
     storeName: values.storeName.trim(),
@@ -246,6 +251,10 @@ export function toSettingsPayload(
     autoCancelEnabled: values.autoCancelEnabled,
     autoCancelRestock: values.autoCancelRestock,
     autoCancelNotifyCustomer: values.autoCancelNotifyCustomer,
+    ...(values.customerCancellationMode !== undefined &&
+    values.customerCancellationMode !== saved?.customerCancellationMode
+      ? { customerCancellationMode: values.customerCancellationMode }
+      : {}),
     quietHoursEnabled: values.quietHoursEnabled,
     quietHoursStart: values.quietHoursStart,
     quietHoursEnd: values.quietHoursEnd,

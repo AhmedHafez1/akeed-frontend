@@ -1,4 +1,29 @@
 {
+  "customerCancellation": {
+    "heading": "When a customer cancels",
+    "help": "For eligible unpaid, unfulfilled cash-on-delivery orders. Akeed requests restocking and issues no refund.",
+    "choices": {
+      "tag_order": "Tag the order",
+      "cancel_in_shopify": "Cancel in Shopify"
+    },
+    "resultLabel": "Shopify cancellation",
+    "status": {
+      "pending": "Cancellation pending",
+      "verified": "Canceled in Shopify",
+      "failed": "Couldn’t cancel in Shopify",
+      "stopped": "Tag only"
+    },
+    "reasons": {
+      "paid": "Shopify marked the order as paid.",
+      "fulfilled": "The order has been fulfilled or fulfillment is in progress.",
+      "notCod": "The order is not cash on delivery.",
+      "unavailable": "Check the order in Shopify.",
+      "connection": "Reconnect Shopify to restore order access.",
+      "rejected": "Shopify rejected the cancellation. Open the order in Shopify to review it.",
+      "unverified": "Akeed couldn’t verify the cancellation. Check the order in Shopify.",
+      "settingChanged": "The setting changed before Akeed sent the cancellation request."
+    }
+  },
   "existingEasyOrders": {
     "title": "Verify Existing Order",
     "description": "Enter the order number shown in EasyOrders.",

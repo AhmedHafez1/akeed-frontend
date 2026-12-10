@@ -1,4 +1,29 @@
 {
+  "customerCancellation": {
+    "heading": "Müşteri siparişi iptal ettiğinde",
+    "help": "Ödenmemiş ve gönderilmemiş, kapıda ödemeli uygun siparişler için. Akeed ürünlerin stoğa geri alınmasını ister ve para iadesi yapmaz.",
+    "choices": {
+      "tag_order": "Siparişi etiketle",
+      "cancel_in_shopify": "Shopify’da iptal et"
+    },
+    "resultLabel": "Shopify iptali",
+    "status": {
+      "pending": "İptal bekleniyor",
+      "verified": "Shopify’da iptal edildi",
+      "failed": "Shopify’da iptal edilemedi",
+      "stopped": "Yalnızca etiketlendi"
+    },
+    "reasons": {
+      "paid": "Shopify siparişi ödendi olarak işaretledi.",
+      "fulfilled": "Sipariş gönderildi veya gönderime hazırlanıyor.",
+      "notCod": "Bu siparişte kapıda ödeme kullanılmıyor.",
+      "unavailable": "Siparişi Shopify’da kontrol edin.",
+      "connection": "Siparişlere yeniden erişmek için Shopify’ı tekrar bağlayın.",
+      "rejected": "Shopify iptali reddetti. İncelemek için siparişi Shopify’da açın.",
+      "unverified": "Akeed iptali doğrulayamadı. Siparişi Shopify’da kontrol edin.",
+      "settingChanged": "Akeed iptal isteğini göndermeden önce ayar değişti."
+    }
+  },
   "existingEasyOrders": {
     "title": "Mevcut siparişi doğrula",
     "description": "EasyOrders’ta görünen sipariş numarasını girin.",

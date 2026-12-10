@@ -1,4 +1,29 @@
 {
+  "customerCancellation": {
+    "heading": "Cuando el cliente cancela",
+    "help": "Para pedidos aptos con pago contra entrega, pendientes de pago y de preparación. Akeed solicita reponer el inventario y no emite reembolsos.",
+    "choices": {
+      "tag_order": "Etiquetar el pedido",
+      "cancel_in_shopify": "Cancelar en Shopify"
+    },
+    "resultLabel": "Cancelación en Shopify",
+    "status": {
+      "pending": "Cancelación pendiente",
+      "verified": "Cancelado en Shopify",
+      "failed": "No se pudo cancelar en Shopify",
+      "stopped": "Solo etiquetado"
+    },
+    "reasons": {
+      "paid": "Shopify marcó el pedido como pagado.",
+      "fulfilled": "El pedido se ha preparado o está en preparación.",
+      "notCod": "El pedido no es contra entrega.",
+      "unavailable": "Revisa el pedido en Shopify.",
+      "connection": "Vuelve a conectar Shopify para recuperar el acceso a los pedidos.",
+      "rejected": "Shopify rechazó la cancelación. Abre el pedido en Shopify para revisarlo.",
+      "unverified": "Akeed no pudo verificar la cancelación. Revisa el pedido en Shopify.",
+      "settingChanged": "El ajuste cambió antes de que Akeed enviara la solicitud de cancelación."
+    }
+  },
   "existingEasyOrders": {
     "title": "Verificar pedido existente",
     "description": "Introduce el número de pedido que aparece en EasyOrders.",

@@ -34,6 +34,26 @@ function shipped(
 }
 
 describe('confirmationsPollInterval', () => {
+  it('refreshes a canceled reply while Shopify is verifying the cancellation', () => {
+    const cancellation = { status: 'pending', reason: null } as const
+    expect(
+      confirmationsPollInterval(
+        [row({ status: 'canceled', customer_cancellation: cancellation })],
+        NOW
+      )
+    ).toBe(AWAITING_POLL_INTERVAL_MS)
+    expect(
+      confirmationsPollInterval(
+        [
+          row({
+            status: 'canceled',
+            customer_cancellation: { ...cancellation, status: 'verified' },
+          }),
+        ],
+        NOW
+      )
+    ).toBe(false)
+  })
   it('polls for sending even with no loaded rows and stops on the next state', () => {
     const capacity: CapacitySummary = {
       held_orders_state: 'sending',

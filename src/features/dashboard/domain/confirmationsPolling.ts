@@ -43,7 +43,13 @@ export function confirmationsPollInterval(
 ): number | false {
   const heldOrdersInterval = heldOrdersPollInterval(capacity)
   if (heldOrdersInterval) return heldOrdersInterval
-  if (rows.some((row) => isAwaitingOutcome(row.status)))
+  if (
+    rows.some(
+      (row) =>
+        isAwaitingOutcome(row.status) ||
+        row.customer_cancellation?.status === 'pending'
+    )
+  )
     return AWAITING_POLL_INTERVAL_MS
   if (rows.some((row) => awaitsShippingReply(row, now)))
     return SHIPPING_REPLY_POLL_INTERVAL_MS

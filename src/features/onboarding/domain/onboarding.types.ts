@@ -135,6 +135,7 @@ export interface IntegrationOnboardingState {
   escalationDelayMinutes: number
   /** Cancel an order in its store once it reaches no reply. Off by default. */
   autoCancelEnabled?: boolean
+  customerCancellationMode?: 'tag_order' | 'cancel_in_shopify'
   /** Restock the items of an automatically canceled order (Shopify). */
   autoCancelRestock?: boolean
   /** Let the store tell the customer about the cancellation (Shopify). */
@@ -285,6 +286,7 @@ export interface OnboardingSettingsPayload {
   escalationEnabled?: boolean
   escalationDelayMinutes?: number
   autoCancelEnabled?: boolean
+  customerCancellationMode?: IntegrationOnboardingState['customerCancellationMode']
   autoCancelRestock?: boolean
   autoCancelNotifyCustomer?: boolean
   quietHoursEnabled?: boolean

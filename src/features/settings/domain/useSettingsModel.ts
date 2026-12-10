@@ -226,7 +226,7 @@ export function useSettingsModel({
     setIsSaving(true)
     setSaveError(null)
     try {
-      const response = await saveSettings(toSettingsPayload(values))
+      const response = await saveSettings(toSettingsPayload(values, saved))
       queryClient.setQueryData(queryKeys.settings.detail(), response)
       void queryClient.invalidateQueries({
         queryKey: queryKeys.settings.changeRequestReadiness(),
@@ -275,7 +275,7 @@ export function useSettingsModel({
     } finally {
       setIsSaving(false)
     }
-  }, [adapter, applyResponse, messages, queryClient, values])
+  }, [adapter, applyResponse, messages, queryClient, saved, values])
 
   const discard = useCallback(() => {
     if (!saved || isSaving) return
@@ -320,7 +320,7 @@ export function useSettingsModel({
       if (!saved) return { ok: false, reason: 'saveFailed' }
       try {
         const response = await saveSettings({
-          ...toSettingsPayload(saved),
+          ...toSettingsPayload(saved, saved),
           merchantWhatsappPhone: phone,
         })
         queryClient.setQueryData(queryKeys.settings.detail(), response)

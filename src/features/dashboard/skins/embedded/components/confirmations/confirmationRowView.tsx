@@ -1,5 +1,5 @@
 import type { MouseEvent } from 'react'
-import { Badge, InlineStack, Icon, Text } from '@shopify/polaris'
+import { Badge, BlockStack, InlineStack, Icon, Text } from '@shopify/polaris'
 import {
   AlertTriangleIcon,
   CalendarTimeIcon,
@@ -33,6 +33,7 @@ import {
 } from '../../../../lib/orderDisplay'
 import type { VerificationItem } from '../../../../model/dashboard.model'
 import type { ConfirmationRowActionHandlers } from './ConfirmationRowActions'
+import { CustomerCancellationResult } from './CustomerCancellationResult'
 
 /** What the table and the card list both take. */
 export interface ConfirmationsListProps {
@@ -166,31 +167,34 @@ export function StatusCell({
     </span>
   )
   return (
-    <InlineStack gap="100" blockAlign="center" wrap={false}>
-      {!markersFirst && badge}
-      {row.change_request && isAckMissing(row.change_request) && (
-        <span
-          role="img"
-          aria-label={tChange('ackMissing')}
-          title={tChange('ackMissing')}
-        >
-          <Icon source={AlertTriangleIcon} tone="critical" />
-        </span>
-      )}
-      {autoCancel && (
-        <span role="img" aria-label={autoCancel.text} title={autoCancel.text}>
-          <Icon
-            source={
-              autoCancel.marker.key === 'excluded'
-                ? ShieldCheckMarkIcon
-                : CalendarTimeIcon
-            }
-            tone={autoCancel.marker.key === 'failed' ? 'caution' : 'subdued'}
-          />
-        </span>
-      )}
-      {markersFirst && badge}
-    </InlineStack>
+    <BlockStack gap="100">
+      <InlineStack gap="100" blockAlign="center" wrap={false}>
+        {!markersFirst && badge}
+        {row.change_request && isAckMissing(row.change_request) && (
+          <span
+            role="img"
+            aria-label={tChange('ackMissing')}
+            title={tChange('ackMissing')}
+          >
+            <Icon source={AlertTriangleIcon} tone="critical" />
+          </span>
+        )}
+        {autoCancel && (
+          <span role="img" aria-label={autoCancel.text} title={autoCancel.text}>
+            <Icon
+              source={
+                autoCancel.marker.key === 'excluded'
+                  ? ShieldCheckMarkIcon
+                  : CalendarTimeIcon
+              }
+              tone={autoCancel.marker.key === 'failed' ? 'caution' : 'subdued'}
+            />
+          </span>
+        )}
+        {markersFirst && badge}
+      </InlineStack>
+      <CustomerCancellationResult result={row.customer_cancellation} />
+    </BlockStack>
   )
 }
 

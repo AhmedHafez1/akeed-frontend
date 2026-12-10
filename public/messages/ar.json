@@ -1,4 +1,29 @@
 {
+  "customerCancellation": {
+    "heading": "عندما يلغي العميل الطلب",
+    "help": "للطلبات المؤهلة للدفع عند الاستلام التي لم تُدفع ولم تُنفّذ. يطلب أكيد إعادة المنتجات إلى المخزون دون ردّ أي مبلغ.",
+    "choices": {
+      "tag_order": "إضافة وسم إلى الطلب",
+      "cancel_in_shopify": "إلغاء الطلب في Shopify"
+    },
+    "resultLabel": "الإلغاء في Shopify",
+    "status": {
+      "pending": "الإلغاء قيد التحقق",
+      "verified": "أُلغي في Shopify",
+      "failed": "تعذّر الإلغاء في Shopify",
+      "stopped": "أُضيف الوسم فقط"
+    },
+    "reasons": {
+      "paid": "سُجّل الطلب كمدفوع في Shopify.",
+      "fulfilled": "نُفّذ الطلب أو لا يزال قيد التنفيذ.",
+      "notCod": "هذا الطلب لا يستخدم الدفع عند الاستلام.",
+      "unavailable": "تحقّق من الطلب في Shopify.",
+      "connection": "أعِد ربط Shopify لاستعادة إمكانية الوصول إلى الطلبات.",
+      "rejected": "رفض Shopify الإلغاء. افتح الطلب في Shopify لمراجعته.",
+      "unverified": "تعذّر على أكيد التحقق من الإلغاء. تحقّق من الطلب في Shopify.",
+      "settingChanged": "تغيّر الإعداد قبل أن يرسل أكيد طلب الإلغاء."
+    }
+  },
   "existingEasyOrders": {
     "title": "التحقق من طلب موجود",
     "description": "أدخل رقم الطلب الظاهر في EasyOrders.",

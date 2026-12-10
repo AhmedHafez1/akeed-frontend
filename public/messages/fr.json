@@ -1,4 +1,29 @@
 {
+  "customerCancellation": {
+    "heading": "Lorsque le client annule",
+    "help": "Pour les commandes admissibles avec paiement à la livraison, encore impayées et non traitées. Akeed demande la remise en stock et n’émet aucun remboursement.",
+    "choices": {
+      "tag_order": "Étiqueter la commande",
+      "cancel_in_shopify": "Annuler dans Shopify"
+    },
+    "resultLabel": "Annulation dans Shopify",
+    "status": {
+      "pending": "Annulation en attente",
+      "verified": "Annulée dans Shopify",
+      "failed": "Impossible d’annuler dans Shopify",
+      "stopped": "Étiquette seulement"
+    },
+    "reasons": {
+      "paid": "Shopify a marqué la commande comme payée.",
+      "fulfilled": "La commande a été traitée ou est en cours de traitement.",
+      "notCod": "La commande n’est pas payée à la livraison.",
+      "unavailable": "Vérifiez la commande dans Shopify.",
+      "connection": "Reconnectez Shopify pour rétablir l’accès aux commandes.",
+      "rejected": "Shopify a refusé l’annulation. Ouvrez la commande dans Shopify pour la vérifier.",
+      "unverified": "Akeed n’a pas pu vérifier l’annulation. Vérifiez la commande dans Shopify.",
+      "settingChanged": "Le réglage a changé avant l’envoi de la demande d’annulation par Akeed."
+    }
+  },
   "existingEasyOrders": {
     "title": "Vérifier une commande existante",
     "description": "Saisissez le numéro de commande affiché dans EasyOrders.",
