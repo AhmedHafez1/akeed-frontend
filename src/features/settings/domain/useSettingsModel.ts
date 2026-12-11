@@ -68,6 +68,7 @@ export interface SettingsModelMessages extends Record<
   acknowledgmentUnavailable?: string
   /** The store's three-button messages are not ready for its sender. */
   changeRequestsUnavailable?: string
+  automaticOrderEditsUnavailable?: string
   shippingUnavailable?: string
   depositUnavailable?: string
   readOnly: string
@@ -244,23 +245,27 @@ export function useSettingsModel({
       const planFeatureLocked =
         error instanceof ApiError &&
         error.code === 'SETTINGS_PLAN_FEATURE_LOCKED'
-      const message = planFeatureLocked
-        ? (messages.planFeatureLocked ?? messages.saveError)
-        : error instanceof ApiError &&
-            error.code === 'SETTINGS_ACKNOWLEDGMENT_UNAVAILABLE'
-          ? (messages.acknowledgmentUnavailable ?? messages.saveError)
-          : error instanceof ApiError &&
-              error.code === 'CHANGE_REQUEST_TEMPLATES_UNAVAILABLE'
-            ? (messages.changeRequestsUnavailable ?? messages.saveError)
+      const message =
+        error instanceof ApiError &&
+        error.code === 'CUSTOMER_ORDER_EDIT_UNAVAILABLE'
+          ? (messages.automaticOrderEditsUnavailable ?? messages.saveError)
+          : planFeatureLocked
+            ? (messages.planFeatureLocked ?? messages.saveError)
             : error instanceof ApiError &&
-                error.code === 'SETTINGS_SHIPPING_NOTIFICATIONS_UNAVAILABLE'
-              ? (messages.shippingUnavailable ?? messages.saveError)
+                error.code === 'SETTINGS_ACKNOWLEDGMENT_UNAVAILABLE'
+              ? (messages.acknowledgmentUnavailable ?? messages.saveError)
               : error instanceof ApiError &&
-                  error.code === 'SETTINGS_DEPOSIT_UNAVAILABLE'
-                ? (messages.depositUnavailable ?? messages.saveError)
-                : error instanceof ApiError && error.status === 403
-                  ? messages.readOnly
-                  : messages.saveError
+                  error.code === 'CHANGE_REQUEST_TEMPLATES_UNAVAILABLE'
+                ? (messages.changeRequestsUnavailable ?? messages.saveError)
+                : error instanceof ApiError &&
+                    error.code === 'SETTINGS_SHIPPING_NOTIFICATIONS_UNAVAILABLE'
+                  ? (messages.shippingUnavailable ?? messages.saveError)
+                  : error instanceof ApiError &&
+                      error.code === 'SETTINGS_DEPOSIT_UNAVAILABLE'
+                    ? (messages.depositUnavailable ?? messages.saveError)
+                    : error instanceof ApiError && error.status === 403
+                      ? messages.readOnly
+                      : messages.saveError
       setSaveError(message)
       if (planFeatureLocked) {
         void queryClient.invalidateQueries({

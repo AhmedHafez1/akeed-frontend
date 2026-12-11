@@ -104,3 +104,33 @@ describe.each([
     expect(screen.queryByRole('tooltip')).toBeNull()
   })
 })
+
+it('offers Off and Manual while Automatic is unavailable', () => {
+  const onModeChange = vi.fn()
+  render(
+    <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
+      <AppProvider i18n={polaris}>
+        <Embedded
+          checked
+          ready
+          mode="manual"
+          onChange={vi.fn()}
+          onModeChange={onModeChange}
+          readOnly={false}
+        />
+      </AppProvider>
+    </NextIntlClientProvider>
+  )
+  expect(
+    (screen.getByRole('radio', { name: 'Manual' }) as HTMLInputElement).checked
+  ).toBe(true)
+  const automatic = screen.getByRole('radio', {
+    name: 'Automatic',
+  }) as HTMLInputElement
+  expect(automatic.disabled).toBe(true)
+  expect(
+    screen.getByText(en.settings.changeRequests.automaticUnavailable)
+  ).toBeTruthy()
+  fireEvent.click(screen.getByRole('radio', { name: 'Off' }))
+  expect(onModeChange).toHaveBeenCalledWith('off')
+})

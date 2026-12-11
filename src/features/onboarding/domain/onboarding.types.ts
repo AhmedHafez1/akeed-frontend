@@ -106,6 +106,8 @@ export interface IntegrationOnboardingState {
   acknowledgmentEnabled?: boolean
   /** "Request a change" on future messages. Absent from an older backend. */
   changeRequestsEnabled?: boolean
+  changeRequestMode?: 'off' | 'manual' | 'automatic'
+  automaticOrderEditsAvailable?: boolean
   /**
    * Shipping notifications: the switch, the fulfillment trigger and the
    * tags. Absent where the feature does not exist (Shopify only, behind the
@@ -273,6 +275,7 @@ export interface OnboardingSettingsPayload {
   isAutoVerifyEnabled: boolean
   acknowledgmentEnabled?: boolean
   changeRequestsEnabled?: boolean
+  changeRequestMode?: IntegrationOnboardingState['changeRequestMode']
   shippingNotificationsEnabled?: boolean
   shippingFulfillmentTriggerEnabled?: boolean
   shippingTags?: string[]
