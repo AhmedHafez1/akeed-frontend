@@ -143,7 +143,8 @@ function store(
     verification_totals: {
       total: 0,
       test: 0,
-      sent: 0,
+      sent: 8,
+      confirmation_rate: { rate: 28.6, confirmed: 2, sent: 7 },
       by_status: {},
       failed_24h: 0,
       total_24h: 0,
@@ -527,6 +528,8 @@ describe('admin store signals on the details page', () => {
     ])
     expect(list.closest('header')).toBeTruthy()
     const kpi = screen.getByText('Confirmation rate')
+    expect(screen.getByText('29%')).toBeTruthy()
+    expect(screen.getByText(/2 of 7 eligible sends confirmed/)).toBeTruthy()
     expect(
       list.compareDocumentPosition(kpi) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy()

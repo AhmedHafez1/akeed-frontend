@@ -245,7 +245,7 @@
       "label": "Date range for metrics",
       "from": "From",
       "to": "To",
-      "hint": "Sends accepted in this range, in UTC. Up to 92 days.",
+      "hint": "Sends accepted in this date range (UTC, up to 92 days). The confirmation rate excludes WhatsApp undeliverable.",
       "invalid": "Choose a start date that is not after the end date."
     },
     "filters": {
@@ -2145,7 +2145,7 @@
         "canceledDetail": "Shipping saved",
         "rate": "Confirmation rate",
         "rateDetail": "{confirmed}/{sent}",
-        "rateDetailLabel": "{confirmed} of {sent} messaged orders confirmed"
+        "rateDetailLabel": "{confirmed} of {sent} messaged orders confirmed, excluding WhatsApp undeliverable"
       },
       "needsAction": {
         "countPill": "{count, plural, one {# order} other {# orders}}",
@@ -2202,7 +2202,7 @@
       "awaitingReply": "Messages sent successfully, but the customer has not confirmed or canceled yet.",
       "pending": "COD orders waiting for the first verification message to be sent.",
       "responseRate": "Customers who replied with a clear decision out of sent verification messages.",
-      "confirmationRate": "Confirmed orders out of sent verification messages.",
+      "confirmationRate": "Share of messaged orders confirmed, excluding orders marked WhatsApp undeliverable.",
       "failed": "Verification messages that failed to send or were reported failed.",
       "followUps": "Follow-up reminder messages sent after no customer reply.",
       "noReply": "Orders where the customer did not respond after the configured follow-up and escalation window."
@@ -2646,7 +2646,7 @@
         },
         "rate": {
           "title": "Confirmation rate",
-          "body": "{confirmed} of {sent} orders we messaged",
+          "body": "{confirmed} of {sent} sent, excluding WhatsApp undeliverable",
           "none": "No messages sent in this period yet"
         }
       },

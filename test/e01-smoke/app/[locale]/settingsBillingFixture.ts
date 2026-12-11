@@ -1,4 +1,5 @@
 import type {
+  ChangeRequestReadiness,
   CodTemplateDefinition,
   SettingsResponse,
 } from '@/features/settings/api/settingsApi'
@@ -331,10 +332,6 @@ function settings(): SettingsResponse {
       defaultLanguage: 'auto',
       isAutoVerifyEnabled: true,
       changeRequestsEnabled: false,
-      changeRequestReadiness: {
-        ready:
-          new URLSearchParams(window.location.search).get('cr') !== 'unready',
-      },
       assumeCodWhenPaymentMissing: false,
       shippingCurrency: 'EGP',
       avgShippingCost: 60,
@@ -515,6 +512,12 @@ export async function settingsBillingApi<T>(
       ...(codTemplateEnVariant && { en: codTemplateEnVariant }),
     }
     return settings() as T
+  }
+  if (method === 'GET' && url === '/api/onboarding/change-request-readiness') {
+    const readiness: ChangeRequestReadiness = {
+      ready: param('cr') !== 'unready',
+    }
+    return { readiness } as T
   }
   if (url === '/api/onboarding/state')
     return {

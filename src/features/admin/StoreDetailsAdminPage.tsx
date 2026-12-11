@@ -320,14 +320,10 @@ function StoreHeader({
 
 function StoreKpis({ store }: { store: AdminStoreDetail }) {
   const totals = store.verification_totals
-  const confirmed = totals.by_status.confirmed ?? 0
+  const confirmation = totals.confirmation_rate
   const canceled = totals.by_status.canceled ?? 0
-  // Same definition as the merchant dashboard: confirmed out of sent, capped
-  // at 100% because a reply on a row without a recorded send is a data defect.
   const confirmationRate =
-    totals.sent > 0
-      ? `${Math.round(Math.min(confirmed / totals.sent, 1) * 100)}%`
-      : '—'
+    confirmation?.rate == null ? '—' : `${Math.round(confirmation.rate)}%`
   const failedRate =
     totals.total_24h > 0
       ? Math.round((totals.failed_24h / totals.total_24h) * 100)
@@ -348,7 +344,11 @@ function StoreKpis({ store }: { store: AdminStoreDetail }) {
       <AdminMetricCard
         label="Confirmation rate"
         value={confirmationRate}
-        detail={`${numberFormat.format(confirmed)} confirmed of ${numberFormat.format(totals.sent)} sent · ${numberFormat.format(canceled)} canceled`}
+        detail={
+          confirmation
+            ? `${numberFormat.format(confirmation.confirmed)} of ${numberFormat.format(confirmation.sent)} eligible sends confirmed · ${numberFormat.format(canceled)} canceled`
+            : 'Excludes WhatsApp undeliverable sends'
+        }
         icon={CheckCircle2}
         tone="emerald"
       />

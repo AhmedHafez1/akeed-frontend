@@ -38,7 +38,6 @@ function base(
     onboarding_status: 'completed',
     plan,
     subscription_status: status,
-    owner_email: null,
     merchant_whatsapp_phone: null,
     next_charge_at: null,
     usage,
@@ -48,6 +47,8 @@ function base(
     first_eligible_real_order_at: at(24 * 38),
     activated_at: at(24 * 38),
     last_activity_at: at(2),
+    last_opened_at: null,
+    opened_days_30: 0,
     health: {
       status: 'healthy',
       top_signal: null,
@@ -198,7 +199,6 @@ function detail(store: AdminStore): AdminStoreDetail {
   ]
   return {
     ...store,
-    owner_email: 'owner@example.test',
     merchant_whatsapp_phone: null,
     created_at: store.installed_at,
     last_synced_at: null,
@@ -253,7 +253,8 @@ function detail(store: AdminStore): AdminStoreDetail {
       total: 412,
       test: 7,
       sent: 405,
-      by_status: { confirmed: 330, canceled: 40, no_reply: 35 },
+      confirmation_rate: { rate: 82.5, confirmed: 330, sent: 400 },
+      by_status: { confirmed: 330, canceled: 40, no_reply: 30, no_whatsapp: 5 },
       failed_24h: 0,
       total_24h: 1,
     },
