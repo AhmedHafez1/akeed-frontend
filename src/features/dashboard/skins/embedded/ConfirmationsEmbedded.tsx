@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, type ReactNode } from 'react'
+import dynamic from 'next/dynamic'
 import {
   Banner,
   BlockStack,
@@ -17,6 +18,7 @@ import {
 import { ExportIcon, SearchIcon } from '@shopify/polaris-icons'
 import { useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { useIdlePreload, useLazyMount } from '@/shared/hooks/useLazyMount'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
 import { CONFIRMATIONS_TABS } from '../../domain/confirmationsUrlState'
@@ -35,16 +37,29 @@ import type {
   NeedsActionReasonFilter,
   VerificationItem,
 } from '../../model/dashboard.model'
-import { ConfirmationDetailsModal } from './components/confirmations/ConfirmationDetailsModal'
 import { ConfirmationsCardList } from './components/confirmations/ConfirmationsCardList'
 import { LoadMoreFooter } from './components/confirmations/LoadMoreFooter'
 import { ConfirmationsTable } from './components/confirmations/ConfirmationsTable'
 import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
 import { EmbeddedPageHeader } from './components/overview/EmbeddedPageHeader'
 import { SettingsStatusLine } from './components/overview/SettingsStatusLine'
-import { ManualConfirmModal } from './components/shared/ManualConfirmModal'
 import { OrderCardBox } from './components/shared/OrderCard'
 import { VerificationsTableSkeleton } from './components/VerificationsTableSkeleton'
+
+// Opened on demand: each mounts the first time it opens. Their code is
+// fetched once the page is idle.
+const loadDetailsModal = () =>
+  import('./components/confirmations/ConfirmationDetailsModal')
+const loadManualConfirmModal = () =>
+  import('./components/shared/ManualConfirmModal')
+const preloadModals = () =>
+  Promise.all([loadDetailsModal(), loadManualConfirmModal()])
+const ConfirmationDetailsModal = dynamic(() =>
+  loadDetailsModal().then((mod) => mod.ConfirmationDetailsModal)
+)
+const ManualConfirmModal = dynamic(() =>
+  loadManualConfirmModal().then((mod) => mod.ManualConfirmModal)
+)
 
 type Feedback = { tone: 'success' | 'critical'; message: string }
 
@@ -102,6 +117,8 @@ export function ConfirmationsEmbedded({
   const { locale } = useLocaleInfo()
   const list = useConfirmationsList({ dateRange: period, tab, reason })
   const confirmation = useManualConfirmation()
+  const confirmMounted = useLazyMount(confirmation.target !== null)
+  useIdlePreload(preloadModals)
   const searchParams = useSearchParams()
   const embeddedContext = resolveEmbeddedContextFromSearch(searchParams)
   // Six columns do not fit a phone; below md each order becomes a card.
@@ -115,6 +132,7 @@ export function ConfirmationsEmbedded({
   const [detailsId, setDetailsId] = useState<string | null>(openId ?? null)
   // Looked up on every render so the details follow the row as it updates.
   const detailsRow = list.rows.find((row) => row.id === detailsId) ?? null
+  const detailsMounted = useLazyMount(detailsRow !== null)
   const exporter = useConfirmationsExport({
     tab,
     dateRange: period,
@@ -387,21 +405,25 @@ export function ConfirmationsEmbedded({
         </BlockStack>
       )}
 
-      <ConfirmationDetailsModal
-        verification={detailsRow}
-        timeZone={list.reportingTimezone}
-        onClose={() => {
-          setDetailsId(null)
-          if (openId) onCloseDetails?.()
-        }}
-        canAct={list.canWrite}
-      />
-      <ManualConfirmModal
-        target={confirmation.target}
-        isConfirming={confirmation.isConfirming}
-        onConfirm={() => void confirmation.confirm()}
-        onDismiss={confirmation.dismiss}
-      />
+      {detailsMounted && (
+        <ConfirmationDetailsModal
+          verification={detailsRow}
+          timeZone={list.reportingTimezone}
+          onClose={() => {
+            setDetailsId(null)
+            if (openId) onCloseDetails?.()
+          }}
+          canAct={list.canWrite}
+        />
+      )}
+      {confirmMounted && (
+        <ManualConfirmModal
+          target={confirmation.target}
+          isConfirming={confirmation.isConfirming}
+          onConfirm={() => void confirmation.confirm()}
+          onDismiss={confirmation.dismiss}
+        />
+      )}
       <Modal
         open={cancelTarget !== null}
         onClose={() => setCancelTarget(null)}

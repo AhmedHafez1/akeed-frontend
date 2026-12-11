@@ -1,18 +1,26 @@
 'use client'
 
 import { useId, type ReactNode } from 'react'
+import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
 import { useBreakpoints } from '@shopify/polaris'
 import { GaugeIcon, LightbulbIcon } from '@shopify/polaris-icons'
 import type { TipCardView } from '@/features/tips'
+import { useIdlePreload } from '@/shared/hooks/useLazyMount'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import type { useHeaderPanels } from '../../../../domain/useHeaderPanels'
 import { formatCount } from '../../../../lib/orderDisplay'
 import type { MessageUsageView } from '../../../../model/messageUsage.model'
 import { HeaderPanel } from './HeaderPanel'
 import { HeaderTrigger, type HeaderTriggerTone } from './HeaderTrigger'
-import { TipsPanel } from './TipsPanel'
-import { UsagePanel } from './UsagePanel'
+
+// The panels load when first opened; their code is fetched once the page is
+// idle, so opening one does not wait.
+const loadTipsPanel = () => import('./TipsPanel')
+const loadUsagePanel = () => import('./UsagePanel')
+const preloadPanels = () => Promise.all([loadTipsPanel(), loadUsagePanel()])
+const TipsPanel = dynamic(() => loadTipsPanel().then((mod) => mod.TipsPanel))
+const UsagePanel = dynamic(() => loadUsagePanel().then((mod) => mod.UsagePanel))
 
 const USAGE_PANEL_WIDTH = 352
 const TIPS_PANEL_WIDTH = 380
@@ -66,6 +74,7 @@ export function HeaderTools({
   const usagePanelId = useId()
   const tipsPanelId = useId()
   const { openPanel, toggle, close, usageTriggerRef, tipsTriggerRef } = panels
+  useIdlePreload(preloadPanels)
   const { view } = usage
   // No entries and nothing open: the trigger stays away, as the old section
   // did. An open panel keeps it while its last entry is dismissed.
