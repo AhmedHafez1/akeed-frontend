@@ -110,3 +110,26 @@ Each document in the Shopify frame sends at most one report with `navigator.send
 | `tokenSource` | `url` (the frame's token) or `app-bridge`, for the last exchange attempted. |
 
 The report has no shop, user, token, address or content. The route rebuilds it from these fields only, rejects bodies over 2 KB or anything outside the whitelist, stores nothing and writes one `console.log` line with `event: "embedded-startup"`. Read them in the Worker's observability logs. The browser's `Referer` header on same-origin requests carries the frame's full address, including its short-lived `id_token`; don't copy it into reports.
+
+## Runtime report
+
+Once the gate is ready, the same frame watches the page and sends a report to the same route, logged as `event: "embedded-runtime"`, when:
+
+- `blank`: four seconds after the page is ready and visible, its content area (`.akeed-embedded-content`) has no text or is missing. A hidden page is checked four seconds after it is shown again.
+- `error`: an unhandled error or promise rejection, grouped over two seconds.
+- `freeze`: a main-thread task of two seconds or more, where the browser reports long tasks.
+- `leave`: the page is hidden or closed with an error or freeze not yet sent.
+
+A page sends at most three runtime reports.
+
+| Field | Meaning |
+| --- | --- |
+| `trigger` | `blank`, `error`, `freeze` or `leave`. |
+| `atMs`, `sinceReadyMs` | Milliseconds from navigation, and from the gate being ready. |
+| `blank`, `visible` | Whether the content area was empty, and whether the page was visible, when sent. |
+| `errors`, `errorCount` | Up to five error constructor names (`TypeError`, `ChunkLoadError`; anything else is `Other`) with `error` or `rejection`, and the total count. Messages and stacks are never sent. |
+| `freezeCount`, `maxFreezeMs` | Long tasks of two seconds or more, and the longest. |
+
+## When the frame never loads
+
+Shopify Admin loads the app with a frame navigation to `/` carrying `host`, `id_token` and `hmac` (`sec-fetch-dest: iframe`). A request to `/` with only `embedded` and `shop`, sent with `sec-fetch-mode: cors` from `admin.shopify.com`, is a background check by Shopify Admin, not the app loading. When a merchant reports a white page and the Worker's request log shows only that check and no frame navigation for the shop, the page was never requested from Akeed.
