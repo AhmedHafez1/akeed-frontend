@@ -29,7 +29,7 @@ Her sayının operasyonel değeri aynı değildir. Önce şunlara odaklanın:
 
 ### Onay Oranı
 
-Mesaj gönderildikten sonra kaç müşterinin onayladığı.
+Mesaj gönderilen siparişlerin onaylanma oranı. WhatsApp’ta iletilemeyen mesajlar hesaba katılmaz.
 
 Yüksek onay oranı genellikle şunlara işaret eder:
 

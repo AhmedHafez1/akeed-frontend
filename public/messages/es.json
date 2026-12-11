@@ -923,7 +923,7 @@
         "canceledDetail": "Envío ahorrado",
         "rate": "Tasa de confirmación",
         "rateDetail": "{confirmed}/{sent}",
-        "rateDetailLabel": "{confirmed} de {sent} pedidos contactados se confirmaron"
+        "rateDetailLabel": "Se confirmaron {confirmed} de {sent} pedidos con mensajes enviados, excluidos los no entregados en WhatsApp"
       },
       "needsAction": {
         "countPill": "{count, plural, one {# pedido} other {# pedidos}}",
@@ -980,7 +980,7 @@
       "awaitingReply": "Mensajes enviados correctamente, pero el cliente aún no confirma ni cancela.",
       "pending": "Pedidos contra entrega que esperan el envío del primer mensaje de verificación.",
       "responseRate": "Clientes que respondieron con una decisión clara, sobre el total de mensajes de verificación enviados.",
-      "confirmationRate": "Pedidos confirmados sobre el total de mensajes de verificación enviados.",
+      "confirmationRate": "Proporción de pedidos confirmados entre los pedidos con mensajes enviados, excluidos los no entregados en WhatsApp.",
       "failed": "Mensajes de verificación que no se pudieron enviar o que se reportaron como fallidos.",
       "followUps": "Recordatorios enviados cuando el cliente no respondió.",
       "noReply": "Pedidos en los que el cliente no respondió después del recordatorio y del plazo de espera configurados."
@@ -1424,7 +1424,7 @@
         },
         "rate": {
           "title": "Tasa de confirmación",
-          "body": "{confirmed} de {sent} pedidos a los que escribimos",
+          "body": "{confirmed} de {sent} pedidos, excluidos los no entregados en WhatsApp",
           "none": "Aún no se enviaron mensajes en este periodo"
         }
       },

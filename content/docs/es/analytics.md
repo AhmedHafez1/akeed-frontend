@@ -29,7 +29,7 @@ No todos los números tienen el mismo valor operativo. Empieza por estos:
 
 ### Tasa de confirmación
 
-Cuántos clientes confirmaron después del envío del mensaje.
+Proporción de pedidos confirmados entre los pedidos con mensajes enviados, excluidos los no entregados en WhatsApp.
 
 Una tasa de confirmación alta suele indicar:
 

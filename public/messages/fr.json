@@ -923,7 +923,7 @@
         "canceledDetail": "Expéditions évitées",
         "rate": "Taux de confirmation",
         "rateDetail": "{confirmed}/{sent}",
-        "rateDetailLabel": "{confirmed} commandes confirmées sur {sent} contactées"
+        "rateDetailLabel": "{confirmed} commandes confirmées sur {sent} avec un envoi, hors messages non distribués sur WhatsApp"
       },
       "needsAction": {
         "countPill": "{count, plural, one {# commande} other {# commandes}}",
@@ -980,7 +980,7 @@
       "awaitingReply": "Messages bien envoyés, mais le client n’a encore ni confirmé ni annulé.",
       "pending": "Commandes COD en attente de l’envoi du premier message de vérification.",
       "responseRate": "Part des clients ayant répondu par une décision claire, sur les messages de vérification envoyés.",
-      "confirmationRate": "Part des commandes confirmées, sur les messages de vérification envoyés.",
+      "confirmationRate": "Part des commandes confirmées parmi les commandes avec un envoi, hors messages non distribués sur WhatsApp.",
       "failed": "Messages de vérification dont l’envoi a échoué ou a été signalé en échec.",
       "followUps": "Rappels de relance envoyés faute de réponse du client.",
       "noReply": "Commandes pour lesquelles le client n’a pas répondu après la relance et le délai d’escalade configurés."
@@ -1424,7 +1424,7 @@
         },
         "rate": {
           "title": "Taux de confirmation",
-          "body": "{confirmed} commandes sur {sent} contactées",
+          "body": "{confirmed} sur {sent}, hors messages non distribués sur WhatsApp",
           "none": "Aucun message envoyé sur cette période pour l’instant"
         }
       },

@@ -923,7 +923,7 @@
         "canceledDetail": "Kargo masrafından tasarruf edildi",
         "rate": "Onay oranı",
         "rateDetail": "{confirmed}/{sent}",
-        "rateDetailLabel": "Mesaj gönderilen {sent} siparişten {confirmed} tanesi onaylandı"
+        "rateDetailLabel": "Mesaj gönderilen {sent} siparişten {confirmed} tanesi onaylandı. WhatsApp’ta iletilemeyen mesajlar hariç"
       },
       "needsAction": {
         "countPill": "{count, plural, one {# sipariş} other {# sipariş}}",
@@ -980,7 +980,7 @@
       "awaitingReply": "Mesajlar başarıyla gönderildi ancak müşteri henüz onaylamadı veya iptal etmedi.",
       "pending": "İlk doğrulama mesajının gönderilmesini bekleyen kapıda ödemeli siparişler.",
       "responseRate": "Gönderilen doğrulama mesajları içinde net bir kararla yanıt veren müşteriler.",
-      "confirmationRate": "Gönderilen doğrulama mesajları içinde onaylanan siparişler.",
+      "confirmationRate": "Mesaj gönderilen siparişlerin onaylanma oranı. WhatsApp’ta iletilemeyen mesajlar hesaba katılmaz.",
       "failed": "Gönderilemeyen veya başarısız olarak bildirilen doğrulama mesajları.",
       "followUps": "Müşteri yanıt vermediğinde gönderilen takip hatırlatma mesajları.",
       "noReply": "Ayarlanan takip ve yükseltme süresinden sonra müşterinin yanıt vermediği siparişler."
@@ -1424,7 +1424,7 @@
         },
         "rate": {
           "title": "Onay oranı",
-          "body": "Mesaj gönderdiğimiz {sent} siparişten {confirmed} tanesi",
+          "body": "{sent} siparişten {confirmed} tanesi, WhatsApp’ta iletilemeyenler hariç",
           "none": "Bu dönemde henüz mesaj gönderilmedi"
         }
       },

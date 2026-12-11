@@ -29,7 +29,7 @@ Tous les chiffres n’ont pas la même valeur opérationnelle. Concentrez-vous d
 
 ### Taux de confirmation
 
-Le nombre de clients qui ont confirmé après l’envoi du message.
+Part des commandes confirmées parmi les commandes avec un envoi, hors messages non distribués sur WhatsApp.
 
 Un taux de confirmation élevé signifie généralement :
 

@@ -242,6 +242,7 @@ export interface AdminStoreDetail extends AdminStore {
     total: number
     test: number
     sent: number
+    confirmation_rate?: { rate: number | null; confirmed: number; sent: number }
     by_status: Record<string, number>
     failed_24h: number
     total_24h: number

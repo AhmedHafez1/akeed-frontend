@@ -29,7 +29,7 @@ Not every number has the same operational value. Focus on these first:
 
 ### Confirmation Rate
 
-How many customers confirmed after message send.
+The share of messaged orders confirmed. Orders marked WhatsApp undeliverable are excluded unless there is delivery or read evidence.
 
 High confirmation rate usually means:
 
