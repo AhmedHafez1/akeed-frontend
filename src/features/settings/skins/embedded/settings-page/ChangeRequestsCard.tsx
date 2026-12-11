@@ -8,12 +8,18 @@ import {
   Icon,
   InlineGrid,
   InlineStack,
+  RadioButton,
   Text,
   Tooltip,
 } from '@shopify/polaris'
 import { ClockIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
 import { SettingsHelp } from './SettingsHelp'
+import type { IntegrationOnboardingState } from '@/features/onboarding'
+
+type ChangeRequestMode = NonNullable<
+  IntegrationOnboardingState['changeRequestMode']
+>
 
 /**
  * "Request a change" in the embedded settings: a third button on future
@@ -27,6 +33,9 @@ export function ChangeRequestsCard({
   onChange,
   readOnly,
   variants,
+  mode,
+  automaticAvailable = false,
+  onModeChange,
 }: {
   checked: boolean
   ready: boolean
@@ -34,6 +43,9 @@ export function ChangeRequestsCard({
   styleReady?: boolean
   onChange: (checked: boolean) => void
   readOnly: boolean
+  mode?: ChangeRequestMode
+  automaticAvailable?: boolean
+  onModeChange?: (mode: ChangeRequestMode) => void
   variants?: {
     ready: boolean
     reason: string | null
@@ -43,6 +55,64 @@ export function ChangeRequestsCard({
   const t = useTranslations('settings.changeRequests')
   const blocked = (!ready || !styleReady) && !checked
   const styleBlocked = ready && !styleReady && !checked
+  const templateNotice = variants?.some(
+    (variant) =>
+      variant.reason === 'change_image_twin_unavailable' ||
+      variant.reason === 'logo_banner_unavailable'
+  )
+    ? t('brandingUnavailable')
+    : t('notAvailableYet')
+  if (mode !== undefined) {
+    return (
+      <Card>
+        <BlockStack gap="300">
+          <fieldset aria-labelledby="change-request-modes-heading">
+            <BlockStack gap="200">
+              <div id="change-request-modes-heading">
+                <Text as="h2" variant="headingMd">
+                  {t('heading')}
+                </Text>
+              </div>
+              {(['off', 'manual', 'automatic'] as const).map((option) => (
+                <RadioButton
+                  key={option}
+                  name="change-request-mode"
+                  label={t(option)}
+                  helpText={t(`${option}Description`)}
+                  checked={mode === option}
+                  disabled={
+                    readOnly ||
+                    (option !== 'off' &&
+                      option !== mode &&
+                      (!ready || !styleReady)) ||
+                    (option === 'automatic' && !automaticAvailable)
+                  }
+                  onChange={() => onModeChange?.(option)}
+                />
+              ))}
+            </BlockStack>
+          </fieldset>
+          {!automaticAvailable && (
+            <Text as="p" variant="bodySm" tone="subdued">
+              {t('automaticUnavailable')}
+            </Text>
+          )}
+          {(!ready || !styleReady) && (
+            <Text as="p" variant="bodySm" tone="caution">
+              {ready ? t('styleUnavailable') : templateNotice}
+            </Text>
+          )}
+          {variants?.some(
+            (variant) => variant.branding_supported === false
+          ) && (
+            <Text as="p" variant="bodySm" tone="subdued">
+              {t('ownNumberText')}
+            </Text>
+          )}
+        </BlockStack>
+      </Card>
+    )
+  }
   return (
     <Card>
       <BlockStack gap="300">
@@ -81,13 +151,7 @@ export function ChangeRequestsCard({
             <InlineGrid columns="20px 1fr" gap="100" alignItems="center">
               <Icon source={ClockIcon} tone="caution" />
               <Text as="p" variant="bodySm" tone="caution">
-                {variants?.some(
-                  (v) =>
-                    v.reason === 'change_image_twin_unavailable' ||
-                    v.reason === 'logo_banner_unavailable'
-                )
-                  ? t('brandingUnavailable')
-                  : t('notAvailableYet')}
+                {templateNotice}
               </Text>
             </InlineGrid>
           )}

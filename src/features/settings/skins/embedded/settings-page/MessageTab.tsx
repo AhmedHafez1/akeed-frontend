@@ -412,6 +412,14 @@ export function MessageTab({ model, data, readOnly }: MessageTabProps) {
             ready={changeRequestReadiness?.ready === true}
             styleReady={styles.changeRequestAvailable}
             variants={changeRequestReadiness?.variants}
+            mode={values.changeRequestMode}
+            automaticAvailable={data.state.automaticOrderEditsAvailable}
+            onModeChange={(changeRequestMode) =>
+              model.update({
+                changeRequestMode,
+                changeRequestsEnabled: changeRequestMode !== 'off',
+              })
+            }
             onChange={(changeRequestsEnabled) =>
               model.update({ changeRequestsEnabled })
             }

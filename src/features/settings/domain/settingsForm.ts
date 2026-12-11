@@ -59,6 +59,7 @@ export interface SettingsFormValues {
   acknowledgmentEnabled: boolean
   /** Absent while the backend does not offer it, so it is never sent. */
   changeRequestsEnabled?: boolean
+  changeRequestMode?: IntegrationOnboardingState['changeRequestMode']
   /**
    * The Shipping tab. Absent where the feature does not exist, so it is
    * never sent; all three are present or absent together.
@@ -106,6 +107,9 @@ export function formFromSettings(
     ...(state.changeRequestsEnabled === undefined
       ? {}
       : { changeRequestsEnabled: state.changeRequestsEnabled }),
+    ...(state.changeRequestMode === undefined
+      ? {}
+      : { changeRequestMode: state.changeRequestMode }),
     ...(state.shippingNotificationsEnabled === undefined
       ? {}
       : {
@@ -219,9 +223,14 @@ export function toSettingsPayload(
     storeName: values.storeName.trim(),
     defaultLanguage: values.defaultLanguage,
     acknowledgmentEnabled: values.acknowledgmentEnabled,
-    ...(values.changeRequestsEnabled === undefined
-      ? {}
-      : { changeRequestsEnabled: values.changeRequestsEnabled }),
+    ...(values.changeRequestMode !== undefined &&
+    saved?.changeRequestMode !== values.changeRequestMode
+      ? { changeRequestMode: values.changeRequestMode }
+      : values.changeRequestsEnabled === undefined ||
+          (values.changeRequestMode !== undefined &&
+            saved?.changeRequestsEnabled === values.changeRequestsEnabled)
+        ? {}
+        : { changeRequestsEnabled: values.changeRequestsEnabled }),
     ...(values.shippingNotificationsEnabled === undefined
       ? {}
       : {
@@ -296,6 +305,7 @@ const MESSAGE_TAB_FIELDS: ReadonlyArray<keyof OnboardingSettingsPayload> = [
   'codTemplateArAuto',
   'acknowledgmentEnabled',
   'changeRequestsEnabled',
+  'changeRequestMode',
 ]
 
 /** The standalone Store tab; the embedded app has no control for it. */
