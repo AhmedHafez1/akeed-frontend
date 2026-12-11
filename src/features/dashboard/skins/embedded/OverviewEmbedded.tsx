@@ -1,6 +1,7 @@
 'use client'
 
 import type { ReactNode } from 'react'
+import dynamic from 'next/dynamic'
 import {
   Banner,
   BlockStack,
@@ -12,6 +13,7 @@ import {
   Text,
 } from '@shopify/polaris'
 import { useSearchParams } from 'next/navigation'
+import { useIdlePreload, useLazyMount } from '@/shared/hooks/useLazyMount'
 import { useTranslations } from 'next-intl'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
 import { useDashboardOverview } from '../../domain/useDashboardOverview'
@@ -26,7 +28,14 @@ import { KpiCards } from './components/overview/KpiCards'
 import { MessageFlowCard } from './components/overview/MessageFlowCard'
 import { NeedsActionCard } from './components/overview/NeedsActionCard'
 import { SettingsStatusLine } from './components/overview/SettingsStatusLine'
-import { ManualConfirmModal } from './components/shared/ManualConfirmModal'
+
+// Opened on demand: mounts the first time an order is confirmed by hand.
+// Its code is fetched once the page is idle.
+const loadManualConfirmModal = () =>
+  import('./components/shared/ManualConfirmModal')
+const ManualConfirmModal = dynamic(() =>
+  loadManualConfirmModal().then((mod) => mod.ManualConfirmModal)
+)
 
 function OverviewSkeleton() {
   return (
@@ -102,6 +111,8 @@ export function OverviewEmbedded({
   const { overview, isLoading, isError, retry } = useDashboardOverview(period)
   const needsFilter = useNeedsActionFilter(period, overview)
   const confirmation = useManualConfirmation()
+  const confirmMounted = useLazyMount(confirmation.target !== null)
+  useIdlePreload(loadManualConfirmModal)
   const embeddedContext = resolveEmbeddedContextFromSearch(searchParams)
 
   return (
@@ -186,12 +197,14 @@ export function OverviewEmbedded({
         </BlockStack>
       )}
 
-      <ManualConfirmModal
-        target={confirmation.target}
-        isConfirming={confirmation.isConfirming}
-        onConfirm={() => void confirmation.confirm()}
-        onDismiss={confirmation.dismiss}
-      />
+      {confirmMounted && (
+        <ManualConfirmModal
+          target={confirmation.target}
+          isConfirming={confirmation.isConfirming}
+          onConfirm={() => void confirmation.confirm()}
+          onDismiss={confirmation.dismiss}
+        />
+      )}
     </BlockStack>
   )
 }

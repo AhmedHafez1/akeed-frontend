@@ -21,6 +21,7 @@ import { ThemeProvider, themeInitScript } from '@/shared/theme'
 import { fontVariables } from '@/shared/theme/fonts'
 import '../globals.css'
 import { getLocaleDirection } from '@/shared/lib/locale'
+import { pickMessages } from '@/shared/lib/messageScopes'
 
 export async function generateMetadata({
   params,
@@ -90,7 +91,8 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const messages = await getMessages()
+  // Groups only some routes read are left out; those routes add them back.
+  const messages = pickMessages(await getMessages())
 
   return (
     <html

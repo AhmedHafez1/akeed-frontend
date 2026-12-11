@@ -2,6 +2,10 @@
   "name": "akeed",
   "version": "0.1.0",
   "private": true,
+  "sideEffects": [
+    "*.css",
+    "./src/shared/lib/startup-performance.ts"
+  ],
   "scripts": {
     "postinstall": "patch-package && npm run docs:content",
     "dev": "node scripts/dev.mjs -p 3001",

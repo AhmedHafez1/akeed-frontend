@@ -2,17 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import {
-  Banner,
-  BlockStack,
-  Card,
-  Layout,
-  Page,
-  SkeletonBodyText,
-  SkeletonDisplayText,
-  Text,
-  Tabs,
-} from '@shopify/polaris'
+import { Banner, BlockStack, Page, Text, Tabs } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
 import {
   SETTINGS_FIELD_ID,
@@ -30,6 +20,7 @@ import { useWhatsappSenderData } from '@/features/whatsapp-connect'
 import { resolvePlanNumber } from '@/features/settings/domain/planNumber'
 import { AppBridgeSaveBar } from '@/shared/ui/app-bridge/AppBridgeSaveBar'
 import styles from './SettingsEmbeddedPage.module.css'
+import { SettingsEmbeddedSkeleton } from './SettingsEmbeddedSkeleton'
 import { MessageTab } from './MessageTab'
 import { PlanTab } from './PlanTab'
 import { PlanUpgradeProvider } from './PlanLock'
@@ -49,31 +40,6 @@ function isFormTab(
     tab === 'timing' ||
     tab === 'shipping' ||
     tab === 'deposit'
-  )
-}
-
-export function SettingsEmbeddedSkeleton({ title }: { title: string }) {
-  return (
-    <Page>
-      <Text as="h1" visuallyHidden>
-        {title}
-      </Text>
-      <Layout>
-        <Layout.Section>
-          <Card>
-            <BlockStack gap="400">
-              <SkeletonDisplayText size="small" />
-              <SkeletonBodyText lines={3} />
-            </BlockStack>
-          </Card>
-        </Layout.Section>
-        <Layout.Section variant="oneThird">
-          <Card>
-            <SkeletonBodyText lines={6} />
-          </Card>
-        </Layout.Section>
-      </Layout>
-    </Page>
   )
 }
 
