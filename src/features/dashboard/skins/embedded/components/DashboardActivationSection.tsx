@@ -3,11 +3,11 @@
 import { useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { UpgradePlansModal } from '@/features/billing'
 import { createAkeedEmbeddedSupportWhatsAppUrl } from '@/shared/lib/whatsapp'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
 import type { useDashboardActivation } from '@/features/dashboard/domain/useDashboardActivation'
 import { ActivationPanel } from './ActivationPanel'
+import { LazyUpgradePlansModal } from './LazyUpgradePlansModal'
 
 interface DashboardActivationSectionProps {
   activation: ReturnType<typeof useDashboardActivation>
@@ -100,7 +100,7 @@ export function DashboardActivationSection({
         onChoosePlan={() => setIsPlansOpen(true)}
         onContactSupport={handleContactSupport}
       />
-      <UpgradePlansModal
+      <LazyUpgradePlansModal
         open={isPlansOpen}
         title={t('plansModalTitle')}
         subtitle={t('needsPlanBody')}

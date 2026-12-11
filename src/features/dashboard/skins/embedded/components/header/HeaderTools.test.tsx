@@ -1,6 +1,13 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { useState } from 'react'
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
+import {
+  act,
+  cleanup,
+  fireEvent,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react'
 import type { TipCardView } from '@/features/tips'
 import { useHeaderPanels } from '../../../../domain/useHeaderPanels'
 import type { MessageUsageView } from '../../../../model/messageUsage.model'
@@ -105,7 +112,8 @@ const tipsTrigger = () => screen.getByRole('button', { name: 'Tips & updates' })
 
 describe('HeaderTools', () => {
   let observed: Element[] = []
-  beforeEach(() => {
+  let panelsLoaded = false
+  beforeEach(async () => {
     vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible')
     observed = []
     // Every observed entry counts as fully on screen.
@@ -126,7 +134,19 @@ describe('HeaderTools', () => {
         disconnect() {}
       }
     )
-  })
+    // The panels load the first time one opens; once loaded they open at
+    // once, so the tests below can read them synchronously.
+    if (!panelsLoaded) {
+      renderEmbedded(<Harness />, 'en')
+      fireEvent.click(tipsTrigger())
+      await screen.findByText('Title a', {}, { timeout: 10_000 })
+      fireEvent.click(usageTrigger())
+      await screen.findByText('Free messages', {}, { timeout: 10_000 })
+      cleanup()
+      observed = []
+      panelsLoaded = true
+    }
+  }, 30_000)
   afterEach(() => {
     vi.unstubAllGlobals()
     vi.restoreAllMocks()

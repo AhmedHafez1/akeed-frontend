@@ -7,12 +7,15 @@ import { isWhatsappConnectRoute } from '@/shared/lib/locale'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
 import { useStartupPerformance } from '@/shared/hooks/useStartupPerformance'
 import { QueryProvider } from '@/shared/query/QueryProvider'
-import { StandaloneLayout } from './StandaloneLayout'
 
-// A separate chunk keeps Polaris out of standalone pages. It is rendered on
-// the server, so a Shopify frame shows the page skeleton in its first HTML.
+// Each mode's layout is a separate chunk, so a Shopify frame does not load
+// the standalone shell and standalone pages do not load Polaris. Both are
+// rendered on the server, so the first HTML already shows the page skeleton.
 const EmbeddedLayout = dynamic(() =>
   import('./EmbeddedLayout').then((mod) => mod.EmbeddedLayout)
+)
+const StandaloneLayout = dynamic(() =>
+  import('./StandaloneLayout').then((mod) => mod.StandaloneLayout)
 )
 
 /**

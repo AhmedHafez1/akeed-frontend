@@ -1,13 +1,13 @@
 'use client'
 
-import { useCallback, useMemo, useState } from 'react'
+import { Suspense, useCallback, useMemo, useState } from 'react'
+import dynamic from 'next/dynamic'
 import { Banner, BlockStack, Page } from '@shopify/polaris'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 import {
   ExtraMessagesBanner,
   ExtraMessagesMeter,
-  UpgradePlansModal,
   extraMessagesBanner,
   isPausedBanner,
   useExtraMessages,
@@ -15,6 +15,7 @@ import {
 } from '@/features/billing'
 import { TipBannerEmbedded, useTipCards } from '@/features/tips'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
+import { useIdlePreload } from '@/shared/hooks/useLazyMount'
 import { resolveEmbeddedContextFromSearch } from '@/shared/lib/embedded-context'
 import { resolveMainTab } from '../../domain/mainTabs'
 import {
@@ -26,6 +27,10 @@ import { DASHBOARD_DATE_RANGE_IDS } from '../../domain/verificationFilters'
 import type { DashboardStatsDateRange } from '../../model/dashboard.model'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import { DashboardActivationSection } from './components/DashboardActivationSection'
+import {
+  LazyUpgradePlansModal,
+  loadPlansModal,
+} from './components/LazyUpgradePlansModal'
 import { HeaderTools } from './components/header/HeaderTools'
 import { EmbeddedPageHeader } from './components/overview/EmbeddedPageHeader'
 import { MainTabsTitle } from './components/MainTabsTitle'
@@ -35,10 +40,22 @@ import { useDashboardActivation } from '../../domain/useDashboardActivation'
 import { useHeaderPanels } from '../../domain/useHeaderPanels'
 import { useMessageUsage } from '../../domain/useMessageUsage'
 import { useReviewPrompt } from '../../domain/useReviewPrompt'
-import { OverviewEmbedded } from './OverviewEmbedded'
-import { ConfirmationsEmbedded } from './ConfirmationsEmbedded'
 import { isNeedsActionReasonFilter } from '../../model/dashboard.model'
 import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
+import { DashboardEmbeddedShellSkeleton } from './DashboardEmbeddedShellSkeleton'
+import {
+  loadConfirmationsView,
+  loadMainView,
+  loadOverviewView,
+} from './mainLoaders'
+
+// Each view loads when first shown.
+const OverviewEmbedded = dynamic(() =>
+  loadOverviewView().then((mod) => mod.OverviewEmbedded)
+)
+const ConfirmationsEmbedded = dynamic(() =>
+  loadConfirmationsView().then((mod) => mod.ConfirmationsEmbedded)
+)
 
 /**
  * The embedded app's main page: the dashboard and the confirmations list as
@@ -54,6 +71,17 @@ export function MainEmbeddedSkin() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const activeTab = resolveMainTab(searchParams.get('tab'))
+  // The other view and the plan picker load once the page is idle, so
+  // switching or opening does not wait.
+  const preloadLater = useCallback(
+    () =>
+      Promise.all([
+        loadMainView(activeTab === 'metrics' ? 'confirmations' : 'metrics'),
+        loadPlansModal(),
+      ]),
+    [activeTab]
+  )
+  useIdlePreload(preloadLater)
   const period = resolveDashboardRange(searchParams.get('range'))
   const confirmationsTab = resolveConfirmationsTab(searchParams.get('filter'))
   /** An order whose details open on arrival ("Handle request"). */
@@ -221,31 +249,79 @@ export function MainEmbeddedSkin() {
           {(activation.showLiveBanner || activation.showPausedBanner) && (
             <DashboardActivationSection activation={activation} />
           )}
-          {activeTab === 'metrics' ? (
-            showActivation ? (
-              <>
-                <BlockedOrdersBanner
-                  capacity={null}
+          <Suspense
+            fallback={
+              <DashboardEmbeddedShellSkeleton
+                variant={activeTab === 'metrics' ? 'stats' : 'confirmations'}
+                bare
+              />
+            }
+          >
+            {activeTab === 'metrics' ? (
+              showActivation ? (
+                <>
+                  <BlockedOrdersBanner
+                    capacity={null}
+                    availability={activation.state?.sendingAvailability}
+                    allowEarlyRenew={allowEarlyRenew}
+                    canSubscribe={
+                      activation.state?.permissions?.canUpdateConfiguration
+                    }
+                    timeZone="UTC"
+                    hostParam={hostParam}
+                    onChoosePlan={() => choosePlan()}
+                  />
+                  <EmbeddedPageHeader
+                    title={renderTitle(null)}
+                    actions={headerActions}
+                  />
+                  <MetricsPlaceholder
+                    title={t('activation.metricsPlaceholder.title')}
+                    body={t('activation.metricsPlaceholder.body')}
+                  />
+                </>
+              ) : (
+                <OverviewEmbedded
                   availability={activation.state?.sendingAvailability}
                   allowEarlyRenew={allowEarlyRenew}
                   canSubscribe={
                     activation.state?.permissions?.canUpdateConfiguration
                   }
-                  timeZone="UTC"
-                  hostParam={hostParam}
+                  period={period}
+                  periodOptions={periodOptions}
+                  onPeriodChange={onPeriodChange}
+                  renderTitle={renderTitle}
+                  headerActions={headerActions}
+                  afterHeader={reviewPromptCard}
+                  extraMessagesBanner={extraBanner}
+                  hideCapacityWarning={extraPausesConfirmations}
                   onChoosePlan={() => choosePlan()}
+                  onEditSettings={activation.openQuietHours}
+                  onViewNeedsAction={(reason) =>
+                    updateParams({
+                      tab: 'confirmations',
+                      filter: 'needs_action',
+                      reason: reason ?? null,
+                    })
+                  }
+                  onHandleChangeRequest={(verificationId) =>
+                    updateParams({
+                      tab: 'confirmations',
+                      filter: 'change_requested',
+                      open: verificationId,
+                    })
+                  }
+                  onOpenNeedsAction={(verificationId) =>
+                    updateParams({
+                      tab: 'confirmations',
+                      filter: 'needs_action',
+                      open: verificationId,
+                    })
+                  }
                 />
-                <EmbeddedPageHeader
-                  title={renderTitle(null)}
-                  actions={headerActions}
-                />
-                <MetricsPlaceholder
-                  title={t('activation.metricsPlaceholder.title')}
-                  body={t('activation.metricsPlaceholder.body')}
-                />
-              </>
+              )
             ) : (
-              <OverviewEmbedded
+              <ConfirmationsEmbedded
                 availability={activation.state?.sendingAvailability}
                 allowEarlyRenew={allowEarlyRenew}
                 canSubscribe={
@@ -254,69 +330,30 @@ export function MainEmbeddedSkin() {
                 period={period}
                 periodOptions={periodOptions}
                 onPeriodChange={onPeriodChange}
-                renderTitle={renderTitle}
+                title={renderTitle(null)}
                 headerActions={headerActions}
                 afterHeader={reviewPromptCard}
                 extraMessagesBanner={extraBanner}
                 hideCapacityWarning={extraPausesConfirmations}
                 onChoosePlan={() => choosePlan()}
+                tab={confirmationsTab}
+                reason={needsActionReason}
                 onEditSettings={activation.openQuietHours}
-                onViewNeedsAction={(reason) =>
+                onTabChange={(next) =>
                   updateParams({
-                    tab: 'confirmations',
-                    filter: 'needs_action',
-                    reason: reason ?? null,
+                    filter: next === 'all' ? null : next,
+                    reason: null,
+                    open: null,
                   })
                 }
-                onHandleChangeRequest={(verificationId) =>
-                  updateParams({
-                    tab: 'confirmations',
-                    filter: 'change_requested',
-                    open: verificationId,
-                  })
-                }
-                onOpenNeedsAction={(verificationId) =>
-                  updateParams({
-                    tab: 'confirmations',
-                    filter: 'needs_action',
-                    open: verificationId,
-                  })
-                }
+                openId={openId}
+                onCloseDetails={() => updateParams({ open: null })}
               />
-            )
-          ) : (
-            <ConfirmationsEmbedded
-              availability={activation.state?.sendingAvailability}
-              allowEarlyRenew={allowEarlyRenew}
-              canSubscribe={
-                activation.state?.permissions?.canUpdateConfiguration
-              }
-              period={period}
-              periodOptions={periodOptions}
-              onPeriodChange={onPeriodChange}
-              title={renderTitle(null)}
-              headerActions={headerActions}
-              afterHeader={reviewPromptCard}
-              extraMessagesBanner={extraBanner}
-              hideCapacityWarning={extraPausesConfirmations}
-              onChoosePlan={() => choosePlan()}
-              tab={confirmationsTab}
-              reason={needsActionReason}
-              onEditSettings={activation.openQuietHours}
-              onTabChange={(next) =>
-                updateParams({
-                  filter: next === 'all' ? null : next,
-                  reason: null,
-                  open: null,
-                })
-              }
-              openId={openId}
-              onCloseDetails={() => updateParams({ open: null })}
-            />
-          )}
+            )}
+          </Suspense>
         </BlockStack>
       </div>
-      <UpgradePlansModal
+      <LazyUpgradePlansModal
         preferredPlanId={
           activation.state?.sendingAvailability?.currentPlanId
             ? null
