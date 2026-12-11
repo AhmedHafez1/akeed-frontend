@@ -1,5 +1,6 @@
 import { Component, StrictMode, type ReactNode } from 'react'
 import { resetStartupReport } from '@/shared/lib/startup-report'
+import { resetRuntimeReport } from '@/shared/lib/runtime-report'
 import { act, render, screen, waitFor } from '@testing-library/react'
 import {
   QueryClient,
@@ -107,6 +108,7 @@ describe('embedded gate startup', () => {
   beforeEach(() => {
     vi.clearAllMocks()
     resetStartupReport()
+    resetRuntimeReport()
     bridge.idToken.mockResolvedValue('synthetic-token')
     vi.stubGlobal('shopify', bridge)
     beacon = vi.fn().mockReturnValue(true)

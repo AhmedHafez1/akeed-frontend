@@ -8,6 +8,7 @@ import {
   sendStartupReport,
   startupFailureReason,
 } from '@/shared/lib/startup-report'
+import { startRuntimeReport } from '@/shared/lib/runtime-report'
 
 type StartupStage =
   | 'embedded-layout-ready'
@@ -189,6 +190,8 @@ configureStartupReport(() => ({ path: sanitizedStartupPath(), build: BUILD }))
 /** The open is usable: send the anonymous startup report once. */
 export function reportStartupReady(): void {
   sendStartupReport('ready')
+  // From here on, report a blank page, unhandled errors or freezes.
+  startRuntimeReport(() => ({ path: sanitizedStartupPath(), build: BUILD }))
 }
 
 /** The open failed after its retries: send the report with a coarse reason. */
