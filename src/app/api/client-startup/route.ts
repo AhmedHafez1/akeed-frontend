@@ -1,8 +1,12 @@
-import { parseStartupReport } from '@/shared/lib/startup-report-schema'
+import {
+  parseRuntimeReport,
+  parseStartupReport,
+} from '@/shared/lib/startup-report-schema'
 
 /**
- * Receives the anonymous startup report of a Shopify app open and writes one
- * log line to the Worker's logs. Nothing is stored and nothing is forwarded.
+ * Receives the anonymous startup and runtime reports of a Shopify app page and
+ * writes one log line each to the Worker's logs. Nothing is stored and nothing
+ * is forwarded.
  */
 
 const MAX_BODY_BYTES = 2_048
@@ -54,6 +58,20 @@ export async function POST(request: Request): Promise<Response> {
     body = JSON.parse(text)
   } catch {
     return new Response(null, { status: 400 })
+  }
+
+  const isRuntime =
+    typeof body === 'object' &&
+    body !== null &&
+    (body as { kind?: unknown }).kind === 'runtime'
+  if (isRuntime) {
+    const runtime = parseRuntimeReport(body)
+    if (!runtime) return new Response(null, { status: 400 })
+    // The event name already says what it is; `kind` is left out.
+    console.log(
+      JSON.stringify({ event: 'embedded-runtime', ...runtime, kind: undefined })
+    )
+    return accepted()
   }
 
   const report = parseStartupReport(body)

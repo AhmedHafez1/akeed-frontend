@@ -39,6 +39,36 @@ describe('client startup report route', () => {
     expect(line).toEqual({ event: 'embedded-startup', ...report })
   })
 
+  it('logs a runtime report as its own event', async () => {
+    const runtime = {
+      v: 1,
+      kind: 'runtime',
+      build: 'local',
+      path: '/ar/dashboard',
+      trigger: 'blank',
+      atMs: 6000,
+      sinceReadyMs: 4000,
+      blank: true,
+      visible: true,
+      errors: [],
+      errorCount: 0,
+      freezeCount: 0,
+      maxFreezeMs: 0,
+    }
+    const response = await post(JSON.stringify({ ...runtime, text: 'secret' }))
+    expect(response.status).toBe(204)
+    const line = JSON.parse(String(vi.mocked(console.log).mock.calls[0][0]))
+    const { kind, ...fields } = runtime
+    expect(line).toEqual({ event: 'embedded-runtime', ...fields })
+    expect(line).not.toHaveProperty('kind', kind)
+  })
+
+  it('refuses a malformed runtime report without logging', async () => {
+    const response = await post(JSON.stringify({ v: 1, kind: 'runtime' }))
+    expect(response.status).toBe(400)
+    expect(console.log).not.toHaveBeenCalled()
+  })
+
   it('refuses a body over the size cap without logging', async () => {
     const response = await post(
       JSON.stringify({ ...report, padding: 'x'.repeat(4_000) })
