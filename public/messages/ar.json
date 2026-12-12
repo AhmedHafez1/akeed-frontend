@@ -2770,6 +2770,10 @@
         "plural": "تأكيدات"
       },
       "noName": "بدون اسم",
+      "depositAction": {
+        "review": "راجِع الإيصال",
+        "check": "راجِع العربون"
+      },
       "openOrderLabel": "فتح الطلب {order} في شوبيفاي",
       "status": {
         "changeRequested": "طلب تعديل",
@@ -2838,6 +2842,7 @@
           "overdue": "العربون لم يُدفع",
           "failed": "لم يُرسل طلب العربون",
           "sync": "تعذّر تحديث Shopify",
+          "syncing": "جارٍ تحديث Shopify",
           "refund": "راجِع الاسترداد"
         }
       },

@@ -1,5 +1,12 @@
 import type { MouseEvent } from 'react'
-import { Badge, BlockStack, InlineStack, Icon, Text } from '@shopify/polaris'
+import {
+  Badge,
+  BlockStack,
+  Button,
+  InlineStack,
+  Icon,
+  Text,
+} from '@shopify/polaris'
 import {
   AlertTriangleIcon,
   CalendarTimeIcon,
@@ -282,16 +289,38 @@ export function FollowUpCell({
 export function CustomerNameCell({
   name,
   history,
+  onOpen,
+  orderLabel,
 }: {
   name: string | null
   history?: VerificationItem['customer_history']
+  /** Opens the order's details, as a tap on a phone card does. */
+  onOpen?: () => void
+  orderLabel?: string
 }) {
   const t = useTranslations('dashboard')
   return (
     <InlineStack gap="200" blockAlign="center" wrap={false}>
-      <Text as="span" variant="bodyMd" tone="subdued">
-        {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
-      </Text>
+      {onOpen ? (
+        // A name mixing scripts keeps its own direction inside the cell.
+        <bdi className="[&>button]:underline! [&>button]:underline-offset-2">
+          <Button
+            variant="monochromePlain"
+            onClick={onOpen}
+            accessibilityLabel={
+              orderLabel
+                ? `${name ?? t('confirmations.noName')}: ${t('table.actions.viewDetails', { order: orderLabel })}`
+                : undefined
+            }
+          >
+            {name ?? t('confirmations.noName')}
+          </Button>
+        </bdi>
+      ) : (
+        <Text as="span" variant="bodyMd" tone="subdued">
+          {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
+        </Text>
+      )}
       <CustomerRecordBadge history={history} />
     </InlineStack>
   )

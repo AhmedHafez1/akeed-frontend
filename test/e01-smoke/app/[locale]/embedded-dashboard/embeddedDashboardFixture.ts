@@ -7,6 +7,7 @@ import type {
 import { ApiError } from '@/shared/lib/http'
 import type { ExtraMessagesView } from '@/features/billing/domain/extraMessages'
 import { extraMessagesView } from '@/features/billing/testing/extraMessagesFixture'
+import type { DepositDetail } from '@/features/deposits'
 
 /*
  * The embedded dashboard and confirmations list over synthetic data shaped
@@ -19,6 +20,7 @@ import { extraMessagesView } from '@/features/billing/testing/extraMessagesFixtu
  * which the banner and plan picker offer to renew; add `&free=available` to
  * show an unclaimed Starter), `race` (the customer
  * settles every change request before the merchant's action lands).
+ * `deposit` and `deposit-viewer` show an EGP order with a synthetic receipt.
  *
  * `extra=` makes the shop a Pro store on Shopify's plan page and picks its
  * extra-message state: `offer` (80% used, off), `off` (used up, 12 orders
@@ -47,6 +49,10 @@ export function isEmbeddedDashboardFixture() {
 
 function scenario() {
   return new URLSearchParams(window.location.search).get('scenario') ?? ''
+}
+
+function canWrite() {
+  return !['viewer', 'deposit-viewer'].includes(scenario())
 }
 
 const hour = 3_600_000
@@ -235,13 +241,128 @@ function buildRows(): VerificationItem[] {
 let rows = buildRows()
 let loadedScenario = ''
 const requests: string[] = []
+const DEPOSIT_VERIFICATION_ID = 'embedded-0'
+const DEPOSIT_PATH = `/api/verifications/${DEPOSIT_VERIFICATION_ID}/deposit`
+const RECEIPT_ID = 'fixture-receipt'
+const DEPOSIT_SYNC_MS = 6_000
+let deposit: DepositDetail | null = null
+let syncCompletesAt: number | null = null
+
+function updateDeposit(detail: DepositDetail) {
+  deposit = detail
+  const { receipt, ...summary } = detail
+  const confirmed = detail.handoffState === 'ready'
+  rows[0] = base(0, {
+    customer_name: 'Mona Salem',
+    currency: 'EGP',
+    total_price: '5047.00',
+    status: confirmed ? 'confirmed' : 'awaiting_deposit',
+    confirmed_at: confirmed ? at(0) : null,
+    deposit: summary,
+    action_reason:
+      receipt && detail.state === 'receipt_received'
+        ? 'deposit_receipt_review'
+        : null,
+  })
+}
+
+function settleDeposit() {
+  if (!deposit || syncCompletesAt === null || Date.now() < syncCompletesAt)
+    return
+  syncCompletesAt = null
+  updateDeposit({
+    ...deposit,
+    revision: deposit.revision + 1,
+    codToCollectMinor: 494_700,
+    handoffState: 'ready',
+    syncState: 'synced',
+  })
+}
+
+function syntheticReceiptUrl() {
+  const canvas = document.createElement('canvas')
+  canvas.width = 440
+  canvas.height = 320
+  const context = canvas.getContext('2d')!
+  context.fillStyle = '#fafaf7'
+  context.fillRect(0, 0, canvas.width, canvas.height)
+  context.fillStyle = '#202630'
+  context.font = '20px sans-serif'
+  context.fillText('Transfer receipt', 32, 54)
+  context.font = 'bold 32px sans-serif'
+  context.fillText('EGP 100.00', 32, 113)
+  context.font = '16px sans-serif'
+  context.fillText('Reference: TEST-1138', 32, 162)
+  context.fillText('Synthetic test receipt', 32, 262)
+  return canvas.toDataURL('image/png')
+}
+
+function decideFixtureDeposit(detail: DepositDetail, body: unknown) {
+  if (!canWrite())
+    throw new ApiError('View only', 403, 'VERIFICATION_ROLE_REQUIRED')
+  const { action, expectedRevision } = (body ?? {}) as {
+    action?: string
+    expectedRevision?: number
+  }
+  if (
+    expectedRevision !== detail.revision ||
+    detail.state !== 'receipt_received' ||
+    (action !== 'received' && action !== 'reject')
+  )
+    throw new ApiError('Deposit changed', 409, 'DEPOSIT_STATE_CONFLICT')
+
+  if (action === 'received') syncCompletesAt = Date.now() + DEPOSIT_SYNC_MS
+  updateDeposit({
+    ...detail,
+    state: action === 'received' ? 'received' : 'receipt_rejected',
+    revision: detail.revision + 1,
+    receivedAmountMinor:
+      action === 'received' ? detail.requestedAmountMinor : null,
+    handoffState: action === 'received' ? 'pending' : null,
+    syncState: 'pending',
+    allowedActions: [],
+  })
+  return deposit
+}
 
 function ensureScenario() {
-  const key = `${scenario()}|${extraParam()}`
+  const selected = scenario()
+  const key = `${selected}|${extraParam()}`
   if (loadedScenario === key) return
   loadedScenario = key
-  rows = scenario() === 'empty' ? [] : buildRows()
+  rows = selected === 'empty' ? [] : buildRows()
   extraState = initialExtraMessages()
+  deposit = null
+  syncCompletesAt = null
+  if (selected !== 'deposit' && selected !== 'deposit-viewer') return
+
+  updateDeposit({
+    id: 'fixture-deposit',
+    state: 'receipt_received',
+    revision: 3,
+    requestFailure: null,
+    requestedAmountMinor: 10_000,
+    receivedAmountMinor: null,
+    currency: 'EGP',
+    codToCollectMinor: null,
+    orderTotalMinor: 504_700,
+    handoffState: null,
+    syncState: null,
+    hasReceipt: true,
+    receiptState: 'saved',
+    dueAt: null,
+    overdueAt: null,
+    replyOutcome: null,
+    allowedActions: canWrite() ? ['received', 'reject'] : [],
+    receipt: {
+      id: RECEIPT_ID,
+      state: 'saved',
+      contentType: 'image/png',
+      expiresAt: null,
+      failureCode: null,
+      receivedAt: at(1),
+    },
+  })
 }
 
 function extraParam() {
@@ -477,7 +598,7 @@ function overview(): DashboardOverview {
         change_request: row.change_request ?? null,
       })),
     },
-    permissions: { can_confirm_orders: scenario() !== 'viewer' },
+    permissions: { can_confirm_orders: canWrite() },
     capacity: capacity(),
   }
 }
@@ -509,7 +630,7 @@ function list(url: URL) {
         (row.order_number ?? '').startsWith(digits) ||
         (row.customer_phone ?? '').replace(/\D/g, '').includes(digits))
   )
-  const canWrite = scenario() !== 'viewer'
+  const writable = canWrite()
   return {
     data: matching.slice(offset, offset + limit),
     next_cursor:
@@ -528,10 +649,10 @@ function list(url: URL) {
         quiet_hours_enabled: true,
       },
       permissions: {
-        can_send_test_verification: canWrite,
-        can_cancel_orders: canWrite,
-        can_create_manual_order: canWrite,
-        can_retry_verifications: canWrite,
+        can_send_test_verification: writable,
+        can_cancel_orders: writable,
+        can_create_manual_order: writable,
+        can_retry_verifications: writable,
       },
       tab_counts: {
         all: rows.length,
@@ -576,6 +697,7 @@ export async function embeddedDashboardRequest<T>(
     `${method} ${path}${body === undefined ? '' : ` ${JSON.stringify(body)}`}`
   )
   await new Promise((resolve) => setTimeout(resolve, 250))
+  settleDeposit()
   const url = new URL(path, 'http://fixture.local')
   if (scenario() === 'error' && url.pathname !== '/api/onboarding/state')
     throw new Error('Synthetic read failure')
@@ -588,7 +710,7 @@ export async function embeddedDashboardRequest<T>(
               billingPlanId: 'pro',
               billingCheckoutMode: 'hosted',
               permissions: {
-                canUpdateConfiguration: scenario() !== 'viewer',
+                canUpdateConfiguration: canWrite(),
                 canCompleteOnboarding: true,
               },
               sendingAvailability: {
@@ -638,6 +760,16 @@ export async function embeddedDashboardRequest<T>(
   // Stays on the page; the request log shows the plan and `renew` flag.
   if (method === 'POST' && url.pathname === '/api/onboarding/billing')
     return { confirmationUrl: '#shopify-approval' } as T
+  if (deposit) {
+    if (method === 'GET' && url.pathname === DEPOSIT_PATH) return deposit as T
+    if (
+      method === 'GET' &&
+      url.pathname === `${DEPOSIT_PATH}/receipts/${RECEIPT_ID}`
+    )
+      return { url: syntheticReceiptUrl(), expiresIn: 60 } as T
+    if (method === 'POST' && url.pathname === `${DEPOSIT_PATH}/actions`)
+      return decideFixtureDeposit(deposit, body) as T
+  }
   const change =
     /^\/api\/verifications\/([^/]+)\/change-request(?:\/(confirm|cancel|resend))?$/.exec(
       url.pathname

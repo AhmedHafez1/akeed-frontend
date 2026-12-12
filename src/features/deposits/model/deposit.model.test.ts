@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   depositFooter,
   depositMoneyStage,
+  depositRowAction,
   depositStatusKind,
   needsConfirmation,
   type DepositSummary,
@@ -79,6 +80,75 @@ describe('depositStatusKind', () => {
         deposit,
       })
     ).toBe('refund')
+  })
+})
+
+describe('accepted deposit store update', () => {
+  const received = (overrides: Partial<DepositSummary>) =>
+    depositStatusKind({
+      status: 'awaiting_deposit',
+      deposit: depositSummary({ state: 'received', ...overrides }),
+    })
+
+  it('shows Updating Shopify while the sync runs, then Deposit confirmed', () => {
+    expect(received({ syncState: 'pending' })).toBe('syncing')
+    expect(received({ syncState: 'synced', handoffState: 'ready' })).toBe(
+      'received'
+    )
+  })
+
+  it('names a failed Shopify update instead of hiding it behind Deposit confirmed', () => {
+    expect(received({ syncState: 'failed' })).toBe('sync')
+    expect(received({ syncState: 'synced', handoffState: 'edit_failed' })).toBe(
+      'sync'
+    )
+  })
+})
+
+describe('depositRowAction', () => {
+  it('offers Review receipt for a receipt to review', () => {
+    expect(
+      depositRowAction({
+        status: 'awaiting_deposit',
+        action_reason: 'deposit_receipt_review',
+      })
+    ).toBe('review')
+  })
+
+  it('offers Check deposit for other deposit work', () => {
+    for (const action_reason of [
+      'deposit_overdue',
+      'deposit_cod_handoff_required',
+      'deposit_reconciliation_required',
+      'deposit_discount_failed',
+      'deposit_refund_check',
+    ])
+      expect(
+        depositRowAction({ status: 'awaiting_deposit', action_reason })
+      ).toBe('check')
+    expect(
+      depositRowAction({
+        status: 'awaiting_deposit',
+        deposit: depositSummary({ state: 'received', syncState: 'failed' }),
+      })
+    ).toBe('check')
+  })
+
+  it('adds nothing while waiting, updating or done', () => {
+    expect(depositRowAction({ status: 'awaiting_deposit' })).toBeNull()
+    expect(
+      depositRowAction({
+        status: 'awaiting_deposit',
+        deposit: depositSummary({ state: 'received', syncState: 'pending' }),
+      })
+    ).toBeNull()
+    expect(
+      depositRowAction({
+        status: 'confirmed',
+        deposit: depositSummary({ state: 'received', syncState: 'synced' }),
+      })
+    ).toBeNull()
+    expect(depositRowAction({ status: 'confirmed' })).toBeNull()
   })
 })
 

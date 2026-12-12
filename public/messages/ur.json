@@ -1548,6 +1548,10 @@
         "plural": "تصدیقات"
       },
       "noName": "نام نہیں",
+      "depositAction": {
+        "review": "رسید دیکھیں",
+        "check": "پیشگی رقم دیکھیں"
+      },
       "openOrderLabel": "آرڈر {order} کو Shopify میں کھولیں",
       "status": {
         "changeRequested": "تبدیلی کی درخواست",
@@ -1616,6 +1620,7 @@
           "overdue": "پیشگی رقم ادا نہیں ہوئی",
           "failed": "پیشگی رقم کی درخواست نہیں گئی",
           "sync": "Shopify اپ ڈیٹ ناکام",
+          "syncing": "Shopify اپ ڈیٹ ہو رہا ہے",
           "refund": "ریفنڈ چیک کریں"
         }
       },

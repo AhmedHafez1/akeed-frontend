@@ -65,7 +65,14 @@ function ConfirmationsTableRow({
 
       <IndexTable.Cell>
         <div className={cellClassName}>
-          <CustomerNameCell name={view.name} history={row.customer_history} />
+          <CustomerNameCell
+            name={view.name}
+            history={row.customer_history}
+            orderLabel={view.orderLabel}
+            onOpen={
+              row.optimistic ? undefined : () => handlers.onOpenDetails(row)
+            }
+          />
         </div>
       </IndexTable.Cell>
 

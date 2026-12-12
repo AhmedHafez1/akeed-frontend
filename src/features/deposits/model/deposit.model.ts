@@ -88,6 +88,15 @@ export interface DepositDetail extends DepositSummary {
   receipt: DepositReceipt | null
 }
 
+export function isDepositSyncPending(
+  deposit: Pick<DepositSummary, 'state' | 'syncState'> | null | undefined
+): boolean {
+  return (
+    deposit?.syncState === 'pending' &&
+    (deposit.state === 'received' || deposit.state === 'waived')
+  )
+}
+
 /** `GET …/receipts/:receiptId`: a short-lived link, never stored. */
 export interface DepositReceiptLink {
   url: string
@@ -125,6 +134,7 @@ export type DepositStatusKind =
   | 'overdue'
   | 'failed'
   | 'sync'
+  | 'syncing'
   | 'refund'
 
 const KIND_BY_REASON: Record<DepositNeedsActionReason, DepositStatusKind> = {
@@ -139,7 +149,8 @@ const KIND_BY_REASON: Record<DepositNeedsActionReason, DepositStatusKind> = {
 
 /**
  * An accepted deposit keeps its label while collection work is tracked by
- * the server's action reason. Cancellation and refund keep their own status.
+ * the server's action reason, except while Shopify is being updated or the
+ * update failed. Cancellation and refund keep their own status.
  */
 export function depositStatusKind(row: {
   status: string
@@ -150,12 +161,40 @@ export function depositStatusKind(row: {
     row.deposit?.state === 'received' &&
     row.status !== 'canceled' &&
     row.action_reason !== 'deposit_refund_check'
-  )
-    return 'received'
+  ) {
+    if (
+      row.deposit.syncState === 'failed' ||
+      row.deposit.handoffState === 'edit_failed'
+    )
+      return 'sync'
+    return row.deposit.syncState === 'pending' ? 'syncing' : 'received'
+  }
   if (isDepositReason(row.action_reason))
     return KIND_BY_REASON[row.action_reason]
   if (row.status === 'awaiting_deposit') return 'awaiting'
   return null
+}
+
+/**
+ * The button a list row shows beside "…" when its deposit needs the
+ * merchant: a receipt to look at, or other deposit work in the details.
+ */
+export type DepositRowAction = 'review' | 'check'
+
+const CHECK_KINDS: ReadonlySet<DepositStatusKind> = new Set([
+  'overdue',
+  'handoff',
+  'sync',
+  'reconciliation',
+  'refund',
+])
+
+export function depositRowAction(
+  row: Parameters<typeof depositStatusKind>[0]
+): DepositRowAction | null {
+  const kind = depositStatusKind(row)
+  if (kind === 'review') return 'review'
+  return kind && CHECK_KINDS.has(kind) ? 'check' : null
 }
 
 /** Where the money stands, for the strip at the top of the details. */
