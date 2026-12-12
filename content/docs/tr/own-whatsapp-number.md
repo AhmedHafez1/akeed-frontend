@@ -84,7 +84,7 @@ Numaranız bağlandığında planınızda iki ayrı kota olur:
 | Lite | 60, 120 veya 150 | Kullanılamaz |
 | Basic | En fazla 400 | 2.000 |
 | Pro | En fazla 1.500 | Sınırsız |
-| Scale | En fazla 3.000 | Sınırsız |
+| Scale | En fazla 4.000 | Sınırsız |
 
 Kendi numaranızı bağlamak için Basic veya daha üst bir plan gerekir. Starter’da bağlı bir numaranız varsa bu planda kaldığınız sürece numaranızı kullanabilirsiniz. Ekonomik plana geçerseniz bağlantınız kayıtlı kalır ve onaylar Akeed numarasından gönderilir.
 
