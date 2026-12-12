@@ -2797,6 +2797,7 @@
           "canceledNoReply": "No reply from the customer",
           "canceledNoWhatsApp": "WhatsApp undeliverable",
           "canceledAutomatically": "No response after confirmation attempts",
+          "canceledForNoReply": "Canceled for no reply",
           "lateReplyAfterAutoCancel": "Customer confirmed after it was canceled",
           "followUpSent": "Reminder sent",
           "sendsAt": "Sends {time}",

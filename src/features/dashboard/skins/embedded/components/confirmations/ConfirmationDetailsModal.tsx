@@ -27,7 +27,7 @@ import { BADGE_TONES } from './confirmationRowView'
 import { ConfirmationOrderDetails } from './ConfirmationOrderDetails'
 import { EmbeddedChangeRequestPanel } from './EmbeddedChangeRequestPanel'
 import { EmbeddedShippingSection } from './EmbeddedShippingSection'
-import { CustomerCancellationResult } from './CustomerCancellationResult'
+import { ShopifyCancellationResult } from './ShopifyCancellationResult'
 
 function Fact({ label, children }: { label: string; children: string }) {
   return (
@@ -175,10 +175,7 @@ function DetailsBody({
         </Fact>
       </InlineGrid>
 
-      <CustomerCancellationResult
-        result={verification.customer_cancellation}
-        detailed
-      />
+      <ShopifyCancellationResult verification={verification} detailed />
 
       {autoCancel && (
         <Fact label={t('confirmations.autoCancel.detail.label')}>

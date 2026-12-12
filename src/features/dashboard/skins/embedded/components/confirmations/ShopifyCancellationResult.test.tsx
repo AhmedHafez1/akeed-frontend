@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react'
 import { expect, it } from 'vitest'
 import { renderEmbedded } from '../embeddedTestUtils'
-import { CustomerCancellationResult } from './CustomerCancellationResult'
+import { ShopifyCancellationResult } from './ShopifyCancellationResult'
 
 it.each([
   ['pending', null, 'Cancellation pending', null],
@@ -22,7 +22,15 @@ it.each([
   'renders %s in the embedded confirmation details',
   (status, reason, badge, detail) => {
     renderEmbedded(
-      <CustomerCancellationResult result={{ status, reason }} detailed />,
+      <ShopifyCancellationResult
+        verification={{
+          platform: 'shopify',
+          status: 'canceled',
+          cancellation_source: 'customer',
+          customer_cancellation: { status, reason },
+        }}
+        detailed
+      />,
       'en'
     )
     expect(screen.getByText(badge)).toBeTruthy()
@@ -31,3 +39,20 @@ it.each([
       expect(screen.queryByText('Canceled in Shopify')).toBeNull()
   }
 )
+
+it('shows verified Shopify cancellation in details for an automatic no-reply cancellation', () => {
+  renderEmbedded(
+    <ShopifyCancellationResult
+      verification={{
+        platform: 'shopify',
+        status: 'canceled',
+        cancellation_source: 'automatic_no_reply',
+        cancellation_operation: { status: 'applied' },
+      }}
+      detailed
+    />,
+    'ar'
+  )
+  expect(screen.getByText('الإلغاء في Shopify')).toBeTruthy()
+  expect(screen.getByText('أُلغي في Shopify')).toBeTruthy()
+})

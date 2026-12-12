@@ -40,7 +40,10 @@ import {
 } from '../../../../lib/orderDisplay'
 import type { VerificationItem } from '../../../../model/dashboard.model'
 import type { ConfirmationRowActionHandlers } from './ConfirmationRowActions'
-import { CustomerCancellationResult } from './CustomerCancellationResult'
+import {
+  isShopifyNoReplyCancellation,
+  ShopifyCancellationResult,
+} from './ShopifyCancellationResult'
 
 /** What the table and the card list both take. */
 export interface ConfirmationsListProps {
@@ -152,12 +155,11 @@ export function isCardControlClick(event: MouseEvent<HTMLElement>) {
 export function StatusCell({
   row,
   timeZone,
-  markersFirst = false,
+  layout = 'table',
 }: {
   row: VerificationItem
   timeZone: string
-  /** On a card the badge ends the line, with the small marks before it. */
-  markersFirst?: boolean
+  layout?: 'table' | 'card'
 }) {
   const t = useTranslations('dashboard.confirmations.status')
   const view = resolveRowStatus(row, { showStoreCancellation: true })
@@ -176,7 +178,7 @@ export function StatusCell({
   return (
     <BlockStack gap="100">
       <InlineStack gap="100" blockAlign="center" wrap={false}>
-        {!markersFirst && badge}
+        {layout === 'table' && badge}
         {row.change_request && isAckMissing(row.change_request) && (
           <span
             role="img"
@@ -198,9 +200,14 @@ export function StatusCell({
             />
           </span>
         )}
-        {markersFirst && badge}
+        {layout === 'card' && badge}
       </InlineStack>
-      <CustomerCancellationResult result={row.customer_cancellation} />
+      <ShopifyCancellationResult verification={row} />
+      {layout === 'table' && isShopifyNoReplyCancellation(row) && (
+        <Text as="p" variant="bodySm" tone="subdued">
+          {t('sub.canceledForNoReply')}
+        </Text>
+      )}
     </BlockStack>
   )
 }

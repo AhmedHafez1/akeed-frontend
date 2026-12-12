@@ -1575,6 +1575,7 @@
           "canceledNoReply": "Müşteriden yanıt yok",
           "canceledNoWhatsApp": "WhatsApp iletilemedi",
           "canceledAutomatically": "Onay denemelerinden sonra yanıt yok",
+          "canceledForNoReply": "Yanıt gelmediği için iptal edildi",
           "lateReplyAfterAutoCancel": "Müşteri iptalden sonra onayladı",
           "followUpSent": "Hatırlatma gönderildi",
           "sendsAt": "Gönderim: {time}",
