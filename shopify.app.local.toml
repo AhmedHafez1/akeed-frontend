@@ -16,7 +16,7 @@ api_version = "2026-01"
 
   [[webhooks.subscriptions]]
   topics = [ "orders/updated" ]
-  uri = "/webhooks/shopify/orders-updated"
+  uri = "https://unmasticatory-dihydroxy-brittny.ngrok-free.dev/webhooks/shopify/orders-updated"
 
 [access_scopes]
 scopes = "read_customers,write_order_edits,read_orders,write_orders,read_products"
