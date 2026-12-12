@@ -1,3 +1,4 @@
+import { isDepositSyncPending } from '@/features/deposits'
 import type {
   CapacitySummary,
   VerificationItem,
@@ -12,6 +13,7 @@ export const SHIPPING_REPLY_POLL_INTERVAL_MS = 60_000
 /** How long after a Shipped message a reply is still watched for. */
 export const SHIPPING_REPLY_WINDOW_MS = 24 * 60 * 60 * 1000
 const HELD_ORDERS_POLL_INTERVAL_MS = 5_000
+const DEPOSIT_SYNC_POLL_INTERVAL_MS = 5_000
 
 export function heldOrdersPollInterval(capacity?: CapacitySummary | null) {
   return capacity?.held_orders_state === 'sending' && capacity.blocked_count > 0
@@ -31,10 +33,8 @@ function awaitsShippingReply(row: VerificationItem, now: number): boolean {
 }
 
 /**
- * How often the confirmations list refreshes itself: every 30 s while a
- * loaded order awaits a confirmation reply, every minute while a recent
- * Shipped message awaits one, otherwise not at all. A hidden tab does not
- * poll (React Query's default).
+ * Refreshes fast while a deposit syncs or held orders are sending, and
+ * more slowly while waiting for replies. Hidden tabs do not poll.
  */
 export function confirmationsPollInterval(
   rows: VerificationItem[],
@@ -43,6 +43,8 @@ export function confirmationsPollInterval(
 ): number | false {
   const heldOrdersInterval = heldOrdersPollInterval(capacity)
   if (heldOrdersInterval) return heldOrdersInterval
+  if (rows.some((row) => isDepositSyncPending(row.deposit)))
+    return DEPOSIT_SYNC_POLL_INTERVAL_MS
   if (
     rows.some(
       (row) =>

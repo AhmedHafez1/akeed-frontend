@@ -14,6 +14,7 @@ import { ConfirmationsTable } from './confirmations/ConfirmationsTable'
 import { renderEmbedded } from './embeddedTestUtils'
 import { resolveRowStatus } from '../../../domain/confirmationRowStatus'
 import en from '../../../../../../public/messages/en.json'
+import type { DepositSummary } from '@/features/deposits'
 
 const confirmCapability = [
   { action: 'merchant_manual_confirmation' as const, supported: true },
@@ -1008,5 +1009,129 @@ describe('ConfirmationsCardList', () => {
       '2 of 3 other orders not confirmed'
     )
     expect(riskText.closest('.Polaris-Badge')).toBeNull()
+  })
+})
+
+describe('deposit access in the confirmations table', () => {
+  function deposit(overrides: Partial<DepositSummary> = {}): DepositSummary {
+    return {
+      id: 'deposit-1',
+      state: 'receipt_received',
+      revision: 2,
+      requestFailure: null,
+      requestedAmountMinor: 10_000,
+      receivedAmountMinor: null,
+      currency: 'EGP',
+      codToCollectMinor: null,
+      orderTotalMinor: 504_700,
+      handoffState: null,
+      syncState: null,
+      hasReceipt: true,
+      receiptState: 'saved',
+      dueAt: null,
+      overdueAt: null,
+      replyOutcome: null,
+      allowedActions: ['received', 'reject', 'waive'],
+      ...overrides,
+    }
+  }
+  const review = listRow({
+    id: 'v-review',
+    status: 'awaiting_deposit',
+    confirmed_at: null,
+    customer_name: 'Mahmoud Adel',
+    action_reason: 'deposit_receipt_review',
+    deposit: deposit(),
+  })
+  const syncing = listRow({
+    id: 'v-syncing',
+    order_number: '1138',
+    status: 'awaiting_deposit',
+    confirmed_at: null,
+    customer_name: 'Sara Nabil',
+    deposit: deposit({
+      state: 'received',
+      receivedAmountMinor: 10_000,
+      syncState: 'pending',
+      handoffState: 'pending',
+      allowedActions: [],
+    }),
+  })
+  function props(canWrite = true) {
+    return {
+      timeZone: 'UTC',
+      canWrite,
+      canRetry: true,
+      actingId: null,
+      handlers: {
+        onOpenDetails: vi.fn(),
+        onRequestConfirm: vi.fn(),
+        onRequestCancel: vi.fn(),
+        onRetry: vi.fn(),
+        onToggleAutoCancel: vi.fn(),
+      },
+    }
+  }
+
+  it('opens the details from the customer name and from Review receipt', () => {
+    const p = props()
+    renderEmbedded(<ConfirmationsTable rows={[review, syncing]} {...p} />, 'en')
+    fireEvent.click(screen.getByRole('button', { name: /^Mahmoud Adel/ }))
+    expect(p.handlers.onOpenDetails).toHaveBeenLastCalledWith(review)
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Review receipt: #1137' })
+    )
+    expect(p.handlers.onOpenDetails).toHaveBeenCalledTimes(2)
+    expect(p.handlers.onOpenDetails).toHaveBeenLastCalledWith(review)
+  })
+
+  it('shows Updating Shopify while an accepted deposit syncs, with no extra button', () => {
+    renderEmbedded(<ConfirmationsTable rows={[syncing]} {...props()} />, 'en')
+    expect(screen.getByText('Updating Shopify')).toBeTruthy()
+    expect(screen.queryByText('Review receipt')).toBeNull()
+    expect(screen.queryByText('Check deposit')).toBeNull()
+  })
+
+  it('offers Check deposit for a failed Shopify update', () => {
+    renderEmbedded(
+      <ConfirmationsTable
+        rows={[
+          listRow({
+            status: 'awaiting_deposit',
+            confirmed_at: null,
+            action_reason: 'deposit_discount_failed',
+            deposit: deposit({ state: 'received', syncState: 'failed' }),
+          }),
+        ]}
+        {...props()}
+      />,
+      'en'
+    )
+    expect(screen.getByText('Shopify update failed')).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Check deposit: #1137' })
+    ).toBeTruthy()
+  })
+
+  it('lets a viewer open the details from the name, without a decision button', () => {
+    const p = props(false)
+    renderEmbedded(<ConfirmationsTable rows={[review]} {...p} />, 'en')
+    expect(screen.queryByText('Review receipt')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /^Mahmoud Adel/ }))
+    expect(p.handlers.onOpenDetails).toHaveBeenCalledWith(review)
+  })
+
+  it('reads in Arabic, right to left', () => {
+    renderEmbedded(<ConfirmationsTable rows={[review, syncing]} {...props()} />)
+    expect(document.documentElement.dir).toBe('rtl')
+    expect(screen.getByRole('button', { name: /^راجِع الإيصال/ })).toBeTruthy()
+    expect(screen.getByText('جارٍ تحديث Shopify')).toBeTruthy()
+    expect(screen.getByText('Mahmoud Adel').closest('bdi')).toBeTruthy()
+  })
+
+  it('keeps the phone card as it was: a tap opens the details, no extra button', () => {
+    const p = props()
+    renderEmbedded(<ConfirmationsCardList rows={[review]} {...p} />, 'en')
+    expect(screen.queryByText('Review receipt')).toBeNull()
   })
 })

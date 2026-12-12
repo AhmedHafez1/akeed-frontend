@@ -1548,6 +1548,10 @@
         "plural": "confirmaciones"
       },
       "noName": "Sin nombre",
+      "depositAction": {
+        "review": "Revisar comprobante",
+        "check": "Revisar depósito"
+      },
       "openOrderLabel": "Abrir el pedido {order} en Shopify",
       "status": {
         "changeRequested": "Cambio solicitado",
@@ -1616,6 +1620,7 @@
           "overdue": "Depósito no pagado",
           "failed": "Solicitud de depósito no enviada",
           "sync": "Falló la actualización en Shopify",
+          "syncing": "Actualizando Shopify",
           "refund": "Revisar reembolso"
         }
       },

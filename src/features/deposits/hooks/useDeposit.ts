@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createLogger } from '@/shared/lib/logger'
 import { useEmitDomainEvent } from '@/shared/query/domainEvents'
@@ -13,23 +13,43 @@ import {
   isTransportFailure,
   type DepositDecisionError,
 } from '../api/depositApi'
-import type { DepositAction, DepositDetail } from '../model/deposit.model'
+import {
+  isDepositSyncPending,
+  type DepositAction,
+  type DepositDetail,
+} from '../model/deposit.model'
 
 const logger = createLogger('Deposits')
 
-/** One order's deposit, while its details are open. */
+/**
+ * One order's deposit, while its details are open. While Shopify is being
+ * updated it is checked every 2 seconds; when the update ends, the order
+ * lists refresh so the row's status follows without a reload.
+ */
 export function useDeposit(verificationId: string | null) {
-  return useQuery({
+  const emitDomainEvent = useEmitDomainEvent()
+  const query = useQuery({
     queryKey: queryKeys.verifications.deposit(verificationId ?? ''),
     queryFn: () => fetchDeposit(verificationId as string),
     enabled: Boolean(verificationId),
     staleTime: 0,
     refetchInterval: ({ state: { data } }) =>
-      data?.syncState === 'pending' &&
-      (data.state === 'received' || data.state === 'waived')
-        ? 5_000
-        : false,
+      isDepositSyncPending(data) ? 2_000 : false,
   })
+  const hasDeposit = Boolean(query.data)
+  const updating = isDepositSyncPending(query.data)
+  const updatingId = useRef<string | null>(null)
+  useEffect(() => {
+    if (
+      verificationId &&
+      updatingId.current === verificationId &&
+      hasDeposit &&
+      !updating
+    )
+      void emitDomainEvent('verification.depositDecided')
+    updatingId.current = updating ? verificationId : null
+  }, [emitDomainEvent, hasDeposit, updating, verificationId])
+  return query
 }
 
 export type DepositDecisionOutcome =

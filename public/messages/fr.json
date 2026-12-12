@@ -1548,6 +1548,10 @@
         "plural": "confirmations"
       },
       "noName": "Sans nom",
+      "depositAction": {
+        "review": "Vérifier le reçu",
+        "check": "Vérifier l’acompte"
+      },
       "openOrderLabel": "Ouvrir la commande {order} dans Shopify",
       "status": {
         "changeRequested": "Modification demandée",
@@ -1616,6 +1620,7 @@
           "overdue": "Acompte non payé",
           "failed": "Demande d’acompte non envoyée",
           "sync": "Échec de la mise à jour Shopify",
+          "syncing": "Mise à jour de Shopify",
           "refund": "Vérifier le remboursement"
         }
       },

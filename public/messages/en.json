@@ -2770,6 +2770,10 @@
         "plural": "confirmations"
       },
       "noName": "No name",
+      "depositAction": {
+        "review": "Review receipt",
+        "check": "Check deposit"
+      },
       "openOrderLabel": "Open order {order} in Shopify",
       "status": {
         "changeRequested": "Change requested",
@@ -2838,6 +2842,7 @@
           "overdue": "Deposit not paid",
           "failed": "Deposit request not sent",
           "sync": "Shopify update failed",
+          "syncing": "Updating Shopify",
           "refund": "Check refund"
         }
       },

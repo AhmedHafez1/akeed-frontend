@@ -1548,6 +1548,10 @@
         "plural": "onay"
       },
       "noName": "İsim yok",
+      "depositAction": {
+        "review": "Dekontu incele",
+        "check": "Kaporayı kontrol et"
+      },
       "openOrderLabel": "{order} numaralı siparişi Shopify’da aç",
       "status": {
         "changeRequested": "Değişiklik istendi",
@@ -1616,6 +1620,7 @@
           "overdue": "Kapora ödenmedi",
           "failed": "Kapora talebi gönderilmedi",
           "sync": "Shopify güncellenemedi",
+          "syncing": "Shopify güncelleniyor",
           "refund": "İadeyi kontrol et"
         }
       },
