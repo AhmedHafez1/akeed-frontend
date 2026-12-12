@@ -61,9 +61,9 @@ Choisissez le forfait qui correspond à votre volume mensuel prévu de confirmat
 | Lite | 60, 120 ou 150 | Confirmations uniquement, 3,99 $ US par mois. |
 | Basic | Jusqu’à 400 | Les petites boutiques qui confirment régulièrement des commandes COD. |
 | Pro | Jusqu’à 1 500 | Les boutiques avec un volume COD quotidien et des besoins d’automatisation. |
-| Scale | Jusqu’à 3 000 | Les activités COD à plus fort volume. |
+| Scale | Jusqu’à 4 000 | Les activités COD à plus fort volume. |
 
-Lite couvre 150 commandes par mois en Algérie, au Brésil, en Colombie, en Égypte, en Inde, en Irak, au Mexique et en Turquie, 60 au Koweït, et 120 dans les autres pays. Basic, Pro et Scale couvrent jusqu’à 400, 1 500 et 3 000 commandes selon votre pays. Un abonnement Pro ou Scale que vous avez déjà conserve au moins 1 000 ou 2 500 commandes tant qu’il dure. Consultez votre quota dans **Paramètres → Forfait** avant de vous abonner. Chaque confirmation livrée utilise un message. Chaque rappel et chaque remerciement utilisent un message supplémentaire.
+Lite couvre 150 commandes par mois en Algérie, au Brésil, en Colombie, en Égypte, en Inde, en Irak, au Mexique et en Turquie, 60 au Koweït, et 120 dans les autres pays. Basic et Pro couvrent respectivement jusqu’à 400 et 1 500 commandes selon votre pays. Scale inclut jusqu’à 4 000 messages depuis le numéro d’Akeed en Algérie, en Colombie, en Égypte, en Inde et en Turquie. Un abonnement Pro ou Scale que vous avez déjà conserve au moins 1 000 ou 2 500 commandes tant qu’il dure. Consultez votre quota dans **Paramètres → Forfait** avant de vous abonner. Chaque confirmation livrée utilise un message. Chaque rappel et chaque remerciement utilisent un message supplémentaire.
 
 Starter comprend les confirmations et les rappels. Les remerciements, les acomptes et l’utilisation de votre propre numéro WhatsApp sont disponibles à partir de Basic. Les notifications d’expédition sont disponibles à partir de Pro. Si votre boutique avait déjà activé une de ces fonctions avec Starter, elle la conserve tant qu’elle garde ce forfait.
 
