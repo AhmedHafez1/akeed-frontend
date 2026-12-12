@@ -27,6 +27,7 @@ import {
   type ConfirmationsListProps,
 } from './confirmationRowView'
 import { ShippingCardLine } from './ShippingCardLine'
+import { isShopifyNoReplyCancellation } from './ShopifyCancellationResult'
 
 type CardProps = Omit<ConfirmationsListProps, 'rows'> & {
   row: VerificationItem
@@ -54,9 +55,17 @@ function StatusNote({
   const t = useTranslations('dashboard.confirmations.status')
   const { locale } = useLocaleInfo()
   const view = resolveRowStatus(row, { showStoreCancellation: true })
-  if (!view.sub || !EXPLAINED_ON_CARD.has(view.badge)) return null
   const time = formatDayAndClock(view.subTime, locale, timeZone)
-  return <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
+  return (
+    <>
+      {isShopifyNoReplyCancellation(row) && (
+        <OrderCardNote>{t('sub.canceledForNoReply')}</OrderCardNote>
+      )}
+      {view.sub && EXPLAINED_ON_CARD.has(view.badge) && (
+        <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
+      )}
+    </>
+  )
 }
 
 function ReminderLine({
@@ -111,7 +120,7 @@ function ConfirmationCard({
         isCanceled={view.isCanceled}
         name={view.name}
         phone={view.phone}
-        status={<StatusCell row={row} timeZone={timeZone} markersFirst />}
+        status={<StatusCell row={row} timeZone={timeZone} layout="card" />}
       />
       <StatusNote row={row} timeZone={timeZone} />
       <OrderCardHistory history={row.customer_history} />

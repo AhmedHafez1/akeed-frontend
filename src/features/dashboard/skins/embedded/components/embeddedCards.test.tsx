@@ -458,6 +458,99 @@ function listRow(overrides: Partial<VerificationItem> = {}): VerificationItem {
   }
 }
 
+describe.each([
+  ['table', ConfirmationsTable],
+  ['cards', ConfirmationsCardList],
+] as const)(
+  'Shopify cancellations in the confirmations %s',
+  (_layout, List) => {
+    const props = {
+      timeZone: 'UTC',
+      canWrite: true,
+      canRetry: true,
+      actingId: null,
+      handlers: {
+        onOpenDetails: vi.fn(),
+        onRequestConfirm: vi.fn(),
+        onRequestCancel: vi.fn(),
+        onRetry: vi.fn(),
+        onToggleAutoCancel: vi.fn(),
+      },
+    }
+    const automatic = {
+      status: 'canceled',
+      cancellation_source: 'automatic_no_reply',
+      cancellation_operation: { status: 'applied' },
+      canceled_in_store: true,
+    } as const
+    const verified = { status: 'verified', reason: null } as const
+
+    it.each([
+      ['automatic', automatic, true],
+      [
+        'customer',
+        { status: 'canceled', customer_cancellation: verified },
+        false,
+      ],
+      [
+        'automatic with a customer result',
+        { ...automatic, customer_cancellation: verified },
+        true,
+      ],
+    ] as const)(
+      'shows one Shopify badge for a verified %s cancellation',
+      (_source, fields, showsReason) => {
+        renderEmbedded(<List rows={[listRow(fields)]} {...props} />)
+        expect(screen.getAllByText('أُلغي في Shopify')).toHaveLength(1)
+        expect(Boolean(screen.queryByText('أُلغي لعدم الرد'))).toBe(showsReason)
+      }
+    )
+
+    it.each([
+      ['an unanswered order', { status: 'no_reply' }],
+      [
+        'a failed customer cancellation',
+        {
+          status: 'canceled',
+          customer_cancellation: { status: 'failed', reason: 'paid' },
+        },
+      ],
+      [
+        'an unverified automatic cancellation',
+        {
+          ...automatic,
+          cancellation_operation: {
+            status: 'pending_provider_operation',
+            providerOperationId: 'cancel-1',
+          },
+        },
+      ],
+      ['a non-Shopify cancellation', { ...automatic, platform: 'woocommerce' }],
+    ] as const)('omits the Shopify badge for %s', (_case, fields) => {
+      renderEmbedded(<List rows={[listRow(fields)]} {...props} />)
+      expect(screen.queryByText('أُلغي في Shopify')).toBeNull()
+    })
+
+    it('keeps the late-reply warning alongside the verified badge', () => {
+      renderEmbedded(
+        <List
+          rows={[
+            listRow({
+              ...automatic,
+              action_reason: 'late_reply_after_auto_cancel',
+            }),
+          ]}
+          {...props}
+        />,
+        'en'
+      )
+      expect(screen.getByText('Confirmed after cancel')).toBeTruthy()
+      expect(screen.getByText('Canceled in Shopify')).toBeTruthy()
+      expect(screen.getByText('Canceled for no reply')).toBeTruthy()
+    })
+  }
+)
+
 describe('ConfirmationsTable', () => {
   const tableProps = {
     timeZone: 'UTC',

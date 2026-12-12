@@ -1575,6 +1575,7 @@
           "canceledNoReply": "کسٹمر کا جواب نہیں آیا",
           "canceledNoWhatsApp": "واٹس ایپ پیغام نہیں پہنچا",
           "canceledAutomatically": "تصدیق کی کوششوں کے بعد کوئی جواب نہیں",
+          "canceledForNoReply": "جواب نہ ملنے پر منسوخ",
           "lateReplyAfterAutoCancel": "منسوخی کے بعد کسٹمر نے تصدیق کی",
           "followUpSent": "یاد دہانی بھیج دی گئی",
           "sendsAt": "{time} بھیجا جائے گا",

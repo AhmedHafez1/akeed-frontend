@@ -1575,6 +1575,7 @@
           "canceledNoReply": "Sans réponse du client",
           "canceledNoWhatsApp": "Non distribué sur WhatsApp",
           "canceledAutomatically": "Aucune réponse après les tentatives de confirmation",
+          "canceledForNoReply": "Annulée faute de réponse",
           "lateReplyAfterAutoCancel": "Le client a confirmé après l’annulation",
           "followUpSent": "Rappel envoyé",
           "sendsAt": "Envoi : {time}",
