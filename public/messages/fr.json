@@ -10,6 +10,8 @@
     "outOfStock": "{variant} (en rupture de stock)",
     "cod": "Paiement à la livraison",
     "save": "Enregistrer et confirmer la commande",
+    "confirmOrder": "Confirmer la commande",
+    "noAlternatives": "Aucune autre taille ni couleur n’est disponible pour cette commande.",
     "cancel": "Annuler la commande",
     "cancelTitle": "Annuler cette commande ?",
     "cancelHelp": "Vos modifications non enregistrées seront perdues.",

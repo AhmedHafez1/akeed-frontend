@@ -10,6 +10,8 @@
     "outOfStock": "{variant} (out of stock)",
     "cod": "Cash on delivery",
     "save": "Save and confirm order",
+    "confirmOrder": "Confirm order",
+    "noAlternatives": "No other sizes or colors are available for this order.",
     "cancel": "Cancel order",
     "cancelTitle": "Cancel this order?",
     "cancelHelp": "Your unsaved changes will be discarded.",
