@@ -1,5 +1,14 @@
 'use client'
 
+import {
+  useCustomerMessages,
+  useMessageFilter,
+} from '@/features/dashboard/domain/useCustomerMessages'
+import {
+  MessageHeader,
+  MessageFilterBar,
+} from '@/features/dashboard/components/MessageControls'
+import { CustomerMessagesViewer } from '@/features/dashboard/components/CustomerMessagesViewer'
 import { useState, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import {
@@ -115,7 +124,14 @@ export function ConfirmationsEmbedded({
 }: ConfirmationsEmbeddedProps) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
-  const list = useConfirmationsList({ dateRange: period, tab, reason })
+  const filter = useMessageFilter()
+  const list = useConfirmationsList({
+    messages: filter.mode,
+    dateRange: period,
+    tab,
+    reason,
+  })
+  const messageControls = filter.controls(list.onSearchClear)
   const confirmation = useManualConfirmation()
   const confirmMounted = useLazyMount(confirmation.target !== null)
   useIdlePreload(preloadModals)
@@ -131,7 +147,8 @@ export function ConfirmationsEmbedded({
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const [detailsId, setDetailsId] = useState<string | null>(openId ?? null)
   // Looked up on every render so the details follow the row as it updates.
-  const detailsRow = list.rows.find((row) => row.id === detailsId) ?? null
+  const messages = useCustomerMessages(list.rows, detailsId)
+  const detailsRow = messages.detailsRow
   const detailsMounted = useLazyMount(detailsRow !== null)
   const exporter = useConfirmationsExport({
     tab,
@@ -236,7 +253,9 @@ export function ConfirmationsEmbedded({
 
   const emptyMessage = list.search
     ? t('confirmations.empty.search', { query: list.search })
-    : t(`confirmations.empty.${tab}`)
+    : filter.mode
+      ? t('customerMessages.empty')
+      : t(`confirmations.empty.${tab}`)
 
   // On a phone the order cards sit on the page itself, so the toolbar and the
   // loading, error and empty states each bring their own white box.
@@ -246,11 +265,15 @@ export function ConfirmationsEmbedded({
   const toolbar = (
     <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between">
       <div className="akeed-underline-tabs min-w-0">
-        <Tabs
-          tabs={tabs}
-          selected={CONFIRMATIONS_TABS.indexOf(tab)}
-          onSelect={(index) => onTabChange(CONFIRMATIONS_TABS[index])}
-        />
+        {filter.mode ? (
+          <MessageFilterBar filter={messageControls} />
+        ) : (
+          <Tabs
+            tabs={tabs}
+            selected={CONFIRMATIONS_TABS.indexOf(tab)}
+            onSelect={(index) => onTabChange(CONFIRMATIONS_TABS[index])}
+          />
+        )}
       </div>
       <div className="flex w-full items-start gap-2 lg:w-auto">
         <div className="min-w-0 flex-1 lg:w-80 lg:flex-none">
@@ -272,20 +295,26 @@ export function ConfirmationsEmbedded({
             }
           />
         </div>
-        <Button
-          icon={ExportIcon}
-          loading={exporter.isExporting}
-          disabled={!list.rows.some((row) => !row.is_test)}
-          onClick={() => void handleExport()}
-        >
-          {t('confirmations.export.button')}
-        </Button>
+        {!filter.mode && (
+          <Button
+            icon={ExportIcon}
+            loading={exporter.isExporting}
+            disabled={!list.rows.some((row) => !row.is_test)}
+            onClick={() => void handleExport()}
+          >
+            {t('confirmations.export.button')}
+          </Button>
+        )}
       </div>
     </div>
   )
 
   const panel = (
-    <div id="confirmations-panel" role="tabpanel" aria-busy={list.isFetching}>
+    <div
+      id="confirmations-panel"
+      role={filter.mode ? 'region' : 'tabpanel'}
+      aria-busy={list.isFetching}
+    >
       {list.isLoading ? (
         boxed(<VerificationsTableSkeleton />)
       ) : list.isError ? (
@@ -321,6 +350,7 @@ export function ConfirmationsEmbedded({
             canRetry={list.canRetry}
             actingId={list.actingId}
             handlers={{
+              onOpenMessages: messages.open,
               onOpenDetails: (row) => setDetailsId(row.id),
               onRequestConfirm: (row, orderLabel) =>
                 confirmation.request({
@@ -357,16 +387,26 @@ export function ConfirmationsEmbedded({
             t('confirmations.subtitle')
           )
         }
-        actions={headerActions}
-        periodControl={{
-          label: t('overview.periodInlineLabel'),
-          value: period,
-          options: periodOptions,
-          onChange: onPeriodChange,
-        }}
+        actions={
+          <>
+            <MessageHeader filter={messageControls} />
+            {headerActions}
+          </>
+        }
+        periodControl={
+          filter.mode
+            ? undefined
+            : {
+                label: t('overview.periodInlineLabel'),
+                value: period,
+                options: periodOptions,
+                onChange: onPeriodChange,
+              }
+        }
       />
 
       {afterHeader}
+      {messages.failed && <p role="alert">{t('customerMessages.saveError')}</p>}
 
       {extraMessagesBanner}
       {!hideCapacityWarning && (
@@ -405,11 +445,21 @@ export function ConfirmationsEmbedded({
         </BlockStack>
       )}
 
-      {detailsMounted && (
+      {messages.active && (
+        <CustomerMessagesViewer
+          appearance="!bg-[var(--p-color-bg-surface,white)] !text-[var(--p-color-text,#303030)]"
+          row={messages.active}
+          timeZone={list.reportingTimezone}
+          onClose={messages.close}
+        />
+      )}
+      {detailsMounted && !messages.active && (
         <ConfirmationDetailsModal
+          onOpenMessages={messages.open}
           verification={detailsRow}
           timeZone={list.reportingTimezone}
           onClose={() => {
+            messages.closeOrigin()
             setDetailsId(null)
             if (openId) onCloseDetails?.()
           }}

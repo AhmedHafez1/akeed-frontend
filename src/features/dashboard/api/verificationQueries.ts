@@ -1,8 +1,4 @@
-import {
-  infiniteQueryOptions,
-  keepPreviousData,
-  queryOptions,
-} from '@tanstack/react-query'
+import { infiniteQueryOptions, queryOptions } from '@tanstack/react-query'
 import { api } from '@/shared/lib/auth'
 import { queryKeys } from '@/shared/query/keys'
 import { buildVerificationsQuery } from '../domain/verificationFilters'
@@ -67,6 +63,7 @@ export function verificationStatsOptions(dateRange: DashboardStatsDateRange) {
 export const CONFIRMATIONS_PAGE_SIZE = 30
 
 export interface ConfirmationsListParams {
+  messages?: 'unread' | 'any'
   tab: ConfirmationsTab
   dateRange: DashboardStatsDateRange
   search: string
@@ -87,11 +84,13 @@ export function confirmationsListOptions({
   search,
   importBatchId,
   reason,
+  messages,
 }: ConfirmationsListParams) {
   const params = new URLSearchParams({
     date_range: dateRange,
     limit: String(CONFIRMATIONS_PAGE_SIZE),
   })
+  if (messages) params.set('messages', messages)
   if (tab !== 'all') params.set('tab', tab)
   if (search) params.set('q', search)
   if (importBatchId) params.set('importBatchId', importBatchId)
@@ -100,6 +99,7 @@ export function confirmationsListOptions({
   return infiniteQueryOptions({
     queryKey: queryKeys.verifications.list({
       status: `tab:${tab}`,
+      messages,
       dateRange,
       search,
       importBatchId,
@@ -115,7 +115,11 @@ export function confirmationsListOptions({
     },
     initialPageParam: null as string | null,
     getNextPageParam: (lastPage) => lastPage.next_cursor,
-    placeholderData: keepPreviousData,
+    placeholderData: (previous, query) => {
+      // Never show an unread result under an outcome tab (or vice versa).
+      const filters = query?.queryKey[2]
+      return messages || filters?.messages ? undefined : previous
+    },
     refetchOnWindowFocus: 'always',
   })
 }
