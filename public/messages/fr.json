@@ -568,7 +568,7 @@
     "privacySection5Title": "5. Sécurité",
     "privacySection5Body": "Nous appliquons les pratiques de chiffrement et de sécurité conformes aux standards du secteur pour protéger vos données. Toutefois, aucune méthode de transmission sur Internet n’est sûre à 100 %.",
     "privacySection6Title": "6. Votre propre numéro WhatsApp",
-    "privacySection6Body": "Si vous connectez votre propre numéro WhatsApp Business, vous autorisez Akeed, par l’intermédiaire de Meta, à envoyer des messages de vérification des commandes depuis ce numéro et à gérer ses modèles de messages. Akeed conserve les informations de connexion, notamment l’identifiant de votre compte WhatsApp Business, l’identifiant du numéro de téléphone, le numéro affiché et l’état de la connexion. Akeed conserve également une clé d’accès de Meta sous forme chiffrée et, si nécessaire, un code PIN d’enregistrement sous forme chiffrée. Lors de la déconnexion, Akeed supprime la clé d’accès conservée et tout code PIN d’enregistrement de la fiche de connexion. Akeed reçoit les réponses des clients envoyées à votre numéro connecté afin d’enregistrer les réponses aux commandes. Akeed ne conserve le contenu en texte libre que si le message répond à un message d’Akeed ou provient d’un client ayant une commande dans votre boutique au cours des 30 derniers jours. La suppression des messages en texte libre conservés est programmée dans le cadre du nettoyage quotidien lorsqu’ils atteignent 90 jours d’ancienneté. Tout autre contenu en texte libre est écarté sans être conservé. Akeed ne conserve pas le contenu des messages que vous envoyez vous-même depuis l’application WhatsApp Business et ne les considère jamais comme des réponses de clients. Si Meta transmet à Akeed des contacts ou un historique de discussions provenant de votre application WhatsApp Business, Akeed les supprime sans les stocker. Les conditions et tarifs de Meta s’appliquent aux messages envoyés depuis votre numéro. La déconnexion dans Akeed ou dans l’application WhatsApp Business empêche Akeed d’envoyer des messages depuis votre numéro.",
+    "privacySection6Body": "Si vous connectez votre propre numéro WhatsApp Business, vous autorisez Akeed, par l’intermédiaire de Meta, à envoyer des messages de vérification des commandes depuis ce numéro et à gérer ses modèles de messages. Akeed conserve les informations de connexion, notamment l’identifiant de votre compte WhatsApp Business, l’identifiant du numéro de téléphone, le numéro affiché et l’état de la connexion. Akeed conserve également une clé d’accès de Meta sous forme chiffrée et, si nécessaire, un code PIN d’enregistrement sous forme chiffrée. Lors de la déconnexion, Akeed supprime la clé d’accès conservée et tout code PIN d’enregistrement de la fiche de connexion. Akeed reçoit les réponses des clients envoyées à votre numéro connecté afin d’enregistrer les réponses aux commandes. Akeed ne conserve le contenu en texte libre que si le message répond à un message d’Akeed ou provient d’un client ayant une commande dans votre boutique au cours des 30 derniers jours. La suppression des messages en texte libre conservés est programmée dans le cadre du nettoyage quotidien lorsqu’ils atteignent 90 jours d’ancienneté. Tout autre contenu en texte libre est écarté sans être conservé. Akeed ne conserve pas le contenu des messages que vous envoyez vous-même depuis l’application WhatsApp Business et ne les considère jamais comme des réponses de clients. Si Meta transmet à Akeed des contacts ou un historique de discussions provenant de votre application WhatsApp Business, Akeed les supprime sans les stocker. Les conditions et tarifs de Meta s’appliquent aux messages envoyés depuis votre numéro. La déconnexion dans Akeed ou dans l’application WhatsApp Business empêche Akeed d’envoyer des messages depuis votre numéro. Pour les numéros WhatsApp partagés et connectés, les membres de la boutique peuvent consulter les réponses textuelles vérifiées aux confirmations et rappels pendant 90 jours maximum. Le numéro du destinataire et un brouillon sont transmis à WhatsApp à son ouverture. Akeed ne transmet pas ces réponses et ne les suit pas.",
     "privacySection7Title": "7. Contact",
     "privacySection7Body": "Pour toute question relative à la confidentialité, écrivez-nous à support@getakeed.com.",
     "refundEyebrow": "Mentions légales",
@@ -843,6 +843,24 @@
     }
   },
   "dashboard": {
+    "customerMessages": {
+      "messages": "Messages",
+      "title": "Messages du client",
+      "counts": "{order} · {total} messages · {unread} non lus",
+      "header": "Messages non lus ({count})",
+      "unread": "Non lus",
+      "dates": "Toutes les dates",
+      "include": "Inclure les messages lus",
+      "clear": "Effacer le filtre de messages",
+      "empty": "Aucun message correspondant",
+      "loading": "Chargement des messages…",
+      "older": "Voir les messages précédents",
+      "error": "Chargement des messages impossible.",
+      "saveError": "Mise à jour du compteur impossible. Rouvrez les messages pour réessayer.",
+      "reply": "Répondre sur WhatsApp",
+      "external": "Utilisez votre compte WhatsApp. Akeed ne transmet pas votre réponse et ne la suit pas.",
+      "unavailable": "Réponse indisponible. Le numéro est manquant, invalide ou a changé."
+    },
     "changeRequest": {
       "emailUnavailable": "L’envoi de la notification par e-mail n’a pas pu être confirmé. La demande reste disponible ici.",
       "dontShip": "Ne pas expédier pour l’instant",
@@ -1535,6 +1553,7 @@
         "followUp": "Rappel",
         "total": "Total",
         "orderTime": "Date de commande",
+        "messages": "Messages",
         "updated": "Dernière mise à jour",
         "action": "Action",
         "shipping": "Expédition"
