@@ -96,7 +96,6 @@ export function planConfirmationRowActions(
 
 /** What a skin calls when the merchant picks one of a row's actions. */
 export interface ConfirmationRowActionHandlers {
-  onOpenMessages?: (row: VerificationItem) => void
   onRequestConfirm: (row: VerificationItem, orderLabel: string) => void
   onRequestCancel: (row: VerificationItem, orderLabel: string) => void
   onRetry: (row: VerificationItem) => void

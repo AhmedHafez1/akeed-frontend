@@ -1,6 +1,5 @@
 'use client'
 
-import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import {
   CalendarCheck,
   CalendarX,
@@ -67,9 +66,6 @@ export function ConfirmationRowActions({
   const markShippingDone = handlers.onMarkShippingDone
 
   const inline = layout === 'inline'
-  const messages = !inline && (
-    <MessageIndicator mobile row={row} onOpen={handlers.onOpenMessages} />
-  )
 
   if (plan.handle) {
     return (
@@ -92,7 +88,6 @@ export function ConfirmationRowActions({
             {t('changeRequest.handle')}
           </button>
         )}
-        {messages}
         <button
           type="button"
           disabled={isActing}
@@ -132,7 +127,6 @@ export function ConfirmationRowActions({
           <span className="truncate">{link.content}</span>
         </a>
       )}
-      {messages}
       <DropdownMenu modal={false}>
         <DropdownMenuTrigger asChild>
           <button

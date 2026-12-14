@@ -1,14 +1,5 @@
 'use client'
 
-import {
-  useCustomerMessages,
-  useMessageFilter,
-} from '@/features/dashboard/domain/useCustomerMessages'
-import {
-  MessageHeader,
-  MessageFilterBar,
-} from '@/features/dashboard/components/MessageControls'
-import { CustomerMessagesViewer } from '@/features/dashboard/components/CustomerMessagesViewer'
 import { useEffect, useId, useState, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { TipBannerSlot } from '@/features/tips'
@@ -83,15 +74,12 @@ export function DashboardVerificationsStandaloneSkin({
   const panelId = `${tabIdPrefix}-panel`
   const tCredits = useTranslations('creditErrors')
   const { locale } = useLocaleInfo()
-  const filter = useMessageFilter()
   const list = useConfirmationsList({
-    messages: filter.mode,
     dateRange: period,
     tab,
     importBatchId,
     showPendingOrders: true,
   })
-  const messageControls = filter.controls(list.onSearchClear)
   const confirmation = useManualConfirmation()
   const storeSync = useOutcomeSyncRetry()
   const shippingResolve = useShippingResolve({
@@ -110,8 +98,7 @@ export function DashboardVerificationsStandaloneSkin({
   } | null>(null)
   const [detailsId, setDetailsId] = useState<string | null>(openId ?? null)
   // Looked up on every render so the sheet follows the row as it updates.
-  const messages = useCustomerMessages(list.rows, detailsId)
-  const detailsRow = messages.detailsRow
+  const detailsRow = list.rows.find((row) => row.id === detailsId) ?? null
 
   const { feedback, dismissFeedback } = confirmation
   useEffect(() => {
@@ -221,8 +208,6 @@ export function DashboardVerificationsStandaloneSkin({
   return (
     <div className="mx-auto w-full max-w-360 min-w-0 space-y-6 pt-2 pb-8 md:flex md:h-[calc(100dvh-6.5rem)] md:min-h-128 md:flex-col md:pb-0 lg:h-[calc(100dvh-7.5rem)]">
       <PageHeader
-        actions={<MessageHeader filter={messageControls} />}
-        hidePeriod={!!filter.mode}
         title={t('confirmations.title')}
         subtitle={
           list.settings ? (
@@ -236,7 +221,6 @@ export function DashboardVerificationsStandaloneSkin({
       />
 
       <TipBannerSlot />
-      {messages.failed && <p role="alert">{t('customerMessages.saveError')}</p>}
 
       <BlockedOrdersBanner
         capacity={list.capacity}
@@ -279,11 +263,6 @@ export function DashboardVerificationsStandaloneSkin({
         className={cn(akCard, 'overflow-hidden md:flex md:min-h-0 md:flex-col')}
       >
         <ConfirmationsToolbar
-          filter={
-            filter.mode ? (
-              <MessageFilterBar filter={messageControls} />
-            ) : undefined
-          }
           tab={tab}
           tabCounts={list.tabCounts}
           onTabChange={onTabChange}
@@ -293,15 +272,15 @@ export function DashboardVerificationsStandaloneSkin({
           isSearchValid={list.isSearchValid}
           onSearchChange={list.onSearchChange}
           onSearchClear={list.onSearchClear}
-          onExport={filter.mode ? undefined : () => void handleExport()}
+          onExport={() => void handleExport()}
           isExporting={exporter.isExporting}
           canExport={list.rows.some((row) => !row.optimistic && !row.is_test)}
         />
 
         <div
           id={panelId}
-          role={filter.mode ? 'region' : 'tabpanel'}
-          aria-labelledby={filter.mode ? undefined : `${tabIdPrefix}-${tab}`}
+          role="tabpanel"
+          aria-labelledby={`${tabIdPrefix}-${tab}`}
           aria-busy={list.isFetching}
           className="md:flex md:min-h-0 md:flex-col"
         >
@@ -324,7 +303,7 @@ export function DashboardVerificationsStandaloneSkin({
               </button>
             </div>
           ) : list.rows.length === 0 ? (
-            isOnboarding && !filter.mode ? (
+            isOnboarding ? (
               <div className="bg-card rounded-ak-card m-4 space-y-6 p-6">
                 <h2 className="text-ak-section text-ink">
                   {t('verifications.empty.title')}
@@ -348,9 +327,7 @@ export function DashboardVerificationsStandaloneSkin({
               <p className="text-ak-body text-ink-muted px-6 py-12 text-center">
                 {list.search
                   ? t('confirmations.empty.search', { query: list.search })
-                  : filter.mode
-                    ? t('customerMessages.empty')
-                    : t(`confirmations.empty.${tab}`)}
+                  : t(`confirmations.empty.${tab}`)}
               </p>
             )
           ) : (
@@ -370,7 +347,6 @@ export function DashboardVerificationsStandaloneSkin({
                   total: formatCount(list.total, locale),
                 })}
                 handlers={{
-                  onOpenMessages: messages.open,
                   onOpenDetails: (row) => setDetailsId(row.id),
                   onRequestConfirm: (row, orderLabel) =>
                     confirmation.request({
@@ -391,19 +367,10 @@ export function DashboardVerificationsStandaloneSkin({
         </div>
       </section>
 
-      {messages.active && (
-        <CustomerMessagesViewer
-          row={messages.active}
-          timeZone={list.reportingTimezone}
-          onClose={messages.close}
-        />
-      )}
       <VerificationDetailsSheet
-        onOpenMessages={messages.open}
         verification={detailsRow}
         timeZone={list.reportingTimezone}
         onClose={() => {
-          messages.closeOrigin()
           setDetailsId(null)
           if (openId) onCloseDetails?.()
         }}

@@ -568,7 +568,7 @@ describe('ConfirmationsTable', () => {
     },
   }
 
-  it('keeps status timestamps and replaces the update column with message totals', () => {
+  it('shows the status timestamp on the badge, and the order and update times', () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[listRow({ follow_up_sent_at: '2026-09-16T07:00:00Z' })]}
@@ -588,13 +588,17 @@ describe('ConfirmationsTable', () => {
       within(table).getByRole('columnheader', { name: 'Order time' })
     ).toBeTruthy()
     expect(
-      within(table).getByRole('columnheader', { name: 'Messages' })
+      within(table).getByRole('columnheader', { name: 'Last update' })
     ).toBeTruthy()
     const cells = within(within(table).getAllByRole('row')[1]).getAllByRole(
       'cell'
     )
     expect(cells[1].textContent).toBe('Sep 16 · 6:49 AM')
-    expect(cells[6].textContent).toBe('—')
+    // Newer than `updated_at`: the column follows the newest event.
+    expect(cells[6].textContent).toBe('Sep 16 · 7:00 AM')
+    expect(cells[6].querySelector('[title]')?.getAttribute('title')).toBe(
+      'Sep 16, 2026, 7:00 AM'
+    )
   })
 
   it('marks a number WhatsApp could not deliver to on one line, with the call hint in the tooltip', () => {

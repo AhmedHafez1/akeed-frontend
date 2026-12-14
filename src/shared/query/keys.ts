@@ -9,12 +9,8 @@
 export const queryKeys = {
   verifications: {
     all: ['verifications'] as const,
-    messageSummary: ['verifications', 'message-summary'] as const,
-    messageHistory: (verificationId: string) =>
-      ['customer-messages', verificationId] as const,
     lists: () => [...queryKeys.verifications.all, 'list'] as const,
     list: (filters: {
-      messages?: 'unread' | 'any'
       status: string
       dateRange: string
       importBatchId?: string

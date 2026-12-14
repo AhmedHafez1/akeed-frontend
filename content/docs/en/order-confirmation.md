@@ -132,7 +132,3 @@ See also: [Automation Rules](/docs/automation-rules)
 When change requests are enabled and a customer requests a change, the request stays in Needs your action even if your WhatsApp allowance is zero or a notification fails. Akeed schedules one initial email to your existing notification address, falling back to the account owner. The email identifies the store, order, source and request time and links to the order in your authenticated dashboard. It does not use WhatsApp allowance. There are no reminder emails or merchant WhatsApp alerts.
 
 Shopify receives the Akeed: Change Requested tag while the request is open. Resolution or a successful updated confirmation clears that marker; unrelated tags are preserved. The tag is a warning, not a fulfillment hold. WooCommerce and EasyOrders keep their existing synchronization settings and supported outcome mappings; standalone orders have the same Akeed request workflow without an external store update. If an email or store update fails, review the warning and keep handling the request in Akeed.
-
-## Customer messages
-
-In Order confirmations, select Messages to find unread messages from any order date. The number on each order counts all messages. Green means some are unread. Open it to see verified text replies to confirmations and reminders. Closing the viewer marks visible messages as read for the whole store. Reply on WhatsApp opens your own account. Review the draft before sending.

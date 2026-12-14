@@ -11,7 +11,6 @@ import { formatCount } from '@/features/dashboard/lib/orderDisplay'
 import type { ConfirmationsTab } from '@/features/dashboard/model/dashboard.model'
 
 interface ConfirmationsToolbarProps {
-  filter?: React.ReactNode
   tab: ConfirmationsTab
   tabCounts: Record<ConfirmationsTab, number> | null
   onTabChange: (tab: ConfirmationsTab) => void
@@ -139,7 +138,6 @@ function isTypingTarget(target: EventTarget | null) {
  * scroll sideways on a phone rather than wrapping.
  */
 export function ConfirmationsToolbar({
-  filter,
   tab,
   tabCounts,
   onTabChange,
@@ -172,30 +170,18 @@ export function ConfirmationsToolbar({
   }, [])
 
   return (
-    <div
-      className={cn(
-        'border-line flex flex-col gap-3 border-b px-4 py-4 sm:px-6',
-        filter && 'lg:flex-row lg:items-center lg:justify-between'
-      )}
-    >
+    <div className="border-line flex flex-col gap-3 border-b px-4 py-4 sm:px-6">
       <div className="-mx-4 min-w-0 overflow-x-auto px-4 [scrollbar-width:none] sm:-mx-6 sm:px-6 [&::-webkit-scrollbar]:hidden">
-        {filter ?? (
-          <ConfirmationTabs
-            tab={tab}
-            tabCounts={tabCounts}
-            onTabChange={onTabChange}
-            panelId={panelId}
-            tabIdPrefix={tabIdPrefix}
-          />
-        )}
+        <ConfirmationTabs
+          tab={tab}
+          tabCounts={tabCounts}
+          onTabChange={onTabChange}
+          panelId={panelId}
+          tabIdPrefix={tabIdPrefix}
+        />
       </div>
 
-      <div
-        className={cn(
-          'flex w-full items-start gap-2 lg:justify-end',
-          filter && 'lg:w-auto'
-        )}
-      >
+      <div className="flex w-full items-start gap-2 lg:justify-end">
         {onExport && (
           <button
             type="button"

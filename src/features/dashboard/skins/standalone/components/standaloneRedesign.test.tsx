@@ -395,7 +395,7 @@ describe('ConfirmationsList', () => {
     expect(namedCells[2].querySelectorAll('p')).toHaveLength(0)
   })
 
-  it('shows message totals in the table and keeps both times on the card', () => {
+  it('shows when the order came in and when it last changed', () => {
     const row = {
       id: 'v-1',
       status: 'confirmed',
@@ -411,11 +411,7 @@ describe('ConfirmationsList', () => {
       confirmed_at: '2026-09-16T07:00:00Z',
       follow_up_attempts: 0,
       created_at: '2026-09-16T06:49:00Z',
-      customer_messages: {
-        count: 3,
-        unread_count: 2,
-        latest_received_at: '2026-09-16T07:00:00Z',
-      },
+      // Older than the confirmation: the column follows the newest event.
       updated_at: '2026-09-16T06:49:00Z',
     } as VerificationItem
     renderStandalone(
@@ -430,7 +426,6 @@ describe('ConfirmationsList', () => {
         canRetry
         actingId={null}
         handlers={{
-          onOpenMessages: vi.fn(),
           onOpenDetails: vi.fn(),
           onRequestConfirm: vi.fn(),
           onRequestCancel: vi.fn(),
@@ -453,7 +448,7 @@ describe('ConfirmationsList', () => {
       'Phone',
       'Status',
       'Reminder',
-      'Messages',
+      'Last update',
       'Total',
       'Action',
     ])
@@ -464,12 +459,7 @@ describe('ConfirmationsList', () => {
     expect(cells[1].querySelector('[title]')?.getAttribute('title')).toBe(
       'Sep 16, 2026, 6:49 AM'
     )
-    expect(cells[6].textContent).toBe('3')
-    expect(
-      within(cells[6]).getByRole('button', {
-        name: '#1137 · 3 messages · 2 unread',
-      }).title
-    ).toBe('#1137 · 3 messages · 2 unread')
+    expect(cells[6].textContent).toBe('Sep 16 · 7:00 AM')
 
     const card = screen.getByRole('listitem')
     expect(within(card).getByText('Ordered Sep 16 · 6:49 AM')).toBeTruthy()

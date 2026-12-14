@@ -1,6 +1,5 @@
 'use client'
 
-import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import { History } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
@@ -32,7 +31,6 @@ import { VerificationOrderDetails } from './VerificationOrderDetails'
 
 /** The one action the sheet carries: asking the store again. */
 export interface StoreSyncRetryProps {
-  onOpenMessages?: (row: VerificationItem) => void
   /** Owner or admin: may settle an open change request. */
   canActOnChangeRequest?: boolean
   canRetrySync?: boolean
@@ -82,7 +80,6 @@ export function VerificationDetailsSheet({
 function DetailsBody({
   verification,
   timeZone,
-  onOpenMessages,
   canActOnChangeRequest = false,
   canRetrySync = false,
   retryingSyncId = null,
@@ -139,11 +136,6 @@ function DetailsBody({
                 {verification.customer_phone || t('table.noPhone')}
               </bdi>
             </p>
-            <MessageIndicator
-              details
-              row={verification}
-              onOpen={onOpenMessages}
-            />
           </div>
           <div>
             <p className="text-muted-foreground text-xs">

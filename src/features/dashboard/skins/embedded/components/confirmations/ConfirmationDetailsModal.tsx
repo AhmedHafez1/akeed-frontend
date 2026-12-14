@@ -1,4 +1,3 @@
-import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import {
   Badge,
   BlockStack,
@@ -47,10 +46,8 @@ function DetailsBody({
   verification,
   timeZone,
   canAct,
-  onOpenMessages,
   deposit,
 }: {
-  onOpenMessages?: (row: VerificationItem) => void
   verification: VerificationItem
   timeZone: string
   canAct: boolean
@@ -96,11 +93,6 @@ function DetailsBody({
               {verification.customer_phone || t('table.noPhone')}
             </bdi>
           </Text>
-          <MessageIndicator
-            details
-            row={verification}
-            onOpen={onOpenMessages}
-          />
         </BlockStack>
         <Fact label={t('table.headings.total')}>
           {formatOrderTotal(verification, locale)}
@@ -202,11 +194,9 @@ function DetailsBody({
 export function ConfirmationDetailsModal({
   verification,
   timeZone,
-  onOpenMessages,
   onClose,
   canAct = false,
 }: {
-  onOpenMessages?: (row: VerificationItem) => void
   verification: VerificationItem | null
   timeZone: string
   onClose: () => void
@@ -273,7 +263,6 @@ export function ConfirmationDetailsModal({
             deposit.body
           ) : (
             <DetailsBody
-              onOpenMessages={onOpenMessages}
               verification={verification}
               timeZone={timeZone}
               canAct={canAct}

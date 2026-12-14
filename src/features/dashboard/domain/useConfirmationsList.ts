@@ -38,7 +38,6 @@ export type RowActionResult =
 export interface UseConfirmationsListOptions {
   dateRange: DashboardStatsDateRange
   tab: ConfirmationsTab
-  messages?: 'unread' | 'any'
   /** Narrows the list to the orders one import batch created. */
   importBatchId?: string
   /** Needs action narrowed to one reason, filtered by the server. */
@@ -58,18 +57,12 @@ export interface UseConfirmationsListOptions {
 export function useConfirmationsList({
   dateRange,
   tab,
-  messages,
   importBatchId,
   reason,
   showPendingOrders = false,
 }: UseConfirmationsListOptions) {
-  const [inputs, setInputs] = useState({ normal: '', messages: '' })
-  const [terms, setTerms] = useState({ normal: '', messages: '' })
-  const scope = messages ? 'messages' : 'normal'
-  const searchInput = inputs[scope]
-  const search = terms[scope]
-  const setSearchInput = (value: string) =>
-    setInputs((prev) => ({ ...prev, [scope]: value }))
+  const [searchInput, setSearchInput] = useState('')
+  const [search, setSearch] = useState('')
   const trimmedInput = searchInput.trim()
   const isSearchValid =
     SEARCH_PATTERN.test(trimmedInput) &&
@@ -77,31 +70,24 @@ export function useConfirmationsList({
 
   useEffect(() => {
     if (!isSearchValid) return
-    if (trimmedInput === terms[scope]) return
-    const timer = setTimeout(
-      () => setTerms((prev) => ({ ...prev, [scope]: trimmedInput })),
-      SEARCH_DEBOUNCE_MS
-    )
+    const timer = setTimeout(() => setSearch(trimmedInput), SEARCH_DEBOUNCE_MS)
     return () => clearTimeout(timer)
-  }, [isSearchValid, trimmedInput, scope, terms])
+  }, [isSearchValid, trimmedInput])
 
   const query = useInfiniteQuery({
     ...confirmationsListOptions({
-      tab: messages ? 'all' : tab,
+      tab,
       dateRange,
       search,
-      messages,
-      importBatchId: messages ? undefined : importBatchId,
-      reason: messages ? undefined : reason,
+      importBatchId,
+      reason,
     }),
     refetchInterval: (current) =>
-      messages
-        ? 60000
-        : confirmationsPollInterval(
-            current.state.data?.pages.flatMap((page) => page.data) ?? [],
-            Date.now(),
-            current.state.data?.pages[0]?.page_context?.capacity
-          ),
+      confirmationsPollInterval(
+        current.state.data?.pages.flatMap((page) => page.data) ?? [],
+        Date.now(),
+        current.state.data?.pages[0]?.page_context?.capacity
+      ),
   })
 
   useStartupReady('dashboard-confirmations-ready', query.isSuccess)
@@ -117,8 +103,7 @@ export function useConfirmationsList({
   // written into the cache, and only where a new pending order would appear:
   // the top of "all", unsearched.
   const { pendingOrders } = usePendingManualOrders()
-  const admitsPending =
-    !messages && showPendingOrders && tab === 'all' && !search
+  const admitsPending = showPendingOrders && tab === 'all' && !search
   const rows = useMemo(
     () =>
       admitsPending
@@ -233,7 +218,7 @@ export function useConfirmationsList({
     onSearchChange: setSearchInput,
     onSearchClear: () => {
       setSearchInput('')
-      setTerms((prev) => ({ ...prev, [scope]: '' }))
+      setSearch('')
     },
     actingId,
     onRetry,

@@ -6,8 +6,6 @@ import type { DateRangeFilterOption } from '@/features/dashboard/domain/dashboar
 import type { DashboardStatsDateRange } from '@/features/dashboard/model/dashboard.model'
 
 interface PageHeaderProps {
-  actions?: ReactNode
-  hidePeriod?: boolean
   title: ReactNode
   /** A line of text, or richer content such as the settings chips. */
   subtitle?: ReactNode
@@ -70,8 +68,6 @@ function PeriodSelect({
  * end. Shared by Overview and Confirmations so both pages open the same way.
  */
 export function PageHeader({
-  actions,
-  hidePeriod,
   title,
   subtitle,
   periodLabel,
@@ -91,15 +87,12 @@ export function PageHeader({
       </div>
 
       <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap lg:shrink-0 lg:justify-end">
-        {actions}
-        {!hidePeriod && (
-          <PeriodSelect
-            label={periodLabel}
-            period={period}
-            options={periodOptions}
-            onChange={onPeriodChange}
-          />
-        )}
+        <PeriodSelect
+          label={periodLabel}
+          period={period}
+          options={periodOptions}
+          onChange={onPeriodChange}
+        />
       </div>
     </header>
   )
