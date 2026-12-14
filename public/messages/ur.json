@@ -31,6 +31,8 @@
     "quantity": "تعداد {count, number}",
     "variant": "سائز اور رنگ",
     "variantFor": "{product} کا سائز اور رنگ",
+    "optionFor": "{product} کے لیے {option}",
+    "optionChanged": "{option} بدل کر {value} ہو گیا۔",
     "currentVariant": "موجودہ انتخاب",
     "outOfStock": "{variant} (اسٹاک ختم)",
     "cod": "ڈیلیوری پر نقد ادائیگی",

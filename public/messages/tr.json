@@ -31,6 +31,8 @@
     "quantity": "Adet {count, number}",
     "variant": "Beden ve renk",
     "variantFor": "{product} için beden ve renk",
+    "optionFor": "{product} için {option}",
+    "optionChanged": "{option}, {value} olarak değiştirildi.",
     "currentVariant": "Mevcut seçenek",
     "outOfStock": "{variant} (stokta yok)",
     "cod": "Kapıda ödeme",
