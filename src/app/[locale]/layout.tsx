@@ -101,8 +101,6 @@ export default async function LocaleLayout({
       suppressHydrationWarning
     >
       <head>
-        {/* Sets the `dark` class before first paint to avoid a light flash. */}
-        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         {/*
           Marketing scripts (Facebook Pixel, Google Analytics) are loaded
           ONLY in standalone mode. They are suppressed in Shopify embedded
@@ -113,6 +111,16 @@ export default async function LocaleLayout({
         </Suspense>
       </head>
       <body className={`${fontVariables} font-sans`} suppressHydrationWarning>
+        {/*
+          The HTML parser runs the theme bootstrap before the app renders.
+          On client renders, ThemeProvider applies the theme.
+        */}
+        <div
+          hidden
+          dangerouslySetInnerHTML={{
+            __html: `<script>${themeInitScript}</script>`,
+          }}
+        />
         <ShopifyAppBridgeScript />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>

@@ -135,4 +135,4 @@ Shopify receives the Akeed: Change Requested tag while the request is open. Reso
 
 ## Customer messages
 
-In Order confirmations, select Messages to find unread messages from any order date. The number on each order counts all messages. Green means some are unread. Open it to see verified text replies to confirmations and reminders. Closing the viewer marks visible messages as read for the whole store. Reply on WhatsApp opens your own account. Review the draft before sending.
+In Order confirmations, select Messages to find unread messages from any order date. The number on each order counts all messages. Green means some are unread. Open it to see the customer’s text messages. A message goes to the customer’s latest order unless they reply to an earlier order’s message. Closing the viewer marks visible messages as read for the whole store. Reply on WhatsApp opens your own account. Review the draft before sending.

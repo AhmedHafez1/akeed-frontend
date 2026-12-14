@@ -1,16 +1,23 @@
 import { createApiError, parseJsonResponse } from '@/shared/lib/http'
 
+export interface OrderEditMoney {
+  amount: string
+  currencyCode: string
+}
+
 export interface CustomerEditableOrder {
   number: string
   revision: string
+  productEdits?: boolean
   lines: {
     id: string
     title: string
     variantTitle: string
     quantity: number
+    removable?: boolean
     options: { id: string; title: string; available: boolean }[]
   }[]
-  total: { amount: string; currencyCode: string }
+  total: OrderEditMoney
 }
 
 export interface OrderEditSubmission {
@@ -19,9 +26,41 @@ export interface OrderEditSubmission {
   variants: { lineId: string; variantId: string }[]
 }
 
+export interface ProductOrderEditDraft extends Omit<
+  OrderEditSubmission,
+  'submissionId'
+> {
+  removals: string[]
+  additions: { variantId: string; quantity: number }[]
+}
+
+export interface ProductOrderEditSubmission extends ProductOrderEditDraft {
+  submissionId: string
+  reviewToken: string
+}
+
+export interface OrderEditReview {
+  originalTotal: OrderEditMoney
+  updatedTotal: OrderEditMoney
+  difference: OrderEditMoney
+  reviewToken: string
+}
+
+export interface OrderEditCatalogItem {
+  variantId: string
+  title: string
+  variantTitle: string
+}
+
+export interface OrderEditCatalogPage {
+  items: OrderEditCatalogItem[]
+  nextCursor: string | null
+}
+
 export interface OrderEditResult {
   state: 'pending' | 'confirmed' | 'failed' | 'canceled'
   code?: string
+  review?: OrderEditReview
 }
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? 'http://localhost:3000'
@@ -30,12 +69,13 @@ function request<T>(
   token: string,
   action?: string,
   body?: unknown,
-  signal?: AbortSignal
+  signal?: AbortSignal,
+  method = action ? 'POST' : 'GET'
 ) {
   return fetch(
     `${apiUrl}/api/customer-order-edit${action ? `/${action}` : ''}`,
     {
-      method: action ? 'POST' : 'GET',
+      method,
       headers: {
         Authorization: `Bearer ${token}`,
         ...(body ? { 'Content-Type': 'application/json' } : {}),
@@ -57,6 +97,26 @@ export const customerOrderEditorApi = {
     request<CustomerEditableOrder>(token, undefined, undefined, signal),
   submit: (token: string, submission: OrderEditSubmission) =>
     request<OrderEditResult>(token, 'submit', submission),
+  catalog: (
+    token: string,
+    search: string,
+    after?: string,
+    signal?: AbortSignal
+  ) => {
+    const query = new URLSearchParams({ search })
+    if (after) query.set('after', after)
+    return request<OrderEditCatalogPage>(
+      token,
+      `catalog?${query}`,
+      undefined,
+      signal,
+      'GET'
+    )
+  },
+  review: (token: string, draft: ProductOrderEditDraft) =>
+    request<OrderEditReview>(token, 'review', draft),
+  confirm: (token: string, submission: ProductOrderEditSubmission) =>
+    request<OrderEditResult>(token, 'confirm', submission),
   status: (token: string, submissionId: string, signal?: AbortSignal) =>
     request<OrderEditResult>(token, 'status', { submissionId }, signal),
   cancel: (token: string) => request<OrderEditResult>(token, 'cancel'),
