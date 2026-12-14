@@ -1,5 +1,6 @@
 'use client'
 
+import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import type { MouseEvent } from 'react'
 import { Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -101,7 +102,9 @@ function TableRow({ row, timeZone, actingId, ...rest }: RowProps) {
         </td>
       )}
       <td className={TABLE_CELL}>
-        <DateTimeCell text={view.lastUpdate} title={view.lastUpdateTitle} />
+        <div className="flex justify-center">
+          <MessageIndicator row={row} onOpen={rest.handlers.onOpenMessages} />
+        </div>
       </td>
       <td className={TABLE_AMOUNT_CELL}>
         <AmountText amount={view.amount} isCanceled={view.isCanceled} />
@@ -194,11 +197,11 @@ function CardRow({ row, timeZone, actingId, ...rest }: RowProps) {
 const HEADINGS = [
   ['order', 'w-[9%]'],
   ['orderTime', 'w-[12%]'],
-  ['customer', 'w-[15%]'],
+  ['customer', 'w-[18%]'],
   ['phone', 'w-[13%]'],
   ['status', 'w-[13%]'],
   ['followUp', 'w-[8%]'],
-  ['updated', 'w-[12%]'],
+  ['messages', 'w-[9%] text-center'],
   ['total', 'w-[10%] text-end'],
   ['action', 'w-[8%] text-end'],
 ] as const
@@ -210,12 +213,12 @@ const HEADINGS = [
 const HEADINGS_WITH_SHIPPING = [
   ['order', 'w-[8%]'],
   ['orderTime', 'w-[11%]'],
-  ['customer', 'w-[12%]'],
+  ['customer', 'w-[13%]'],
   ['phone', 'w-[11%]'],
   ['status', 'w-[13%]'],
   ['followUp', 'w-[7%]'],
   ['shipping', 'w-[14%]'],
-  ['updated', 'w-[10%]'],
+  ['messages', 'w-[9%] text-center'],
   ['total', 'w-[8%] text-end'],
   ['action', 'w-[6%] text-end'],
 ] as const
@@ -273,6 +276,7 @@ export function ConfirmationsList({
 
   return (
     <div
+      data-confirmations-scroll
       ref={rootRef}
       tabIndex={isTableLayout ? 0 : undefined}
       role="region"
