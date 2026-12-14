@@ -135,4 +135,4 @@ Shopify reçoit le tag Akeed: Change Requested tant que la demande est ouverte. 
 
 ## Messages du client
 
-Dans les confirmations de commande, sélectionnez Messages pour consulter les messages non lus, toutes dates confondues. Le total par commande apparaît en vert si des messages restent à lire. Ouvrez-le pour consulter les réponses textuelles vérifiées aux confirmations et rappels. À la fermeture, les messages visibles sont marqués comme lus pour toute la boutique. Répondre sur WhatsApp ouvre votre compte. Vérifiez le brouillon avant de l’envoyer.
+Dans les confirmations de commande, sélectionnez Messages pour consulter les messages non lus, toutes dates confondues. Le total par commande apparaît en vert si des messages restent à lire. Ouvrez-le pour consulter les messages texte du client. Un message est rattaché à sa commande la plus récente, sauf s’il répond au message d’une commande précédente. À la fermeture, les messages visibles sont marqués comme lus pour toute la boutique. Répondre sur WhatsApp ouvre votre compte. Vérifiez le brouillon avant de l’envoyer.

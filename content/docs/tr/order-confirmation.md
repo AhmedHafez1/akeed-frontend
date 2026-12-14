@@ -135,4 +135,4 @@ Shopify, talep açıkken Akeed: Change Requested etiketini alır. Talep çözül
 
 ## Müşteri mesajları
 
-Sipariş onaylarında Mesajlar ile tüm tarihlerdeki okunmamış mesajları bulun. Siparişteki toplam sayı yeşilse okunmamış mesaj vardır. Onay ve hatırlatmalara verilen doğrulanmış metin yanıtlarını görmek için sayıyı seçin. Kapatınca görüntülenen mesajlar tüm mağaza için okundu olarak işaretlenir. WhatsApp üzerinden yanıtla kendi hesabınızı açar. Göndermeden önce taslağı kontrol edin.
+Sipariş onaylarında Mesajlar ile tüm tarihlerdeki okunmamış mesajları bulun. Siparişteki toplam sayı yeşilse okunmamış mesaj vardır. Müşterinin metin mesajlarını görmek için sayıyı seçin. Müşteri önceki bir siparişin mesajını yanıtlamadıkça mesaj en son siparişinde görünür. Kapatınca görüntülenen mesajlar tüm mağaza için okundu olarak işaretlenir. WhatsApp üzerinden yanıtla kendi hesabınızı açar. Göndermeden önce taslağı kontrol edin.

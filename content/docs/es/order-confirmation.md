@@ -135,4 +135,4 @@ Shopify recibe la etiqueta Akeed: Change Requested mientras la solicitud está a
 
 ## Mensajes del cliente
 
-En las confirmaciones de pedidos, selecciona Mensajes para ver los mensajes sin leer de cualquier fecha. El total del pedido aparece en verde si hay mensajes sin leer. Ábrelo para ver las respuestas de texto verificadas a confirmaciones y recordatorios. Al cerrar, los mensajes visibles se marcan como leídos para toda la tienda. Responder en WhatsApp abre tu propia cuenta. Revisa el borrador antes de enviarlo.
+En las confirmaciones de pedidos, selecciona Mensajes para ver los mensajes sin leer de cualquier fecha. El total del pedido aparece en verde si hay mensajes sin leer. Ábrelo para ver los mensajes de texto del cliente. Cada mensaje se asigna a su pedido más reciente, salvo que responda al mensaje de un pedido anterior. Al cerrar, los mensajes visibles se marcan como leídos para toda la tienda. Responder en WhatsApp abre tu propia cuenta. Revisa el borrador antes de enviarlo.
