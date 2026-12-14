@@ -1,3 +1,4 @@
+import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import { Text } from '@shopify/polaris'
 import { NotificationIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
@@ -134,15 +135,18 @@ function ConfirmationCard({
         orderTime={view.orderTime}
         orderTimeTitle={view.orderTimeTitle}
       >
-        <ConfirmationRowActions
-          row={row}
-          orderLabel={view.orderLabel}
-          canWrite={canWrite}
-          canRetry={canRetry}
-          isActing={actingId === row.id}
-          handlers={handlers}
-          layout="card"
-        />
+        <div className="flex items-center gap-1">
+          <MessageIndicator mobile row={row} onOpen={handlers.onOpenMessages} />
+          <ConfirmationRowActions
+            row={row}
+            orderLabel={view.orderLabel}
+            canWrite={canWrite}
+            canRetry={canRetry}
+            isActing={actingId === row.id}
+            handlers={handlers}
+            layout="card"
+          />
+        </div>
       </OrderCardFooter>
     </OrderCard>
   )

@@ -1,0 +1,20 @@
+{
+  "ar": {
+    "draft": "مرحبًا، بخصوص طلبك {order}"
+  },
+  "en": {
+    "draft": "Hello, regarding your order {order}"
+  },
+  "fr": {
+    "draft": "Bonjour, au sujet de votre commande {order}"
+  },
+  "es": {
+    "draft": "Hola, sobre tu pedido {order}"
+  },
+  "tr": {
+    "draft": "Merhaba, siparişiniz hakkında {order}"
+  },
+  "ur": {
+    "draft": "سلام، آپ کے آرڈر کے بارے میں {order}"
+  }
+}
