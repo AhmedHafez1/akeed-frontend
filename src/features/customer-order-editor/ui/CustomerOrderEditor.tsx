@@ -36,6 +36,7 @@ export function CustomerOrderEditor() {
     state === 'unavailable' ||
     state === 'confirmed' ||
     state === 'canceled'
+  const swappable = order?.lines.some((line) => line.options.length > 0)
   const title = terminal
     ? t(state)
     : checking
@@ -142,6 +143,11 @@ export function CustomerOrderEditor() {
                   </li>
                 ))}
               </ul>
+              {!swappable && (
+                <p className="text-muted-foreground text-sm">
+                  {t('noAlternatives')}
+                </p>
+              )}
             </section>
             <footer className="space-y-2 px-5 py-4">
               {issue && (
@@ -174,7 +180,11 @@ export function CustomerOrderEditor() {
                 className={actionStyle}
                 disabled={operation === 'retryCancel'}
               >
-                {operation === 'retrySave' ? t('retrySave') : t('save')}
+                {operation === 'retrySave'
+                  ? t('retrySave')
+                  : swappable
+                    ? t('save')
+                    : t('confirmOrder')}
               </Button>
               <Dialog open={showCancel} onOpenChange={setShowCancel}>
                 <DialogTrigger asChild>

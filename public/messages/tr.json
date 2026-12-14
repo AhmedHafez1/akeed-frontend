@@ -10,6 +10,8 @@
     "outOfStock": "{variant} (stokta yok)",
     "cod": "Kapıda ödeme",
     "save": "Kaydet ve siparişi onayla",
+    "confirmOrder": "Siparişi onayla",
+    "noAlternatives": "Bu sipariş için başka beden veya renk yok.",
     "cancel": "Siparişi iptal et",
     "cancelTitle": "Bu sipariş iptal edilsin mi?",
     "cancelHelp": "Kaydedilmemiş değişiklikleriniz silinecek.",

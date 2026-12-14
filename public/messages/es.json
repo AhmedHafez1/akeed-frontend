@@ -10,6 +10,8 @@
     "outOfStock": "{variant} (agotado)",
     "cod": "Pago contra entrega",
     "save": "Guardar y confirmar el pedido",
+    "confirmOrder": "Confirmar pedido",
+    "noAlternatives": "No hay otras tallas ni colores disponibles para este pedido.",
     "cancel": "Cancelar el pedido",
     "cancelTitle": "¿Quieres cancelar este pedido?",
     "cancelHelp": "Se descartarán los cambios sin guardar.",
