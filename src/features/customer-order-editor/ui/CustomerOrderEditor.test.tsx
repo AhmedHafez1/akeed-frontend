@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import en from '../../../../public/messages/en.json'
@@ -107,5 +107,94 @@ describe('CustomerOrderEditor', () => {
     )
     expect(screen.queryByText(ar.customerOrderEditor.noAlternatives)).toBeNull()
     expect(screen.getAllByRole('combobox')).toHaveLength(1)
+  })
+
+  it('shows one menu per varying attribute and switches the other when needed', () => {
+    const pair = (size: string, color: string) => [
+      { name: 'Size', value: size },
+      { name: 'Color', value: color },
+    ]
+    renderEditor([
+      {
+        ...line([
+          {
+            id: 'm-sand',
+            title: 'M / Sand',
+            available: true,
+            attributes: pair('M', 'Sand'),
+          },
+          {
+            id: 'l-sand',
+            title: 'L / Sand',
+            available: true,
+            attributes: pair('L', 'Sand'),
+          },
+          {
+            id: 'xl-olive',
+            title: 'XL / Olive',
+            available: false,
+            attributes: pair('XL', 'Olive'),
+          },
+        ]),
+        attributes: [
+          { name: 'Size', value: 'M', values: ['M', 'L', 'XL'] },
+          { name: 'Color', value: 'Olive', values: ['Olive', 'Sand'] },
+        ],
+      },
+    ])
+    const size = screen.getByRole('combobox', {
+      name: 'Size for Kids Hoodie',
+    }) as HTMLSelectElement
+    const color = screen.getByRole('combobox', {
+      name: 'Color for Kids Hoodie',
+    }) as HTMLSelectElement
+    expect(size.value).toBe('M')
+    expect(color.value).toBe('Olive')
+    expect(
+      (
+        screen.getByRole('option', {
+          name: 'XL (out of stock)',
+        }) as HTMLOptionElement
+      ).disabled
+    ).toBe(true)
+    fireEvent.change(size, { target: { value: 'L' } })
+    const { selectVariant } = mockedEditor.mock.results[0].value
+    expect(selectVariant).toHaveBeenCalledWith(
+      'gid://shopify/LineItem/1',
+      'l-sand'
+    )
+    expect(screen.getByRole('status').textContent).toBe(
+      'Color changed to Sand.'
+    )
+  })
+
+  it('hides an attribute that does not vary', () => {
+    renderEditor([
+      {
+        ...line([
+          {
+            id: 'v2',
+            title: '9-12 Years / Blue',
+            available: true,
+            attributes: [
+              { name: 'Age', value: '9-12 Years' },
+              { name: 'Color', value: 'Blue' },
+            ],
+          },
+        ]),
+        attributes: [
+          {
+            name: 'Age',
+            value: '4-8 Years',
+            values: ['4-8 Years', '9-12 Years'],
+          },
+          { name: 'Color', value: 'Blue', values: ['Blue'] },
+        ],
+      },
+    ])
+    expect(screen.getAllByRole('combobox')).toHaveLength(1)
+    expect(
+      screen.getByRole('combobox', { name: 'Age for Kids Hoodie' })
+    ).toBeTruthy()
   })
 })

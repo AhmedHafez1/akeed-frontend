@@ -18,6 +18,7 @@ import {
   type SupportedLocale,
 } from '@/shared/lib/locale'
 import type { OrderEditMoney } from '../api/customerOrderEditorApi'
+import { optionMenus, pickOption } from '../model/optionMenus'
 import { useCustomerOrderEditor } from '../model/useCustomerOrderEditor'
 
 const sectionStyle = 'border-border space-y-3 border-b px-5 py-4'
@@ -69,6 +70,7 @@ export function CustomerOrderEditor() {
   const [catalogOpen, setCatalogOpen] = useState(false)
   const [search, setSearch] = useState('')
   const [submittedSearch, setSubmittedSearch] = useState('')
+  const [announcement, setAnnouncement] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
   const searchInput = useRef<HTMLInputElement>(null)
   const keepEditingButton = useRef<HTMLButtonElement>(null)
@@ -167,75 +169,143 @@ export function CustomerOrderEditor() {
                 {t('items')}
               </h2>
               <ul className="divide-border divide-y">
-                {editor.remainingLines.map((line) => (
-                  <li
-                    key={line.id}
-                    className="space-y-2 py-3 first:pt-0 last:pb-0"
-                  >
-                    <div>
-                      <h3 className="font-semibold">
-                        <bdi>{line.title}</bdi>
-                      </h3>
-                      <p className="text-muted-foreground text-sm">
-                        {t('quantity', { count: line.quantity })}
-                      </p>
-                    </div>
-                    {!review && line.options.length > 0 ? (
-                      <label className="block space-y-1 text-sm font-semibold">
-                        <span>{t('variant')}</span>
-                        <select
-                          aria-label={t('variantFor', { product: line.title })}
-                          className={fieldStyle}
-                          value={editor.variants[line.id] ?? ''}
-                          disabled={retrying}
-                          onChange={(event) =>
-                            editor.selectVariant(
-                              line.id,
-                              event.currentTarget.value
-                            )
-                          }
-                        >
-                          <option value="">
-                            {line.variantTitle || t('currentVariant')}
-                          </option>
-                          {line.options.map((option) => (
-                            <option
-                              key={option.id}
-                              value={option.id}
-                              disabled={!option.available}
-                            >
-                              {option.available
-                                ? option.title
-                                : t('outOfStock', { variant: option.title })}
-                            </option>
-                          ))}
-                        </select>
-                      </label>
-                    ) : (
-                      line.variantTitle && (
-                        <p className="text-sm">
-                          <bdi>
-                            {line.options.find(
-                              (option) => option.id === editor.variants[line.id]
-                            )?.title ?? line.variantTitle}
-                          </bdi>
+                {editor.remainingLines.map((line) => {
+                  const selectedId = editor.variants[line.id] ?? ''
+                  const menus = optionMenus(line, selectedId)
+                  return (
+                    <li
+                      key={line.id}
+                      className="space-y-2 py-3 first:pt-0 last:pb-0"
+                    >
+                      <div>
+                        <h3 className="font-semibold">
+                          <bdi>{line.title}</bdi>
+                        </h3>
+                        <p className="text-muted-foreground text-sm">
+                          {t('quantity', { count: line.quantity })}
                         </p>
-                      )
-                    )}
-                    {order.productEdits && line.removable && !review && (
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        aria-label={t('removeFor', { product: line.title })}
-                        className="text-destructive ms-auto flex min-h-11"
-                        disabled={retrying}
-                        onClick={() => editor.removeLine(line.id)}
-                      >
-                        {t('remove')}
-                      </Button>
-                    )}
-                  </li>
-                ))}
+                      </div>
+                      {!review && menus && menus.length > 0 ? (
+                        <div
+                          className={`grid gap-2 ${menus.length > 1 ? 'grid-cols-2' : ''}`}
+                        >
+                          {menus.map((menu) => (
+                            <label
+                              key={menu.name}
+                              className="block min-w-0 space-y-1 text-sm font-semibold"
+                            >
+                              <span>
+                                <bdi>{menu.name}</bdi>
+                              </span>
+                              <select
+                                aria-label={t('optionFor', {
+                                  option: menu.name,
+                                  product: line.title,
+                                })}
+                                className={fieldStyle}
+                                value={menu.value}
+                                disabled={retrying}
+                                onChange={(event) => {
+                                  const picked = pickOption(
+                                    line,
+                                    selectedId,
+                                    menu.name,
+                                    event.currentTarget.value
+                                  )
+                                  if (!picked) return
+                                  editor.selectVariant(
+                                    line.id,
+                                    picked.variantId
+                                  )
+                                  setAnnouncement(
+                                    picked.changed
+                                      .map((attribute) =>
+                                        t('optionChanged', {
+                                          option: attribute.name,
+                                          value: attribute.value,
+                                        })
+                                      )
+                                      .join(' ')
+                                  )
+                                }}
+                              >
+                                {menu.values.map((option) => (
+                                  <option
+                                    key={option.value}
+                                    value={option.value}
+                                    disabled={!option.available}
+                                  >
+                                    {option.available
+                                      ? option.value
+                                      : t('outOfStock', {
+                                          variant: option.value,
+                                        })}
+                                  </option>
+                                ))}
+                              </select>
+                            </label>
+                          ))}
+                        </div>
+                      ) : !review && !menus && line.options.length > 0 ? (
+                        <label className="block space-y-1 text-sm font-semibold">
+                          <span>{t('variant')}</span>
+                          <select
+                            aria-label={t('variantFor', {
+                              product: line.title,
+                            })}
+                            className={fieldStyle}
+                            value={editor.variants[line.id] ?? ''}
+                            disabled={retrying}
+                            onChange={(event) =>
+                              editor.selectVariant(
+                                line.id,
+                                event.currentTarget.value
+                              )
+                            }
+                          >
+                            <option value="">
+                              {line.variantTitle || t('currentVariant')}
+                            </option>
+                            {line.options.map((option) => (
+                              <option
+                                key={option.id}
+                                value={option.id}
+                                disabled={!option.available}
+                              >
+                                {option.available
+                                  ? option.title
+                                  : t('outOfStock', { variant: option.title })}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                      ) : (
+                        line.variantTitle && (
+                          <p className="text-sm">
+                            <bdi>
+                              {line.options.find(
+                                (option) =>
+                                  option.id === editor.variants[line.id]
+                              )?.title ?? line.variantTitle}
+                            </bdi>
+                          </p>
+                        )
+                      )}
+                      {order.productEdits && line.removable && !review && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          aria-label={t('removeFor', { product: line.title })}
+                          className="text-destructive ms-auto flex min-h-11"
+                          disabled={retrying}
+                          onClick={() => editor.removeLine(line.id)}
+                        >
+                          {t('remove')}
+                        </Button>
+                      )}
+                    </li>
+                  )
+                })}
                 {editor.additions.map((item) => (
                   <li
                     key={item.variantId}
@@ -269,6 +339,9 @@ export function CustomerOrderEditor() {
                   {t('noAlternatives')}
                 </p>
               )}
+              <p className="sr-only" role="status">
+                {announcement}
+              </p>
               {editor.emptyDraft && <p role="status">{t('emptyDraft')}</p>}
               {!review &&
                 order.lines

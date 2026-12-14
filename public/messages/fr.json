@@ -31,6 +31,8 @@
     "quantity": "Qté {count, number}",
     "variant": "Taille et couleur",
     "variantFor": "Taille et couleur de {product}",
+    "optionFor": "{option} pour {product}",
+    "optionChanged": "{option} est passé à {value}.",
     "currentVariant": "Option actuelle",
     "outOfStock": "{variant} (en rupture de stock)",
     "cod": "Paiement à la livraison",
