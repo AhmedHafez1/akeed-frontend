@@ -1,5 +1,12 @@
 import type { MouseEvent } from 'react'
-import { Badge, BlockStack, InlineStack, Icon, Text } from '@shopify/polaris'
+import {
+  Badge,
+  BlockStack,
+  Button,
+  InlineStack,
+  Icon,
+  Text,
+} from '@shopify/polaris'
 import {
   AlertTriangleIcon,
   CalendarTimeIcon,
@@ -33,7 +40,10 @@ import {
 } from '../../../../lib/orderDisplay'
 import type { VerificationItem } from '../../../../model/dashboard.model'
 import type { ConfirmationRowActionHandlers } from './ConfirmationRowActions'
-import { CustomerCancellationResult } from './CustomerCancellationResult'
+import {
+  isShopifyNoReplyCancellation,
+  ShopifyCancellationResult,
+} from './ShopifyCancellationResult'
 
 /** What the table and the card list both take. */
 export interface ConfirmationsListProps {
@@ -145,12 +155,11 @@ export function isCardControlClick(event: MouseEvent<HTMLElement>) {
 export function StatusCell({
   row,
   timeZone,
-  markersFirst = false,
+  layout = 'table',
 }: {
   row: VerificationItem
   timeZone: string
-  /** On a card the badge ends the line, with the small marks before it. */
-  markersFirst?: boolean
+  layout?: 'table' | 'card'
 }) {
   const t = useTranslations('dashboard.confirmations.status')
   const view = resolveRowStatus(row, { showStoreCancellation: true })
@@ -169,7 +178,7 @@ export function StatusCell({
   return (
     <BlockStack gap="100">
       <InlineStack gap="100" blockAlign="center" wrap={false}>
-        {!markersFirst && badge}
+        {layout === 'table' && badge}
         {row.change_request && isAckMissing(row.change_request) && (
           <span
             role="img"
@@ -191,9 +200,14 @@ export function StatusCell({
             />
           </span>
         )}
-        {markersFirst && badge}
+        {layout === 'card' && badge}
       </InlineStack>
-      <CustomerCancellationResult result={row.customer_cancellation} />
+      <ShopifyCancellationResult verification={row} />
+      {layout === 'table' && isShopifyNoReplyCancellation(row) && (
+        <Text as="p" variant="bodySm" tone="subdued">
+          {t('sub.canceledForNoReply')}
+        </Text>
+      )}
     </BlockStack>
   )
 }
@@ -282,16 +296,38 @@ export function FollowUpCell({
 export function CustomerNameCell({
   name,
   history,
+  onOpen,
+  orderLabel,
 }: {
   name: string | null
   history?: VerificationItem['customer_history']
+  /** Opens the order's details, as a tap on a phone card does. */
+  onOpen?: () => void
+  orderLabel?: string
 }) {
   const t = useTranslations('dashboard')
   return (
     <InlineStack gap="200" blockAlign="center" wrap={false}>
-      <Text as="span" variant="bodyMd" tone="subdued">
-        {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
-      </Text>
+      {onOpen ? (
+        // A name mixing scripts keeps its own direction inside the cell.
+        <bdi className="[&>button]:underline! [&>button]:underline-offset-2">
+          <Button
+            variant="monochromePlain"
+            onClick={onOpen}
+            accessibilityLabel={
+              orderLabel
+                ? `${name ?? t('confirmations.noName')}: ${t('table.actions.viewDetails', { order: orderLabel })}`
+                : undefined
+            }
+          >
+            {name ?? t('confirmations.noName')}
+          </Button>
+        </bdi>
+      ) : (
+        <Text as="span" variant="bodyMd" tone="subdued">
+          {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
+        </Text>
+      )}
       <CustomerRecordBadge history={history} />
     </InlineStack>
   )

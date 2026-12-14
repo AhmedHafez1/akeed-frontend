@@ -35,6 +35,8 @@
     "outOfStock": "{variant} (agotado)",
     "cod": "Pago contra entrega",
     "save": "Guardar y confirmar el pedido",
+    "confirmOrder": "Confirmar pedido",
+    "noAlternatives": "No hay otras tallas ni colores disponibles para este pedido.",
     "cancel": "Cancelar el pedido",
     "cancelTitle": "¿Quieres cancelar este pedido?",
     "cancelHelp": "Se descartarán los cambios sin guardar.",
@@ -593,7 +595,7 @@
     "privacySection5Title": "5. Seguridad",
     "privacySection5Body": "Usamos cifrado y prácticas de seguridad estándar de la industria para proteger sus datos. Sin embargo, ningún método de transmisión por internet es 100 % seguro.",
     "privacySection6Title": "6. Su propio número de WhatsApp",
-    "privacySection6Body": "Si conecta su propio número de WhatsApp Business, autoriza a Akeed, a través de Meta, a enviar mensajes de verificación de pedidos desde ese número y a administrar sus plantillas de mensajes. Akeed almacena los datos de la conexión, incluidos el identificador de su cuenta de WhatsApp Business, el identificador del número de teléfono, el número que se muestra y el estado de la conexión. Akeed también almacena una clave de acceso de Meta cifrada y, cuando es necesario, un PIN de registro cifrado. Cuando se desconecta el número, Akeed elimina la clave de acceso almacenada y cualquier PIN de registro del registro de la conexión. Akeed recibe las respuestas de los clientes enviadas a su número conectado para registrar las respuestas a los pedidos. Akeed conserva el contenido de texto libre solo si el mensaje responde a un mensaje de Akeed o proviene de un cliente con un pedido en su tienda en los últimos 30 días. Los mensajes de texto libre conservados se programan para su eliminación mediante la limpieza diaria cuando cumplen 90 días de antigüedad. El resto del contenido de texto libre se descarta sin almacenarlo. Akeed no almacena el contenido de los mensajes que usted envía desde la aplicación WhatsApp Business y nunca los trata como respuestas de los clientes. Si Meta envía a Akeed contactos o historial de chats de su aplicación WhatsApp Business, Akeed los descarta sin almacenarlos. Los términos y precios de Meta se aplican a los mensajes enviados desde su número. Desconectarse en Akeed o en la aplicación WhatsApp Business impide que Akeed envíe mensajes desde su número.",
+    "privacySection6Body": "Si conecta su propio número de WhatsApp Business, autoriza a Akeed, a través de Meta, a enviar mensajes de verificación de pedidos desde ese número y a administrar sus plantillas de mensajes. Akeed almacena los datos de la conexión, incluidos el identificador de su cuenta de WhatsApp Business, el identificador del número de teléfono, el número que se muestra y el estado de la conexión. Akeed también almacena una clave de acceso de Meta cifrada y, cuando es necesario, un PIN de registro cifrado. Cuando se desconecta el número, Akeed elimina la clave de acceso almacenada y cualquier PIN de registro del registro de la conexión. Akeed recibe las respuestas de los clientes enviadas a su número conectado para registrar las respuestas a los pedidos. Akeed conserva el contenido de texto libre solo si el mensaje responde a un mensaje de Akeed o proviene de un cliente con un pedido en su tienda en los últimos 30 días. Los mensajes de texto libre conservados se programan para su eliminación mediante la limpieza diaria cuando cumplen 90 días de antigüedad. El resto del contenido de texto libre se descarta sin almacenarlo. Akeed no almacena el contenido de los mensajes que usted envía desde la aplicación WhatsApp Business y nunca los trata como respuestas de los clientes. Si Meta envía a Akeed contactos o historial de chats de su aplicación WhatsApp Business, Akeed los descarta sin almacenarlos. Los términos y precios de Meta se aplican a los mensajes enviados desde su número. Desconectarse en Akeed o en la aplicación WhatsApp Business impide que Akeed envíe mensajes desde su número. Tanto con números compartidos como conectados, los miembros de la tienda pueden ver las respuestas de texto verificadas a confirmaciones y recordatorios durante un máximo de 90 días. Al abrir WhatsApp se comparten con WhatsApp el número de destino y un borrador. Akeed no envía ni rastrea estas respuestas.",
     "privacySection7Title": "7. Contacto",
     "privacySection7Body": "Para consultas relacionadas con la privacidad, escríbanos a support@getakeed.com.",
     "refundEyebrow": "Legal",
@@ -868,6 +870,24 @@
     }
   },
   "dashboard": {
+    "customerMessages": {
+      "messages": "Mensajes",
+      "title": "Mensajes del cliente",
+      "counts": "{order} · {total} mensajes · {unread} sin leer",
+      "header": "Mensajes sin leer ({count})",
+      "unread": "Sin leer",
+      "dates": "Todas las fechas",
+      "include": "Incluir leídos",
+      "clear": "Quitar filtro de mensajes",
+      "empty": "No hay mensajes coincidentes",
+      "loading": "Cargando mensajes…",
+      "older": "Ver mensajes anteriores",
+      "error": "No se pudieron cargar los mensajes.",
+      "saveError": "No se pudo actualizar el contador. Abre los mensajes de nuevo para reintentarlo.",
+      "reply": "Responder en WhatsApp",
+      "external": "Usa tu cuenta de WhatsApp. Akeed no envía ni rastrea tu respuesta.",
+      "unavailable": "No se puede responder. Falta el número, no es válido o ha cambiado."
+    },
     "changeRequest": {
       "emailUnavailable": "No se pudo confirmar la notificación por correo. La solicitud sigue disponible aquí.",
       "dontShip": "No enviar todavía",
@@ -1560,6 +1580,7 @@
         "followUp": "Recordatorio",
         "total": "Total",
         "orderTime": "Hora del pedido",
+        "messages": "Mensajes",
         "updated": "Última actualización",
         "action": "Acción",
         "shipping": "Envío"
@@ -1573,6 +1594,10 @@
         "plural": "confirmaciones"
       },
       "noName": "Sin nombre",
+      "depositAction": {
+        "review": "Revisar comprobante",
+        "check": "Revisar depósito"
+      },
       "openOrderLabel": "Abrir el pedido {order} en Shopify",
       "status": {
         "changeRequested": "Cambio solicitado",
@@ -1596,6 +1621,7 @@
           "canceledNoReply": "Sin respuesta del cliente",
           "canceledNoWhatsApp": "No entregado en WhatsApp",
           "canceledAutomatically": "Sin respuesta tras los intentos de confirmación",
+          "canceledForNoReply": "Cancelado por falta de respuesta",
           "lateReplyAfterAutoCancel": "El cliente confirmó tras la cancelación",
           "followUpSent": "Recordatorio enviado",
           "sendsAt": "Se envía {time}",
@@ -1641,6 +1667,7 @@
           "overdue": "Depósito no pagado",
           "failed": "Solicitud de depósito no enviada",
           "sync": "Falló la actualización en Shopify",
+          "syncing": "Actualizando Shopify",
           "refund": "Revisar reembolso"
         }
       },

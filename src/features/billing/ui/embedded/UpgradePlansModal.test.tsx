@@ -187,6 +187,22 @@ describe('UpgradePlansModal', () => {
     expect(screen.queryByText('3,000')).toBeNull()
   })
 
+  it.each([
+    [4000, '4,000'],
+    [3000, '3,000'],
+  ])('shows a Scale allowance of %i from the API', async (limit, displayed) => {
+    const base = plansResponse(true)
+    await renderModal(true, null, true, {
+      plans: base.plans.map((plan) =>
+        plan.id === 'business'
+          ? { ...plan, includedVerifications: limit }
+          : plan
+      ),
+    })
+    expect(screen.getByText(displayed)).toBeTruthy()
+    expect(screen.queryByText(limit === 4000 ? '3,000' : '4,000')).toBeNull()
+  })
+
   it('names the selected plan and its price on the primary action', async () => {
     await renderModal(true)
 

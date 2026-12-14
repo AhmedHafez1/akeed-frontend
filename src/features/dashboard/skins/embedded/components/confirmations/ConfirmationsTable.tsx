@@ -1,3 +1,4 @@
+import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import { Badge, IndexTable } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
@@ -65,7 +66,14 @@ function ConfirmationsTableRow({
 
       <IndexTable.Cell>
         <div className={cellClassName}>
-          <CustomerNameCell name={view.name} history={row.customer_history} />
+          <CustomerNameCell
+            name={view.name}
+            history={row.customer_history}
+            orderLabel={view.orderLabel}
+            onOpen={
+              row.optimistic ? undefined : () => handlers.onOpenDetails(row)
+            }
+          />
         </div>
       </IndexTable.Cell>
 
@@ -97,7 +105,9 @@ function ConfirmationsTableRow({
 
       <IndexTable.Cell>
         <div className={cellClassName}>
-          <DateTimeCell text={view.lastUpdate} title={view.lastUpdateTitle} />
+          <div className="flex justify-center">
+            <MessageIndicator row={row} onOpen={handlers.onOpenMessages} />
+          </div>
         </div>
       </IndexTable.Cell>
 
@@ -147,7 +157,7 @@ export function ConfirmationsTable({
     ...(rowProps.showShipping
       ? [{ title: t('confirmations.headings.shipping'), alignment }]
       : []),
-    { title: t('confirmations.headings.updated'), alignment },
+    { title: t('confirmations.headings.messages'), alignment: 'center' },
     { title: t('confirmations.headings.total'), alignment },
     { title: t('confirmations.headings.action'), alignment },
   ] as const

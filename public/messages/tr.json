@@ -35,6 +35,8 @@
     "outOfStock": "{variant} (stokta yok)",
     "cod": "Kapıda ödeme",
     "save": "Kaydet ve siparişi onayla",
+    "confirmOrder": "Siparişi onayla",
+    "noAlternatives": "Bu sipariş için başka beden veya renk yok.",
     "cancel": "Siparişi iptal et",
     "cancelTitle": "Bu sipariş iptal edilsin mi?",
     "cancelHelp": "Kaydedilmemiş değişiklikleriniz silinecek.",
@@ -593,7 +595,7 @@
     "privacySection5Title": "5. Güvenlik",
     "privacySection5Body": "Verilerinizi korumak için sektör standardında şifreleme ve güvenlik uygulamaları kullanırız. Ancak internet üzerinden yapılan hiçbir iletim yöntemi %100 güvenli değildir.",
     "privacySection6Title": "6. Kendi WhatsApp Numaranız",
-    "privacySection6Body": "Kendi WhatsApp Business numaranızı bağlarsanız Meta üzerinden Akeed’e bu numaradan sipariş doğrulama mesajları gönderme ve mesaj şablonlarını yönetme yetkisi verirsiniz. Akeed, WhatsApp Business hesabınızın kimliği, telefon numarası kimliği, görüntülenen numara ve bağlantı durumu dahil olmak üzere bağlantı bilgilerini saklar. Akeed ayrıca Meta’dan alınan bir erişim anahtarını ve gerektiğinde kayıt PIN’ini şifrelenmiş olarak saklar. Bağlantı kesildiğinde Akeed, saklanan erişim anahtarını ve varsa kayıt PIN’ini bağlantı kaydından kaldırır. Akeed, sipariş yanıtlarını kaydetmek için bağlı numaranıza gönderilen müşteri yanıtlarını alır. Akeed, serbest metin içeriğini yalnızca mesaj bir Akeed mesajına yanıt veriyorsa veya son 30 gün içinde mağazanızda siparişi bulunan bir müşteriden geliyorsa saklar. Saklanan serbest metin mesajları, 90 günlük olduklarında günlük temizleme işlemi kapsamında silinmek üzere planlanır. Diğer serbest metin içerikleri saklanmadan atılır. Akeed, WhatsApp Business uygulamasından kendinizin gönderdiği mesajların içeriğini saklamaz ve bu mesajları hiçbir zaman müşteri yanıtı olarak değerlendirmez. Meta, WhatsApp Business uygulamanızdaki kişileri veya sohbet geçmişini Akeed’e gönderirse Akeed bu verileri saklamadan atar. Numaranızdan gönderilen mesajlar için Meta’nın kendi koşulları ve fiyatlandırması geçerlidir. Akeed’de veya WhatsApp Business uygulamasında bağlantıyı kesmek, Akeed’in numaranızdan mesaj göndermesini durdurur.",
+    "privacySection6Body": "Kendi WhatsApp Business numaranızı bağlarsanız Meta üzerinden Akeed’e bu numaradan sipariş doğrulama mesajları gönderme ve mesaj şablonlarını yönetme yetkisi verirsiniz. Akeed, WhatsApp Business hesabınızın kimliği, telefon numarası kimliği, görüntülenen numara ve bağlantı durumu dahil olmak üzere bağlantı bilgilerini saklar. Akeed ayrıca Meta’dan alınan bir erişim anahtarını ve gerektiğinde kayıt PIN’ini şifrelenmiş olarak saklar. Bağlantı kesildiğinde Akeed, saklanan erişim anahtarını ve varsa kayıt PIN’ini bağlantı kaydından kaldırır. Akeed, sipariş yanıtlarını kaydetmek için bağlı numaranıza gönderilen müşteri yanıtlarını alır. Akeed, serbest metin içeriğini yalnızca mesaj bir Akeed mesajına yanıt veriyorsa veya son 30 gün içinde mağazanızda siparişi bulunan bir müşteriden geliyorsa saklar. Saklanan serbest metin mesajları, 90 günlük olduklarında günlük temizleme işlemi kapsamında silinmek üzere planlanır. Diğer serbest metin içerikleri saklanmadan atılır. Akeed, WhatsApp Business uygulamasından kendinizin gönderdiği mesajların içeriğini saklamaz ve bu mesajları hiçbir zaman müşteri yanıtı olarak değerlendirmez. Meta, WhatsApp Business uygulamanızdaki kişileri veya sohbet geçmişini Akeed’e gönderirse Akeed bu verileri saklamadan atar. Numaranızdan gönderilen mesajlar için Meta’nın kendi koşulları ve fiyatlandırması geçerlidir. Akeed’de veya WhatsApp Business uygulamasında bağlantıyı kesmek, Akeed’in numaranızdan mesaj göndermesini durdurur. Paylaşılan ve bağlı WhatsApp numaralarında mağaza üyeleri, onay ve hatırlatmalara verilen doğrulanmış metin yanıtlarını 90 güne kadar görebilir. WhatsApp açıldığında alıcının numarası ve taslak WhatsApp ile paylaşılır. Akeed bu yanıtları göndermez veya takip etmez.",
     "privacySection7Title": "7. İletişim",
     "privacySection7Body": "Gizlilikle ilgili sorularınız için support@getakeed.com adresinden bize ulaşın.",
     "refundEyebrow": "Yasal",
@@ -868,6 +870,24 @@
     }
   },
   "dashboard": {
+    "customerMessages": {
+      "messages": "Mesajlar",
+      "title": "Müşteri mesajları",
+      "counts": "{order} · Toplam {total} mesaj · {unread} okunmamış",
+      "header": "Okunmamış mesajlar ({count})",
+      "unread": "Okunmamış",
+      "dates": "Tüm sipariş tarihleri",
+      "include": "Okunanları da göster",
+      "clear": "Mesaj filtresini kaldır",
+      "empty": "Eşleşen mesaj yok",
+      "loading": "Mesajlar yükleniyor…",
+      "older": "Önceki mesajları göster",
+      "error": "Mesajlar yüklenemedi.",
+      "saveError": "Okunmamış mesaj sayısı güncellenemedi. Yeniden denemek için mesajları tekrar açın.",
+      "reply": "WhatsApp üzerinden yanıtla",
+      "external": "Kendi WhatsApp hesabınızı kullanın. Akeed yanıtınızı göndermez veya takip etmez.",
+      "unavailable": "Telefon numarası eksik, geçersiz veya değişmiş olduğundan yanıt verilemiyor."
+    },
     "changeRequest": {
       "emailUnavailable": "E-posta bildirimi doğrulanamadı. Bu talebe buradan erişmeye devam edebilirsiniz.",
       "dontShip": "Henüz gönderme",
@@ -1560,6 +1580,7 @@
         "followUp": "Hatırlatma",
         "total": "Toplam",
         "orderTime": "Sipariş zamanı",
+        "messages": "Mesajlar",
         "updated": "Son güncelleme",
         "action": "İşlem",
         "shipping": "Kargo"
@@ -1573,6 +1594,10 @@
         "plural": "onay"
       },
       "noName": "İsim yok",
+      "depositAction": {
+        "review": "Dekontu incele",
+        "check": "Kaporayı kontrol et"
+      },
       "openOrderLabel": "{order} numaralı siparişi Shopify’da aç",
       "status": {
         "changeRequested": "Değişiklik istendi",
@@ -1596,6 +1621,7 @@
           "canceledNoReply": "Müşteriden yanıt yok",
           "canceledNoWhatsApp": "WhatsApp iletilemedi",
           "canceledAutomatically": "Onay denemelerinden sonra yanıt yok",
+          "canceledForNoReply": "Yanıt gelmediği için iptal edildi",
           "lateReplyAfterAutoCancel": "Müşteri iptalden sonra onayladı",
           "followUpSent": "Hatırlatma gönderildi",
           "sendsAt": "Gönderim: {time}",
@@ -1641,6 +1667,7 @@
           "overdue": "Kapora ödenmedi",
           "failed": "Kapora talebi gönderilmedi",
           "sync": "Shopify güncellenemedi",
+          "syncing": "Shopify güncelleniyor",
           "refund": "İadeyi kontrol et"
         }
       },

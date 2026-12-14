@@ -92,6 +92,7 @@ export function CustomerOrderEditor() {
     state === 'unavailable' ||
     state === 'confirmed' ||
     state === 'canceled'
+  const swappable = order?.lines.some((line) => line.options.length > 0)
   const title = terminal
     ? t(state)
     : checking
@@ -263,6 +264,11 @@ export function CustomerOrderEditor() {
                   </li>
                 ))}
               </ul>
+              {!order.productEdits && !swappable && (
+                <p className="text-muted-foreground text-sm">
+                  {t('noAlternatives')}
+                </p>
+              )}
               {editor.emptyDraft && <p role="status">{t('emptyDraft')}</p>}
               {!review &&
                 order.lines
@@ -454,7 +460,9 @@ export function CustomerOrderEditor() {
                           ? 'confirm'
                           : order.productEdits
                             ? 'review'
-                            : 'save'
+                            : swappable
+                              ? 'save'
+                              : 'confirmOrder'
                       )}
                 </Button>
               )}

@@ -24,14 +24,38 @@ const reasons = {
   setting_changed: 'settingChanged',
 } as const
 
-export function CustomerCancellationResult({
-  result,
+type ShopifyCancellationVerification = Pick<
+  VerificationItem,
+  | 'platform'
+  | 'status'
+  | 'cancellation_source'
+  | 'cancellation_operation'
+  | 'customer_cancellation'
+>
+
+export function isShopifyNoReplyCancellation(
+  verification: ShopifyCancellationVerification
+): boolean {
+  return (
+    verification.platform === 'shopify' &&
+    verification.status === 'canceled' &&
+    verification.cancellation_source === 'automatic_no_reply'
+  )
+}
+
+export function ShopifyCancellationResult({
+  verification,
   detailed = false,
 }: {
-  result: VerificationItem['customer_cancellation']
+  verification: ShopifyCancellationVerification
   detailed?: boolean
 }) {
   const t = useTranslations('customerCancellation')
+  const result =
+    isShopifyNoReplyCancellation(verification) &&
+    verification.cancellation_operation?.status === 'applied'
+      ? { status: 'verified' as const, reason: null }
+      : verification.customer_cancellation
   if (!result) return null
   const reason =
     result.reason && Object.hasOwn(reasons, result.reason)

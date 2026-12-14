@@ -1,3 +1,4 @@
+import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import {
   Badge,
   BlockStack,
@@ -27,7 +28,7 @@ import { BADGE_TONES } from './confirmationRowView'
 import { ConfirmationOrderDetails } from './ConfirmationOrderDetails'
 import { EmbeddedChangeRequestPanel } from './EmbeddedChangeRequestPanel'
 import { EmbeddedShippingSection } from './EmbeddedShippingSection'
-import { CustomerCancellationResult } from './CustomerCancellationResult'
+import { ShopifyCancellationResult } from './ShopifyCancellationResult'
 
 function Fact({ label, children }: { label: string; children: string }) {
   return (
@@ -46,8 +47,10 @@ function DetailsBody({
   verification,
   timeZone,
   canAct,
+  onOpenMessages,
   deposit,
 }: {
+  onOpenMessages?: (row: VerificationItem) => void
   verification: VerificationItem
   timeZone: string
   canAct: boolean
@@ -93,6 +96,11 @@ function DetailsBody({
               {verification.customer_phone || t('table.noPhone')}
             </bdi>
           </Text>
+          <MessageIndicator
+            details
+            row={verification}
+            onOpen={onOpenMessages}
+          />
         </BlockStack>
         <Fact label={t('table.headings.total')}>
           {formatOrderTotal(verification, locale)}
@@ -175,10 +183,7 @@ function DetailsBody({
         </Fact>
       </InlineGrid>
 
-      <CustomerCancellationResult
-        result={verification.customer_cancellation}
-        detailed
-      />
+      <ShopifyCancellationResult verification={verification} detailed />
 
       {autoCancel && (
         <Fact label={t('confirmations.autoCancel.detail.label')}>
@@ -197,9 +202,11 @@ function DetailsBody({
 export function ConfirmationDetailsModal({
   verification,
   timeZone,
+  onOpenMessages,
   onClose,
   canAct = false,
 }: {
+  onOpenMessages?: (row: VerificationItem) => void
   verification: VerificationItem | null
   timeZone: string
   onClose: () => void
@@ -266,6 +273,7 @@ export function ConfirmationDetailsModal({
             deposit.body
           ) : (
             <DetailsBody
+              onOpenMessages={onOpenMessages}
               verification={verification}
               timeZone={timeZone}
               canAct={canAct}

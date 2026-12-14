@@ -1,3 +1,4 @@
+import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import { Text } from '@shopify/polaris'
 import { NotificationIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
@@ -27,6 +28,7 @@ import {
   type ConfirmationsListProps,
 } from './confirmationRowView'
 import { ShippingCardLine } from './ShippingCardLine'
+import { isShopifyNoReplyCancellation } from './ShopifyCancellationResult'
 
 type CardProps = Omit<ConfirmationsListProps, 'rows'> & {
   row: VerificationItem
@@ -54,9 +56,17 @@ function StatusNote({
   const t = useTranslations('dashboard.confirmations.status')
   const { locale } = useLocaleInfo()
   const view = resolveRowStatus(row, { showStoreCancellation: true })
-  if (!view.sub || !EXPLAINED_ON_CARD.has(view.badge)) return null
   const time = formatDayAndClock(view.subTime, locale, timeZone)
-  return <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
+  return (
+    <>
+      {isShopifyNoReplyCancellation(row) && (
+        <OrderCardNote>{t('sub.canceledForNoReply')}</OrderCardNote>
+      )}
+      {view.sub && EXPLAINED_ON_CARD.has(view.badge) && (
+        <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
+      )}
+    </>
+  )
 }
 
 function ReminderLine({
@@ -111,7 +121,7 @@ function ConfirmationCard({
         isCanceled={view.isCanceled}
         name={view.name}
         phone={view.phone}
-        status={<StatusCell row={row} timeZone={timeZone} markersFirst />}
+        status={<StatusCell row={row} timeZone={timeZone} layout="card" />}
       />
       <StatusNote row={row} timeZone={timeZone} />
       <OrderCardHistory history={row.customer_history} />
@@ -125,15 +135,18 @@ function ConfirmationCard({
         orderTime={view.orderTime}
         orderTimeTitle={view.orderTimeTitle}
       >
-        <ConfirmationRowActions
-          row={row}
-          orderLabel={view.orderLabel}
-          canWrite={canWrite}
-          canRetry={canRetry}
-          isActing={actingId === row.id}
-          handlers={handlers}
-          layout="card"
-        />
+        <div className="flex items-center gap-1">
+          <MessageIndicator mobile row={row} onOpen={handlers.onOpenMessages} />
+          <ConfirmationRowActions
+            row={row}
+            orderLabel={view.orderLabel}
+            canWrite={canWrite}
+            canRetry={canRetry}
+            isActing={actingId === row.id}
+            handlers={handlers}
+            layout="card"
+          />
+        </div>
       </OrderCardFooter>
     </OrderCard>
   )

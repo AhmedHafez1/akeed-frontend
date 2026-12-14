@@ -56,6 +56,7 @@ const DEPOSIT_STATUS: Record<
   overdue: { tone: 'warning', kind: 'needsAction', embeddedTone: 'warning' },
   failed: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },
   sync: { tone: 'critical', kind: 'failed', embeddedTone: 'critical' },
+  syncing: { tone: 'neutral', kind: 'pending', embeddedTone: 'info' },
   refund: { tone: 'warning', kind: 'needsAction', embeddedTone: 'warning' },
 }
 

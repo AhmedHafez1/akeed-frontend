@@ -88,6 +88,26 @@ describe('confirmationsPollInterval', () => {
     ).toBe(AWAITING_POLL_INTERVAL_MS)
   })
 
+  it.each(['received', 'waived'] as const)(
+    'refreshes every 5 s while a %s deposit syncs and stops when it settles',
+    (state) => {
+      const deposit = (syncState: 'pending' | 'synced' | 'failed') =>
+        ({ state, syncState }) as NonNullable<VerificationItem['deposit']>
+
+      expect(
+        confirmationsPollInterval(
+          [row({ deposit: deposit('pending') }), row({ status: 'read' })],
+          NOW
+        )
+      ).toBe(5_000)
+      for (const settled of ['synced', 'failed'] as const) {
+        expect(
+          confirmationsPollInterval([row({ deposit: deposit(settled) })], NOW)
+        ).toBe(false)
+      }
+    }
+  )
+
   it('polls every minute while a recent Shipped message has no reply', () => {
     expect(confirmationsPollInterval([row({}), shipped({})], NOW)).toBe(
       SHIPPING_REPLY_POLL_INTERVAL_MS

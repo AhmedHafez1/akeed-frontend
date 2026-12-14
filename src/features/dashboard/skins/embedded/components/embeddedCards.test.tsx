@@ -14,6 +14,7 @@ import { ConfirmationsTable } from './confirmations/ConfirmationsTable'
 import { renderEmbedded } from './embeddedTestUtils'
 import { resolveRowStatus } from '../../../domain/confirmationRowStatus'
 import en from '../../../../../../public/messages/en.json'
+import type { DepositSummary } from '@/features/deposits'
 
 const confirmCapability = [
   { action: 'merchant_manual_confirmation' as const, supported: true },
@@ -457,6 +458,99 @@ function listRow(overrides: Partial<VerificationItem> = {}): VerificationItem {
   }
 }
 
+describe.each([
+  ['table', ConfirmationsTable],
+  ['cards', ConfirmationsCardList],
+] as const)(
+  'Shopify cancellations in the confirmations %s',
+  (_layout, List) => {
+    const props = {
+      timeZone: 'UTC',
+      canWrite: true,
+      canRetry: true,
+      actingId: null,
+      handlers: {
+        onOpenDetails: vi.fn(),
+        onRequestConfirm: vi.fn(),
+        onRequestCancel: vi.fn(),
+        onRetry: vi.fn(),
+        onToggleAutoCancel: vi.fn(),
+      },
+    }
+    const automatic = {
+      status: 'canceled',
+      cancellation_source: 'automatic_no_reply',
+      cancellation_operation: { status: 'applied' },
+      canceled_in_store: true,
+    } as const
+    const verified = { status: 'verified', reason: null } as const
+
+    it.each([
+      ['automatic', automatic, true],
+      [
+        'customer',
+        { status: 'canceled', customer_cancellation: verified },
+        false,
+      ],
+      [
+        'automatic with a customer result',
+        { ...automatic, customer_cancellation: verified },
+        true,
+      ],
+    ] as const)(
+      'shows one Shopify badge for a verified %s cancellation',
+      (_source, fields, showsReason) => {
+        renderEmbedded(<List rows={[listRow(fields)]} {...props} />)
+        expect(screen.getAllByText('أُلغي في Shopify')).toHaveLength(1)
+        expect(Boolean(screen.queryByText('أُلغي لعدم الرد'))).toBe(showsReason)
+      }
+    )
+
+    it.each([
+      ['an unanswered order', { status: 'no_reply' }],
+      [
+        'a failed customer cancellation',
+        {
+          status: 'canceled',
+          customer_cancellation: { status: 'failed', reason: 'paid' },
+        },
+      ],
+      [
+        'an unverified automatic cancellation',
+        {
+          ...automatic,
+          cancellation_operation: {
+            status: 'pending_provider_operation',
+            providerOperationId: 'cancel-1',
+          },
+        },
+      ],
+      ['a non-Shopify cancellation', { ...automatic, platform: 'woocommerce' }],
+    ] as const)('omits the Shopify badge for %s', (_case, fields) => {
+      renderEmbedded(<List rows={[listRow(fields)]} {...props} />)
+      expect(screen.queryByText('أُلغي في Shopify')).toBeNull()
+    })
+
+    it('keeps the late-reply warning alongside the verified badge', () => {
+      renderEmbedded(
+        <List
+          rows={[
+            listRow({
+              ...automatic,
+              action_reason: 'late_reply_after_auto_cancel',
+            }),
+          ]}
+          {...props}
+        />,
+        'en'
+      )
+      expect(screen.getByText('Confirmed after cancel')).toBeTruthy()
+      expect(screen.getByText('Canceled in Shopify')).toBeTruthy()
+      expect(screen.getByText('Canceled for no reply')).toBeTruthy()
+    })
+  }
+)
+
 describe('ConfirmationsTable', () => {
   const tableProps = {
     timeZone: 'UTC',
@@ -474,7 +568,7 @@ describe('ConfirmationsTable', () => {
     },
   }
 
-  it('shows the status timestamp on the badge, and the order and update times', () => {
+  it('keeps status timestamps and replaces the update column with message totals', () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[listRow({ follow_up_sent_at: '2026-09-16T07:00:00Z' })]}
@@ -494,17 +588,13 @@ describe('ConfirmationsTable', () => {
       within(table).getByRole('columnheader', { name: 'Order time' })
     ).toBeTruthy()
     expect(
-      within(table).getByRole('columnheader', { name: 'Last update' })
+      within(table).getByRole('columnheader', { name: 'Messages' })
     ).toBeTruthy()
     const cells = within(within(table).getAllByRole('row')[1]).getAllByRole(
       'cell'
     )
     expect(cells[1].textContent).toBe('Sep 16 · 6:49 AM')
-    // Newer than `updated_at`: the column follows the newest event.
-    expect(cells[6].textContent).toBe('Sep 16 · 7:00 AM')
-    expect(cells[6].querySelector('[title]')?.getAttribute('title')).toBe(
-      'Sep 16, 2026, 7:00 AM'
-    )
+    expect(cells[6].textContent).toBe('—')
   })
 
   it('marks a number WhatsApp could not deliver to on one line, with the call hint in the tooltip', () => {
@@ -1008,5 +1098,129 @@ describe('ConfirmationsCardList', () => {
       '2 of 3 other orders not confirmed'
     )
     expect(riskText.closest('.Polaris-Badge')).toBeNull()
+  })
+})
+
+describe('deposit access in the confirmations table', () => {
+  function deposit(overrides: Partial<DepositSummary> = {}): DepositSummary {
+    return {
+      id: 'deposit-1',
+      state: 'receipt_received',
+      revision: 2,
+      requestFailure: null,
+      requestedAmountMinor: 10_000,
+      receivedAmountMinor: null,
+      currency: 'EGP',
+      codToCollectMinor: null,
+      orderTotalMinor: 504_700,
+      handoffState: null,
+      syncState: null,
+      hasReceipt: true,
+      receiptState: 'saved',
+      dueAt: null,
+      overdueAt: null,
+      replyOutcome: null,
+      allowedActions: ['received', 'reject', 'waive'],
+      ...overrides,
+    }
+  }
+  const review = listRow({
+    id: 'v-review',
+    status: 'awaiting_deposit',
+    confirmed_at: null,
+    customer_name: 'Mahmoud Adel',
+    action_reason: 'deposit_receipt_review',
+    deposit: deposit(),
+  })
+  const syncing = listRow({
+    id: 'v-syncing',
+    order_number: '1138',
+    status: 'awaiting_deposit',
+    confirmed_at: null,
+    customer_name: 'Sara Nabil',
+    deposit: deposit({
+      state: 'received',
+      receivedAmountMinor: 10_000,
+      syncState: 'pending',
+      handoffState: 'pending',
+      allowedActions: [],
+    }),
+  })
+  function props(canWrite = true) {
+    return {
+      timeZone: 'UTC',
+      canWrite,
+      canRetry: true,
+      actingId: null,
+      handlers: {
+        onOpenDetails: vi.fn(),
+        onRequestConfirm: vi.fn(),
+        onRequestCancel: vi.fn(),
+        onRetry: vi.fn(),
+        onToggleAutoCancel: vi.fn(),
+      },
+    }
+  }
+
+  it('opens the details from the customer name and from Review receipt', () => {
+    const p = props()
+    renderEmbedded(<ConfirmationsTable rows={[review, syncing]} {...p} />, 'en')
+    fireEvent.click(screen.getByRole('button', { name: /^Mahmoud Adel/ }))
+    expect(p.handlers.onOpenDetails).toHaveBeenLastCalledWith(review)
+    fireEvent.click(
+      screen.getByRole('button', { name: 'Review receipt: #1137' })
+    )
+    expect(p.handlers.onOpenDetails).toHaveBeenCalledTimes(2)
+    expect(p.handlers.onOpenDetails).toHaveBeenLastCalledWith(review)
+  })
+
+  it('shows Updating Shopify while an accepted deposit syncs, with no extra button', () => {
+    renderEmbedded(<ConfirmationsTable rows={[syncing]} {...props()} />, 'en')
+    expect(screen.getByText('Updating Shopify')).toBeTruthy()
+    expect(screen.queryByText('Review receipt')).toBeNull()
+    expect(screen.queryByText('Check deposit')).toBeNull()
+  })
+
+  it('offers Check deposit for a failed Shopify update', () => {
+    renderEmbedded(
+      <ConfirmationsTable
+        rows={[
+          listRow({
+            status: 'awaiting_deposit',
+            confirmed_at: null,
+            action_reason: 'deposit_discount_failed',
+            deposit: deposit({ state: 'received', syncState: 'failed' }),
+          }),
+        ]}
+        {...props()}
+      />,
+      'en'
+    )
+    expect(screen.getByText('Shopify update failed')).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'Check deposit: #1137' })
+    ).toBeTruthy()
+  })
+
+  it('lets a viewer open the details from the name, without a decision button', () => {
+    const p = props(false)
+    renderEmbedded(<ConfirmationsTable rows={[review]} {...p} />, 'en')
+    expect(screen.queryByText('Review receipt')).toBeNull()
+    fireEvent.click(screen.getByRole('button', { name: /^Mahmoud Adel/ }))
+    expect(p.handlers.onOpenDetails).toHaveBeenCalledWith(review)
+  })
+
+  it('reads in Arabic, right to left', () => {
+    renderEmbedded(<ConfirmationsTable rows={[review, syncing]} {...props()} />)
+    expect(document.documentElement.dir).toBe('rtl')
+    expect(screen.getByRole('button', { name: /^راجِع الإيصال/ })).toBeTruthy()
+    expect(screen.getByText('جارٍ تحديث Shopify')).toBeTruthy()
+    expect(screen.getByText('Mahmoud Adel').closest('bdi')).toBeTruthy()
+  })
+
+  it('keeps the phone card as it was: a tap opens the details, no extra button', () => {
+    const p = props()
+    renderEmbedded(<ConfirmationsCardList rows={[review]} {...p} />, 'en')
+    expect(screen.queryByText('Review receipt')).toBeNull()
   })
 })

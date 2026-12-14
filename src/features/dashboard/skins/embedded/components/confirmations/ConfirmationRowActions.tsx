@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { BlockStack, Box, Button, InlineStack, Modal } from '@shopify/polaris'
 import { MenuHorizontalIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
+import { depositRowAction } from '@/features/deposits'
 import {
   planConfirmationRowActions,
   type ConfirmationRowActionHandlers,
@@ -145,6 +146,12 @@ export function ConfirmationRowActions({
   const isStacked = layout === 'stacked'
   const moreVariant = layout === 'card' ? 'tertiary' : undefined
   const showSheet = items.length > 0 || (!isStacked && link !== null)
+  // In the table a deposit that needs the merchant gets its own button; a
+  // phone card opens the same details with a tap.
+  const depositAction =
+    layout === 'inline' && canWrite && !row.optimistic
+      ? depositRowAction(row)
+      : null
 
   if (handle) {
     return (
@@ -164,6 +171,16 @@ export function ConfirmationRowActions({
   return (
     <Box paddingBlockStart={isStacked ? '100' : '0'}>
       <InlineStack gap="200" wrap={false} blockAlign="center">
+        {depositAction && (
+          <Button
+            variant={depositAction === 'review' ? 'primary' : undefined}
+            disabled={isActing}
+            accessibilityLabel={`${t(`confirmations.depositAction.${depositAction}`)}: ${orderLabel}`}
+            onClick={() => handlers.onOpenDetails(row)}
+          >
+            {t(`confirmations.depositAction.${depositAction}`)}
+          </Button>
+        )}
         {isStacked && link && (
           <div className="min-w-0 flex-1">
             <Button

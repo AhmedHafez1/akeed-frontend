@@ -3,6 +3,7 @@ import polaris from '@shopify/polaris/locales/en.json'
 import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import ar from '../../../../public/messages/ar.json'
 import en from '../../../../public/messages/en.json'
 import { ChangeRequestsCard as Embedded } from '@/features/settings/skins/embedded/settings-page/ChangeRequestsCard'
 import { ChangeRequestsCard as Standalone } from '@/features/settings/skins/standalone/settings-page/ChangeRequestsCard'
@@ -133,4 +134,24 @@ it('offers Off and Manual while Automatic is unavailable', () => {
   ).toBeTruthy()
   fireEvent.click(screen.getByRole('radio', { name: 'Off' }))
   expect(onModeChange).toHaveBeenCalledWith('off')
+})
+
+it('describes the Automatic option in Arabic', () => {
+  render(
+    <NextIntlClientProvider locale="ar" messages={ar} timeZone="UTC">
+      <AppProvider i18n={polaris}>
+        <Embedded
+          checked
+          ready
+          mode="automatic"
+          automaticAvailable
+          onChange={vi.fn()}
+          readOnly={false}
+        />
+      </AppProvider>
+    </NextIntlClientProvider>
+  )
+  expect(
+    screen.getByText('إرسال رابط للعملاء لتعديل الطلب وتأكيده')
+  ).toBeTruthy()
 })
