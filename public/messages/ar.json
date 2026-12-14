@@ -31,6 +31,8 @@
     "quantity": "الكمية {count, number}",
     "variant": "المقاس واللون",
     "variantFor": "المقاس واللون لمنتج {product}",
+    "optionFor": "{option} لـ {product}",
+    "optionChanged": "تم تغيير {option} إلى {value}.",
     "currentVariant": "الخيار الحالي",
     "outOfStock": "{variant} (نفد من المخزون)",
     "cod": "الدفع عند الاستلام",

@@ -15,7 +15,14 @@ export interface CustomerEditableOrder {
     variantTitle: string
     quantity: number
     removable?: boolean
-    options: { id: string; title: string; available: boolean }[]
+    /** Size, age and color of the current variant, with the values on offer. */
+    attributes?: { name: string; value: string; values: string[] }[]
+    options: {
+      id: string
+      title: string
+      available: boolean
+      attributes?: { name: string; value: string }[]
+    }[]
   }[]
   total: OrderEditMoney
 }

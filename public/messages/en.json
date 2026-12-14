@@ -31,6 +31,8 @@
     "quantity": "Qty {count, number}",
     "variant": "Size and color",
     "variantFor": "Size and color for {product}",
+    "optionFor": "{option} for {product}",
+    "optionChanged": "{option} changed to {value}.",
     "currentVariant": "Current option",
     "outOfStock": "{variant} (out of stock)",
     "cod": "Cash on delivery",
