@@ -122,7 +122,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--p-space-200);
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   margin-block: var(--p-space-050) calc(-1 * var(--p-space-200));
   border-block-start: var(--p-border-width-025) solid
     var(--p-color-border-secondary);
@@ -132,16 +132,35 @@
   min-width: 0;
 }
 
-/* The "…" icon lines up with the card's edge; its touch area reaches past. */
+/*
+ * The footer's controls are 36px, so they and their hover fill stay under the
+ * divider; an invisible layer keeps a 44px touch area. A bare "…" icon lines
+ * up with the card's edge; a labelled button keeps the card's padding.
+ */
 .menu {
   flex: none;
-  margin-block: calc(-1 * var(--p-space-100));
   margin-inline-end: calc(-1 * var(--p-space-300));
 }
 
+.menu:has(:global(.Polaris-Button:not(.Polaris-Button--iconOnly))) {
+  margin-inline-end: 0;
+}
+
 .menu :global(.Polaris-Button) {
+  position: relative;
+  min-height: 2.25rem;
+  height: 2.25rem;
+}
+
+.menu :global(.Polaris-Button--iconOnly) {
   min-width: 2.75rem;
-  min-height: 2.75rem;
+}
+
+.menu :global(.Polaris-Button)::after {
+  content: '';
+  position: absolute;
+  inset-block: -0.25rem;
+  inset-inline: 0;
 }
 
 .menu :global(.Polaris-Button:not(.Polaris-Button--disabled) svg) {

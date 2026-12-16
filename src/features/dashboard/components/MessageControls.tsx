@@ -28,7 +28,7 @@ export function MessageIndicator({
       <span
         className={
           'text-ink-muted inline-flex items-center justify-center ' +
-          (mobile ? 'min-h-11 min-w-11' : 'h-8 min-w-12')
+          (mobile ? 'h-9 min-w-11' : 'h-8 min-w-12')
         }
       >
         —
@@ -50,7 +50,11 @@ export function MessageIndicator({
       title={label}
       className={
         'ak-focus inline-flex shrink-0 items-center justify-center gap-1 rounded-lg px-1.5 text-sm tabular-nums focus-visible:outline-2 ' +
-        (mobile ? 'min-h-11 min-w-11 ' : 'h-8 min-w-12 ') +
+        // On a phone card it is 36px so it stays under the footer's
+        // divider; the invisible layer keeps a 44px touch area.
+        (mobile
+          ? "relative h-9 min-w-11 after:absolute after:inset-x-0 after:-inset-y-1 after:content-[''] "
+          : 'h-8 min-w-12 ') +
         (unread
           ? 'bg-unread-soft text-unread hover:bg-unread-line/60 font-semibold'
           : 'text-ink-muted font-medium hover:bg-current/5')
