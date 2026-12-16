@@ -4,6 +4,7 @@ import {
   isCanonicalStandaloneSettingsUrl,
   resolveSettingsTab,
   resolveStandaloneSettingsTab,
+  settingsTabKeyTarget,
 } from './settingsTabs'
 
 describe('resolveStandaloneSettingsTab', () => {
@@ -93,5 +94,21 @@ describe('resolveSettingsTab', () => {
     expect(isCanonicalSettingsTab('timing')).toBe(true)
     expect(isCanonicalSettingsTab('billing')).toBe(false)
     expect(isCanonicalSettingsTab('store')).toBe(false)
+  })
+})
+
+describe('settingsTabKeyTarget', () => {
+  it('moves with the reading direction and wraps around', () => {
+    expect(settingsTabKeyTarget('ArrowRight', 0, 4, false)).toBe(1)
+    expect(settingsTabKeyTarget('ArrowLeft', 0, 4, false)).toBe(3)
+    expect(settingsTabKeyTarget('ArrowLeft', 0, 4, true)).toBe(1)
+    expect(settingsTabKeyTarget('ArrowRight', 3, 4, true)).toBe(2)
+    expect(settingsTabKeyTarget('ArrowRight', 3, 4, false)).toBe(0)
+  })
+
+  it('jumps to the ends and ignores other keys', () => {
+    expect(settingsTabKeyTarget('Home', 2, 4, false)).toBe(0)
+    expect(settingsTabKeyTarget('End', 0, 4, true)).toBe(3)
+    expect(settingsTabKeyTarget('Enter', 1, 4, false)).toBeUndefined()
   })
 })

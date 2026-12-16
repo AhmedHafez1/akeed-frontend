@@ -1,58 +1,66 @@
 .tabs {
-  --tab-gap: 4px;
   --tab-size: var(--p-text-heading-lg-font-size);
   --tab-line-height: var(--p-text-heading-lg-font-line-height);
+  --tab-padding: var(--p-space-300);
 }
-.tabs :global(.Polaris-Tabs__Outer) > :global(.Polaris-Box) {
-  padding: 0;
-  margin-block-end: var(--p-space-400);
+/* One strip that scrolls sideways; the hairline under it is the track the
+   selected tab's 3px underline sits on. The padding leaves room for the
+   focus ring inside the scroll box. */
+.list {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: -4px -4px 0;
+  padding: 4px 4px 0;
+  box-shadow: inset 0 -1px 0 var(--p-color-border-secondary);
 }
-.tabs :global(.Polaris-Tabs__Wrapper) {
-  padding: 0;
+.list::-webkit-scrollbar {
+  display: none;
 }
-.tabs :global(.Polaris-Tabs) {
-  flex-wrap: nowrap;
-  gap: var(--tab-gap);
-  padding: 0;
-}
-.tabs :global(.Polaris-Tabs__Tab) {
-  height: auto;
-  padding: 0 var(--p-space-300) 6px;
+.tab {
+  appearance: none;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   margin: 0;
-}
-.tabs :global(.Polaris-Tabs__Tab) :global(.Polaris-Text--root) {
+  padding: 0 var(--tab-padding);
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: var(--p-border-radius-200) var(--p-border-radius-200) 0 0;
+  background: none;
+  color: var(--p-color-text-secondary);
+  font: inherit;
   font-size: var(--tab-size);
   line-height: var(--tab-line-height);
   font-weight: var(--p-font-weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
 }
-.tabs
-  :global(.Polaris-Tabs__Tab[aria-selected='true'])
-  :global(.Polaris-Text--root) {
+.tab:hover {
+  color: var(--p-color-text);
+  border-bottom-color: var(--p-color-border);
+}
+.tab[aria-selected='true'] {
+  color: var(--p-color-text);
   font-weight: var(--p-font-weight-semibold);
+  border-bottom-color: var(--brand);
+}
+.tab:focus-visible {
+  outline: 2px solid var(--p-color-border-focus);
+  outline-offset: -2px;
+}
+.panel {
+  margin-block-start: var(--p-space-400);
+}
+.panel:focus {
+  outline: none;
 }
 @media (max-width: 639px) {
   .tabs {
-    --tab-gap: clamp(4px, 1.8vw, 12px);
     --tab-size: clamp(0.8125rem, 3.7vw, 1rem);
     --tab-line-height: 1.4;
-  }
-  .tabs :global(.Polaris-Tabs__Wrapper) {
-    padding-inline: clamp(8px, 3vw, 16px);
-  }
-  .tabs :global(.Polaris-Tabs__Tab) {
-    padding: 0 2px;
-    min-width: 44px;
-    min-height: 44px;
-  }
-}
-@media (max-width: 349px) {
-  .tabs {
-    --tab-gap: 3px;
-  }
-  .tabs :global(.Polaris-Tabs__Wrapper) {
-    padding-inline: 6px;
-  }
-  .tabs :global(.Polaris-Tabs__Tab) {
-    padding-inline: 0;
+    --tab-padding: var(--p-space-200);
   }
 }

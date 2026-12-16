@@ -154,3 +154,22 @@ export function isCanonicalSettingsTab(
     SETTINGS_TABS.includes(tabParam as SettingsTabId)
   )
 }
+
+/**
+ * The tab index a key moves to in a settings tab strip, or undefined for any
+ * other key. The arrow keys follow the reading direction and wrap around.
+ */
+export function settingsTabKeyTarget(
+  key: string,
+  index: number,
+  count: number,
+  rtl: boolean
+): number | undefined {
+  const targets: Record<string, number> = {
+    [rtl ? 'ArrowLeft' : 'ArrowRight']: (index + 1) % count,
+    [rtl ? 'ArrowRight' : 'ArrowLeft']: (index - 1 + count) % count,
+    Home: 0,
+    End: count - 1,
+  }
+  return targets[key]
+}
