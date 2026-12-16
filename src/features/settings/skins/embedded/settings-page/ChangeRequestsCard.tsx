@@ -68,11 +68,14 @@ export function ChangeRequestsCard({
         <BlockStack gap="300">
           <fieldset aria-labelledby="change-request-modes-heading">
             <BlockStack gap="200">
-              <div id="change-request-modes-heading">
-                <Text as="h2" variant="headingMd">
-                  {t('heading')}
-                </Text>
-              </div>
+              <InlineStack gap="100" blockAlign="center">
+                <div id="change-request-modes-heading">
+                  <Text as="h2" variant="headingMd">
+                    {t('heading')}
+                  </Text>
+                </div>
+                <SettingsHelp label={t('heading')} content={t('info')} />
+              </InlineStack>
               {(['off', 'manual', 'automatic'] as const).map((option) => (
                 <RadioButton
                   key={option}
@@ -121,7 +124,7 @@ export function ChangeRequestsCard({
             <Text as="h2" variant="headingMd">
               {t('heading')}
             </Text>
-            <SettingsHelp label={t('heading')} content={t('noteAckPlan')} />
+            <SettingsHelp label={t('heading')} content={t('info')} />
           </InlineStack>
           <Badge tone={checked ? 'success' : undefined}>
             {t(checked ? 'on' : 'off')}
@@ -135,7 +138,7 @@ export function ChangeRequestsCard({
                 checked={checked}
                 disabled
                 onChange={onChange}
-                helpText={t('description')}
+                helpText={`${t('description')} ${t('noteAckPlan')}`}
               />
             </Tooltip>
           ) : (
@@ -144,7 +147,7 @@ export function ChangeRequestsCard({
               checked={checked}
               disabled={readOnly || blocked}
               onChange={onChange}
-              helpText={t('description')}
+              helpText={`${t('description')} ${t('noteAckPlan')}`}
             />
           )}
           {!ready && (

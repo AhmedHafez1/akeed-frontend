@@ -1,6 +1,11 @@
 import { Badge, BlockStack, InlineStack, Text } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
-import type { VerificationItem } from '@/features/dashboard/model/dashboard.model'
+import {
+  shopifyCancellationResult,
+  type ShopifyCancellationVerification,
+} from '@/features/dashboard/domain/storeOutcome'
+
+export { isShopifyNoReplyCancellation } from '@/features/dashboard/domain/storeOutcome'
 
 const tones = {
   pending: 'info',
@@ -9,40 +14,7 @@ const tones = {
   stopped: undefined,
 } as const
 
-const reasons = {
-  paid: 'paid',
-  fulfilled: 'fulfilled',
-  fulfillment_in_progress: 'fulfilled',
-  not_cod: 'notCod',
-  status_not_writable: 'unavailable',
-  order_not_found: 'unavailable',
-  connection_incomplete: 'connection',
-  credentials_rejected: 'connection',
-  source_unavailable: 'unavailable',
-  remote_rejected: 'rejected',
-  platform_confirmation_timeout: 'unverified',
-  setting_changed: 'settingChanged',
-} as const
-
-type ShopifyCancellationVerification = Pick<
-  VerificationItem,
-  | 'platform'
-  | 'status'
-  | 'cancellation_source'
-  | 'cancellation_operation'
-  | 'customer_cancellation'
->
-
-export function isShopifyNoReplyCancellation(
-  verification: ShopifyCancellationVerification
-): boolean {
-  return (
-    verification.platform === 'shopify' &&
-    verification.status === 'canceled' &&
-    verification.cancellation_source === 'automatic_no_reply'
-  )
-}
-
+/** The details view's line on Shopify's side of a cancellation. */
 export function ShopifyCancellationResult({
   verification,
   detailed = false,
@@ -51,16 +23,8 @@ export function ShopifyCancellationResult({
   detailed?: boolean
 }) {
   const t = useTranslations('customerCancellation')
-  const result =
-    isShopifyNoReplyCancellation(verification) &&
-    verification.cancellation_operation?.status === 'applied'
-      ? { status: 'verified' as const, reason: null }
-      : verification.customer_cancellation
+  const result = shopifyCancellationResult(verification)
   if (!result) return null
-  const reason =
-    result.reason && Object.hasOwn(reasons, result.reason)
-      ? reasons[result.reason as keyof typeof reasons]
-      : 'unavailable'
 
   return (
     <BlockStack gap="100">
@@ -73,7 +37,7 @@ export function ShopifyCancellationResult({
       {detailed &&
         (result.status === 'failed' || result.status === 'stopped') && (
           <Text as="p" tone="subdued">
-            {t(`reasons.${reason}`)}
+            {t(`reasons.${result.reason}`)}
           </Text>
         )}
     </BlockStack>

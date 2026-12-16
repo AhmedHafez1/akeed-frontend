@@ -127,6 +127,10 @@
   --ak-danger: #a1201a;
   --ak-danger-soft: #fef0ee;
   --neutral-soft: #f1f3f5;
+  /* Unread customer messages: blue, apart from success green and info. */
+  --unread: #2563eb;
+  --unread-soft: #eff6ff;
+  --unread-line: #bfdbfe;
   --inverse: #0f1720;
   --inverse-foreground: #ffffff;
   --shadow-ak-card: 0 1px 2px #0f17200f, 0 0 0 1px #0f17200a;
@@ -307,6 +311,9 @@
   --ak-danger: #f59791;
   --ak-danger-soft: #3f1816;
   --neutral-soft: #232c28;
+  --unread: #60a5fa;
+  --unread-soft: #172554;
+  --unread-line: #1e3a8a;
   --inverse: #ecf1ef;
   --inverse-foreground: #0f1720;
   --shadow-ak-card: 0 1px 2px #00000066;
@@ -433,6 +440,9 @@
   --color-ak-danger: var(--ak-danger);
   --color-ak-danger-soft: var(--ak-danger-soft);
   --color-neutral-soft: var(--neutral-soft);
+  --color-unread: var(--unread);
+  --color-unread-soft: var(--unread-soft);
+  --color-unread-line: var(--unread-line);
   --color-inverse: var(--inverse);
   --color-inverse-foreground: var(--inverse-foreground);
   --shadow-ak-card: var(--shadow-ak-card);
@@ -825,6 +835,14 @@
 }
 
 /*
+ * The header toolbar's controls are all 36px: the period select joins the
+ * messages and usage buttons (Polaris's own control height is 32px).
+ */
+.akeed-period-select {
+  --pg-control-height: 2.25rem;
+}
+
+/*
  * The embedded period select keeps its resting look after a mouse or touch
  * press: the open list already shows where the merchant is. Keyboard focus
  * (`EmbeddedPageHeader` clears the marker on any key) keeps Polaris's ring.
@@ -854,9 +872,10 @@
 /*
  * Embedded Polaris tabs (confirmations filters, settings sections), in the
  * look of the main title tabs
- * (`MainTabsTitle`): the open tab is dark text over an underline, the others
- * secondary text that gains a light underline on hover. Keyboard focus keeps
- * Polaris's ring.
+ * (`MainTabsTitle`): the open tab is semibold text over a 3px brand
+ * underline, the others secondary text that gains a light underline on
+ * hover. Every tab carries the 3px border, so selecting one moves nothing.
+ * Keyboard focus keeps Polaris's ring.
  */
 .akeed-underline-tabs .Polaris-Tabs__Tab:not([aria-disabled='true']),
 .akeed-underline-tabs
@@ -867,9 +886,10 @@
     :active
   ) {
   border-radius: 0;
-  border-bottom: var(--p-border-width-050) solid transparent;
+  border-bottom: 3px solid transparent;
   background: transparent;
   color: var(--p-color-text-secondary);
+  white-space: nowrap;
 }
 
 .akeed-underline-tabs .Polaris-Tabs__Tab:not([aria-disabled='true']):hover {
@@ -885,7 +905,7 @@
     :focus-visible,
     :active
   ) {
-  border-bottom-color: var(--p-color-border-inverse);
+  border-bottom-color: var(--brand);
   background: transparent;
   color: var(--p-color-text);
 }

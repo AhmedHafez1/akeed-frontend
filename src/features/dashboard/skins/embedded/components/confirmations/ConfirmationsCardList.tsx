@@ -28,7 +28,6 @@ import {
   type ConfirmationsListProps,
 } from './confirmationRowView'
 import { ShippingCardLine } from './ShippingCardLine'
-import { isShopifyNoReplyCancellation } from './ShopifyCancellationResult'
 
 type CardProps = Omit<ConfirmationsListProps, 'rows'> & {
   row: VerificationItem
@@ -59,9 +58,6 @@ function StatusNote({
   const time = formatDayAndClock(view.subTime, locale, timeZone)
   return (
     <>
-      {isShopifyNoReplyCancellation(row) && (
-        <OrderCardNote>{t('sub.canceledForNoReply')}</OrderCardNote>
-      )}
       {view.sub && EXPLAINED_ON_CARD.has(view.badge) && (
         <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
       )}

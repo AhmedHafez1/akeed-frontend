@@ -3,7 +3,6 @@
 import { useId, type ReactNode } from 'react'
 import dynamic from 'next/dynamic'
 import { useTranslations } from 'next-intl'
-import { useBreakpoints } from '@shopify/polaris'
 import { GaugeIcon, LightbulbIcon } from '@shopify/polaris-icons'
 import type { TipCardView } from '@/features/tips'
 import { useIdlePreload } from '@/shared/hooks/useLazyMount'
@@ -84,24 +83,22 @@ export function HeaderTools({
   const unreadTipsLabel = formatCount(unreadTips, locale)
   const showTips = tips.cards.length > 0 || openPanel === 'tips'
 
-  // On a phone "left" gives way so the button fits beside the period select;
-  // screen readers still hear the full wording.
-  const { mdUp } = useBreakpoints({ defaults: { mdUp: true } })
+  // The button says only "Usage"; the count lives in the panel. Screen
+  // readers still hear how many messages are left, and the tone still warns.
   const known = view.kind === 'known' && view.limit > 0
   const unlimited =
     known &&
     view.ownNumberUnlimited &&
     (view.pools?.ownNumber.remaining ?? 0) > 0
   const remaining = known && !unlimited ? view.remaining : null
-  const usageCount =
+  const usageLabel = t('usage.trigger')
+  const usageAccessibilityLabel =
     remaining === null
-      ? null
-      : { count: remaining, formatted: formatCount(remaining, locale) }
-  const usageFullLabel = usageCount
-    ? t('usage.trigger', usageCount)
-    : t('usage.triggerUnknown')
-  const usageLabel =
-    usageCount && !mdUp ? t('usage.triggerShort', usageCount) : usageFullLabel
+      ? undefined
+      : `${usageLabel}: ${t('usage.triggerAria', {
+          count: remaining,
+          formatted: formatCount(remaining, locale),
+        })}`
 
   return (
     <>
@@ -143,9 +140,7 @@ export function HeaderTools({
         ref={usageTriggerRef}
         icon={GaugeIcon}
         label={usageLabel}
-        accessibilityLabel={
-          usageLabel === usageFullLabel ? undefined : usageFullLabel
-        }
+        accessibilityLabel={usageAccessibilityLabel}
         tone={usageTone(view, extraCarriesOn)}
         loading={view.kind === 'loading'}
         expanded={openPanel === 'usage'}

@@ -873,11 +873,12 @@
   },
   "dashboard": {
     "customerMessages": {
-      "messages": "Mensajes",
+      "messages": "Mensajes de clientes",
       "title": "Mensajes del cliente",
       "counts": "{order} · {total} mensajes · {unread} sin leer",
-      "header": "Mensajes sin leer ({count})",
+      "header": "Mensajes de clientes · {count} sin leer",
       "unread": "Sin leer",
+      "newDivider": "Mensajes nuevos",
       "dates": "Todas las fechas",
       "include": "Incluir leídos",
       "clear": "Quitar filtro de mensajes",
@@ -1409,9 +1410,8 @@
         "empty": "No hay consejos ni novedades por ahora"
       },
       "usage": {
-        "trigger": "{count, plural, one {Queda {formatted} mensaje} other {Quedan {formatted} mensajes}}",
-        "triggerShort": "{count, plural, one {{formatted} mensaje} other {{formatted} mensajes}}",
-        "triggerUnknown": "Uso de mensajes",
+        "trigger": "Uso",
+        "triggerAria": "{count, plural, one {Queda {formatted} mensaje} other {Quedan {formatted} mensajes}}",
         "heading": "Uso de mensajes",
         "allowance": {
           "free": "Mensajes gratis",
@@ -1994,6 +1994,7 @@
       "automaticUnavailable": "El modo automático no está disponible para esta tienda.",
       "automaticSaveUnavailable": "El modo automático no está disponible para esta tienda. Elige el modo manual o desactívalo.",
       "heading": "Solicitar un cambio",
+      "info": "Permite a los clientes solicitar cambios en sus pedidos directamente desde el mensaje de confirmación de WhatsApp.",
       "on": "Activado",
       "off": "Desactivado",
       "label": "Permitir que los clientes soliciten un cambio",
@@ -2013,7 +2014,7 @@
       "examplesHeading": "Ejemplos de mensajes",
       "label": "Enviar mensajes de agradecimiento",
       "description": "Envía un mensaje después de que el cliente confirme o cancele su pedido.",
-      "planCost": "Cada agradecimiento usa un mensaje de la cuota del número que lo envía.",
+      "planCost": "Cada mensaje de agradecimiento cuenta para la cuota de mensajes del número que lo envía.",
       "confirmed": "Tras la confirmación",
       "canceled": "Tras la cancelación",
       "unavailable": "Los mensajes de agradecimiento no están disponibles temporalmente. Aún puedes desactivarlos.",

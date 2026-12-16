@@ -1,12 +1,6 @@
 import type { MouseEvent } from 'react'
-import {
-  Badge,
-  BlockStack,
-  Button,
-  InlineStack,
-  Icon,
-  Text,
-} from '@shopify/polaris'
+import type { IconSource } from '@shopify/polaris'
+import { Badge, Button, InlineStack, Icon, Text } from '@shopify/polaris'
 import {
   AlertTriangleIcon,
   CalendarTimeIcon,
@@ -42,8 +36,10 @@ import type { VerificationItem } from '../../../../model/dashboard.model'
 import type { ConfirmationRowActionHandlers } from './ConfirmationRowActions'
 import {
   isShopifyNoReplyCancellation,
-  ShopifyCancellationResult,
-} from './ShopifyCancellationResult'
+  shopifyStoreOutcome,
+} from '../../../../domain/storeOutcome'
+import { useStoreOutcomeText } from '../../../../domain/useStoreOutcomeText'
+import { PolarisHint } from '@/shared/ui/polaris-hint'
 
 /** What the table and the card list both take. */
 export interface ConfirmationsListProps {
@@ -152,6 +148,39 @@ export function isCardControlClick(event: MouseEvent<HTMLElement>) {
   )
 }
 
+/** The row's one status badge, as the table and the messages drawer show it. */
+export function RowStatusBadge({ row }: { row: VerificationItem }) {
+  const t = useTranslations('dashboard.confirmations.status')
+  const view = resolveRowStatus(row, { showStoreCancellation: true })
+  return (
+    <Badge tone={view.embeddedTone ?? BADGE_TONES[view.kind]}>
+      {t(view.badge)}
+    </Badge>
+  )
+}
+
+/** A marker icon beside the badge that explains itself on hover, focus or tap. */
+function Marker({
+  text,
+  source,
+  tone,
+}: {
+  text: string
+  source: IconSource
+  tone: 'critical' | 'caution' | 'subdued'
+}) {
+  return (
+    <PolarisHint label={text} content={text}>
+      <Icon source={source} tone={tone} />
+    </PolarisHint>
+  )
+}
+
+/**
+ * One status badge on one line. What happened, when, and Shopify's side of a
+ * cancellation are in the badge's tooltip; a failed Shopify cancellation adds
+ * an amber warning icon that says why.
+ */
 export function StatusCell({
   row,
   timeZone,
@@ -162,53 +191,57 @@ export function StatusCell({
   layout?: 'table' | 'card'
 }) {
   const t = useTranslations('dashboard.confirmations.status')
-  const view = resolveRowStatus(row, { showStoreCancellation: true })
   const statusTitle = useStatusTooltip(row, timeZone, {
     showStoreCancellation: true,
   })
   const autoCancel = useAutoCancelMarker(row, timeZone)
   const tChange = useTranslations('dashboard.changeRequest')
-  const badge = (
-    <span title={statusTitle}>
-      <Badge tone={view.embeddedTone ?? BADGE_TONES[view.kind]}>
-        {t(view.badge)}
-      </Badge>
-    </span>
+  const words = useStoreOutcomeText()
+  const outcome = shopifyStoreOutcome(row)
+  const tooltip = [
+    statusTitle,
+    isShopifyNoReplyCancellation(row) ? t('sub.canceledForNoReply') : '',
+    words(outcome.line),
+  ]
+    .filter(Boolean)
+    .join('\n')
+  const warning = words(outcome.warning)
+  const badge = tooltip ? (
+    <PolarisHint
+      content={<p className="whitespace-pre-line">{tooltip}</p>}
+      activatorClassName="rounded-(--p-border-radius-200)"
+    >
+      <RowStatusBadge row={row} />
+    </PolarisHint>
+  ) : (
+    <RowStatusBadge row={row} />
   )
   return (
-    <BlockStack gap="100">
-      <InlineStack gap="100" blockAlign="center" wrap={false}>
-        {layout === 'table' && badge}
-        {row.change_request && isAckMissing(row.change_request) && (
-          <span
-            role="img"
-            aria-label={tChange('ackMissing')}
-            title={tChange('ackMissing')}
-          >
-            <Icon source={AlertTriangleIcon} tone="critical" />
-          </span>
-        )}
-        {autoCancel && (
-          <span role="img" aria-label={autoCancel.text} title={autoCancel.text}>
-            <Icon
-              source={
-                autoCancel.marker.key === 'excluded'
-                  ? ShieldCheckMarkIcon
-                  : CalendarTimeIcon
-              }
-              tone={autoCancel.marker.key === 'failed' ? 'caution' : 'subdued'}
-            />
-          </span>
-        )}
-        {layout === 'card' && badge}
-      </InlineStack>
-      <ShopifyCancellationResult verification={row} />
-      {layout === 'table' && isShopifyNoReplyCancellation(row) && (
-        <Text as="p" variant="bodySm" tone="subdued">
-          {t('sub.canceledForNoReply')}
-        </Text>
+    <InlineStack gap="100" blockAlign="center" wrap={false}>
+      {layout === 'table' && badge}
+      {warning && (
+        <Marker text={warning} source={AlertTriangleIcon} tone="caution" />
       )}
-    </BlockStack>
+      {row.change_request && isAckMissing(row.change_request) && (
+        <Marker
+          text={tChange('ackMissing')}
+          source={AlertTriangleIcon}
+          tone="critical"
+        />
+      )}
+      {autoCancel && (
+        <Marker
+          text={autoCancel.text}
+          source={
+            autoCancel.marker.key === 'excluded'
+              ? ShieldCheckMarkIcon
+              : CalendarTimeIcon
+          }
+          tone={autoCancel.marker.key === 'failed' ? 'caution' : 'subdued'}
+        />
+      )}
+      {layout === 'card' && badge}
+    </InlineStack>
   )
 }
 

@@ -73,14 +73,13 @@ export function HeaderTrigger({
       aria-controls={expanded ? controls : undefined}
       aria-busy={loading || undefined}
       onClick={onClick}
-      className="inline-flex max-w-full cursor-pointer items-center gap-2 border text-start text-(length:--p-font-size-325) leading-(--p-font-line-height-500) focus-visible:outline-2 focus-visible:outline-offset-1"
+      className="inline-flex h-9 max-w-full shrink-0 cursor-pointer items-center gap-2 border text-start text-(length:--p-font-size-325) leading-(--p-font-line-height-500) whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-1"
       style={{
         ...TONES[tone],
         borderRadius: 'var(--p-border-radius-200)',
         borderWidth: 'var(--p-border-width-025)',
-        // The period Select's own sizing, so the row lines up at every width.
-        minHeight: 'var(--pg-control-height)',
-        padding: 'var(--p-space-150) var(--p-space-300)',
+        // 36px like the messages button and the period select beside it.
+        padding: '0 var(--p-space-300)',
         fontWeight: 'var(--p-font-weight-medium)',
         outlineColor: 'var(--p-color-border-focus)',
       }}

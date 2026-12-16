@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen, within } from '@testing-library/react'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type {
   ConfirmationsTab,
   DashboardOverview,
@@ -18,6 +18,17 @@ import { NeedsActionCard } from './overview/NeedsActionCard'
 import { StatusBadge } from '@/shared/ui/status-badge'
 import { renderStandalone } from './shared/standaloneTestUtils'
 
+/** What a hint says once its element (badge or icon) has keyboard focus. */
+async function hintOf(element: HTMLElement) {
+  const trigger = element.closest('button')
+  if (!trigger) return undefined
+  act(() => trigger.focus())
+  const tooltip = await screen.findByRole('tooltip')
+  const text = tooltip.textContent ?? undefined
+  act(() => trigger.blur())
+  await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
+  return text
+}
 const counts: Record<ConfirmationsTab, number> = {
   all: 38,
   needs_action: 2,
@@ -93,19 +104,19 @@ describe('OrderCell', () => {
 })
 
 describe('StatusCell', () => {
-  it('shows the current status timestamp on the badge', () => {
+  it('shows the current status timestamp on the badge', async () => {
     const row = {
       status: 'confirmed',
       confirmed_at: '2026-09-16T07:00:00Z',
     } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(
-      screen.getByText('Confirmed').closest('[title]')?.getAttribute('title')
-    ).toBe('Sep 16, 2026, 7:00 AM')
+    expect(await hintOf(screen.getByText('Confirmed'))).toBe(
+      'Sep 16, 2026, 7:00 AM'
+    )
   })
 
-  it('names who confirmed it and when', () => {
+  it('names who confirmed it and when', async () => {
     const row = {
       status: 'confirmed',
       confirmation_source: 'merchant_manual',
@@ -113,9 +124,9 @@ describe('StatusCell', () => {
     } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(
-      screen.getByText('Confirmed').closest('[title]')?.getAttribute('title')
-    ).toBe('Confirmed manually · Sep 16, 2026, 7:00 AM')
+    expect(await hintOf(screen.getByText('Confirmed'))).toBe(
+      'Confirmed manually · Sep 16, 2026, 7:00 AM'
+    )
   })
 
   it.each([
@@ -155,21 +166,19 @@ describe('StatusCell', () => {
       'Change requested',
       'Change requested · Sep 16, 2026, 7:00 AM',
     ],
-  ])('says what happened and when: %s', (_, fields, badge, title) => {
+  ])('says what happened and when: %s', async (_, fields, badge, title) => {
     renderStandalone(
       <StatusCell row={fields as unknown as VerificationItem} timeZone="UTC" />,
       'en'
     )
-    expect(
-      screen.getByText(badge).closest('[title]')?.getAttribute('title')
-    ).toBe(title)
+    expect(await hintOf(screen.getByText(badge))).toBe(title)
   })
 
-  it('does not show a tooltip when there is nothing to add', () => {
+  it('does not show a tooltip when there is nothing to add', async () => {
     const row = { status: 'awaiting_start' } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(screen.getByText('Awaiting start').closest('[title]')).toBeNull()
+    expect(await hintOf(screen.getByText('Awaiting start'))).toBeUndefined()
   })
 
   it('names an escalated order "No reply", the same word as the Shopify table', () => {
@@ -212,26 +221,26 @@ describe('StatusCell', () => {
 })
 
 describe('StatusCell scheduling', () => {
-  it('names a held-back message "Scheduled" and says when it goes out', () => {
+  it('names a held-back message "Scheduled" and says when it goes out', async () => {
     const row = {
       status: 'pending',
       scheduled_for: '2026-10-01T06:00:00Z',
     } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(
-      screen.getByText('Scheduled').closest('[title]')?.getAttribute('title')
-    ).toBe('Scheduled for Oct 1, 2026, 6:00 AM')
+    expect(await hintOf(screen.getByText('Scheduled'))).toBe(
+      'Scheduled for Oct 1, 2026, 6:00 AM'
+    )
   })
 
-  it('keeps a just-created message "Pending" with nothing to hover', () => {
+  it('keeps a just-created message "Pending" with nothing to hover', async () => {
     const row = { status: 'pending', scheduled_for: null } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(screen.getByText('Pending').closest('[title]')).toBeNull()
+    expect(await hintOf(screen.getByText('Pending'))).toBeUndefined()
   })
 
-  it('shows the reminder time on an unanswered message', () => {
+  it('shows the reminder time on an unanswered message', async () => {
     const row = {
       status: 'delivered',
       delivered_at: '2026-09-30T06:00:00Z',
@@ -239,12 +248,9 @@ describe('StatusCell scheduling', () => {
     } as VerificationItem
     renderStandalone(<StatusCell row={row} timeZone="UTC" />, 'en')
 
-    expect(
-      screen
-        .getByText('Awaiting reply')
-        .closest('[title]')
-        ?.getAttribute('title')
-    ).toBe('Reminder scheduled for Sep 30, 2026, 8:00 AM')
+    expect(await hintOf(screen.getByText('Awaiting reply'))).toBe(
+      'Reminder scheduled for Sep 30, 2026, 8:00 AM'
+    )
   })
 })
 
@@ -257,16 +263,11 @@ describe('a confirm after Akeed canceled the order', () => {
     follow_up_sent_at: '2026-10-20T10:00:00Z',
   } as VerificationItem
 
-  it('wears the amber badge with the explanation in its tooltip', () => {
+  it('wears the amber badge with the explanation in its tooltip', async () => {
     renderStandalone(<StatusCell row={late} timeZone="UTC" />, 'en')
 
     expect(screen.queryByText('Canceled')).toBeNull()
-    expect(
-      screen
-        .getByText('Confirmed after cancel')
-        .closest('[title]')
-        ?.getAttribute('title')
-    ).toBe(
+    expect(await hintOf(screen.getByText('Confirmed after cancel'))).toBe(
       'Canceled automatically on Oct 21, 2026, 9:00 AM. The customer confirmed afterwards — contact them.'
     )
   })

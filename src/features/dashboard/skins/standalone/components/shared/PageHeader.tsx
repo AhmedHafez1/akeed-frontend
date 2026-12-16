@@ -49,7 +49,7 @@ function PeriodSelect({
         onChange={(event) =>
           onChange(event.target.value as DashboardStatsDateRange)
         }
-        className="ak-focus border-control-border bg-surface-raised text-ink text-ak-body rounded-ak-control h-10 w-full cursor-pointer appearance-none border ps-10 pe-9 font-medium sm:w-auto sm:min-w-48"
+        className="ak-focus border-control-border bg-surface-raised text-ink text-ak-body rounded-ak-control h-9 w-full cursor-pointer appearance-none border ps-10 pe-9 font-medium sm:w-auto sm:min-w-48"
       >
         {options.map((option) => (
           <option key={option.id} value={option.id}>

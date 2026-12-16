@@ -49,6 +49,7 @@ import type {
 import { ConfirmationsCardList } from './components/confirmations/ConfirmationsCardList'
 import { LoadMoreFooter } from './components/confirmations/LoadMoreFooter'
 import { ConfirmationsTable } from './components/confirmations/ConfirmationsTable'
+import { RowStatusBadge } from './components/confirmations/confirmationRowView'
 import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
 import { EmbeddedPageHeader } from './components/overview/EmbeddedPageHeader'
 import { SettingsStatusLine } from './components/overview/SettingsStatusLine'
@@ -389,7 +390,10 @@ export function ConfirmationsEmbedded({
         }
         actions={
           <>
-            <MessageHeader filter={messageControls} />
+            <MessageHeader
+              filter={messageControls}
+              appearance="!rounded-(--p-border-radius-200)"
+            />
             {headerActions}
           </>
         }
@@ -449,6 +453,7 @@ export function ConfirmationsEmbedded({
         <CustomerMessagesViewer
           appearance="!bg-[var(--p-color-bg-surface,white)] !text-[var(--p-color-text,#303030)]"
           row={messages.active}
+          statusBadge={<RowStatusBadge row={messages.active} />}
           timeZone={list.reportingTimezone}
           onClose={messages.close}
         />

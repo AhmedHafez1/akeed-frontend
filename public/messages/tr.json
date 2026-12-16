@@ -873,11 +873,12 @@
   },
   "dashboard": {
     "customerMessages": {
-      "messages": "Mesajlar",
+      "messages": "Müşteri mesajları",
       "title": "Müşteri mesajları",
       "counts": "{order} · Toplam {total} mesaj · {unread} okunmamış",
-      "header": "Okunmamış mesajlar ({count})",
+      "header": "Müşteri mesajları · {count} okunmamış",
       "unread": "Okunmamış",
+      "newDivider": "Yeni mesajlar",
       "dates": "Tüm sipariş tarihleri",
       "include": "Okunanları da göster",
       "clear": "Mesaj filtresini kaldır",
@@ -1409,9 +1410,8 @@
         "empty": "Şu anda ipucu veya güncelleme yok"
       },
       "usage": {
-        "trigger": "{count, plural, one {{formatted} mesaj kaldı} other {{formatted} mesaj kaldı}}",
-        "triggerShort": "{count, plural, one {{formatted} mesaj} other {{formatted} mesaj}}",
-        "triggerUnknown": "Mesaj kullanımı",
+        "trigger": "Kullanım",
+        "triggerAria": "{count, plural, one {{formatted} mesaj kaldı} other {{formatted} mesaj kaldı}}",
         "heading": "Mesaj kullanımı",
         "allowance": {
           "free": "Ücretsiz mesajlar",
@@ -1994,6 +1994,7 @@
       "automaticUnavailable": "Bu mağazada otomatik mod kullanılamıyor.",
       "automaticSaveUnavailable": "Bu mağazada otomatik mod kullanılamıyor. Elle seçeneğini veya Kapalı’yı seçin.",
       "heading": "Değişiklik iste",
+      "info": "Müşterilerin, WhatsApp onay mesajından doğrudan siparişlerinde değişiklik istemesini sağlar.",
       "on": "Açık",
       "off": "Kapalı",
       "label": "Müşterilerin değişiklik istemesine izin ver",
@@ -2013,7 +2014,7 @@
       "examplesHeading": "Mesaj örnekleri",
       "label": "Teşekkür mesajları gönder",
       "description": "Müşteri siparişini onayladıktan veya iptal ettikten sonra bir mesaj gönderin.",
-      "planCost": "Her teşekkür mesajı, gönderen numaranın kotasından bir mesaj kullanır.",
+      "planCost": "Her teşekkür mesajı, gönderen numaranın mesaj kotasından düşülür.",
       "confirmed": "Onay sonrasında",
       "canceled": "İptal sonrasında",
       "unavailable": "Teşekkür mesajları geçici olarak kullanılamıyor. Yine de kapatabilirsiniz.",

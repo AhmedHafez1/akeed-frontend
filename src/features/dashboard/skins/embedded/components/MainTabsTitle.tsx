@@ -1,8 +1,11 @@
-import { Badge, Text } from '@shopify/polaris'
+import { Badge, Icon, Text } from '@shopify/polaris'
+import { HomeIcon, OrderIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { MAIN_TABS, type MainTabId } from '../../../domain/mainTabs'
 import { formatCount } from '../../../lib/orderDisplay'
+
+const TAB_ICONS = { metrics: HomeIcon, confirmations: OrderIcon } as const
 
 interface MainTabsTitleProps {
   active: MainTabId
@@ -11,11 +14,14 @@ interface MainTabsTitleProps {
   needsActionCount?: number | null
 }
 
+const TAB_BOX =
+  'inline-flex min-h-11 items-center gap-2 border-0 border-b-[3px] border-solid px-3 pb-1'
+
 /**
  * The page title and the switch between the two main views in one row: the
- * open view is the heading, the other is a link at the same size, which is
- * the size Polaris gives the settings page title. A count
- * beside "Confirmations" says orders are waiting before the merchant opens it.
+ * open view is the heading, over a 3px brand underline; the other is a
+ * secondary link of the same size. A count beside "Confirmations" says
+ * orders are waiting before the merchant opens it.
  */
 export function MainTabsTitle({
   active,
@@ -29,15 +35,22 @@ export function MainTabsTitle({
   return (
     <nav
       aria-label={t('tabs.label')}
-      className="flex flex-wrap items-end gap-x-5 gap-y-2"
+      className="-ms-3 flex flex-wrap items-end gap-x-1 gap-y-2"
     >
-      {MAIN_TABS.map((id) =>
-        id === active ? (
+      {MAIN_TABS.map((id) => {
+        const icon = (
+          <span aria-hidden="true" className="inline-flex shrink-0">
+            <Icon source={TAB_ICONS[id]} tone="inherit" />
+          </span>
+        )
+        return id === active ? (
           <span
             key={id}
-            className="border-b-2 border-(--p-color-border-inverse) pb-1"
+            aria-current="page"
+            className={`${TAB_BOX} border-(--brand) text-(--p-color-text)`}
           >
-            <Text as="h1" variant="headingLg">
+            {icon}
+            <Text as="h1" variant="headingLg" fontWeight="semibold">
               {t(`tabs.${id}`)}
             </Text>
           </span>
@@ -46,9 +59,10 @@ export function MainTabsTitle({
             key={id}
             type="button"
             onClick={() => onSelect(id)}
-            className="inline-flex cursor-pointer items-center gap-2 border-0 border-b-2 border-solid border-transparent bg-transparent p-0 pb-1 text-(--p-color-text-secondary) hover:border-(--p-color-border) hover:text-(--p-color-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--p-color-border-focus)"
+            className={`${TAB_BOX} cursor-pointer border-transparent bg-transparent text-(--p-color-text-secondary) hover:border-(--p-color-border) hover:text-(--p-color-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--p-color-border-focus)`}
           >
-            <Text as="span" variant="headingLg" fontWeight="regular">
+            {icon}
+            <Text as="span" variant="headingLg" fontWeight="medium">
               {t(`tabs.${id}`)}
             </Text>
             {id === 'confirmations' && waiting > 0 && (
@@ -62,7 +76,7 @@ export function MainTabsTitle({
             )}
           </button>
         )
-      )}
+      })}
     </nav>
   )
 }

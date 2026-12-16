@@ -40,6 +40,7 @@ import { ConfirmationsToolbar } from './components/confirmations/ConfirmationsTo
 import { VerificationDetailsSheet } from './components/confirmations/VerificationDetailsSheet'
 import { SettingsStatusLine } from './components/overview/SettingsStatusLine'
 import { PageHeader } from './components/shared/PageHeader'
+import { RowStatusBadge } from './components/confirmations/confirmationCells'
 import { BlockedOrdersBanner } from './components/overview/BlockedOrdersBanner'
 
 export interface DashboardVerificationsStandaloneSkinProps {
@@ -394,6 +395,7 @@ export function DashboardVerificationsStandaloneSkin({
       {messages.active && (
         <CustomerMessagesViewer
           row={messages.active}
+          statusBadge={<RowStatusBadge row={messages.active} />}
           timeZone={list.reportingTimezone}
           onClose={messages.close}
         />

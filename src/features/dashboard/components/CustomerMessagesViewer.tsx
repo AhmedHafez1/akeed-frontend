@@ -1,6 +1,13 @@
 'use client'
 
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+} from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { createTranslator, useTranslations } from 'next-intl'
 import drafts from '../lib/customerMessageDrafts.json'
@@ -86,25 +93,29 @@ function MessageBubble({
   return (
     <article
       data-unread-id={isUnread ? item.id : undefined}
-      className="relative rounded-xl bg-current/5 px-4 py-3 ps-5"
+      className={
+        'relative me-auto w-fit max-w-[85%] min-w-24 rounded-2xl rounded-ss-md border px-3.5 py-2.5 ' +
+        (isUnread
+          ? 'bg-unread-soft border-unread-line border-s-unread border-s-2'
+          : 'border-current/10 bg-current/5')
+      }
     >
-      {isUnread && (
-        <span className="bg-success absolute start-2 top-2 size-2 rounded-full">
-          <span className="sr-only">{m('unread')}</span>
-        </span>
-      )}
       <p
         dir="auto"
         className="leading-relaxed wrap-anywhere whitespace-pre-wrap"
       >
         {item.body}
       </p>
-      <time
-        className="mt-1 block text-end text-xs opacity-75"
-        dateTime={item.received_at}
-      >
-        {formatClockTime(item.received_at, locale, timeZone)}
-      </time>
+      <span className="mt-1 flex items-center justify-end gap-1.5 text-xs opacity-75">
+        {isUnread && (
+          <span className="bg-unread size-1.5 shrink-0 rounded-full">
+            <span className="sr-only">{m('unread')}</span>
+          </span>
+        )}
+        <time dateTime={item.received_at}>
+          {formatClockTime(item.received_at, locale, timeZone)}
+        </time>
+      </span>
     </article>
   )
 }
@@ -114,11 +125,14 @@ export function CustomerMessagesViewer({
   timeZone,
   onClose,
   appearance,
+  statusBadge,
 }: {
   row: VerificationItem
   timeZone: string
   onClose: (ids: string[]) => void
   appearance?: string
+  /** The order's status, drawn by the skin in its own badge style. */
+  statusBadge?: ReactNode
 }) {
   const { locale, isRTL } = useLocaleInfo()
   const t = useTranslations('dashboard')
@@ -177,9 +191,11 @@ export function CustomerMessagesViewer({
     if (!root || !items.length || isError) return
     if (!positioned.current) {
       if (needsOlder) return
-      const anchor = root.querySelector<HTMLElement>('[data-unread-id]')
+      const anchor =
+        root.querySelector<HTMLElement>('[data-unread-divider]') ??
+        root.querySelector<HTMLElement>('[data-unread-id]')
       root.scrollTop = anchor
-        ? Math.max(0, anchor.offsetTop - 28)
+        ? Math.max(0, anchor.offsetTop - 12)
         : root.scrollHeight
       positioned.current = true
     } else if (beforeLoad.current && !isFetching) {
@@ -212,6 +228,7 @@ export function CustomerMessagesViewer({
     dateStyle: 'medium',
   })
   const label = formatOrderTitle(row, t('table.orderFallbackPrefix'))
+  const firstUnreadId = items.find((item) => !item.merchant_read_at)?.id
   const loadOlder = () => {
     const root = scroll.current
     if (root && positioned.current)
@@ -228,8 +245,10 @@ export function CustomerMessagesViewer({
       <DialogContent
         hideClose
         dir={isRTL ? 'rtl' : 'ltr'}
+        // A light dim with no blur keeps the orders table readable behind.
+        overlayClassName="bg-black/15 backdrop-blur-none"
         className={
-          '!fixed !inset-y-0 !flex !h-dvh !max-w-none !translate-x-0 !translate-y-0 flex-col !gap-0 !overflow-hidden !rounded-none !border-0 !p-0 md:!w-[440px] ' +
+          '!fixed !inset-y-0 !flex !h-dvh !max-w-none !translate-x-0 !translate-y-0 flex-col !gap-0 !overflow-hidden !rounded-none !border-0 !p-0 md:!w-[420px] ' +
           (isRTL ? '!right-auto !left-0 ' : '!right-0 !left-auto ') +
           (appearance ?? '')
         }
@@ -251,10 +270,11 @@ export function CustomerMessagesViewer({
           })
         }}
       >
-        <header className="border-b border-current/10 px-5 py-4">
+        <header className="border-b border-current/10 px-5 pt-3 pb-4">
           <div className="flex items-center justify-between gap-3">
-            <DialogTitle className="min-w-0 text-base font-semibold wrap-anywhere">
-              {m('title')} · <bdi>{label}</bdi>
+            <DialogTitle className="min-w-0 !text-base leading-snug !font-semibold wrap-anywhere">
+              <span className="sr-only">{m('title')} · </span>
+              <bdi>{row.customer_name || t('table.unknownCustomer')}</bdi>
             </DialogTitle>
             <DialogClose
               aria-label={t('confirmations.actions.close')}
@@ -263,21 +283,25 @@ export function CustomerMessagesViewer({
               <X size={18} />
             </DialogClose>
           </div>
-          <DialogDescription className="flex flex-wrap items-center gap-x-3 text-sm text-current">
-            <bdi className="font-medium wrap-anywhere">
-              {row.customer_name || t('table.unknownCustomer')}
-            </bdi>
-            <bdi dir="ltr" className="opacity-75">
-              {row.customer_phone || t('table.noPhone')}
-            </bdi>
-          </DialogDescription>
+          <div className="mt-1 flex items-center justify-between gap-3">
+            <DialogDescription className="flex min-w-0 flex-wrap items-center gap-x-2 !text-sm text-current">
+              <bdi dir="ltr" className="opacity-75">
+                {row.customer_phone || t('table.noPhone')}
+              </bdi>
+              <span aria-hidden className="opacity-40">
+                ·
+              </span>
+              <bdi className="font-medium wrap-anywhere">{label}</bdi>
+            </DialogDescription>
+            {statusBadge && <div className="shrink-0">{statusBadge}</div>}
+          </div>
         </header>
         <div
           ref={scroll}
           tabIndex={0}
           role="region"
           aria-label={m('title')}
-          className="relative min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 py-4 text-sm [overflow-anchor:none] focus-visible:outline-offset-[-3px]"
+          className="relative flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto overscroll-contain px-4 py-4 text-sm [overflow-anchor:none] focus-visible:outline-offset-[-3px]"
         >
           {isError ? (
             <div role="alert">
@@ -314,10 +338,22 @@ export function CustomerMessagesViewer({
             const day = date.format(new Date(item.received_at))
 
             return (
-              <div key={item.id}>
+              <div key={item.id} className="flex flex-col gap-2">
                 {(!i ||
                   date.format(new Date(items[i - 1].received_at)) !== day) && (
-                  <p className="!my-3 text-center text-xs opacity-75">{day}</p>
+                  <div className="my-2 self-center rounded-full bg-current/5 px-3 py-0.5 text-xs opacity-80">
+                    {day}
+                  </div>
+                )}
+                {item.id === firstUnreadId && (
+                  <div
+                    data-unread-divider
+                    className="text-unread my-1 flex items-center gap-2 text-xs font-medium"
+                  >
+                    <span aria-hidden className="bg-unread-line h-px flex-1" />
+                    {m('newDivider')}
+                    <span aria-hidden className="bg-unread-line h-px flex-1" />
+                  </div>
                 )}
                 <MessageBubble item={item} timeZone={timeZone} />
               </div>
@@ -325,7 +361,7 @@ export function CustomerMessagesViewer({
           })}
         </div>
         {items.length > 0 && !needsOlder && (
-          <footer className="space-y-2 border-t border-current/10 p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+          <footer className="space-y-2 border-t border-current/10 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {link ? (
               <a
                 className={

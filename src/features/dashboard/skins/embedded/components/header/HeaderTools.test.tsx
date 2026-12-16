@@ -106,8 +106,7 @@ function Harness({
   )
 }
 
-const usageTrigger = () =>
-  screen.getByRole('button', { name: /messages left|Message usage/ })
+const usageTrigger = () => screen.getByRole('button', { name: /^Usage/ })
 const tipsTrigger = () => screen.getByRole('button', { name: 'Tips & updates' })
 
 describe('HeaderTools', () => {
@@ -156,9 +155,9 @@ describe('HeaderTools', () => {
   it('shows what is left, with a dialog trigger and no badge', () => {
     renderEmbedded(<Harness />, 'en')
     const trigger = usageTrigger()
-    // Tests run at phone width: the short label shows, the full one is read.
-    expect(trigger.textContent).toBe('5 messages')
-    expect(trigger.getAttribute('aria-label')).toBe('5 messages left')
+    // The button says only "Usage"; the count is read, and in the panel.
+    expect(trigger.textContent).toBe('Usage')
+    expect(trigger.getAttribute('aria-label')).toBe('Usage: 5 messages left')
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog')
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
   })
@@ -200,7 +199,7 @@ describe('HeaderTools', () => {
       />,
       'en'
     )
-    expect(usageTrigger().textContent).toBe('Message usage')
+    expect(usageTrigger().textContent).toBe('Usage')
     fireEvent.click(usageTrigger())
     const dialog = screen.getByRole('dialog', { name: 'Message usage' })
     expect(within(dialog).getByText('18 used · Unlimited')).toBeTruthy()
@@ -439,13 +438,15 @@ describe('HeaderTools', () => {
 
   it('stays neutral while loading and when usage is unknown', () => {
     renderEmbedded(<Harness view={{ kind: 'loading' }} />, 'en')
-    expect(usageTrigger().textContent).toBe('Message usage')
+    expect(usageTrigger().textContent).toBe('Usage')
     expect(usageTrigger().getAttribute('aria-busy')).toBe('true')
   })
 
   it('keeps the last count after a failed refresh and offers a retry', () => {
     renderEmbedded(<Harness view={{ ...warning, stale: true }} />, 'en')
-    expect(usageTrigger().getAttribute('aria-label')).toBe('5 messages left')
+    expect(usageTrigger().getAttribute('aria-label')).toBe(
+      'Usage: 5 messages left'
+    )
     fireEvent.click(usageTrigger())
     expect(screen.getByText('Unable to refresh usage')).toBeTruthy()
     expect(
@@ -455,7 +456,9 @@ describe('HeaderTools', () => {
 
   it('reads in Arabic', () => {
     renderEmbedded(<Harness />, 'ar')
-    expect(screen.getByRole('button', { name: '5 رسائل متبقية' })).toBeTruthy()
+    expect(
+      screen.getByRole('button', { name: 'الباقة: 5 رسائل متبقية' })
+    ).toBeTruthy()
     expect(screen.getByRole('button', { name: 'نصائح وتحديثات' })).toBeTruthy()
   })
 })

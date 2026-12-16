@@ -1,12 +1,12 @@
 'use client'
 
+import type { ReactNode } from 'react'
 import {
   Bell,
   BellRing,
   CalendarClock,
   PackageX,
   ShieldCheck,
-  Store,
   TriangleAlert,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -14,7 +14,8 @@ import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { cn } from '@/shared/lib/utils'
 import { resolveRowStatus } from '@/features/dashboard/domain/confirmationRowStatus'
 import { isAckMissing } from '@/features/dashboard/domain/changeRequestView'
-import { remoteSyncView } from '@/features/dashboard/domain/remoteSync'
+import { remoteStoreOutcome } from '@/features/dashboard/domain/storeOutcome'
+import { useStoreOutcomeText } from '@/features/dashboard/domain/useStoreOutcomeText'
 import {
   shippingCellKind,
   shippingCellView,
@@ -37,6 +38,7 @@ import {
 } from '@/features/dashboard/lib/orderDisplay'
 import type { VerificationItem } from '@/features/dashboard/model/dashboard.model'
 import { StatusBadge } from '@/shared/ui/status-badge'
+import { HintTrigger } from '@/shared/ui/hint-trigger'
 
 /** What the table and the card list both take. */
 export interface ConfirmationsListProps {
@@ -154,7 +156,43 @@ export function OrderCell({
   )
 }
 
-/** One badge and an optional sub-line, worded by the shared status rules. */
+/** The row's one status badge, as the table and the messages drawer show it. */
+export function RowStatusBadge({ row }: { row: VerificationItem }) {
+  const t = useTranslations('dashboard.confirmations.status')
+  const view = resolveRowStatus(row)
+  return (
+    <StatusBadge kind={view.kind} icon={row.change_request ? PackageX : false}>
+      {t(view.badge)}
+    </StatusBadge>
+  )
+}
+
+/** A marker icon beside the badge that explains itself on hover, focus or tap. */
+function Marker({
+  text,
+  className,
+  children,
+}: {
+  text: string
+  className: string
+  children: ReactNode
+}) {
+  return (
+    <HintTrigger
+      label={text}
+      content={text}
+      className={cn('size-6 justify-center rounded-sm', className)}
+    >
+      {children}
+    </HintTrigger>
+  )
+}
+
+/**
+ * One badge on one line, worded by the shared status rules. What happened,
+ * when, and the store's side are in the badge's tooltip; a store update that
+ * failed adds an amber warning icon that says why.
+ */
 export function StatusCell({
   row,
   timeZone,
@@ -162,60 +200,51 @@ export function StatusCell({
   row: VerificationItem
   timeZone: string
 }) {
-  const t = useTranslations('dashboard.confirmations.status')
-  const tSync = useTranslations('dashboard.table.storeSync')
   const tChange = useTranslations('dashboard.changeRequest')
-  const view = resolveRowStatus(row)
   const statusTitle = useStatusTooltip(row, timeZone)
-  // The badge stays the local result; a store that does not have it yet is a
-  // second line, never a different badge.
-  const syncNote = remoteSyncView(row)?.rowNoteKey
+  const words = useStoreOutcomeText()
+  // The badge stays the local result; the store's side never changes it.
+  const outcome = remoteStoreOutcome(row)
+  const tooltip = [statusTitle, words(outcome.line)].filter(Boolean).join('\n')
+  const warning = words(outcome.warning)
   const autoCancel = useAutoCancelMarker(row, timeZone)
   return (
-    <div className="flex min-w-0 flex-col items-start gap-1">
-      <div className="flex min-w-0 items-center gap-1.5">
-        <StatusBadge
-          kind={view.kind}
-          icon={row.change_request ? PackageX : false}
-          title={statusTitle}
+    <div className="flex min-w-0 items-center gap-1">
+      {tooltip ? (
+        <HintTrigger
+          content={<span className="whitespace-pre-line">{tooltip}</span>}
+          className="max-w-full min-w-0 rounded-full"
         >
-          {t(view.badge)}
-        </StatusBadge>
-        {row.change_request && isAckMissing(row.change_request) && (
-          <span
-            role="img"
-            aria-label={tChange('ackMissing')}
-            title={tChange('ackMissing')}
-            className="text-ak-danger inline-flex shrink-0"
-          >
-            <TriangleAlert aria-hidden="true" className="size-4" />
-          </span>
-        )}
-        {autoCancel && (
-          <span
-            role="img"
-            aria-label={autoCancel.text}
-            title={autoCancel.text}
-            className={cn(
-              'inline-flex shrink-0',
-              autoCancel.marker.key === 'failed'
-                ? 'text-ak-warning'
-                : 'text-ink-muted'
-            )}
-          >
-            {autoCancel.marker.key === 'excluded' ? (
-              <ShieldCheck aria-hidden="true" className="size-3.5" />
-            ) : (
-              <CalendarClock aria-hidden="true" className="size-3.5" />
-            )}
-          </span>
-        )}
-      </div>
-      {syncNote && (
-        <p className="text-ak-caption text-ink-muted flex min-w-0 items-center gap-1.5">
-          <Store aria-hidden="true" className="size-3.5 shrink-0" />
-          <span className="truncate">{tSync(syncNote)}</span>
-        </p>
+          <RowStatusBadge row={row} />
+        </HintTrigger>
+      ) : (
+        <RowStatusBadge row={row} />
+      )}
+      {warning && (
+        <Marker text={warning} className="text-ak-warning">
+          <TriangleAlert aria-hidden="true" className="size-4" />
+        </Marker>
+      )}
+      {row.change_request && isAckMissing(row.change_request) && (
+        <Marker text={tChange('ackMissing')} className="text-ak-danger">
+          <TriangleAlert aria-hidden="true" className="size-4" />
+        </Marker>
+      )}
+      {autoCancel && (
+        <Marker
+          text={autoCancel.text}
+          className={
+            autoCancel.marker.key === 'failed'
+              ? 'text-ak-warning'
+              : 'text-ink-muted'
+          }
+        >
+          {autoCancel.marker.key === 'excluded' ? (
+            <ShieldCheck aria-hidden="true" className="size-3.5" />
+          ) : (
+            <CalendarClock aria-hidden="true" className="size-3.5" />
+          )}
+        </Marker>
       )}
     </div>
   )
