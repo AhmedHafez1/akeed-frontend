@@ -6,6 +6,9 @@ import { renderEmbedded } from '@/features/dashboard/skins/embedded/components/e
 import { StatusCell as StandaloneStatusCell } from '@/features/dashboard/skins/standalone/components/confirmations/confirmationCells'
 import { renderStandalone } from '@/features/dashboard/skins/standalone/components/shared/standaloneTestUtils'
 
+const eligibleMarkers = () =>
+  Array.from(document.querySelectorAll<HTMLElement>('button[aria-label]'))
+
 describe.each([
   { skin: 'embedded', StatusCell: EmbeddedStatusCell, render: renderEmbedded },
   {
@@ -33,10 +36,11 @@ describe.each([
         },
       } as VerificationItem
       const eligible = render(<StatusCell row={row} timeZone="UTC" />, locale)
-      const marker = screen.getByRole('img')
-      const tooltip = marker.getAttribute('title')!
+      // Markers are labelled buttons; the status badge's hint has no label.
+      const markers = eligibleMarkers()
+      expect(markers).toHaveLength(1)
+      const tooltip = markers[0].getAttribute('aria-label')!
       expect(tooltip).toBeTruthy()
-      expect(marker.getAttribute('aria-label')).toBe(tooltip)
       eligible.unmount()
 
       const { container } = render(
@@ -63,11 +67,8 @@ describe.each([
 
       expect(screen.getByText(badge)).toBeTruthy()
       expect(screen.queryByLabelText(tooltip)).toBeNull()
-      expect(screen.queryByTitle(tooltip)).toBeNull()
-      expect(container.querySelectorAll('[role="img"]')).toHaveLength(1)
-      expect(
-        screen.getByRole('img', { name: warning }).getAttribute('title')
-      ).toBe(warning)
+      expect(container.querySelectorAll('button[aria-label]')).toHaveLength(1)
+      expect(screen.getByRole('button', { name: warning })).toBeTruthy()
     }
   )
 })

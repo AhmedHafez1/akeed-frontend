@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen, within } from '@testing-library/react'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react'
 import type {
   DashboardOverview,
   NeedsActionItem,
@@ -20,6 +20,24 @@ const confirmCapability = [
   { action: 'merchant_manual_confirmation' as const, supported: true },
 ]
 
+/** What a hint says once its element (badge or icon) has keyboard focus. */
+async function hintOf(element: HTMLElement) {
+  const trigger = element.closest('button')
+  if (!trigger) return undefined
+  act(() => trigger.focus())
+  const tooltip = await screen.findByRole('tooltip')
+  const text = tooltip.textContent ?? undefined
+  act(() => trigger.blur())
+  await waitFor(() => expect(screen.queryByRole('tooltip')).toBeNull())
+  return text
+}
+
+beforeEach(() => {
+  vi.spyOn(HTMLElement.prototype, 'offsetParent', 'get').mockReturnValue(
+    document.body
+  )
+})
+afterEach(() => vi.restoreAllMocks())
 function item(overrides: Partial<NeedsActionItem> = {}): NeedsActionItem {
   return {
     verification_id: 'v-1138',
@@ -498,13 +516,37 @@ describe.each([
         true,
       ],
     ] as const)(
-      'shows one Shopify badge for a verified %s cancellation',
-      (_source, fields, showsReason) => {
+      'shows one status badge with Shopify for a verified %s cancellation',
+      async (_source, fields, showsReason) => {
         renderEmbedded(<List rows={[listRow(fields)]} {...props} />)
-        expect(screen.getAllByText('أُلغي في Shopify')).toHaveLength(1)
-        expect(Boolean(screen.queryByText('أُلغي لعدم الرد'))).toBe(showsReason)
+        expect(screen.queryByText('أُلغي في Shopify')).toBeNull()
+        expect(screen.queryByText('أُلغي لعدم الرد')).toBeNull()
+        const hint = await hintOf(screen.getByText('ملغي'))
+        expect(hint).toContain('أُلغي في Shopify')
+        expect(hint?.includes('أُلغي لعدم الرد')).toBe(showsReason)
       }
     )
+
+    it('marks a failed Shopify cancellation with an amber icon that says why', () => {
+      renderEmbedded(
+        <List
+          rows={[
+            listRow({
+              status: 'canceled',
+              customer_cancellation: { status: 'failed', reason: 'paid' },
+            }),
+          ]}
+          {...props}
+        />
+      )
+      expect(screen.getAllByText('ملغي')).toHaveLength(1)
+      const warning = screen.getByRole('button', {
+        name: /تعذّر الإلغاء في Shopify/,
+      })
+      expect(warning.getAttribute('aria-label')).toContain(
+        'سُجّل الطلب كمدفوع في Shopify.'
+      )
+    })
 
     it.each([
       ['an unanswered order', { status: 'no_reply' }],
@@ -531,7 +573,7 @@ describe.each([
       expect(screen.queryByText('أُلغي في Shopify')).toBeNull()
     })
 
-    it('keeps the late-reply warning alongside the verified badge', () => {
+    it('keeps the late-reply warning alongside the verified badge', async () => {
       renderEmbedded(
         <List
           rows={[
@@ -544,9 +586,9 @@ describe.each([
         />,
         'en'
       )
-      expect(screen.getByText('Confirmed after cancel')).toBeTruthy()
-      expect(screen.getByText('Canceled in Shopify')).toBeTruthy()
-      expect(screen.getByText('Canceled for no reply')).toBeTruthy()
+      const hint = await hintOf(screen.getByText('Confirmed after cancel'))
+      expect(hint).toContain('Canceled in Shopify')
+      expect(hint).toContain('Canceled for no reply')
     })
   }
 )
@@ -568,7 +610,7 @@ describe('ConfirmationsTable', () => {
     },
   }
 
-  it('keeps status timestamps and replaces the update column with message totals', () => {
+  it('keeps status timestamps and replaces the update column with message totals', async () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[listRow({ follow_up_sent_at: '2026-09-16T07:00:00Z' })]}
@@ -577,9 +619,9 @@ describe('ConfirmationsTable', () => {
       'en'
     )
 
-    expect(
-      screen.getByText('Confirmed').closest('[title]')?.getAttribute('title')
-    ).toBe('Sep 16, 2026, 7:00 AM')
+    expect(await hintOf(screen.getByText('Confirmed'))).toBe(
+      'Sep 16, 2026, 7:00 AM'
+    )
     expect(
       screen.getByText('Sent').closest('[title]')?.getAttribute('title')
     ).toBe('Sep 16, 2026, 7:00 AM')
@@ -597,7 +639,7 @@ describe('ConfirmationsTable', () => {
     expect(cells[6].textContent).toBe('—')
   })
 
-  it('marks a number WhatsApp could not deliver to on one line, with the call hint in the tooltip', () => {
+  it('marks a number WhatsApp could not deliver to on one line, with the call hint in the tooltip', async () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[
@@ -615,7 +657,7 @@ describe('ConfirmationsTable', () => {
     )
 
     const badge = screen.getByText('WhatsApp undeliverable')
-    expect(badge.closest('[title]')?.getAttribute('title')).toBe(
+    expect(await hintOf(badge)).toBe(
       'Since Sep 16, 2026, 7:05 AM, WhatsApp couldn’t deliver to this number. It may not be on WhatsApp, or the customer needs to update WhatsApp or accept its latest terms. Call the customer to confirm.'
     )
     const cells = within(
@@ -626,7 +668,7 @@ describe('ConfirmationsTable', () => {
     expect(screen.queryByText('Call the customer')).toBeNull()
   })
 
-  it('says why a send failed on hover', () => {
+  it('says why a send failed on hover', async () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[listRow({ status: 'failed', confirmed_at: null })]}
@@ -635,15 +677,12 @@ describe('ConfirmationsTable', () => {
       'en'
     )
 
-    expect(
-      screen
-        .getByText('Failed to send')
-        .closest('[title]')
-        ?.getAttribute('title')
-    ).toBe('Failed to send: message not sent')
+    expect(await hintOf(screen.getByText('Failed to send'))).toBe(
+      'Failed to send: message not sent'
+    )
   })
 
-  it('does not show a status tooltip when there is nothing to add', () => {
+  it('does not show a status tooltip when there is nothing to add', async () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[listRow({ status: 'awaiting_start', confirmed_at: null })]}
@@ -652,7 +691,7 @@ describe('ConfirmationsTable', () => {
       'en'
     )
 
-    expect(screen.getByText('Awaiting start').closest('[title]')).toBeNull()
+    expect(await hintOf(screen.getByText('Awaiting start'))).toBeUndefined()
   })
 
   it('shows nameless customers and phone in separate one-line table cells', () => {
@@ -713,7 +752,7 @@ describe('ConfirmationsTable', () => {
     ).toHaveLength(1)
   })
 
-  it('names a held-back message "Scheduled" and says when it goes out', () => {
+  it('names a held-back message "Scheduled" and says when it goes out', async () => {
     renderEmbedded(
       <ConfirmationsTable
         rows={[
@@ -733,10 +772,8 @@ describe('ConfirmationsTable', () => {
         {...tableProps}
       />
     )
-    expect(
-      screen.getByText('مجدول').closest('[title]')?.getAttribute('title')
-    ).toMatch(/^مجدول في /)
-    expect(screen.getByText('قيد الانتظار').closest('[title]')).toBeNull()
+    expect(await hintOf(screen.getByText('مجدول'))).toMatch(/^مجدول في /)
+    expect(await hintOf(screen.getByText('قيد الانتظار'))).toBeUndefined()
   })
 
   it('offers confirmed orders a WhatsApp link with the shipping message typed in', () => {

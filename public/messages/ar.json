@@ -2095,11 +2095,12 @@
   },
   "dashboard": {
     "customerMessages": {
-      "messages": "الرسائل",
+      "messages": "رسائل العملاء",
       "title": "رسائل العميل",
       "counts": "{order} · إجمالي الرسائل {total} · غير المقروءة {unread}",
-      "header": "الرسائل غير المقروءة {count}",
+      "header": "رسائل العملاء · {count} غير مقروءة",
       "unread": "غير مقروءة",
+      "newDivider": "رسائل جديدة",
       "dates": "كل تواريخ الطلبات",
       "include": "عرض المقروءة أيضًا",
       "clear": "إلغاء تصفية الرسائل",
@@ -2631,9 +2632,8 @@
         "empty": "لا توجد نصائح أو تحديثات الآن"
       },
       "usage": {
-        "trigger": "{count, plural, zero {لم تتبقَّ رسائل} one {رسالة واحدة متبقية} two {رسالتان متبقيتان} few {{formatted} رسائل متبقية} many {{formatted} رسالة متبقية} other {{formatted} رسالة متبقية}}",
-        "triggerShort": "{count, plural, zero {لا رسائل} one {رسالة واحدة} two {رسالتان} few {{formatted} رسائل} many {{formatted} رسالة} other {{formatted} رسالة}}",
-        "triggerUnknown": "استخدام الرسائل",
+        "trigger": "الباقة",
+        "triggerAria": "{count, plural, zero {لم تتبقَّ رسائل} one {رسالة واحدة متبقية} two {رسالتان متبقيتان} few {{formatted} رسائل متبقية} many {{formatted} رسالة متبقية} other {{formatted} رسالة متبقية}}",
         "heading": "استخدام الرسائل",
         "allowance": {
           "free": "الرسائل المجانية",
@@ -3216,6 +3216,7 @@
       "automaticUnavailable": "الوضع التلقائي غير متاح لهذا المتجر.",
       "automaticSaveUnavailable": "الوضع التلقائي غير متاح لهذا المتجر. اختر يدوي أو إيقاف.",
       "heading": "طلب تعديل",
+      "info": "يتيح للعملاء طلب تعديل طلباتهم مباشرةً من رسالة تأكيد الطلب عبر واتساب.",
       "on": "مفعّل",
       "off": "متوقف",
       "label": "السماح للعملاء بطلب تعديل",
@@ -3235,7 +3236,7 @@
       "examplesHeading": "أمثلة الرسائل",
       "label": "إرسال رسائل الشكر",
       "description": "أرسل رسالة واحدة بعد تأكيد العميل للطلب أو إلغائه.",
-      "planCost": "تستخدم كل رسالة شكر رسالة واحدة من حصة الرقم المُرسِل.",
+      "planCost": "تُحتسب كل رسالة شكر من حصة رسائل الرقم المرسل.",
       "confirmed": "بعد تأكيد الطلب",
       "canceled": "بعد إلغاء الطلب",
       "unavailable": "رسائل الشكر غير متاحة مؤقتًا. تقدر توقفها في أي وقت.",

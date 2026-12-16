@@ -873,11 +873,12 @@
   },
   "dashboard": {
     "customerMessages": {
-      "messages": "Messages",
+      "messages": "Messages clients",
       "title": "Messages du client",
       "counts": "{order} · {total} messages · {unread} non lus",
-      "header": "Messages non lus ({count})",
+      "header": "Messages clients · {count} non lus",
       "unread": "Non lus",
+      "newDivider": "Nouveaux messages",
       "dates": "Toutes les dates",
       "include": "Inclure les messages lus",
       "clear": "Effacer le filtre de messages",
@@ -1409,9 +1410,8 @@
         "empty": "Aucun conseil ni nouveauté pour l’instant"
       },
       "usage": {
-        "trigger": "{count, plural, one {{formatted} message restant} other {{formatted} messages restants}}",
-        "triggerShort": "{count, plural, one {{formatted} message} other {{formatted} messages}}",
-        "triggerUnknown": "Utilisation des messages",
+        "trigger": "Utilisation",
+        "triggerAria": "{count, plural, one {{formatted} message restant} other {{formatted} messages restants}}",
         "heading": "Utilisation des messages",
         "allowance": {
           "free": "Messages gratuits",
@@ -1994,6 +1994,7 @@
       "automaticUnavailable": "Le mode automatique est indisponible pour cette boutique.",
       "automaticSaveUnavailable": "Le mode automatique est indisponible pour cette boutique. Choisissez le mode manuel ou désactivez-le.",
       "heading": "Demander une modification",
+      "info": "Permet aux clients de demander une modification de leur commande directement depuis le message de confirmation WhatsApp.",
       "on": "Activé",
       "off": "Désactivé",
       "label": "Permettre aux clients de demander une modification",
@@ -2013,7 +2014,7 @@
       "examplesHeading": "Exemples de messages",
       "label": "Envoyer des messages de remerciement",
       "description": "Envoyez un message après la confirmation ou l’annulation de la commande par le client.",
-      "planCost": "Chaque remerciement utilise un message du quota du numéro expéditeur.",
+      "planCost": "Chaque message de remerciement est décompté du quota de messages du numéro expéditeur.",
       "confirmed": "Après confirmation",
       "canceled": "Après annulation",
       "unavailable": "Les messages de remerciement sont temporairement indisponibles. Vous pouvez toujours les désactiver.",

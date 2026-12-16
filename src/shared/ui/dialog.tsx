@@ -42,6 +42,8 @@ interface DialogContentProps extends React.ComponentPropsWithoutRef<
   size?: 'default' | 'wide'
   /** The caller renders its own `DialogClose` (e.g. inside its header). */
   hideClose?: boolean
+  /** Restyles the backdrop, e.g. a lighter dim for a side drawer. */
+  overlayClassName?: string
 }
 
 const sizeClasses = {
@@ -61,12 +63,13 @@ const DialogContent = React.forwardRef<
       closeDisabled,
       size = 'default',
       hideClose = false,
+      overlayClassName,
       ...props
     },
     ref
   ) => (
     <DialogPortal>
-      <DialogOverlay />
+      <DialogOverlay className={overlayClassName} />
       <DialogPrimitive.Content
         ref={ref}
         className={cn(

@@ -2,7 +2,7 @@
 
 import { useId } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
-import { AkSwitch, akCard } from '@/shared/ui'
+import { AkSwitch, InfoHint, akCard } from '@/shared/ui'
 import { cn } from '@/shared/lib/utils'
 import {
   CREDIT_CURRENCY,
@@ -48,9 +48,12 @@ export function ThankYouMessagesCard(props: ThankYouMessagesProps) {
       className={cn(akCard, 'space-y-4 p-5 sm:p-6')}
       aria-labelledby={id + '-heading'}
     >
-      <h2 id={id + '-heading'} className="text-ak-section text-ink">
-        {t('heading')}
-      </h2>
+      <div className="flex items-center gap-1">
+        <h2 id={id + '-heading'} className="text-ak-section text-ink">
+          {t('heading')}
+        </h2>
+        <InfoHint label={t('heading')} content={t('planCost')} />
+      </div>
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-4">
           <label

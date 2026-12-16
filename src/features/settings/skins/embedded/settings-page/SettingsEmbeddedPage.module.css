@@ -1,5 +1,5 @@
 .tabs {
-  --tab-gap: 20px;
+  --tab-gap: 4px;
   --tab-size: var(--p-text-heading-lg-font-size);
   --tab-line-height: var(--p-text-heading-lg-font-line-height);
 }
@@ -17,7 +17,7 @@
 }
 .tabs :global(.Polaris-Tabs__Tab) {
   height: auto;
-  padding: 0 0 4px;
+  padding: 0 var(--p-space-300) 6px;
   margin: 0;
 }
 .tabs :global(.Polaris-Tabs__Tab) :global(.Polaris-Text--root) {

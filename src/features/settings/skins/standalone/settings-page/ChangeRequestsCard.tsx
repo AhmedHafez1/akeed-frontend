@@ -51,6 +51,7 @@ export function ChangeRequestsCard({
           label={t('heading')}
           content={
             <span className="block space-y-2">
+              <span className="block">{t('info')}</span>
               <span className="block">{t('description')}</span>
               <span className="block">{t('noteAck')}</span>
               {ownNumberText && (

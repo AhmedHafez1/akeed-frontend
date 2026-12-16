@@ -22,7 +22,7 @@ describe.each([
   ['embedded', Embedded, 'checkbox', en.settings.changeRequests.noteAckPlan],
   ['standalone', Standalone, 'switch', en.settings.changeRequests.noteAck],
 ] as const)('%s compact change requests', (_skin, Component, role, cost) => {
-  it('shows the description and puts only acknowledgment usage in help', async () => {
+  it('explains the option in help and keeps the acknowledgment cost in view', async () => {
     const onChange = vi.fn()
     render(
       <NextIntlClientProvider locale="en" messages={en} timeZone="UTC">
@@ -31,17 +31,24 @@ describe.each([
         </AppProvider>
       </NextIntlClientProvider>
     )
-    expect(
-      screen.getByText(en.settings.changeRequests.description)
-    ).toBeTruthy()
-    expect(screen.queryByText(cost)).toBeNull()
+    const { description, info } = en.settings.changeRequests
+    // Embedded keeps the cost beside the option; standalone has it in help.
+    if (_skin === 'embedded')
+      expect(screen.getByText(`${description} ${cost}`)).toBeTruthy()
+    else {
+      expect(screen.getByText(description)).toBeTruthy()
+      expect(screen.queryByText(cost)).toBeNull()
+    }
     expect((screen.getByRole(role) as HTMLInputElement).disabled).toBe(true)
     fireEvent.click(
       screen.getByRole('button', { name: en.settings.changeRequests.heading })
     )
     const tooltip = await screen.findByRole('tooltip')
-    if (_skin === 'embedded') expect(tooltip.textContent).toBe(cost)
-    else expect(tooltip.textContent).toContain(cost)
+    if (_skin === 'embedded') expect(tooltip.textContent).toBe(info)
+    else {
+      expect(tooltip.textContent).toContain(info)
+      expect(tooltip.textContent).toContain(cost)
+    }
     expect(screen.queryByText(/new messages only/i)).toBeNull()
     expect(screen.queryByText(/fulfillment hold/i)).toBeNull()
     expect(onChange).not.toHaveBeenCalled()

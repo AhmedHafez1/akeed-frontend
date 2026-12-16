@@ -2095,11 +2095,12 @@
   },
   "dashboard": {
     "customerMessages": {
-      "messages": "Messages",
+      "messages": "Customer messages",
       "title": "Customer messages",
       "counts": "{order} · {total} messages · {unread} unread",
-      "header": "Messages · {count} unread",
+      "header": "Customer messages · {count} unread",
       "unread": "Unread",
+      "newDivider": "New messages",
       "dates": "All order dates",
       "include": "Include read",
       "clear": "Clear message filter",
@@ -2631,9 +2632,8 @@
         "empty": "No tips or updates right now"
       },
       "usage": {
-        "trigger": "{count, plural, one {{formatted} message left} other {{formatted} messages left}}",
-        "triggerShort": "{count, plural, one {{formatted} message} other {{formatted} messages}}",
-        "triggerUnknown": "Message usage",
+        "trigger": "Usage",
+        "triggerAria": "{count, plural, one {{formatted} message left} other {{formatted} messages left}}",
         "heading": "Message usage",
         "allowance": {
           "free": "Free messages",
@@ -3216,6 +3216,7 @@
       "automaticUnavailable": "Automatic is unavailable for this store.",
       "automaticSaveUnavailable": "Automatic is unavailable for this store. Choose Manual or Off.",
       "heading": "Request a change",
+      "info": "Allows customers to request changes to their orders directly from the WhatsApp confirmation message.",
       "on": "On",
       "off": "Off",
       "label": "Let customers request a change",
@@ -3235,7 +3236,7 @@
       "examplesHeading": "Message examples",
       "label": "Send thank-you messages",
       "description": "Send one message after a customer confirms or cancels an order.",
-      "planCost": "Each thank-you uses one message from the sending number’s allowance.",
+      "planCost": "Each thank-you message counts toward the sender’s message allowance.",
       "confirmed": "After confirmation",
       "canceled": "After cancellation",
       "unavailable": "Thank-you messages are temporarily unavailable. You can still turn them off.",

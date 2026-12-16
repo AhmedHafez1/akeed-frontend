@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { fireEvent, screen } from '@testing-library/react'
+import { act, fireEvent, screen } from '@testing-library/react'
 import type { RemoteSync } from '@/shared/types/commerce-outcome.model'
 import type { VerificationItem } from '@/features/dashboard/model/dashboard.model'
 import { renderStandalone } from '../shared/standaloneTestUtils'
@@ -178,11 +178,15 @@ describe('store update on the row', () => {
   it('keeps the local badge and adds a line for a failed update', () => {
     renderStandalone(<StatusCell row={verification()} timeZone="UTC" />, 'en')
 
+    // One badge; the failure is an amber icon that says why.
     expect(screen.getByText('Confirmed')).toBeTruthy()
-    expect(screen.getByText('Store not updated')).toBeTruthy()
+    expect(screen.queryByText('Store not updated')).toBeNull()
+    expect(
+      screen.getByRole('button', { name: /^Not updated in your store\. / })
+    ).toBeTruthy()
   })
 
-  it('adds a line in Arabic while the update is pending', () => {
+  it('puts a pending update in the badge tooltip, in Arabic', () => {
     renderStandalone(
       <StatusCell
         row={verification({
@@ -193,7 +197,11 @@ describe('store update on the row', () => {
       'ar'
     )
 
-    expect(screen.getByText('جارٍ تحديث متجرك')).toBeTruthy()
+    expect(screen.queryByText('جارٍ تحديث متجرك')).toBeNull()
+    act(() => screen.getByRole('button').focus())
+    expect(screen.getByRole('tooltip').textContent).toContain(
+      'جارٍ تحديث متجرك'
+    )
   })
 
   it.each([

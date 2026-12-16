@@ -96,10 +96,10 @@ export function SettingsTabs({
               tabIndex={selected ? 0 : -1}
               onClick={() => onSelect(tab)}
               className={cn(
-                'ak-focus text-ak-body rounded-t-ak-control relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 px-3.5 font-semibold whitespace-nowrap motion-safe:transition-colors motion-safe:duration-150',
+                'ak-focus text-ak-body rounded-t-ak-control relative inline-flex h-11 shrink-0 cursor-pointer items-center gap-2 px-3.5 font-semibold whitespace-nowrap after:absolute after:inset-x-2.5 after:bottom-0 after:h-[3px] after:rounded-full motion-safe:transition-colors motion-safe:duration-150',
                 selected
-                  ? 'text-ink after:bg-brand after:absolute after:inset-x-2.5 after:bottom-0 after:h-0.5 after:rounded-full'
-                  : 'text-ink-muted hover:text-ink'
+                  ? 'text-ink after:bg-brand'
+                  : 'text-ink-muted hover:text-ink hover:after:bg-line-strong'
               )}
             >
               {labels[tab]}

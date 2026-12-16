@@ -94,7 +94,46 @@ function base(
     updated_at: at(24 * 2 + index * 5 - 1),
     action_reason: null,
     confirmation_source: 'customer',
+    ...(index < 3
+      ? {
+          customer_messages: {
+            count: [4, 1, 2][index],
+            unread_count: [2, 0, 1][index],
+            latest_received_at: at(index + 1),
+          },
+        }
+      : {}),
     ...overrides,
+  }
+}
+
+/** Customer messages for the first three rows; reading marks them read. */
+const readMessages = new Set<string>()
+function messageHistory(id: string) {
+  const index = Number(id.replace('embedded-', ''))
+  const count = [4, 1, 2][index] ?? 0
+  const unread = [2, 0, 1][index] ?? 0
+  const bodies = [
+    'السلام عليكم، هل يمكن تغيير العنوان؟',
+    'العنوان الجديد: شارع التحرير، الدقي',
+    'ومن فضلك التوصيل بعد الساعة 5',
+    'شكرًا',
+  ]
+  const data = Array.from({ length: count }, (_, i) => {
+    const messageId = `${id}-m${i}`
+    const unreadItem = i >= count - unread && !readMessages.has(messageId)
+    return {
+      id: messageId,
+      body: bodies[i % bodies.length],
+      received_at: at(index + 1 + (count - 1 - i) * 13),
+      merchant_read_at: unreadItem ? null : at(index + 1),
+    }
+  }).reverse()
+  return {
+    data,
+    unread_count: data.filter((m) => !m.merchant_read_at).length,
+    next_cursor: null,
+    reply: { phone: '+201007611456', language: 'ar', shared: false },
   }
 }
 
@@ -751,6 +790,28 @@ export async function embeddedDashboardRequest<T>(
     return { overview: overview() } as T
   if (method === 'GET' && url.pathname === '/api/verifications')
     return list(url) as T
+  if (
+    method === 'GET' &&
+    url.pathname === '/api/verifications/customer-messages/summary'
+  )
+    return {
+      unread_count: ['embedded-0', 'embedded-2'].reduce(
+        (sum, id) => sum + messageHistory(id).unread_count,
+        0
+      ),
+      latest_received_at: at(1),
+    } as T
+  const messages =
+    /^\/api\/verifications\/([^/]+)\/customer-messages(\/read)?$/.exec(
+      url.pathname
+    )
+  if (messages && method === 'GET' && !messages[2])
+    return messageHistory(messages[1]) as T
+  if (messages && method === 'POST' && messages[2]) {
+    for (const id of (body as { message_ids: string[] }).message_ids)
+      readMessages.add(id)
+    return {} as T
+  }
   if (method === 'GET' && url.pathname === '/api/onboarding/billing/plans')
     return shopifyPlans() as T
   if (method === 'GET' && url.pathname === '/api/whatsapp-sender')

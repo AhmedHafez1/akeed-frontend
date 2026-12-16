@@ -1,7 +1,15 @@
 'use client'
 
 import { useId } from 'react'
-import { Banner, BlockStack, Box, Card, Checkbox, Text } from '@shopify/polaris'
+import {
+  Banner,
+  BlockStack,
+  Box,
+  Card,
+  Checkbox,
+  InlineStack,
+  Text,
+} from '@shopify/polaris'
 import { useLocale, useTranslations } from 'next-intl'
 import { getLocaleDirection } from '@/shared/lib/locale'
 import {
@@ -10,6 +18,7 @@ import {
 } from '@/features/settings/domain/thankYouPreview'
 import type { PlanId } from '@/shared/types/planFeatures'
 import { PlanLockLine } from './PlanLock'
+import { SettingsHelp } from './SettingsHelp'
 
 export function ThankYouMessagesCard(
   props: ThankYouMessagesProps & {
@@ -28,9 +37,12 @@ export function ThankYouMessagesCard(
   return (
     <Card>
       <BlockStack gap="400">
-        <Text as="h2" variant="headingMd">
-          {t('heading')}
-        </Text>
+        <InlineStack gap="100" blockAlign="center">
+          <Text as="h2" variant="headingMd">
+            {t('heading')}
+          </Text>
+          <SettingsHelp label={t('heading')} content={t('planCost')} />
+        </InlineStack>
         <BlockStack gap="200">
           <Checkbox
             label={t('label')}
@@ -51,9 +63,9 @@ export function ThankYouMessagesCard(
           <span id={id + '-description'} className="sr-only">
             {t('description')}
           </span>
-          <Text as="p" id={id + '-cost'} variant="bodySm" tone="subdued">
+          <span id={id + '-cost'} className="sr-only">
             {t('planCost')}
-          </Text>
+          </span>
         </BlockStack>
         <Box
           borderBlockStartWidth="025"

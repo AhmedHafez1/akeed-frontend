@@ -25,8 +25,16 @@ export function MessageIndicator({
   const counts = row.customer_messages
   if (!counts?.count || !onOpen)
     return details ? null : (
-      <span className="block min-w-10 text-center opacity-50">—</span>
+      <span
+        className={
+          'text-ink-muted inline-flex items-center justify-center ' +
+          (mobile ? 'min-h-11 min-w-11' : 'h-8 min-w-12')
+        }
+      >
+        —
+      </span>
     )
+  const unread = counts.unread_count > 0
   const count = formatCount(counts.count, locale)
   const label = t('customerMessages.counts', {
     order: formatOrderNumber(row.order_number) ?? '',
@@ -41,29 +49,48 @@ export function MessageIndicator({
       aria-haspopup="dialog"
       title={label}
       className={
-        'ak-focus inline-flex shrink-0 items-center justify-center gap-1 rounded-lg text-sm font-semibold tabular-nums hover:bg-current/5 focus-visible:outline-2 ' +
-        (mobile ? 'size-auto min-h-11 min-w-11 ' : 'min-h-8 min-w-10 ') +
-        (counts.unread_count ? 'text-success' : 'text-ink-muted')
+        'ak-focus inline-flex shrink-0 items-center justify-center gap-1 rounded-lg px-1.5 text-sm tabular-nums focus-visible:outline-2 ' +
+        (mobile ? 'min-h-11 min-w-11 ' : 'h-8 min-w-12 ') +
+        (unread
+          ? 'bg-unread-soft text-unread hover:bg-unread-line/60 font-semibold'
+          : 'text-ink-muted font-medium hover:bg-current/5')
       }
       onClick={(e) => {
         e.stopPropagation()
         onOpen(row)
       }}
     >
-      <MessageCircle className="size-4" aria-hidden />
+      <span className="relative inline-flex">
+        <MessageCircle className="size-4" aria-hidden />
+        {unread && (
+          <span
+            aria-hidden
+            className="bg-unread ring-unread-soft absolute -end-0.5 -top-0.5 size-1.5 rounded-full ring-2"
+          />
+        )}
+      </span>
       {count}
     </button>
   )
 }
 
+/**
+ * The toolbar's "Customer messages" filter toggle, 36px like the other
+ * header controls. Blue only while something is unread; the counter is
+ * hidden at zero so the button reads as a plain, enabled control.
+ */
 export function MessageHeader({
   filter: { mode, change, summary },
+  appearance,
 }: {
   filter: Filter
+  /** Skin-specific box styling (radius, border), so heights line up. */
+  appearance?: string
 }) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
   const count = summary.data?.unread_count
+  const unread = !summary.isError && !!count
   const label = summary.isError
     ? t('customerMessages.error')
     : t('customerMessages.header', {
@@ -80,19 +107,26 @@ export function MessageHeader({
         if (summary.isError) void summary.refetch()
         change(mode ? undefined : 'unread')
       }}
-      className="ak-focus text-ink dark:!text-ink inline-flex min-h-9 shrink-0 items-center gap-1.5 rounded-lg border border-current/20 px-3 text-sm font-medium hover:bg-current/5 focus-visible:outline-2 aria-pressed:bg-current/10"
+      className={
+        'ak-focus rounded-ak-control inline-flex h-9 shrink-0 cursor-pointer items-center gap-2 border px-3 text-sm leading-none font-medium whitespace-nowrap focus-visible:outline-2 aria-pressed:ring-1 aria-pressed:ring-current ' +
+        (unread
+          ? 'bg-unread-soft text-unread border-unread-line hover:bg-unread-line/40 '
+          : 'border-control-border bg-surface-raised text-ink hover:bg-neutral-soft ') +
+        (appearance ?? '')
+      }
     >
-      <MessageCircle aria-hidden className="size-4" />
+      <MessageCircle aria-hidden className="size-4 shrink-0" />
       {t('customerMessages.messages')}
-      <span
-        aria-live="polite"
-        className={count ? 'text-success font-semibold' : ''}
-      >
-        {summary.isError
-          ? '!'
-          : count == null
-            ? '…'
-            : formatCount(count, locale)}
+      <span aria-live="polite" className="contents">
+        {summary.isError ? (
+          <span className="bg-ak-warning-soft text-ak-warning inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold">
+            !
+          </span>
+        ) : unread ? (
+          <span className="bg-unread text-surface-raised inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold tabular-nums">
+            {formatCount(count, locale)}
+          </span>
+        ) : null}
       </span>
     </button>
   )
