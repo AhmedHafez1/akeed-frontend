@@ -83,8 +83,8 @@ export function HeaderTools({
   const unreadTipsLabel = formatCount(unreadTips, locale)
   const showTips = tips.cards.length > 0 || openPanel === 'tips'
 
-  // The button says only "Usage"; the count lives in the panel. Screen
-  // readers still hear how many messages are left, and the tone still warns.
+  // "Usage" with the messages left in a pill that takes the button's tone.
+  // Screen readers hear the full wording; the panel has the details.
   const known = view.kind === 'known' && view.limit > 0
   const unlimited =
     known &&
@@ -92,6 +92,8 @@ export function HeaderTools({
     (view.pools?.ownNumber.remaining ?? 0) > 0
   const remaining = known && !unlimited ? view.remaining : null
   const usageLabel = t('usage.trigger')
+  const usageBadge =
+    remaining === null ? undefined : formatCount(remaining, locale)
   const usageAccessibilityLabel =
     remaining === null
       ? undefined
@@ -108,6 +110,7 @@ export function HeaderTools({
             ref={tipsTriggerRef}
             icon={LightbulbIcon}
             label={t('tips.trigger')}
+            compactLabel
             tone={unreadTips > 0 ? 'magic' : 'neutral'}
             badge={unreadTips > 0 ? unreadTipsLabel : undefined}
             accessibilityLabel={
@@ -140,6 +143,7 @@ export function HeaderTools({
         ref={usageTriggerRef}
         icon={GaugeIcon}
         label={usageLabel}
+        badge={usageBadge}
         accessibilityLabel={usageAccessibilityLabel}
         tone={usageTone(view, extraCarriesOn)}
         loading={view.kind === 'loading'}

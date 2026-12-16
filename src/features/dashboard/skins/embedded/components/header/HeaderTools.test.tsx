@@ -152,11 +152,10 @@ describe('HeaderTools', () => {
     vi.useRealTimers()
   })
 
-  it('shows what is left, with a dialog trigger and no badge', () => {
+  it('shows what is left in a pill beside "Usage", with a dialog trigger', () => {
     renderEmbedded(<Harness />, 'en')
     const trigger = usageTrigger()
-    // The button says only "Usage"; the count is read, and in the panel.
-    expect(trigger.textContent).toBe('Usage')
+    expect(trigger.textContent).toBe('Usage5')
     expect(trigger.getAttribute('aria-label')).toBe('Usage: 5 messages left')
     expect(trigger.getAttribute('aria-haspopup')).toBe('dialog')
     expect(trigger.getAttribute('aria-expanded')).toBe('false')
@@ -199,6 +198,7 @@ describe('HeaderTools', () => {
       />,
       'en'
     )
+    // Unlimited: no count pill.
     expect(usageTrigger().textContent).toBe('Usage')
     fireEvent.click(usageTrigger())
     const dialog = screen.getByRole('dialog', { name: 'Message usage' })
@@ -251,6 +251,7 @@ describe('HeaderTools', () => {
 
     renderEmbedded(<Harness view={exhausted} />, 'en')
     expect(usageTrigger().style.background).toBe(critical)
+    expect(usageTrigger().textContent).toBe('Usage0')
   })
 
   it('shows only the counts below the warning threshold', () => {

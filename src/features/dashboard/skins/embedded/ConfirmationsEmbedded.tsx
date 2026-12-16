@@ -103,6 +103,11 @@ interface ConfirmationsEmbeddedProps {
 }
 
 /** Every COD order we messaged, by outcome, searchable and paged. */
+// The toolbar's shared look in Shopify: the usage button's light 1px border,
+// radius and 13px medium text, so all three controls match.
+const EMBEDDED_CONTROL =
+  '!rounded-(--p-border-radius-200) !text-(length:--p-font-size-325) !font-(--p-font-weight-medium) [&:not([data-unread])]:!border-(--p-color-border)'
+
 export function ConfirmationsEmbedded({
   availability,
   canSubscribe,
@@ -264,8 +269,8 @@ export function ConfirmationsEmbedded({
     mdUp ? content : <OrderCardBox>{content}</OrderCardBox>
 
   const toolbar = (
-    <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between">
-      <div className="akeed-underline-tabs min-w-0">
+    <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-end lg:justify-between lg:pb-0 lg:shadow-[inset_0_-1px_0_var(--p-color-border)]">
+      <div className="akeed-underline-tabs min-w-0 max-lg:-mx-3 max-lg:px-3 max-lg:shadow-[inset_0_-1px_0_var(--p-color-border)]">
         {filter.mode ? (
           <MessageFilterBar filter={messageControls} />
         ) : (
@@ -276,7 +281,7 @@ export function ConfirmationsEmbedded({
           />
         )}
       </div>
-      <div className="flex w-full items-start gap-2 lg:w-auto">
+      <div className="flex w-full items-start gap-2 lg:w-auto lg:pb-2">
         <div className="min-w-0 flex-1 lg:w-80 lg:flex-none">
           <TextField
             label={t('confirmations.search.label')}
@@ -392,7 +397,9 @@ export function ConfirmationsEmbedded({
           <>
             <MessageHeader
               filter={messageControls}
-              appearance="!rounded-(--p-border-radius-200)"
+              appearance={EMBEDDED_CONTROL}
+              // On a phone: the icon and the unread count, so the row fits.
+              labelClassName="max-md:hidden"
             />
             {headerActions}
           </>

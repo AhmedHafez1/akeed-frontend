@@ -59,7 +59,7 @@ export function MainTabsTitle({
             key={id}
             type="button"
             onClick={() => onSelect(id)}
-            className={`${TAB_BOX} cursor-pointer border-transparent bg-transparent text-(--p-color-text-secondary) hover:border-(--p-color-border) hover:text-(--p-color-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--p-color-border-focus)`}
+            className={`${TAB_BOX} cursor-pointer border-transparent bg-transparent text-(--p-color-text-secondary) hover:border-(--p-color-border-hover) hover:text-(--p-color-text) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--p-color-border-focus)`}
           >
             {icon}
             <Text as="span" variant="headingLg" fontWeight="medium">

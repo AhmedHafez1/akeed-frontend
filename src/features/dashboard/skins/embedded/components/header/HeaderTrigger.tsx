@@ -31,6 +31,26 @@ const TONES: Record<HeaderTriggerTone, CSSProperties> = {
   },
 }
 
+// The badge follows the button's tone; only the tips badge (magic) pulses.
+const BADGES: Record<HeaderTriggerTone, CSSProperties> = {
+  neutral: {
+    background: 'var(--p-color-bg-fill-secondary)',
+    color: 'var(--p-color-text)',
+  },
+  warning: {
+    background: 'var(--p-color-bg-fill-caution)',
+    color: 'var(--p-color-text-caution-on-bg-fill)',
+  },
+  critical: {
+    background: 'var(--p-color-bg-fill-critical)',
+    color: 'var(--p-color-text-critical-on-bg-fill)',
+  },
+  magic: {
+    background: 'var(--p-color-bg-fill-magic)',
+    color: 'var(--p-color-text-magic-on-bg-fill)',
+  },
+}
+
 interface HeaderTriggerProps {
   ref?: Ref<HTMLButtonElement>
   icon: IconSource
@@ -39,6 +59,8 @@ interface HeaderTriggerProps {
   controls: string
   tone?: HeaderTriggerTone
   loading?: boolean
+  /** On a phone only the icon and badge show; screen readers still hear the label. */
+  compactLabel?: boolean
   /** A short count beside the label; `accessibilityLabel` must say it too. */
   badge?: string
   accessibilityLabel?: string
@@ -47,8 +69,8 @@ interface HeaderTriggerProps {
 
 /**
  * A labelled header button that opens a panel. The label carries the state
- * (the count), so the tone is never the only signal. The badge pulses a few
- * times when it appears, then stays still.
+ * (the count), so the tone is never the only signal. The tips badge pulses
+ * a few times when it appears, then stays still.
  */
 export function HeaderTrigger({
   ref,
@@ -58,6 +80,7 @@ export function HeaderTrigger({
   controls,
   tone = 'neutral',
   loading,
+  compactLabel,
   badge,
   accessibilityLabel,
   onClick,
@@ -97,14 +120,15 @@ export function HeaderTrigger({
           <Icon source={icon} tone="inherit" />
         )}
       </span>
-      <span className="min-w-0">{label}</span>
+      <span className={compactLabel ? 'min-w-0 max-md:sr-only' : 'min-w-0'}>
+        {label}
+      </span>
       {badge && (
         <span
           aria-hidden="true"
-          className="shrink-0 motion-safe:animate-pulse motion-safe:[animation-iteration-count:3]"
+          className={`shrink-0 tabular-nums ${tone === 'magic' ? 'motion-safe:animate-pulse motion-safe:[animation-iteration-count:3]' : ''}`}
           style={{
-            background: 'var(--p-color-bg-fill-magic)',
-            color: 'var(--p-color-text-magic-on-bg-fill)',
+            ...BADGES[tone],
             borderRadius: 'var(--p-border-radius-full)',
             padding: '0 var(--p-space-150)',
             fontWeight: 'var(--p-font-weight-semibold)',
@@ -114,7 +138,8 @@ export function HeaderTrigger({
         </span>
       )}
       <span
-        className={`shrink-0 transition-transform duration-[120ms] motion-reduce:transition-none ${expanded ? 'rotate-180' : ''}`}
+        // The arrow gives way on a phone so the header row fits.
+        className={`shrink-0 transition-transform duration-[120ms] motion-reduce:transition-none max-md:hidden ${expanded ? 'rotate-180' : ''}`}
         aria-hidden="true"
       >
         <Icon source={ChevronDownIcon} tone="inherit" />

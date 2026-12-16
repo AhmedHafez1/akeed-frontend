@@ -82,10 +82,13 @@ export function MessageIndicator({
 export function MessageHeader({
   filter: { mode, change, summary },
   appearance,
+  labelClassName,
 }: {
   filter: Filter
   /** Skin-specific box styling (radius, border), so heights line up. */
   appearance?: string
+  /** Classes for the visible words, e.g. hidden on a phone (the button keeps its accessible name). */
+  labelClassName?: string
 }) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
@@ -99,6 +102,7 @@ export function MessageHeader({
   return (
     <button
       data-message-header
+      data-unread={unread || undefined}
       type="button"
       aria-pressed={!!mode}
       title={label}
@@ -116,7 +120,7 @@ export function MessageHeader({
       }
     >
       <MessageCircle aria-hidden className="size-4 shrink-0" />
-      {t('customerMessages.messages')}
+      <span className={labelClassName}>{t('customerMessages.messages')}</span>
       <span aria-live="polite" className="contents">
         {summary.isError ? (
           <span className="bg-ak-warning-soft text-ak-warning inline-flex h-5 min-w-5 items-center justify-center rounded-full px-1.5 text-xs font-semibold">
