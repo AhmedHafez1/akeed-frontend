@@ -302,14 +302,17 @@ export function ConfirmationsEmbedded({
           />
         </div>
         {!filter.mode && (
-          <Button
-            icon={ExportIcon}
-            loading={exporter.isExporting}
-            disabled={!list.rows.some((row) => !row.is_test)}
-            onClick={() => void handleExport()}
-          >
-            {t('confirmations.export.button')}
-          </Button>
+          // As tall as the search field beside it, a little wider.
+          <div className="akeed-export-button shrink-0">
+            <Button
+              icon={ExportIcon}
+              loading={exporter.isExporting}
+              disabled={!list.rows.some((row) => !row.is_test)}
+              onClick={() => void handleExport()}
+            >
+              {t('confirmations.export.button')}
+            </Button>
+          </div>
         )}
       </div>
     </div>

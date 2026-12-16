@@ -38,7 +38,7 @@ function FlowRow({
   const percentText = formatPercent(percent, locale)
 
   return (
-    <li className="grid grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] items-center gap-4">
+    <li className="col-span-3 grid grid-cols-subgrid items-center">
       <Text as="span" variant="bodyMd">
         {label}
       </Text>
@@ -129,7 +129,8 @@ export function MessageFlowCard({
           </Text>
         ) : (
           <>
-            <ul className="m-0 flex list-none flex-col gap-3 p-0">
+            {/* One grid for all rows, so the bars start and end together. On a phone the label and count columns are only as wide as their text and the bars take the rest. */}
+            <ul className="m-0 grid list-none grid-cols-[max-content_minmax(0,1fr)_max-content] gap-x-3 gap-y-3 p-0 md:grid-cols-[6.5rem_minmax(0,1fr)_5.5rem] md:gap-x-4">
               <FlowRow
                 label={t('sent')}
                 count={sent}

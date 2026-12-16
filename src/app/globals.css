@@ -880,6 +880,24 @@
 }
 
 /*
+ * The confirmations Export button is as tall as the search field beside it
+ * (36px on a phone, 32px from md) and 5px wider on each side. Polaris halves
+ * the padding on the icon side, physically (left), so both sides are set here,
+ * logically, with enough weight to win.
+ */
+.akeed-export-button .Polaris-Button.Polaris-Button.Polaris-Button {
+  min-height: 2.25rem;
+  padding-inline-start: calc(var(--p-space-150) + 5px);
+  padding-inline-end: calc(var(--p-space-300) + 5px);
+}
+
+@media (min-width: 48em) {
+  .akeed-export-button .Polaris-Button.Polaris-Button.Polaris-Button {
+    min-height: 2rem;
+  }
+}
+
+/*
  * Embedded Polaris tabs (confirmations filters, settings sections), in the
  * look of the main title tabs
  * (`MainTabsTitle`): the open tab is semibold text over a 3px brand
