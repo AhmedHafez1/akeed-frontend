@@ -3,6 +3,7 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react'
 import {
   STANDALONE_SETTINGS_TABS,
+  settingsTabKeyTarget,
   type StandaloneSettingsTabId,
 } from '@/features/settings/domain/settingsTabs'
 import { cn } from '@/shared/lib/utils'
@@ -55,13 +56,7 @@ export function SettingsTabs({
     const focused = tabs.indexOf(document.activeElement as HTMLButtonElement)
     const index = focused >= 0 ? focused : shownTabs.indexOf(active)
     const rtl = getComputedStyle(event.currentTarget).direction === 'rtl'
-    const targets: Record<string, number> = {
-      [rtl ? 'ArrowLeft' : 'ArrowRight']: (index + 1) % count,
-      [rtl ? 'ArrowRight' : 'ArrowLeft']: (index - 1 + count) % count,
-      Home: 0,
-      End: count - 1,
-    }
-    const next = targets[event.key]
+    const next = settingsTabKeyTarget(event.key, index, count, rtl)
     if (next === undefined) return
     event.preventDefault()
     onSelect(shownTabs[next])

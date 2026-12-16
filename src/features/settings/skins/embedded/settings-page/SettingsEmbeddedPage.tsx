@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef } from 'react'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { Banner, BlockStack, Page, Text, Tabs } from '@shopify/polaris'
+import { Banner, BlockStack, Page, Text } from '@shopify/polaris'
 import { useTranslations } from 'next-intl'
 import {
   SETTINGS_FIELD_ID,
@@ -19,7 +19,7 @@ import { useEmbeddedSettings } from '@/features/settings/domain/useEmbeddedSetti
 import { useWhatsappSenderData } from '@/features/whatsapp-connect'
 import { resolvePlanNumber } from '@/features/settings/domain/planNumber'
 import { AppBridgeSaveBar } from '@/shared/ui/app-bridge/AppBridgeSaveBar'
-import styles from './SettingsEmbeddedPage.module.css'
+import { EmbeddedSettingsTabs } from './EmbeddedSettingsTabs'
 import { SettingsEmbeddedSkeleton } from './SettingsEmbeddedSkeleton'
 import { MessageTab } from './MessageTab'
 import { PlanTab } from './PlanTab'
@@ -145,17 +145,16 @@ export function SettingsEmbeddedPage() {
   const data = model.data
   const readOnly = !model.canUpdateConfiguration
   const tabLabel = (tab: SettingsTabId) => t(`tabs.${tab}`)
-  // Polaris renders tab labels as plain text (its `accessibilityLabel` is not
-  // forwarded to the button), so the unsaved-changes dot is part of the name;
-  // the App Bridge save bar announces the unsaved state itself.
-  const tabs = shownTabs.map((tab) => {
-    const hasChanges = isFormTab(tab) && model.dirtyTabs.has(tab)
-    return {
-      id: `settings-tab-${tab}`,
-      panelID: `settings-panel-${tab}`,
-      content: hasChanges ? `${tabLabel(tab)} •` : tabLabel(tab),
-    }
-  })
+  // The unsaved-changes dot is part of the tab's name; the App Bridge save
+  // bar announces the unsaved state itself.
+  const tabNames = Object.fromEntries(
+    shownTabs.map((tab) => [
+      tab,
+      isFormTab(tab) && model.dirtyTabs.has(tab)
+        ? `${tabLabel(tab)} •`
+        : tabLabel(tab),
+    ])
+  ) as Record<SettingsTabId, string>
   const firstDirtyTab = SETTINGS_TABS.filter(isFormTab).find((tab) =>
     model.dirtyTabs.has(tab)
   )
@@ -176,70 +175,70 @@ export function SettingsEmbeddedPage() {
         onDiscard={model.discard}
       />
       <BlockStack gap="400">
-        <div className={styles.tabs + ' akeed-underline-tabs'}>
-          <Tabs
-            tabs={tabs}
-            selected={Math.max(0, shownTabs.indexOf(activeTab))}
-            onSelect={(index) => goToTab(shownTabs[index])}
-          >
-            <PlanUpgradeProvider onUpgrade={() => goToTab('plan')}>
-              <BlockStack gap="400">
-                {readOnly && activeTab !== 'whatsapp' && (
-                  <Banner tone="info">
-                    <p>{t('readOnly')}</p>
-                  </Banner>
-                )}
-                {model.saveError && onFormTab && (
-                  <Banner tone="critical" onDismiss={model.dismissSaveError}>
-                    <p>{model.saveError}</p>
-                  </Banner>
-                )}
-                {!onFormTab && firstDirtyTab && (
-                  <Banner
-                    tone="warning"
-                    action={{
-                      content: t('reviewChanges'),
-                      onAction: () => goToTab(firstDirtyTab),
-                    }}
-                  >
-                    <p>{t('unsavedElsewhere')}</p>
-                  </Banner>
-                )}
+        <EmbeddedSettingsTabs
+          label={t('title')}
+          tabs={shownTabs}
+          active={shownTabs.includes(activeTab) ? activeTab : shownTabs[0]}
+          names={tabNames}
+          onSelect={goToTab}
+        >
+          <PlanUpgradeProvider onUpgrade={() => goToTab('plan')}>
+            <BlockStack gap="400">
+              {readOnly && activeTab !== 'whatsapp' && (
+                <Banner tone="info">
+                  <p>{t('readOnly')}</p>
+                </Banner>
+              )}
+              {model.saveError && onFormTab && (
+                <Banner tone="critical" onDismiss={model.dismissSaveError}>
+                  <p>{model.saveError}</p>
+                </Banner>
+              )}
+              {!onFormTab && firstDirtyTab && (
+                <Banner
+                  tone="warning"
+                  action={{
+                    content: t('reviewChanges'),
+                    onAction: () => goToTab(firstDirtyTab),
+                  }}
+                >
+                  <p>{t('unsavedElsewhere')}</p>
+                </Banner>
+              )}
 
-                {activeTab === 'message' && (
-                  <MessageTab model={model} data={data} readOnly={readOnly} />
-                )}
-                {activeTab === 'timing' && (
-                  <TimingTab
-                    model={model}
-                    data={data}
-                    readOnly={readOnly}
-                    onPreviewMessage={() => goToTab('message')}
-                  />
-                )}
-                {activeTab === 'shipping' && shippingAvailable && (
-                  <ShippingTab model={model} data={data} readOnly={readOnly} />
-                )}
-                {activeTab === 'deposit' && depositAvailable && (
-                  <DepositTab model={model} data={data} readOnly={readOnly} />
-                )}
-                {activeTab === 'plan' && (
-                  <PlanTab
-                    model={model}
-                    data={data}
-                    ownNumber={ownNumber}
-                    onOpenWhatsapp={() => goToTab('whatsapp')}
-                  />
-                )}
-                {activeTab === 'whatsapp' && !whatsappHidden && (
-                  <WhatsappTab
-                    currentPlanId={data.state.billingPlanId ?? 'starter'}
-                  />
-                )}
-              </BlockStack>
-            </PlanUpgradeProvider>
-          </Tabs>
-        </div>
+              {activeTab === 'message' && (
+                <MessageTab model={model} data={data} readOnly={readOnly} />
+              )}
+              {activeTab === 'timing' && (
+                <TimingTab
+                  model={model}
+                  data={data}
+                  readOnly={readOnly}
+                  onPreviewMessage={() => goToTab('message')}
+                />
+              )}
+              {activeTab === 'shipping' && shippingAvailable && (
+                <ShippingTab model={model} data={data} readOnly={readOnly} />
+              )}
+              {activeTab === 'deposit' && depositAvailable && (
+                <DepositTab model={model} data={data} readOnly={readOnly} />
+              )}
+              {activeTab === 'plan' && (
+                <PlanTab
+                  model={model}
+                  data={data}
+                  ownNumber={ownNumber}
+                  onOpenWhatsapp={() => goToTab('whatsapp')}
+                />
+              )}
+              {activeTab === 'whatsapp' && !whatsappHidden && (
+                <WhatsappTab
+                  currentPlanId={data.state.billingPlanId ?? 'starter'}
+                />
+              )}
+            </BlockStack>
+          </PlanUpgradeProvider>
+        </EmbeddedSettingsTabs>
       </BlockStack>
     </Page>
   )
