@@ -835,11 +835,21 @@
 }
 
 /*
- * The header toolbar's controls are all 36px: the period select joins the
- * messages and usage buttons (Polaris's own control height is 32px).
+ * The header toolbar's controls share one look: 36px tall (Polaris's own
+ * control height is 32px), the usage button's 1px light border, and 13px
+ * medium text, like the messages and usage buttons beside the select.
  */
 .akeed-period-select {
   --pg-control-height: 2.25rem;
+}
+
+.akeed-period-select .Polaris-Select__Backdrop {
+  border-width: var(--p-border-width-025);
+  border-color: var(--p-color-border);
+}
+
+.akeed-period-select .Polaris-Select__SelectedOption {
+  font-weight: var(--p-font-weight-medium);
 }
 
 /*
@@ -850,7 +860,7 @@
 .akeed-period-select[data-pointer-focus]
   .Polaris-Select__Input:focus-visible
   ~ .Polaris-Select__Backdrop {
-  border-color: var(--p-color-input-border);
+  border-color: var(--p-color-border);
   background-color: var(--p-color-input-bg-surface);
   outline: none;
 }
@@ -875,8 +885,22 @@
  * (`MainTabsTitle`): the open tab is semibold text over a 3px brand
  * underline, the others secondary text that gains a light underline on
  * hover. Every tab carries the 3px border, so selecting one moves nothing.
- * Keyboard focus keeps Polaris's ring.
+ * The underline sits on the light gray track the toolbar draws, so the
+ * wrapper's bottom padding goes. Keyboard focus keeps Polaris's ring.
  */
+.akeed-underline-tabs .Polaris-Tabs__Wrapper,
+.akeed-underline-tabs .Polaris-Tabs__Outer > .Polaris-Box {
+  padding-bottom: 0;
+}
+
+.akeed-underline-tabs .Polaris-Tabs__Tab {
+  margin-bottom: 0;
+}
+
+.akeed-underline-tabs .Polaris-Tabs__Wrapper {
+  scrollbar-width: none;
+}
+
 .akeed-underline-tabs .Polaris-Tabs__Tab:not([aria-disabled='true']),
 .akeed-underline-tabs
   .Polaris-Tabs__Tab:not([aria-disabled='true']):is(
@@ -893,7 +917,7 @@
 }
 
 .akeed-underline-tabs .Polaris-Tabs__Tab:not([aria-disabled='true']):hover {
-  border-bottom-color: var(--p-color-border);
+  border-bottom-color: var(--p-color-border-hover);
   color: var(--p-color-text);
 }
 

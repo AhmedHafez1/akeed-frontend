@@ -58,11 +58,11 @@ export function ConfirmationsShellSkeleton({
           }
         />
         <Card padding="0">
-          <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-center lg:justify-between">
-            <div className="akeed-underline-tabs min-w-0">
+          <div className="flex flex-col gap-3 p-3 lg:flex-row lg:items-end lg:justify-between lg:pb-0 lg:shadow-[inset_0_-1px_0_var(--p-color-border)]">
+            <div className="akeed-underline-tabs min-w-0 max-lg:-mx-3 max-lg:px-3 max-lg:shadow-[inset_0_-1px_0_var(--p-color-border)]">
               <Tabs tabs={tabs} selected={selected} onSelect={noop} />
             </div>
-            <div className="w-full lg:w-96">
+            <div className="w-full lg:w-96 lg:pb-3">
               <SkeletonBodyText lines={1} />
             </div>
           </div>
