@@ -64,6 +64,12 @@ En Shopify, muestra el avance respecto a las confirmaciones incluidas en tu plan
 > [!WARNING]
 > Si el uso llega a tu límite o tu saldo se agota, las confirmaciones nuevas pueden detenerse hasta la renovación, la mejora del plan o una recarga.
 
+### Dinero ahorrado
+
+Los pedidos cancelados a través de Akeed en el periodo, multiplicados por lo que te cuesta un pedido contra reembolso rechazado (envío de ida y vuelta). Cuenta cada cancelación que gestionó Akeed: por el cliente, sin respuesta, un número sin WhatsApp, un depósito sin pagar o un duplicado que cancelaste. Los pedidos que cancelaste tú en tu tienda no se cuentan.
+
+Hasta que pongas tu propio costo, Akeed usa un costo habitual para tu moneda y marca la cifra como **Estimado**. Los propietarios y administradores pueden elegir **Cambiar** en la tarjeta para indicar su costo real.
+
 ## Cómo leer las tendencias (semanalmente)
 
 Haz una revisión semanal sencilla:

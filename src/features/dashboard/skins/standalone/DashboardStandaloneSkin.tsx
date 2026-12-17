@@ -204,6 +204,8 @@ export function DashboardStandaloneSkin({
           {overview.usage && <UsageBar usage={overview.usage} />}
           <KpiCards
             kpis={overview.kpis}
+            savings={overview.savings}
+            canEditSavings={overview.permissions?.can_edit_settings === true}
             confirmedHref={confirmationsHref('confirmed')}
             canceledHref={confirmationsHref('canceled')}
           />

@@ -13,6 +13,7 @@ import {
   formatPercent,
 } from '@/features/dashboard/lib/orderDisplay'
 import type { DashboardOverview } from '@/features/dashboard/model/dashboard.model'
+import { MoneySavedCard } from './MoneySavedCard'
 
 /**
  * One number and one short detail under a small label. With `href` the whole
@@ -64,13 +65,20 @@ function KpiCard({
   )
 }
 
-/** The three numbers a merchant cares about, in equal columns. */
+/**
+ * The numbers a merchant cares about, in equal columns: two on a tablet,
+ * four on a wide screen. Money saved is absent on older payloads.
+ */
 export function KpiCards({
   kpis,
+  savings,
+  canEditSavings = false,
   confirmedHref,
   canceledHref,
 }: {
   kpis: DashboardOverview['kpis']
+  savings?: DashboardOverview['savings']
+  canEditSavings?: boolean
   confirmedHref?: string
   canceledHref?: string
 }) {
@@ -79,7 +87,12 @@ export function KpiCards({
   const details = useKpiDetails(kpis, { compact: true })
 
   return (
-    <div className="grid gap-4 md:grid-cols-3">
+    <div
+      className={cn(
+        'grid gap-4',
+        savings ? 'md:grid-cols-2 xl:grid-cols-4' : 'md:grid-cols-3'
+      )}
+    >
       <KpiCard
         icon={CheckCheck}
         label={t('confirmed')}
@@ -100,6 +113,7 @@ export function KpiCards({
         value={formatPercent(kpis.confirmation_rate.rate, locale)}
         detail={details.rate}
       />
+      {savings && <MoneySavedCard savings={savings} canEdit={canEditSavings} />}
     </div>
   )
 }
