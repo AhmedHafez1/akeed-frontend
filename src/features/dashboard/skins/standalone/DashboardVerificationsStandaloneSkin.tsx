@@ -23,6 +23,7 @@ import {
 } from '@/features/dashboard/domain/useConfirmationsExport'
 import { useManualConfirmation } from '../../domain/useManualConfirmation'
 import { useShippingResolve } from '../../domain/useShippingResolve'
+import { useHeldOrderRelease } from '../../domain/useHeldOrderRelease'
 import { useOutcomeSyncRetry } from '../../domain/useOutcomeSyncRetry'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import { formatCount } from '../../lib/orderDisplay'
@@ -132,6 +133,13 @@ export function DashboardVerificationsStandaloneSkin({
     }
     dismissFeedback()
   }, [dismissFeedback, feedback, t])
+
+  const heldRelease = useHeldOrderRelease({
+    onDone: (message) =>
+      notify.success({ message, id: 'confirmations-row-action' }),
+    onError: (message) =>
+      notify.error({ message, id: 'confirmations-row-action' }),
+  })
 
   const handleRetry = async (row: VerificationItem) => {
     const result = await list.onRetry(row.id, row.order_id)
@@ -385,6 +393,11 @@ export function DashboardVerificationsStandaloneSkin({
                     void handleToggleAutoCancel(row, action),
                   onMarkShippingDone: (row) =>
                     void shippingResolve.resolve(row.id),
+                  onSendHeld: (row, orderLabel) =>
+                    void heldRelease.release({
+                      verificationId: row.id,
+                      orderLabel,
+                    }),
                 }}
               />
             </>

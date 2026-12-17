@@ -9,6 +9,7 @@ import {
   Loader2,
   MessageCircle,
   PackageX,
+  Send,
   XCircle,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
@@ -23,6 +24,7 @@ import {
   notify,
 } from '@/shared/ui'
 import { useShippingResolve } from '@/features/dashboard/domain/useShippingResolve'
+import { useHeldOrderRelease } from '@/features/dashboard/domain/useHeldOrderRelease'
 import type { NeedsActionRowModel } from '@/features/dashboard/domain/needsActionRow'
 import type { ManualConfirmationTarget } from '@/features/dashboard/domain/useManualConfirmation'
 import { ContactMenuItems } from '../confirmations/ContactMenuItems'
@@ -114,6 +116,96 @@ function ShippingRowActions({
 }
 
 /**
+ * A possible duplicate: "Send confirmation" up front on a card, then the
+ * earlier order and "Cancel order" behind "…".
+ */
+function DuplicateRowActions({
+  duplicate,
+  target,
+  inline,
+  earlierHref,
+  cancelable,
+  onRequestCancel,
+}: {
+  duplicate: NonNullable<NeedsActionRowModel['duplicate']>
+  target: ManualConfirmationTarget
+  inline: boolean
+  earlierHref: string | null
+  cancelable: boolean
+  onRequestCancel: (target: ManualConfirmationTarget) => void
+}) {
+  const tRow = useTranslations('dashboard.standalone.needsAction')
+  const tDuplicate = useTranslations('dashboard.duplicate')
+  const { release, pendingId } = useHeldOrderRelease({
+    onDone: (message) => notify.success({ message, id: 'duplicate-release' }),
+    onError: (message) => notify.error({ message, id: 'duplicate-release' }),
+  })
+  const isSending = pendingId === target.verificationId
+  const send = () => void release(target)
+  return (
+    <div className={cn('flex items-center gap-2', inline && 'justify-end')}>
+      {!inline && duplicate.canSend && (
+        <button
+          type="button"
+          disabled={isSending}
+          onClick={send}
+          className={cn(
+            akButton({ variant: 'tinted', size: 'md' }),
+            'min-w-0 flex-1'
+          )}
+        >
+          {isSending && <Loader2 aria-hidden="true" className="animate-spin" />}
+          <span className="truncate">{tDuplicate('send')}</span>
+        </button>
+      )}
+      <DropdownMenu modal={false}>
+        <DropdownMenuTrigger asChild>
+          <button
+            type="button"
+            aria-label={tRow('more', { order: target.orderLabel })}
+            aria-busy={isSending || undefined}
+            className={akButton({
+              variant: inline ? 'ghost' : 'secondary',
+              size: inline ? 'iconTable' : 'iconMd',
+            })}
+          >
+            <Ellipsis aria-hidden="true" />
+          </button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end">
+          {inline && duplicate.canSend && (
+            <DropdownMenuItem disabled={isSending} onSelect={send}>
+              <Send aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+              {tDuplicate('send')}
+            </DropdownMenuItem>
+          )}
+          {earlierHref && duplicate.earlierLabel && (
+            <DropdownMenuItem asChild>
+              <Link href={earlierHref}>
+                <List aria-hidden="true" className="size-4" />
+                {tDuplicate('viewEarlier', { order: duplicate.earlierLabel })}
+              </Link>
+            </DropdownMenuItem>
+          )}
+          {cancelable && (
+            <>
+              <DropdownMenuSeparator />
+              <DropdownMenuItem
+                destructive
+                onSelect={() => onRequestCancel(target)}
+              >
+                <XCircle aria-hidden="true" className="size-4" />
+                {tRow('cancel')}
+              </DropdownMenuItem>
+            </>
+          )}
+        </DropdownMenuContent>
+      </DropdownMenu>
+    </div>
+  )
+}
+
+/**
  * A needs-action row's actions, laid out like the confirmations table's: in
  * the table every action sits behind one labelled "more" menu; on a card
  * Confirm and WhatsApp sit up front at 40px and the menu keeps the rest.
@@ -126,6 +218,7 @@ export function NeedsActionRowActions({
   handleHref,
   onRequestConfirm,
   onRequestCancel,
+  earlierHref = null,
   layout = 'inline',
 }: {
   row: NeedsActionRowModel
@@ -134,6 +227,8 @@ export function NeedsActionRowActions({
   listHref: string
   /** Opens the order's change request; used only for such a row. */
   handleHref: string
+  /** Opens the earlier order of a possible duplicate; null without one. */
+  earlierHref?: string | null
   onRequestConfirm: (target: ManualConfirmationTarget) => void
   onRequestCancel: (target: ManualConfirmationTarget) => void
   layout?: 'inline' | 'stacked'
@@ -157,6 +252,19 @@ export function NeedsActionRowActions({
         whatsappLabel={whatsappLabel}
         inline={inline}
         listHref={listHref}
+      />
+    )
+  }
+
+  if (row.duplicate) {
+    return (
+      <DuplicateRowActions
+        duplicate={row.duplicate}
+        target={target}
+        inline={inline}
+        earlierHref={earlierHref}
+        cancelable={row.cancelable}
+        onRequestCancel={onRequestCancel}
       />
     )
   }

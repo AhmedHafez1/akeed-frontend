@@ -1276,6 +1276,7 @@
       "queued": "قطار میں",
       "sending": "بھیجا جا رہا ہے…",
       "blocked": "بھیجنے کا منتظر",
+      "on_hold": "ممکنہ ڈپلیکیٹ",
       "awaiting_deposit": "پیشگی رقم کا انتظار"
     },
     "descriptions": {
@@ -1294,7 +1295,20 @@
       "queued": "بھیجنے کا عمل شروع ہو چکا ہے اور یہ آرڈر قطار میں ہے۔ اس کا پیغام چند منٹ میں چلا جائے گا۔",
       "sending": "تصدیق کی درخواست ابھی کسٹمر کو بھیجی جا رہی ہے۔",
       "blocked": "ابھی نہیں بھیجا گیا: آپ کے پلان کی تصدیقیں یا آپ کا بیلنس ختم ہو گیا۔ دوبارہ بھیجنا ممکن ہوتے ہی اکید اسے خود بھیج دے گا، اور تب تک کچھ نہیں کاٹا جائے گا۔",
+      "on_hold": "ابھی نہیں بھیجا گیا: پچھلے 24 گھنٹوں کے ایک پرانے آرڈر جیسا فون اور کل رقم۔ تصدیق بھیجیں یا آرڈر منسوخ کریں۔",
       "awaiting_deposit": "گاہک نے تصدیق کر دی۔ آرڈر پیشگی رقم پر آپ کے فیصلے کا منتظر ہے۔"
+    },
+    "duplicate": {
+      "send": "تصدیق بھیجیں",
+      "sent": "{order} کی تصدیق بھیجی جا رہی ہے",
+      "viewEarlier": "{order} دیکھیں",
+      "of": "<link>{order}</link> کا",
+      "errors": {
+        "notOnHold": "یہ آرڈر اب روکا ہوا نہیں ہے",
+        "tryAgain": "ابھی نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں",
+        "readOnly": "یہ صرف اسٹور کا مالک یا ایڈمن کر سکتا ہے۔",
+        "generic": "تصدیق نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -1489,6 +1503,9 @@
           "delivery_failed": "پہنچا نہیں: {reason}",
           "send_failed": "پیغام نہیں بھیجا گیا",
           "no_whatsapp": "واٹس ایپ پیغام نہیں پہنچا · کسٹمر کو کال کریں",
+          "possible_duplicate": "{order} جیسا فون اور کل رقم، {hours, plural, =0 {ایک گھنٹے سے کم پہلے} one {# گھنٹہ پہلے} other {# گھنٹے پہلے}}",
+          "possible_duplicate_untimed": "{order} جیسا فون اور کل رقم",
+          "possible_duplicate_fallback": "ایک پچھلا آرڈر",
           "auto_cancel_failed": "خودکار منسوخی ناکام رہی",
           "late_reply_after_auto_cancel": "منسوخی کے بعد تصدیق کی",
           "delivery_request": "کسٹمر کی درخواست · {date}",
@@ -1622,13 +1639,15 @@
           "canceledByCustomer": "کسٹمر کی طرف سے",
           "canceledNoReply": "کسٹمر کا جواب نہیں آیا",
           "canceledNoWhatsApp": "واٹس ایپ پیغام نہیں پہنچا",
+          "canceledDuplicate": "ڈپلیکیٹ آرڈر",
           "canceledAutomatically": "تصدیق کی کوششوں کے بعد کوئی جواب نہیں",
           "canceledForNoReply": "جواب نہ ملنے پر منسوخ",
           "lateReplyAfterAutoCancel": "منسوخی کے بعد کسٹمر نے تصدیق کی",
           "followUpSent": "یاد دہانی بھیج دی گئی",
           "sendsAt": "{time} بھیجا جائے گا",
           "callCustomer": "کسٹمر کو کال کریں",
-          "waitingForCapacity": "پلان یا بیلنس ختم"
+          "waitingForCapacity": "پلان یا بیلنس ختم",
+          "possibleDuplicate": "{order} جیسا فون اور کل رقم"
         },
         "tooltip": {
           "scheduledFor": "{time} کے لیے شیڈول شدہ",
@@ -1638,10 +1657,12 @@
           "canceledByCustomer": "کسٹمر نے منسوخ کیا · {time}",
           "canceledNoReply": "منسوخ: کسٹمر کا جواب نہیں آیا · {time}",
           "canceledNoWhatsApp": "منسوخ: واٹس ایپ پیغام نہیں پہنچا · {time}",
+          "canceledDuplicate": "ڈپلیکیٹ آرڈر کے طور پر منسوخ · {time}",
           "canceledAutomatically": "خودکار منسوخ: کوئی جواب نہیں · {time}",
           "canceledInStore": "Shopify میں منسوخ ہوا · {time}",
           "failed": "بھیجنے میں ناکامی: {reason}",
           "blocked": "بھیجنے کا منتظر: پلان یا بیلنس ختم",
+          "possibleDuplicate": "{order} جیسا فون اور کل رقم۔ کچھ نہیں بھیجا گیا۔",
           "noReplySince": "{time} سے کوئی جواب نہیں",
           "changeRequested": "تبدیلی کی درخواست · {time}",
           "reminderAt": "یاد دہانی {time} کے لیے شیڈول شدہ",
@@ -1658,6 +1679,8 @@
           "notSent": "پیغام نہیں بھیجا گیا"
         },
         "blocked": "بھیجنے کا منتظر",
+        "possibleDuplicate": "ممکنہ ڈپلیکیٹ",
+        "duplicateFallback": "ایک پچھلا آرڈر",
         "reschedule": "دستیاب نہیں",
         "changeAddress": "پتہ تبدیل کریں",
         "deposit": {

@@ -1,4 +1,5 @@
 import { depositStatusKind, type DepositStatusKind } from '@/features/deposits'
+import { formatOrderNumber } from '../lib/orderDisplay'
 import type { VerificationItem } from '../model/dashboard.model'
 import { deliveryFailureKey } from './deliveryFailure'
 import { isShippingReason, isShippingSent } from './shippingStatus'
@@ -118,7 +119,9 @@ export function resolveRowStatus(
                 ? 'sub.canceledNoReply'
                 : row.cancellation_source === 'merchant_no_whatsapp'
                   ? 'sub.canceledNoWhatsApp'
-                  : 'sub.canceledByCustomer',
+                  : row.cancellation_source === 'merchant_duplicate'
+                    ? 'sub.canceledDuplicate'
+                    : 'sub.canceledByCustomer',
       }
     case 'failed':
       return {
@@ -137,6 +140,15 @@ export function resolveRowStatus(
         tone: 'warning',
         kind: 'noWhatsApp',
         sub: 'sub.callCustomer',
+      }
+    case 'on_hold':
+      // Same phone and total as an earlier order: nothing sent until the
+      // merchant sends or cancels it.
+      return {
+        badge: 'possibleDuplicate',
+        tone: 'warning',
+        kind: 'needsAction',
+        sub: 'sub.possibleDuplicate',
       }
     case 'blocked':
       // Out of allowance or credits; Akeed sends it once capacity returns.
@@ -193,4 +205,9 @@ export function canSendShippingInfo(row: VerificationItem): boolean {
   return (
     row.status === 'confirmed' && !row.is_test && !isShippingSent(row.shipping)
   )
+}
+
+/** The earlier order a held row may duplicate ("#1041"), or null. */
+export function duplicateOrderLabel(row: VerificationItem): string | null {
+  return formatOrderNumber(row.duplicate_of?.order_number ?? null)
 }

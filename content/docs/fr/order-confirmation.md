@@ -51,6 +51,7 @@ La confirmation des commandes aide à réduire les deux.
 | Non distribué sur WhatsApp | WhatsApp n’a pas pu remettre le message au numéro du client. Akeed n’envoie pas de rappel et ne compte pas ce message dans votre consommation. | Appelez le client, puis confirmez ou annulez la commande manuellement. |
 | En attente d’envoi | Les confirmations de votre forfait ou votre solde sont épuisés. Le message n’a pas été envoyé et rien n’est facturé. | Changez de forfait ou rechargez votre solde. Akeed enverra le message automatiquement. |
 | Échec | L’envoi a échoué ou a été bloqué. | Vérifiez la qualité du numéro, l’utilisation du forfait ou le solde, et les paramètres. |
+| Doublon possible | Le client a passé une autre commande avec le même téléphone et le même total dans les dernières 24 heures. Akeed a retenu celle-ci : rien n’a été envoyé ni facturé. | Comparez-la avec la commande précédente, puis envoyez la confirmation ou annulez la commande. |
 
 ## Routine pratique pour le marchand
 
@@ -120,6 +121,10 @@ WhatsApp donne la même réponse pour trois raisons et ne précise pas laquelle�
 Les nouvelles commandes sont toujours reçues, mais leurs messages attendent avec le statut **En attente d’envoi**, et un bandeau rouge sur le tableau de bord indique combien attendent et ce que vous pouvez faire. Rien n’est facturé pour elles. Dès que vous changez de forfait, rechargez votre solde ou que votre quota est renouvelé, Akeed les envoie automatiquement, de la plus ancienne à la plus récente, en respectant le délai d’envoi et les heures de silence. Une commande qui attend plus de 24 heures n’est pas envoyée d’elle-même : elle passe dans **À traiter**, où vous pouvez la confirmer, l’annuler ou la relancer.
 
 Sur un forfait Shopify payant, le bandeau propose aussi un bouton de renouvellement au nom de votre forfait, par exemple **Renouveler Basic maintenant**. Vous approuvez à nouveau votre forfait actuel dans Shopify, et une nouvelle période de 30 jours démarre aussitôt avec le quota complet : les commandes en attente partent. Les messages restants de l’ancienne période ne sont pas reportés. Le même bouton figure sur votre forfait actuel dans **Paramètres → Forfait**.
+
+### Qu’est-ce qu’un doublon possible ?
+
+Quand une nouvelle commande a le même numéro de téléphone et le même total qu’une autre commande de votre boutique des dernières 24 heures, Akeed la retient comme **Doublon possible** au lieu d’écrire deux fois au client. Rien n’est envoyé ni facturé. Vous la trouvez dans **À traiter**, avec le numéro de la commande précédente à côté. Choisissez **Envoyer la confirmation** pour l’envoyer comme d’habitude, ou **Annuler la commande** pour l’annuler. Elle reste retenue jusqu’à votre choix. Les commandes d’un import de fichier ne sont pas retenues, car l’import affiche déjà les doublons possibles avant l’envoi.
 
 ### Où régler les délais et la relance ?
 

@@ -51,6 +51,7 @@ La confirmación de pedidos ayuda a reducir ambos.
 | No entregado en WhatsApp | WhatsApp no pudo entregar el mensaje al número del cliente. Akeed no envía recordatorio y no cuenta el mensaje en tu uso. | Llama al cliente y después confirma o cancela el pedido manualmente. |
 | En espera de envío | Se agotaron las confirmaciones de tu plan o tu saldo, así que el mensaje no se envió. No se cobra nada. | Mejora tu plan o recarga el saldo. Akeed lo enviará automáticamente. |
 | Fallido | El envío falló o fue bloqueado. | Revisa la calidad del teléfono, el uso del plan o el saldo, y la configuración. |
+| Posible duplicado | El cliente hizo otro pedido con el mismo teléfono y total en las últimas 24 horas. Akeed retuvo este: no se envió ni se cobró nada. | Compáralo con el pedido anterior y luego envía la confirmación o cancela el pedido. |
 
 ## Flujo de trabajo práctico para el comerciante
 
@@ -120,6 +121,10 @@ WhatsApp da la misma respuesta por tres motivos y no dice cuál es: el número n
 Los pedidos nuevos se siguen recibiendo, pero sus mensajes quedan con el estado **En espera de envío**, y un aviso rojo en el panel muestra cuántos esperan y qué puedes hacer. No se cobra nada por ellos. En cuanto mejoras tu plan, recargas el saldo o tu cupo se renueva, Akeed los envía automáticamente, empezando por el más antiguo y respetando el retraso de envío y las horas de silencio. Un pedido que espera más de 24 horas no se envía solo: pasa a **Requieren acción**, donde puedes confirmarlo, cancelarlo o reintentarlo.
 
 En un plan de pago de Shopify, el aviso también ofrece un botón de renovación con el nombre de tu plan, por ejemplo **Renovar Basic ahora**. Apruebas de nuevo tu plan actual en Shopify y empieza en el acto un nuevo periodo de 30 días con la asignación completa, así que los pedidos en espera se envían. Los mensajes que quedan del periodo anterior no se acumulan. El mismo botón está en tu plan actual en **Configuración → Plan**.
+
+### ¿Qué es un posible duplicado?
+
+Cuando un pedido nuevo tiene el mismo teléfono y el mismo total que otro pedido de tu tienda de las últimas 24 horas, Akeed lo retiene como **Posible duplicado** en lugar de escribir dos veces al cliente. No se envía ni se cobra nada. Lo encuentras en **Requieren acción**, con el número del pedido anterior al lado. Elige **Enviar confirmación** para enviarlo como siempre, o **Cancelar pedido** para cancelarlo. Queda retenido hasta que elijas. Los pedidos de una importación de archivo no se retienen, porque la importación ya muestra los posibles duplicados antes de enviar.
 
 ### ¿Dónde se ajustan los tiempos y el recordatorio?
 

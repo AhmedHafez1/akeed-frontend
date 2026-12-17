@@ -4,6 +4,7 @@ import { NotificationIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import {
+  duplicateOrderLabel,
   isNeedsActionRow,
   resolveRowStatus,
 } from '../../../../domain/confirmationRowStatus'
@@ -43,6 +44,7 @@ const EXPLAINED_ON_CARD: ReadonlySet<string> = new Set([
   'blocked',
   'scheduled',
   'confirmedAfterCancel',
+  'possibleDuplicate',
 ])
 
 function StatusNote({
@@ -59,7 +61,12 @@ function StatusNote({
   return (
     <>
       {view.sub && EXPLAINED_ON_CARD.has(view.badge) && (
-        <OrderCardNote>{t(view.sub, { time })}</OrderCardNote>
+        <OrderCardNote>
+          {t(view.sub, {
+            time,
+            order: duplicateOrderLabel(row) ?? t('duplicateFallback'),
+          })}
+        </OrderCardNote>
       )}
     </>
   )

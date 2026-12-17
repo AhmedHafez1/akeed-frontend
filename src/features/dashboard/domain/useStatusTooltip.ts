@@ -3,7 +3,7 @@
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import type { VerificationItem } from '../model/dashboard.model'
-import { resolveRowStatus } from './confirmationRowStatus'
+import { duplicateOrderLabel, resolveRowStatus } from './confirmationRowStatus'
 import { formatTooltipDateTime, getStatusTimestamp } from './verificationRow'
 
 /** Which tooltip sentence a settled row's sub-line stands for. */
@@ -16,6 +16,7 @@ const CANCELED_TOOLTIPS: Record<string, string> = {
   'sub.canceledInStore': 'canceledInStore',
   'sub.canceledNoReply': 'canceledNoReply',
   'sub.canceledNoWhatsApp': 'canceledNoWhatsApp',
+  'sub.canceledDuplicate': 'canceledDuplicate',
 }
 
 /**
@@ -75,6 +76,10 @@ export function useStatusTooltip(
       return sub ? t('tooltip.failed', { reason: t(sub) }) : undefined
     case 'blocked':
       return t('tooltip.blocked')
+    case 'possibleDuplicate':
+      return t('tooltip.possibleDuplicate', {
+        order: duplicateOrderLabel(row) ?? t('duplicateFallback'),
+      })
     case 'noReply':
       return time ? t('tooltip.noReplySince', { time }) : undefined
     default:
