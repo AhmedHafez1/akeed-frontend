@@ -64,6 +64,12 @@ Considérez-le comme un signal opérationnel, pas seulement comme une informatio
 > [!WARNING]
 > Si l’utilisation atteint votre limite ou si votre solde est épuisé, les nouvelles confirmations peuvent s’arrêter jusqu’au renouvellement, à un changement de forfait ou à un recharge du solde.
 
+### Argent économisé
+
+Les commandes annulées via Akeed sur la période, multipliées par le coût d’une commande en paiement à la livraison refusée (livraison aller et retour). Toute annulation gérée par Akeed compte : par le client, sans réponse, un numéro absent de WhatsApp, un acompte non payé ou un doublon que vous avez annulé. Les commandes que vous avez annulées vous-même dans votre boutique ne comptent pas.
+
+Tant que vous n’avez pas indiqué votre coût, Akeed utilise un coût courant pour votre devise et marque le montant **Estimation**. Les propriétaires et administrateurs peuvent choisir **Modifier** sur la carte pour saisir leur coût réel.
+
 ## Comment lire les tendances (chaque semaine)
 
 Adoptez une revue hebdomadaire simple :

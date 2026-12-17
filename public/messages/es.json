@@ -1298,6 +1298,25 @@
       "on_hold": "Aún no se envió: mismo teléfono y total que un pedido anterior de las últimas 24 horas. Envía la confirmación o cancela el pedido.",
       "awaiting_deposit": "El cliente confirmó. El pedido espera tu decisión sobre el depósito."
     },
+    "savings": {
+      "title": "Dinero ahorrado",
+      "count": "{count, plural, one {# pedido} other {# pedidos}}",
+      "none": "Sin pedidos cancelados",
+      "estimate": "Estimado",
+      "change": "Cambiar",
+      "changeLabel": "Cambiar el costo de un pedido rechazado",
+      "addCost": "Añade tu costo",
+      "field": "Costo de un pedido rechazado",
+      "hint": "Envío de ida y vuelta",
+      "save": "Guardar",
+      "cancel": "Cancelar",
+      "saved": "Costo guardado",
+      "errors": {
+        "invalid": "Ingresa un monto mayor que 0",
+        "readOnly": "Solo el propietario de la tienda o un administrador puede hacer esto.",
+        "generic": "No se pudo guardar el costo. Inténtalo de nuevo"
+      }
+    },
     "duplicate": {
       "send": "Enviar confirmación",
       "sent": "Enviando la confirmación de {order}",

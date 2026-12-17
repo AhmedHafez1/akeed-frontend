@@ -2520,6 +2520,25 @@
       "on_hold": "Not sent yet: same phone and total as an earlier order from the last 24 hours. Send the confirmation or cancel the order.",
       "awaiting_deposit": "The customer confirmed. The order waits for your deposit decision."
     },
+    "savings": {
+      "title": "Money saved",
+      "count": "{count, plural, one {# order} other {# orders}}",
+      "none": "No canceled orders",
+      "estimate": "Estimate",
+      "change": "Change",
+      "changeLabel": "Change the cost of one refused order",
+      "addCost": "Add your cost",
+      "field": "Cost of one refused order",
+      "hint": "Shipping out and back",
+      "save": "Save",
+      "cancel": "Cancel",
+      "saved": "Cost saved",
+      "errors": {
+        "invalid": "Enter an amount above 0",
+        "readOnly": "Only the store owner or an admin can do this.",
+        "generic": "Couldn’t save the cost. Try again"
+      }
+    },
     "duplicate": {
       "send": "Send confirmation",
       "sent": "Sending the confirmation for {order}",

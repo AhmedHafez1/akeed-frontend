@@ -64,6 +64,12 @@ Use this as an operations signal, not only billing info.
 > [!WARNING]
 > If usage reaches your limit or your balance runs out, new confirmations may stop until renewal, upgrade or a top-up.
 
+### Money Saved
+
+The orders canceled through Akeed in the period, multiplied by what one refused cash-on-delivery order costs you (shipping out and back). It counts every cancellation Akeed handled: by the customer, after no reply, a number not on WhatsApp, an unpaid deposit, or a duplicate you canceled. Orders you canceled in your store yourself are not counted.
+
+Until you set your own cost, Akeed uses a typical cost for your currency and marks the figure **Estimate**. Owners and admins can select **Change** on the card to enter their real cost.
+
 ## How To Read Trends (Weekly)
 
 Use a simple weekly review:

@@ -1298,6 +1298,25 @@
       "on_hold": "Pas encore envoyé : même téléphone et même total qu’une commande précédente des dernières 24 heures. Envoyez la confirmation ou annulez la commande.",
       "awaiting_deposit": "Le client a confirmé. La commande attend votre décision sur l’acompte."
     },
+    "savings": {
+      "title": "Argent économisé",
+      "count": "{count, plural, one {# commande} other {# commandes}}",
+      "none": "Aucune commande annulée",
+      "estimate": "Estimation",
+      "change": "Modifier",
+      "changeLabel": "Modifier le coût d’une commande refusée",
+      "addCost": "Ajoutez votre coût",
+      "field": "Coût d’une commande refusée",
+      "hint": "Livraison aller et retour",
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "saved": "Coût enregistré",
+      "errors": {
+        "invalid": "Saisissez un montant supérieur à 0",
+        "readOnly": "Seul le propriétaire de la boutique ou un administrateur peut faire cela.",
+        "generic": "Impossible d’enregistrer le coût. Réessayez"
+      }
+    },
     "duplicate": {
       "send": "Envoyer la confirmation",
       "sent": "Envoi de la confirmation de {order}",
