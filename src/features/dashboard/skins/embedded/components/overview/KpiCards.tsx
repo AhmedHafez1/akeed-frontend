@@ -5,6 +5,7 @@ import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { useKpiDetails } from '../../../../domain/useKpiDetails'
 import { formatCount, formatPercent } from '../../../../lib/orderDisplay'
 import type { DashboardOverview } from '../../../../model/dashboard.model'
+import { MoneySavedCard } from './MoneySavedCard'
 
 function KpiCard({
   title,
@@ -34,14 +35,28 @@ function KpiCard({
   )
 }
 
-/** The three numbers a merchant cares about, in equal columns. */
-export function KpiCards({ kpis }: { kpis: DashboardOverview['kpis'] }) {
+/**
+ * The numbers a merchant cares about, in equal columns: two on a tablet,
+ * four on a wide screen. Money saved is absent on older payloads.
+ */
+export function KpiCards({
+  kpis,
+  savings,
+  canEditSavings = false,
+}: {
+  kpis: DashboardOverview['kpis']
+  savings?: DashboardOverview['savings']
+  canEditSavings?: boolean
+}) {
   const t = useTranslations('dashboard.overview.kpis')
   const { locale } = useLocaleInfo()
   const details = useKpiDetails(kpis)
 
   return (
-    <InlineGrid columns={{ xs: 1, md: 3 }} gap="400">
+    <InlineGrid
+      columns={savings ? { xs: 1, md: 2, xl: 4 } : { xs: 1, md: 3 }}
+      gap="400"
+    >
       <KpiCard
         title={t('confirmed.title')}
         value={formatCount(kpis.confirmed.count, locale)}
@@ -57,6 +72,7 @@ export function KpiCards({ kpis }: { kpis: DashboardOverview['kpis'] }) {
         value={formatPercent(kpis.confirmation_rate.rate, locale)}
         detail={details.rate}
       />
+      {savings && <MoneySavedCard savings={savings} canEdit={canEditSavings} />}
     </InlineGrid>
   )
 }

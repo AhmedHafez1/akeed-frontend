@@ -64,6 +64,12 @@ Bunu yalnızca bir faturalandırma bilgisi olarak değil, operasyonel bir sinyal
 > [!WARNING]
 > Kullanım sınırınıza ulaşırsa ya da bakiyeniz biterse, yenileme, plan yükseltme veya bakiye yüklemeye kadar yeni onaylar durabilir.
 
+### Tasarruf Edilen Para
+
+Dönem içinde Akeed üzerinden iptal edilen siparişler, reddedilen bir kapıda ödeme siparişinin size maliyetiyle (gidiş ve dönüş kargo) çarpılır. Akeed’in yürüttüğü her iptal sayılır: müşteri tarafından, yanıt gelmediği için, WhatsApp’ta olmayan bir numara, ödenmeyen bir kapora veya iptal ettiğiniz bir mükerrer sipariş. Mağazanızda kendiniz iptal ettiğiniz siparişler sayılmaz.
+
+Kendi maliyetinizi girene kadar Akeed para biriminiz için olağan bir maliyet kullanır ve tutarı **Tahmini** olarak işaretler. Sahipler ve yöneticiler gerçek maliyetlerini girmek için karttaki **Değiştir**’i seçebilir.
+
 ## Eğilimler Nasıl Okunur (Haftalık)
 
 Basit bir haftalık değerlendirme yapın:

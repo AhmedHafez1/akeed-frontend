@@ -546,8 +546,29 @@ export type DashboardOverview = {
     reason?: NeedsActionReasonFilter
     items: NeedsActionItem[]
   }
-  /** Whether this user may confirm orders by hand (viewers may not). */
-  permissions?: { can_confirm_orders: boolean }
+  /**
+   * What the orders canceled through Akeed saved the store. The cost is null
+   * when the store set none and its currency has no default. Absent on
+   * older payloads.
+   */
+  savings?: MoneySaved
+  /** What this user may do (viewers may not). */
+  permissions?: { can_confirm_orders: boolean; can_edit_settings?: boolean }
+}
+
+/** One refused COD order's cost: the merchant's own, or a currency default. */
+export type RefusedOrderCost = {
+  amount: number
+  currency: string
+  source: 'merchant' | 'default'
+}
+
+export type MoneySaved = {
+  orders: number
+  cost: RefusedOrderCost | null
+  amount: number | null
+  /** The currency a cost is entered in; null before the store has orders. */
+  currency: string | null
 }
 
 export type DashboardOverviewResponse = {

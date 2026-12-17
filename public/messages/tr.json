@@ -1298,6 +1298,25 @@
       "on_hold": "Henüz gönderilmedi: son 24 saatteki önceki bir siparişle aynı telefon ve tutar. Onayı gönderin veya siparişi iptal edin.",
       "awaiting_deposit": "Müşteri onayladı. Sipariş kapora kararınızı bekliyor."
     },
+    "savings": {
+      "title": "Tasarruf edilen para",
+      "count": "{count, plural, one {# sipariş} other {# sipariş}}",
+      "none": "İptal edilen sipariş yok",
+      "estimate": "Tahmini",
+      "change": "Değiştir",
+      "changeLabel": "Reddedilen bir siparişin maliyetini değiştir",
+      "addCost": "Maliyetinizi ekleyin",
+      "field": "Reddedilen bir siparişin maliyeti",
+      "hint": "Gidiş ve dönüş kargo",
+      "save": "Kaydet",
+      "cancel": "İptal",
+      "saved": "Maliyet kaydedildi",
+      "errors": {
+        "invalid": "0’dan büyük bir tutar girin",
+        "readOnly": "Bunu yalnızca mağaza sahibi veya bir yönetici yapabilir.",
+        "generic": "Maliyet kaydedilemedi. Tekrar deneyin"
+      }
+    },
     "duplicate": {
       "send": "Onayı gönder",
       "sent": "{order} için onay gönderiliyor",

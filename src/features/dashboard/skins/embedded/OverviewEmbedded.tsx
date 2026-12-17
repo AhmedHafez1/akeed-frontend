@@ -176,7 +176,11 @@ export function OverviewEmbedded({
         </Banner>
       ) : (
         <BlockStack gap="400">
-          <KpiCards kpis={overview.kpis} />
+          <KpiCards
+            kpis={overview.kpis}
+            savings={overview.savings}
+            canEditSavings={overview.permissions?.can_edit_settings === true}
+          />
           <NeedsActionCard
             needsAction={needsFilter.needsAction ?? overview.needs_action}
             receiptsToReview={needsFilter.receiptsToReview}

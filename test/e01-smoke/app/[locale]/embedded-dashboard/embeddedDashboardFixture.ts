@@ -637,8 +637,34 @@ function overview(): DashboardOverview {
         change_request: row.change_request ?? null,
       })),
     },
-    permissions: { can_confirm_orders: canWrite() },
+    savings: savings(canceled),
+    permissions: {
+      can_confirm_orders: canWrite(),
+      can_edit_settings: canWrite(),
+    },
     capacity: capacity(),
+  }
+}
+
+/** The merchant's own cost, once saved on the card. */
+let refusedOrderCost: { amount: number; currency: string } | null = null
+
+/**
+ * Money saved: an EGP estimate by default, `?scenario=no-default-cost` for a
+ * currency with no default (USD) and `empty` for zero orders.
+ */
+function savings(canceled: number): DashboardOverview['savings'] {
+  const currency = scenario() === 'no-default-cost' ? 'USD' : 'EGP'
+  const cost = refusedOrderCost
+    ? { ...refusedOrderCost, source: 'merchant' as const }
+    : currency === 'EGP'
+      ? { amount: 80, currency, source: 'default' as const }
+      : null
+  return {
+    orders: canceled,
+    cost,
+    amount: cost ? canceled * cost.amount : null,
+    currency: cost?.currency ?? currency,
   }
 }
 
@@ -786,6 +812,10 @@ export async function embeddedDashboardRequest<T>(
     return {
       extraMessages: updateExtraMessages(method, body),
     } as T
+  if (method === 'PUT' && url.pathname === '/api/savings/refused-order-cost') {
+    refusedOrderCost = body as { amount: number; currency: string }
+    return { cost: { ...refusedOrderCost, source: 'merchant' } } as T
+  }
   if (method === 'GET' && url.pathname === '/api/verifications/overview')
     return { overview: overview() } as T
   if (method === 'GET' && url.pathname === '/api/verifications')
