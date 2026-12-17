@@ -3,6 +3,7 @@
 import { useTranslations } from 'next-intl'
 import type { NeedsActionItem } from '../model/dashboard.model'
 import { needsActionRowModel, type NeedsActionRowModel } from './needsActionRow'
+import { duplicateHoursEarlier } from './duplicateOrder'
 import { useNeedsActionReason } from './useNeedsActionReason'
 
 /**
@@ -16,10 +17,16 @@ export function useNeedsActionRow(
   canAct: boolean
 ): NeedsActionRowModel & { badgeText: string; reasonText: string } {
   const t = useTranslations('dashboard')
-  const reason = useNeedsActionReason(item.reason, timeZone, item.shipping)
   const model = needsActionRowModel(item, {
     fallbackPrefix: t('table.orderFallbackPrefix'),
     canAct,
+  })
+  const reason = useNeedsActionReason(item.reason, timeZone, item.shipping, {
+    earlierLabel: model.duplicate?.earlierLabel ?? null,
+    hoursEarlier: duplicateHoursEarlier(
+      item.created_at,
+      item.duplicate_of?.created_at
+    ),
   })
   return {
     ...model,

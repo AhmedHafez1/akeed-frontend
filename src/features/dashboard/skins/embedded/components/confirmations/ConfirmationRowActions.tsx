@@ -53,6 +53,15 @@ function useConfirmationRowActions({
   const link = useConfirmationRowLink(row, orderLabel, plan.primary)
 
   const items: RowActionItem[] = []
+  // An order held as a possible duplicate: what the merchant came for.
+  const sendHeld = handlers.onSendHeld
+  if (plan.canSendHeld && sendHeld) {
+    items.push({
+      id: 'send-held',
+      content: t('duplicate.send'),
+      onAction: () => sendHeld(row, orderLabel),
+    })
+  }
   // The step the merchant came for: their contact with the customer is done.
   const markDone = handlers.onMarkShippingDone
   if (plan.canMarkShippingDone && markDone) {

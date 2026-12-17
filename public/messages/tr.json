@@ -1276,6 +1276,7 @@
       "queued": "Sırada",
       "sending": "Gönderiliyor…",
       "blocked": "Gönderim bekliyor",
+      "on_hold": "Olası kopya",
       "awaiting_deposit": "Kapora bekleniyor"
     },
     "descriptions": {
@@ -1294,7 +1295,20 @@
       "queued": "Gönderim başladı ve bu sipariş sırada. Mesajı birkaç dakika içinde gider.",
       "sending": "Onay talebi şu anda müşteriye gönderiliyor.",
       "blocked": "Henüz gönderilmedi: planınızdaki onaylar veya bakiyeniz bitti. Tekrar gönderebildiğinizde Akeed otomatik olarak gönderir ve o zamana kadar ücret alınmaz.",
+      "on_hold": "Henüz gönderilmedi: son 24 saatteki önceki bir siparişle aynı telefon ve tutar. Onayı gönderin veya siparişi iptal edin.",
       "awaiting_deposit": "Müşteri onayladı. Sipariş kapora kararınızı bekliyor."
+    },
+    "duplicate": {
+      "send": "Onayı gönder",
+      "sent": "{order} için onay gönderiliyor",
+      "viewEarlier": "{order} siparişini gör",
+      "of": "<link>{order}</link> kopyası",
+      "errors": {
+        "notOnHold": "Bu sipariş artık beklemede değil",
+        "tryAgain": "Şu anda gönderilemedi. Tekrar deneyin",
+        "readOnly": "Bunu yalnızca mağaza sahibi veya bir yönetici yapabilir.",
+        "generic": "Onay gönderilemedi. Tekrar deneyin"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -1489,6 +1503,9 @@
           "delivery_failed": "Teslim edilmedi: {reason}",
           "send_failed": "Mesaj gönderilmedi",
           "no_whatsapp": "WhatsApp iletilemedi · Müşteriyi arayın",
+          "possible_duplicate": "{order} ile aynı telefon ve tutar, {hours, plural, =0 {bir saatten kısa süre önce} other {# saat önce}}",
+          "possible_duplicate_untimed": "{order} ile aynı telefon ve tutar",
+          "possible_duplicate_fallback": "önceki bir sipariş",
           "auto_cancel_failed": "Otomatik iptal başarısız oldu",
           "late_reply_after_auto_cancel": "İptalden sonra onayladı",
           "delivery_request": "Müşteri talebi · {date}",
@@ -1622,13 +1639,15 @@
           "canceledByCustomer": "Müşteri tarafından",
           "canceledNoReply": "Müşteriden yanıt yok",
           "canceledNoWhatsApp": "WhatsApp iletilemedi",
+          "canceledDuplicate": "Kopya sipariş",
           "canceledAutomatically": "Onay denemelerinden sonra yanıt yok",
           "canceledForNoReply": "Yanıt gelmediği için iptal edildi",
           "lateReplyAfterAutoCancel": "Müşteri iptalden sonra onayladı",
           "followUpSent": "Hatırlatma gönderildi",
           "sendsAt": "Gönderim: {time}",
           "callCustomer": "Müşteriyi arayın",
-          "waitingForCapacity": "Plan veya bakiye bitti"
+          "waitingForCapacity": "Plan veya bakiye bitti",
+          "possibleDuplicate": "{order} ile aynı telefon ve tutar"
         },
         "tooltip": {
           "scheduledFor": "Planlanan zaman: {time}",
@@ -1638,10 +1657,12 @@
           "canceledByCustomer": "Müşteri iptal etti · {time}",
           "canceledNoReply": "İptal edildi: müşteriden yanıt yok · {time}",
           "canceledNoWhatsApp": "İptal edildi: WhatsApp iletilemedi · {time}",
+          "canceledDuplicate": "Kopya sipariş olarak iptal edildi · {time}",
           "canceledAutomatically": "Otomatik iptal edildi: yanıt yok · {time}",
           "canceledInStore": "Shopify’da iptal edildi · {time}",
           "failed": "Gönderilemedi: {reason}",
           "blocked": "Gönderim bekliyor: plan veya bakiye bitti",
+          "possibleDuplicate": "{order} ile aynı telefon ve tutar. Hiçbir şey gönderilmedi.",
           "noReplySince": "{time} tarihinden beri yanıt yok",
           "changeRequested": "Değişiklik istendi · {time}",
           "reminderAt": "Hatırlatma zamanı: {time}",
@@ -1658,6 +1679,8 @@
           "notSent": "mesaj gönderilmedi"
         },
         "blocked": "Gönderim bekliyor",
+        "possibleDuplicate": "Olası kopya",
+        "duplicateFallback": "önceki bir sipariş",
         "reschedule": "Müsait değil",
         "changeAddress": "Adresi değiştir",
         "deposit": {

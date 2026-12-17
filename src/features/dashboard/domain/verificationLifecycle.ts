@@ -46,6 +46,8 @@ const LIFECYCLE_TONES: Record<LifecycleStatus, LifecycleTone> = {
   no_whatsapp: 'attention',
   // Waiting for plan allowance or credits; sends itself once they return.
   blocked: 'warning',
+  // A possible duplicate: nothing sent until the merchant decides.
+  on_hold: 'attention',
   // Confirmed by the customer; the merchant decides on the deposit.
   awaiting_deposit: 'attention',
 }

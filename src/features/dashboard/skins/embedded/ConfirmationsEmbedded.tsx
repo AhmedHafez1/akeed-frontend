@@ -38,6 +38,7 @@ import {
 import { useConfirmationsList } from '../../domain/useConfirmationsList'
 import { useManualConfirmation } from '../../domain/useManualConfirmation'
 import { useShippingResolve } from '../../domain/useShippingResolve'
+import { useHeldOrderRelease } from '../../domain/useHeldOrderRelease'
 import { formatCount } from '../../lib/orderDisplay'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import type {
@@ -187,6 +188,11 @@ export function ConfirmationsEmbedded({
   })
 
   const shippingResolve = useShippingResolve({
+    onDone: (message) => setFeedback({ tone: 'success', message }),
+    onError: (message) => setFeedback({ tone: 'critical', message }),
+  })
+
+  const heldRelease = useHeldOrderRelease({
     onDone: (message) => setFeedback({ tone: 'success', message }),
     onError: (message) => setFeedback({ tone: 'critical', message }),
   })
@@ -374,6 +380,10 @@ export function ConfirmationsEmbedded({
               onMarkShippingDone: (row) => {
                 setFeedback(null)
                 void shippingResolve.resolve(row.id)
+              },
+              onSendHeld: (row, orderLabel) => {
+                setFeedback(null)
+                void heldRelease.release({ verificationId: row.id, orderLabel })
               },
             }}
           />

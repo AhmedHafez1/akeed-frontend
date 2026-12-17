@@ -54,7 +54,7 @@ export const OUTCOME_STAGES: Readonly<
   canceled: [],
   // Blocked orders send themselves once capacity returns.
   in_progress: ['pending', 'sent', 'delivered', 'read', 'blocked'],
-  needs_attention: ['failed', 'expired', 'no_reply', 'no_whatsapp'],
+  needs_attention: ['failed', 'expired', 'no_reply', 'no_whatsapp', 'on_hold'],
 }
 
 /**

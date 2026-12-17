@@ -51,6 +51,7 @@ Order confirmation helps reduce both.
 | WhatsApp undeliverable | WhatsApp couldn’t deliver the message to the customer’s number. Akeed sends no reminder and counts no usage for it. | Call the customer, then confirm or cancel the order by hand. |
 | Waiting to send | Your plan’s confirmations or your balance ran out, so the message wasn’t sent. Nothing is charged for it. | Upgrade or top up. Akeed then sends it automatically. |
 | Failed | Send failed or was blocked. | Check phone quality, plan usage or balance, and settings. |
+| Possible duplicate | The customer placed another order with the same phone and total in the last 24 hours. Akeed held this one: nothing was sent or charged. | Check it against the earlier order, then send the confirmation or cancel the order. |
 
 ## Practical Merchant Workflow
 
@@ -120,6 +121,10 @@ WhatsApp gives the same answer for three reasons and doesn’t say which one app
 New orders are still taken in, but their messages wait with the status **Waiting to send**, and a red banner on the dashboard shows how many are waiting and what you can do. Nothing is charged for them. Once you upgrade, top up, or your plan’s allowance renews, Akeed sends them automatically, oldest first, keeping your send delay and quiet hours. An order that waits more than 24 hours is not sent on its own: it moves to **Needs action**, where you can confirm, cancel or retry it.
 
 On a paid Shopify plan, the banner also offers **Renew {plan} now**, named after your plan (for example **Renew Basic now**). You approve your current plan again in Shopify, and a new 30-day period starts right away with the full allowance, so the waiting orders go out. Messages left in the old period don’t carry over. The same button is on your current plan in **Settings → Plan**.
+
+### What is a possible duplicate?
+
+When a new order has the same phone number and the same total as another order in your store from the last 24 hours, Akeed holds it as **Possible duplicate** instead of messaging the customer twice. Nothing is sent or charged. You find it in **Needs action**, with the earlier order’s number beside it. Choose **Send confirmation** to send it as usual, or **Cancel order** to cancel it. It stays held until you choose. Orders from a file import are not held, because the import already shows possible duplicates before you send.
 
 ### Where do I tune timing and follow-up?
 

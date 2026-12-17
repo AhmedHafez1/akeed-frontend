@@ -51,6 +51,7 @@ Sipariş onayı her ikisini de azaltmaya yardımcı olur.
 | WhatsApp iletilemedi | WhatsApp mesajı müşterinin numarasına iletemedi. Akeed hatırlatma göndermez ve bu mesajı kullanımınıza saymaz. | Müşteriyi arayın, ardından siparişi elle onaylayın ya da iptal edin. |
 | Gönderim bekliyor | Planınızın onayları veya bakiyeniz bittiği için mesaj gönderilmedi. Ücret alınmaz. | Planınızı yükseltin ya da bakiye yükleyin. Akeed mesajı otomatik olarak gönderir. |
 | Başarısız | Gönderim başarısız oldu ya da engellendi. | Telefon numarasının doğruluğunu, plan kullanımını veya bakiyeni ve ayarları kontrol edin. |
+| Olası kopya | Müşteri son 24 saatte aynı telefon ve tutarla başka bir sipariş verdi. Akeed bu siparişi bekletti: hiçbir şey gönderilmedi veya ücretlendirilmedi. | Önceki siparişle karşılaştırın, ardından onayı gönderin veya siparişi iptal edin. |
 
 ## Satıcılar İçin Pratik Akış
 
@@ -120,6 +121,10 @@ WhatsApp üç farklı nedende aynı yanıtı verir ve hangisi olduğunu söyleme
 Yeni siparişler yine alınır, ancak mesajları **Gönderim bekliyor** durumunda bekler ve panodaki kırmızı bir uyarı kaç siparişin beklediğini ve ne yapabileceğinizi gösterir. Bunlar için ücret alınmaz. Planınızı yükselttiğinizde, bakiye yüklediğinizde ya da plan kotanız yenilendiğinde Akeed bunları en eskisinden başlayarak, gönderim gecikmesine ve sessiz saatlere uyarak otomatik olarak gönderir. 24 saatten uzun bekleyen bir sipariş kendiliğinden gönderilmez: onaylayabileceğiniz, iptal edebileceğiniz ya da yeniden deneyebileceğiniz **İşlem bekleyen** bölümüne taşınır.
 
 Ücretli bir Shopify planında uyarı ayrıca planınızın adını taşıyan bir yenileme düğmesi sunar, örneğin **Basic planını şimdi yenile**. Mevcut planınızı Shopify’da yeniden onaylarsınız ve tam hakla 30 günlük yeni bir dönem hemen başlar; bekleyen siparişler gönderilir. Eski dönemden kalan mesajlar devretmez. Aynı düğme **Ayarlar → Plan** bölümünde mevcut planınızda da bulunur.
+
+### Olası kopya nedir?
+
+Yeni bir siparişin telefon numarası ve tutarı, mağazanızdaki son 24 saatteki başka bir siparişle aynıysa Akeed müşteriye iki kez yazmak yerine onu **Olası kopya** olarak bekletir. Hiçbir şey gönderilmez veya ücretlendirilmez. Siparişi, yanında önceki siparişin numarasıyla **İşlem gerekiyor** bölümünde bulursunuz. Her zamanki gibi göndermek için **Onayı gönder**, iptal etmek için **Siparişi iptal et** seçeneğini seçin. Siz seçene kadar bekletilir. Dosya içe aktarmadan gelen siparişler bekletilmez, çünkü içe aktarma olası kopyaları göndermeden önce zaten gösterir.
 
 ### Zamanlamayı ve hatırlatmaları nereden ayarlarım?
 

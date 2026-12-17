@@ -98,6 +98,7 @@ describe('a deposit order under Needs your action', () => {
       changeRequest: null,
       shipping: null,
       deposit: { kind: 'review' },
+      duplicate: null,
     })
   })
 

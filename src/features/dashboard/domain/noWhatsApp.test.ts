@@ -62,6 +62,7 @@ describe('a No WhatsApp row', () => {
       canCancel: true,
       autoCancelToggle: null,
       canMarkShippingDone: false,
+      canSendHeld: false,
     })
     expect(
       canMarkOrderCanceled('no_whatsapp', 'no_whatsapp', row().capabilities)
@@ -100,6 +101,7 @@ describe('a No WhatsApp row', () => {
       changeRequest: null,
       shipping: null,
       deposit: null,
+      duplicate: null,
     })
   })
 })

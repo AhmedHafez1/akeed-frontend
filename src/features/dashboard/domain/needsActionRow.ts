@@ -1,6 +1,9 @@
 import { depositStatusKind, type DepositStatusKind } from '@/features/deposits'
 import { formatOrderNumber, whatsAppChatUrl } from '../lib/orderDisplay'
-import type { NeedsActionItem } from '../model/dashboard.model'
+import type {
+  DuplicateOfSummary,
+  NeedsActionItem,
+} from '../model/dashboard.model'
 import { customerContact, type CustomerContact } from '../lib/customerContact'
 import { canCancelNeedsActionItem } from './cancellation'
 import { isAckMissing } from './changeRequestView'
@@ -27,6 +30,7 @@ export interface NeedsActionRowModel {
       | 'changeRequested'
       | 'reschedule'
       | 'changeAddress'
+      | 'possibleDuplicate'
       | `deposit.${DepositStatusKind}`
     /** The Polaris tone when it differs from the kind's. */
     embeddedTone?: 'attention' | 'warning' | 'critical'
@@ -60,6 +64,17 @@ export interface NeedsActionRowModel {
     canResolve: boolean
     /** WhatsApp, call and copy, or null without a usable number. */
     contact: CustomerContact | null
+  } | null
+  /**
+   * Set for a possible duplicate: nothing was sent. The merchant sends the
+   * confirmation or cancels the order.
+   */
+  duplicate: {
+    /** The earlier order as the row shows it ("#1041"). */
+    earlierLabel: string | null
+    earlier: DuplicateOfSummary | null
+    /** False for a viewer, or when the server no longer offers it. */
+    canSend: boolean
   } | null
 }
 
@@ -97,6 +112,7 @@ export function needsActionRowModel(
       changeRequest: null,
       shipping: null,
       deposit: { kind: depositKind },
+      duplicate: null,
     }
   }
   if (
@@ -122,6 +138,26 @@ export function needsActionRowModel(
       changeRequest: null,
       shipping: { canResolve: canAct, contact: reachable ? contact : null },
       deposit: null,
+      duplicate: null,
+    }
+  }
+  if (item.reason.type === 'possible_duplicate') {
+    const earlier = item.duplicate_of ?? null
+    return {
+      orderLabel,
+      status: { kind: 'needsAction', badge: 'possibleDuplicate' },
+      chatUrl: null,
+      confirmable: false,
+      cancelable: canAct && canCancelNeedsActionItem(item),
+      changeRequest: null,
+      shipping: null,
+      deposit: null,
+      duplicate: {
+        earlierLabel: formatOrderNumber(earlier?.order_number ?? null),
+        earlier,
+        canSend:
+          canAct && hasCapability(item.capabilities, 'send_held_duplicate'),
+      },
     }
   }
   if (item.reason.type === 'change_requested') {
@@ -142,6 +178,7 @@ export function needsActionRowModel(
       },
       shipping: null,
       deposit: null,
+      duplicate: null,
     }
   }
   return {
@@ -161,5 +198,6 @@ export function needsActionRowModel(
     changeRequest: null,
     shipping: null,
     deposit: null,
+    duplicate: null,
   }
 }

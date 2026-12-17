@@ -40,6 +40,7 @@ describe('needsActionRowModel', () => {
       changeRequest: null,
       shipping: null,
       deposit: null,
+      duplicate: null,
     })
   })
 

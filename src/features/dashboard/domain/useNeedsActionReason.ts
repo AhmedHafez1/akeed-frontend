@@ -6,6 +6,13 @@ import { formatShortDate } from '../lib/orderDisplay'
 import type { NeedsActionItem } from '../model/dashboard.model'
 import { deliveryFailureKey } from './deliveryFailure'
 
+/** The earlier order a possible duplicate matches, as the reason names it. */
+export interface DuplicateReasonInput {
+  earlierLabel: string | null
+  /** Whole hours between the two orders; null when a time is missing. */
+  hoursEarlier: number | null
+}
+
 /**
  * Why an order is waiting on the merchant, as one short line. A failed
  * delivery is critical; everything else is a quiet note.
@@ -13,7 +20,8 @@ import { deliveryFailureKey } from './deliveryFailure'
 export function useNeedsActionReason(
   reason: NeedsActionItem['reason'],
   timeZone: string,
-  shipping?: NeedsActionItem['shipping']
+  shipping?: NeedsActionItem['shipping'],
+  duplicate?: DuplicateReasonInput
 ): { text: string; isCritical: boolean } {
   const t = useTranslations('dashboard.overview.needsAction.reason')
   const tFailure = useTranslations('dashboard.confirmations.status.failure')
@@ -41,6 +49,17 @@ export function useNeedsActionReason(
   }
   if (reason.type === 'shipping_not_reachable') {
     return { text: t('shipping_not_reachable'), isCritical: true }
+  }
+  if (reason.type === 'possible_duplicate') {
+    const order = duplicate?.earlierLabel ?? t('possible_duplicate_fallback')
+    const hours = duplicate?.hoursEarlier ?? null
+    return {
+      text:
+        hours === null
+          ? t('possible_duplicate_untimed', { order })
+          : t('possible_duplicate', { order, hours }),
+      isCritical: false,
+    }
   }
   if (reason.type === 'no_whatsapp') {
     return { text: t('no_whatsapp'), isCritical: true }

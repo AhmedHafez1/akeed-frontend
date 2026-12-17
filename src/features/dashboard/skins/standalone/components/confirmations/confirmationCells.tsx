@@ -12,7 +12,10 @@ import {
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { cn } from '@/shared/lib/utils'
-import { resolveRowStatus } from '@/features/dashboard/domain/confirmationRowStatus'
+import {
+  duplicateOrderLabel,
+  resolveRowStatus,
+} from '@/features/dashboard/domain/confirmationRowStatus'
 import { isAckMissing } from '@/features/dashboard/domain/changeRequestView'
 import { remoteStoreOutcome } from '@/features/dashboard/domain/storeOutcome'
 import { useStoreOutcomeText } from '@/features/dashboard/domain/useStoreOutcomeText'
@@ -402,7 +405,10 @@ export function StatusSubLine({
     : ''
   return (
     <p className="text-ak-caption text-ink-muted truncate">
-      {t(view.sub, { time })}
+      {t(view.sub, {
+        time,
+        order: duplicateOrderLabel(row) ?? t('duplicateFallback'),
+      })}
     </p>
   )
 }

@@ -31,6 +31,11 @@ export interface ConfirmationRowActionPlan {
    * shipping. Owner and admin only, as the server enforces.
    */
   canMarkShippingDone: boolean
+  /**
+   * "Send confirmation" for an order held as a possible duplicate. Owner and
+   * admin only, as the server enforces.
+   */
+  canSendHeld: boolean
 }
 
 /** Reasons where WhatsApp is what failed, so there is no chat to offer. */
@@ -38,6 +43,8 @@ const NO_CHAT_REASONS: ReadonlySet<string> = new Set([
   'delivery_failed',
   'no_whatsapp',
   'shipping_not_reachable',
+  // Nothing was sent: the merchant decides first.
+  'possible_duplicate',
 ])
 
 export function planConfirmationRowActions(
@@ -54,6 +61,7 @@ export function planConfirmationRowActions(
       canCancel: false,
       autoCancelToggle: null,
       canMarkShippingDone: false,
+      canSendHeld: false,
     }
   }
 
@@ -66,6 +74,7 @@ export function planConfirmationRowActions(
       canCancel: false,
       autoCancelToggle: null,
       canMarkShippingDone: false,
+      canSendHeld: false,
     }
   }
 
@@ -88,9 +97,16 @@ export function planConfirmationRowActions(
       hasCapability(row.capabilities, 'merchant_manual_confirmation'),
     canRetry: permissions.canRetry && canRetryVerification(row.capabilities),
     canCancel: permissions.canWrite && canCancelOrder(row),
-    autoCancelToggle: permissions.canWrite ? autoCancelToggleAction(row) : null,
+    autoCancelToggle:
+      permissions.canWrite && row.status !== 'on_hold'
+        ? autoCancelToggleAction(row)
+        : null,
     canMarkShippingDone:
       permissions.canWrite && isShippingReason(row.action_reason),
+    canSendHeld:
+      permissions.canWrite &&
+      row.status === 'on_hold' &&
+      hasCapability(row.capabilities, 'send_held_duplicate'),
   }
 }
 
@@ -100,6 +116,8 @@ export interface ConfirmationRowActionHandlers {
   onRequestConfirm: (row: VerificationItem, orderLabel: string) => void
   onRequestCancel: (row: VerificationItem, orderLabel: string) => void
   onRetry: (row: VerificationItem) => void
+  /** "Send confirmation" on a held row; the item shows only when it is wired. */
+  onSendHeld?: (row: VerificationItem, orderLabel: string) => void
   onToggleAutoCancel: (
     row: VerificationItem,
     action: 'exclude' | 'include'
