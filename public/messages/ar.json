@@ -2498,6 +2498,7 @@
       "queued": "في الدور",
       "sending": "يُرسل…",
       "blocked": "بانتظار الإرسال",
+      "on_hold": "طلب مكرر محتمل",
       "awaiting_deposit": "في انتظار العربون"
     },
     "descriptions": {
@@ -2516,7 +2517,20 @@
       "queued": "بدأ الإرسال وهذا الطلب في الدور. ستصل رسالته خلال دقائق.",
       "sending": "يُرسل طلب التأكيد إلى العميل الآن.",
       "blocked": "لم تُرسل بعد: نفدت تأكيدات باقتك أو رصيدك. يرسلها أكيد تلقائيًا عندما يصبح الإرسال ممكنًا، ولا يُخصم شيء حتى ذلك الحين.",
+      "on_hold": "لم يُرسل بعد: نفس رقم الهاتف والإجمالي لطلب سابق خلال آخر 24 ساعة. أرسل التأكيد أو ألغِ الطلب.",
       "awaiting_deposit": "أكّد العميل الطلب. ينتظر الطلب قرارك بشأن العربون."
+    },
+    "duplicate": {
+      "send": "إرسال التأكيد",
+      "sent": "جارٍ إرسال التأكيد للطلب {order}",
+      "viewEarlier": "عرض {order}",
+      "of": "لـ <link>{order}</link>",
+      "errors": {
+        "notOnHold": "هذا الطلب لم يعد معلّقًا",
+        "tryAgain": "تعذّر الإرسال الآن. حاول مرة أخرى",
+        "readOnly": "صاحب المتجر أو المسؤول وحده يمكنه ذلك.",
+        "generic": "تعذّر إرسال التأكيد. حاول مرة أخرى"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -2711,6 +2725,9 @@
           "delivery_failed": "لم تصل الرسالة: {reason}",
           "send_failed": "لم تُرسل الرسالة",
           "no_whatsapp": "تعذّر التسليم على واتساب · اتصل بالعميل",
+          "possible_duplicate": "نفس الهاتف والإجمالي مثل {order}، {hours, plural, =0 {قبل أقل من ساعة} one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} many {قبل # ساعة} other {قبل # ساعة}}",
+          "possible_duplicate_untimed": "نفس الهاتف والإجمالي مثل {order}",
+          "possible_duplicate_fallback": "طلب سابق",
           "auto_cancel_failed": "فشل الإلغاء التلقائي",
           "late_reply_after_auto_cancel": "أكد بعد الإلغاء",
           "delivery_request": "طلب من العميل · {date}",
@@ -2844,13 +2861,15 @@
           "canceledByCustomer": "ألغاه العميل",
           "canceledNoReply": "لم يرد العميل",
           "canceledNoWhatsApp": "تعذّر التسليم على واتساب",
+          "canceledDuplicate": "طلب مكرر",
           "canceledAutomatically": "لا رد بعد محاولات التأكيد",
           "canceledForNoReply": "أُلغي لعدم الرد",
           "lateReplyAfterAutoCancel": "أكد العميل بعد الإلغاء",
           "followUpSent": "أُرسل التذكير",
           "sendsAt": "يُرسل {time}",
           "callCustomer": "اتصل بالعميل",
-          "waitingForCapacity": "نفدت الباقة أو الرصيد"
+          "waitingForCapacity": "نفدت الباقة أو الرصيد",
+          "possibleDuplicate": "نفس الهاتف والإجمالي مثل {order}"
         },
         "tooltip": {
           "scheduledFor": "مجدول في {time}",
@@ -2860,10 +2879,12 @@
           "canceledByCustomer": "ألغاه العميل · {time}",
           "canceledNoReply": "أُلغي: لم يرد العميل · {time}",
           "canceledNoWhatsApp": "أُلغي: تعذّر التسليم على واتساب · {time}",
+          "canceledDuplicate": "أُلغي كطلب مكرر · {time}",
           "canceledAutomatically": "أُلغي تلقائيًا: لا رد · {time}",
           "canceledInStore": "أُلغي في شوبيفاي · {time}",
           "failed": "فشل الإرسال: {reason}",
           "blocked": "بانتظار الإرسال: نفدت الباقة أو الرصيد",
+          "possibleDuplicate": "نفس الهاتف والإجمالي مثل {order}. لم يُرسل شيء.",
           "noReplySince": "لا رد منذ {time}",
           "changeRequested": "طلب تعديل · {time}",
           "reminderAt": "التذكير مجدول في {time}",
@@ -2880,6 +2901,8 @@
           "notSent": "لم تُرسل الرسالة"
         },
         "blocked": "بانتظار الإرسال",
+        "possibleDuplicate": "طلب مكرر محتمل",
+        "duplicateFallback": "طلب سابق",
         "reschedule": "غير متاح",
         "changeAddress": "تغيير العنوان",
         "deposit": {

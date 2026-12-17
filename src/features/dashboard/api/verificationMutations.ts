@@ -2,6 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query'
 import { api } from '@/shared/lib/auth'
+import { ApiError } from '@/shared/lib/http'
 import { useEmitDomainEvent } from '@/shared/query/domainEvents'
 import type {
   CancelOrderResponse,
@@ -123,4 +124,39 @@ export function useConfirmVerificationMutation() {
       void emitDomainEvent('verification.confirmed')
     },
   })
+}
+
+export interface ReleaseHeldOrderResponse {
+  success: true
+  verificationId: string
+  /** Where the order went: sent, waiting for its send time, or for capacity. */
+  status: string
+}
+
+/**
+ * Sends the confirmation for an order held as a possible duplicate. It then
+ * follows the normal send rules (send delay, quiet hours, capacity).
+ */
+export function useReleaseHeldOrderMutation() {
+  const emitDomainEvent = useEmitDomainEvent()
+  return useMutation({
+    mutationFn: (verificationId: string) =>
+      api.post<ReleaseHeldOrderResponse>(
+        `/api/verifications/${encodeURIComponent(verificationId)}/hold/release`
+      ),
+    onSettled: () => {
+      void emitDomainEvent('verification.holdReleased')
+    },
+  })
+}
+
+/** Which message a refused release shows. */
+export function releaseHeldErrorKey(
+  error: unknown
+): 'notOnHold' | 'tryAgain' | 'readOnly' | 'generic' {
+  if (!(error instanceof ApiError)) return 'generic'
+  if (error.code === 'VERIFICATION_NOT_ON_HOLD') return 'notOnHold'
+  if (error.code === 'VERIFICATION_HOLD_RELEASE_FAILED') return 'tryAgain'
+  if (error.status === 403) return 'readOnly'
+  return 'generic'
 }

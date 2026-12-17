@@ -2498,6 +2498,7 @@
       "queued": "Queued",
       "sending": "Sending…",
       "blocked": "Waiting to send",
+      "on_hold": "Possible duplicate",
       "awaiting_deposit": "Waiting for deposit"
     },
     "descriptions": {
@@ -2516,7 +2517,20 @@
       "queued": "Sending has started and this order is in line. Its message goes out within minutes.",
       "sending": "The confirmation request is being sent to the customer now.",
       "blocked": "Not sent yet: your plan’s confirmations or your balance ran out. Akeed sends it automatically once you can send again, and nothing is charged until then.",
+      "on_hold": "Not sent yet: same phone and total as an earlier order from the last 24 hours. Send the confirmation or cancel the order.",
       "awaiting_deposit": "The customer confirmed. The order waits for your deposit decision."
+    },
+    "duplicate": {
+      "send": "Send confirmation",
+      "sent": "Sending the confirmation for {order}",
+      "viewEarlier": "View {order}",
+      "of": "of <link>{order}</link>",
+      "errors": {
+        "notOnHold": "This order is no longer on hold",
+        "tryAgain": "Couldn’t send now. Try again",
+        "readOnly": "Only the store owner or an admin can do this.",
+        "generic": "Couldn’t send the confirmation. Try again"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -2711,6 +2725,9 @@
           "delivery_failed": "Not delivered: {reason}",
           "send_failed": "Message not sent",
           "no_whatsapp": "WhatsApp undeliverable · Call the customer",
+          "possible_duplicate": "Same phone and total as {order}, {hours, plural, =0 {less than an hour earlier} one {# hour earlier} other {# hours earlier}}",
+          "possible_duplicate_untimed": "Same phone and total as {order}",
+          "possible_duplicate_fallback": "an earlier order",
           "auto_cancel_failed": "Automatic cancellation failed",
           "late_reply_after_auto_cancel": "Confirmed after it was canceled",
           "delivery_request": "Customer request · {date}",
@@ -2844,13 +2861,15 @@
           "canceledByCustomer": "By the customer",
           "canceledNoReply": "No reply from the customer",
           "canceledNoWhatsApp": "WhatsApp undeliverable",
+          "canceledDuplicate": "Duplicate order",
           "canceledAutomatically": "No response after confirmation attempts",
           "canceledForNoReply": "Canceled for no reply",
           "lateReplyAfterAutoCancel": "Customer confirmed after it was canceled",
           "followUpSent": "Reminder sent",
           "sendsAt": "Sends {time}",
           "callCustomer": "Call the customer",
-          "waitingForCapacity": "Plan or balance used up"
+          "waitingForCapacity": "Plan or balance used up",
+          "possibleDuplicate": "Same phone and total as {order}"
         },
         "tooltip": {
           "scheduledFor": "Scheduled for {time}",
@@ -2860,10 +2879,12 @@
           "canceledByCustomer": "Canceled by the customer · {time}",
           "canceledNoReply": "Canceled: no reply from the customer · {time}",
           "canceledNoWhatsApp": "Canceled: WhatsApp undeliverable · {time}",
+          "canceledDuplicate": "Canceled as a duplicate order · {time}",
           "canceledAutomatically": "Canceled automatically: no response · {time}",
           "canceledInStore": "Canceled in Shopify · {time}",
           "failed": "Failed to send: {reason}",
           "blocked": "Waiting to send: plan or balance used up",
+          "possibleDuplicate": "Same phone and total as {order}. Nothing was sent.",
           "noReplySince": "No reply since {time}",
           "changeRequested": "Change requested · {time}",
           "reminderAt": "Reminder scheduled for {time}",
@@ -2880,6 +2901,8 @@
           "notSent": "message not sent"
         },
         "blocked": "Waiting to send",
+        "possibleDuplicate": "Possible duplicate",
+        "duplicateFallback": "an earlier order",
         "reschedule": "Not available",
         "changeAddress": "Change address",
         "deposit": {

@@ -4,6 +4,7 @@ import { ChatIcon, CheckIcon, MenuHorizontalIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
 import { useShippingResolve } from '../../../../domain/useShippingResolve'
+import { useHeldOrderRelease } from '../../../../domain/useHeldOrderRelease'
 import type { NeedsActionRowModel } from '../../../../domain/needsActionRow'
 import type { ManualConfirmationTarget } from '../../../../domain/useManualConfirmation'
 
@@ -107,6 +108,92 @@ function ShippingRowActions({
 }
 
 /**
+ * A possible duplicate: "Send confirmation", then the earlier order. Cancel
+ * is on the Confirmations page, as for every row of this card.
+ */
+function DuplicateRowActions({
+  duplicate,
+  target,
+  isStacked,
+  moreVariant,
+  onViewAll,
+  onOpenEarlier,
+}: {
+  duplicate: NonNullable<NeedsActionRowModel['duplicate']>
+  target: ManualConfirmationTarget
+  isStacked: boolean
+  moreVariant?: 'tertiary'
+  onViewAll: () => void
+  onOpenEarlier?: () => void
+}) {
+  const t = useTranslations('dashboard')
+  const tRow = useTranslations('dashboard.standalone.needsAction')
+  const tDuplicate = useTranslations('dashboard.duplicate')
+  const [isSheetOpen, setIsSheetOpen] = useState(false)
+  const { shopify } = useAkeedMode()
+  const { release, pendingId } = useHeldOrderRelease({
+    onDone: (message) => shopify?.toast.show(message),
+    onError: (message) => shopify?.toast.show(message, { isError: true }),
+  })
+  const closeThen = (action: () => void) => () => {
+    setIsSheetOpen(false)
+    action()
+  }
+  const isSending = pendingId === target.verificationId
+  const send = () => void release(target)
+  return (
+    <InlineStack gap="200" wrap={false} blockAlign="center">
+      {duplicate.canSend && (
+        <div className={isStacked ? 'min-w-0 flex-1' : undefined}>
+          <Button
+            variant={isStacked ? 'primary' : undefined}
+            size={isStacked ? undefined : 'slim'}
+            fullWidth={isStacked}
+            loading={isSending}
+            onClick={send}
+          >
+            {tDuplicate('send')}
+          </Button>
+        </div>
+      )}
+      <Button
+        variant={moreVariant}
+        icon={MenuHorizontalIcon}
+        accessibilityLabel={tRow('more', { order: target.orderLabel })}
+        onClick={() => setIsSheetOpen(true)}
+      />
+      <Modal
+        open={isSheetOpen}
+        onClose={() => setIsSheetOpen(false)}
+        title={t('confirmations.actions.menuTitle', {
+          order: target.orderLabel,
+        })}
+        size="small"
+        secondaryActions={[
+          {
+            content: t('confirmations.actions.close'),
+            onAction: () => setIsSheetOpen(false),
+          },
+        ]}
+      >
+        <Modal.Section>
+          <BlockStack gap="200">
+            {onOpenEarlier && duplicate.earlierLabel && (
+              <Button fullWidth onClick={closeThen(onOpenEarlier)}>
+                {tDuplicate('viewEarlier', { order: duplicate.earlierLabel })}
+              </Button>
+            )}
+            <Button fullWidth onClick={closeThen(onViewAll)}>
+              {tRow('viewInList')}
+            </Button>
+          </BlockStack>
+        </Modal.Section>
+      </Modal>
+    </InlineStack>
+  )
+}
+
+/**
  * A needs-action row's actions, laid out like the confirmations table's: in
  * the table everything sits in a small sheet behind one labelled "more"
  * button; on a card Confirm and WhatsApp sit up front and the sheet keeps the
@@ -123,6 +210,7 @@ export function NeedsActionRowActions({
   onRequestConfirm,
   onViewAll,
   onHandle,
+  onOpenEarlier,
   layout = 'inline',
 }: {
   row: NeedsActionRowModel
@@ -132,6 +220,8 @@ export function NeedsActionRowActions({
   onViewAll: () => void
   /** Opens the order's change request; used only for such a row. */
   onHandle: () => void
+  /** Opens the earlier order of a possible duplicate. */
+  onOpenEarlier?: () => void
   /** `card` is the phone card's footer, where "…" is a bare icon. */
   layout?: 'inline' | 'stacked' | 'card'
 }) {
@@ -161,6 +251,19 @@ export function NeedsActionRowActions({
         isStacked={isStacked}
         moreVariant={moreVariant}
         onViewAll={onViewAll}
+      />
+    )
+  }
+
+  if (row.duplicate) {
+    return (
+      <DuplicateRowActions
+        duplicate={row.duplicate}
+        target={target}
+        isStacked={isStacked}
+        moreVariant={moreVariant}
+        onViewAll={onViewAll}
+        onOpenEarlier={onOpenEarlier}
       />
     )
   }

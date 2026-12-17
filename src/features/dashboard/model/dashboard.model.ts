@@ -28,6 +28,8 @@ export type VerificationStatus =
   | 'no_whatsapp'
   /** Out of plan allowance or credits; sent automatically once capacity returns. */
   | 'blocked'
+  /** A possible duplicate of an earlier order: nothing sent until the merchant decides. */
+  | 'on_hold'
   /** The customer confirmed; the order waits for the merchant's deposit decision. */
   | 'awaiting_deposit'
 
@@ -57,6 +59,19 @@ export type VerificationRowAction =
   | 'retry_verification'
   | 'merchant_manual_confirmation'
   | 'auto_cancel_exclusion'
+  /** Send the confirmation for an order held as a possible duplicate. */
+  | 'send_held_duplicate'
+
+/** The earlier order a held order may duplicate. */
+export type DuplicateOfSummary = {
+  order_id: string
+  order_number: string | null
+  created_at: string | null
+  /** The earlier order's verification status, or null without one. */
+  status: string | null
+  /** Opens the earlier order's details; null without one. */
+  verification_id: string | null
+}
 
 export type VerificationRowCapability = {
   action: VerificationRowAction
@@ -159,6 +174,8 @@ export type VerificationItem = {
   updated_at?: string | null
   /** How this customer's other orders ended. Null on test rows. */
   customer_history?: CustomerHistory | null
+  /** Set for an order held as a possible duplicate. */
+  duplicate_of?: DuplicateOfSummary | null
   /**
    * The order's automatic cancellation. Null when the store does not cancel
    * unanswered orders automatically and nothing was decided for it.
@@ -372,6 +389,8 @@ export type NeedsActionReason =
   /** The Shipped message could not reach the customer (no phone or WhatsApp). */
   | 'shipping_not_reachable'
   | 'late_reply_after_auto_cancel'
+  /** Same phone and total as an earlier order: held, nothing sent. */
+  | 'possible_duplicate'
   | 'no_whatsapp'
   | 'delivery_failed'
   | 'send_failed'
@@ -438,6 +457,8 @@ export type NeedsActionItem = {
   shipping?: ShippingSummary | null
   /** Set for the deposit reasons. */
   deposit?: DepositSummary
+  /** Set for `possible_duplicate`. */
+  duplicate_of?: DuplicateOfSummary | null
 }
 
 export type UsageState = 'ok' | 'warning' | 'exhausted'

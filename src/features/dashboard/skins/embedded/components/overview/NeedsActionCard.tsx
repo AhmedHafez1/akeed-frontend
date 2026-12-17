@@ -105,11 +105,16 @@ function useRowView({ item, timeZone, canConfirm }: RowProps) {
 function NeedsActionStatus({
   row,
   markersFirst = false,
+  onOpenEarlier,
 }: {
   row: ReturnType<typeof useNeedsActionRow>
   /** On a card the badge ends the line, with the warning mark before it. */
   markersFirst?: boolean
+  /** The table names a duplicate's earlier order beside the badge. */
+  onOpenEarlier?: () => void
 }) {
+  const tDuplicate = useTranslations('dashboard.duplicate')
+  const earlierLabel = markersFirst ? null : row.duplicate?.earlierLabel
   const badge = (
     <Badge tone={row.status.embeddedTone ?? BADGE_TONES[row.status.kind]}>
       {row.badgeText}
@@ -119,11 +124,32 @@ function NeedsActionStatus({
     <span title={row.reasonText}>
       <InlineStack gap="100" blockAlign="center" wrap={false}>
         {!markersFirst && badge}
+        {earlierLabel && (
+          <Text as="span" variant="bodySm" tone="subdued">
+            {tDuplicate.rich('of', {
+              order: earlierLabel,
+              link: (chunks) =>
+                onOpenEarlier ? (
+                  <Button variant="plain" onClick={onOpenEarlier}>
+                    {String(chunks)}
+                  </Button>
+                ) : (
+                  chunks
+                ),
+            })}
+          </Text>
+        )}
         {row.changeRequest?.ackMissing && <ChangeRequestAckIcon />}
         {markersFirst && badge}
       </InlineStack>
     </span>
   )
+}
+
+/** Opens the earlier order of a possible duplicate, when it has details. */
+function earlierOpener(props: RowProps): (() => void) | undefined {
+  const earlierId = props.item.duplicate_of?.verification_id
+  return earlierId ? () => props.onOpenDetails(earlierId) : undefined
 }
 
 /** The customer was not told the request arrived. */
@@ -171,7 +197,11 @@ function TableRow({
     />,
     <CustomerNameCell key="customer" name={name} />,
     <PhoneCell key="phone" phone={phone} />,
-    <NeedsActionStatus key="status" row={row} />,
+    <NeedsActionStatus
+      key="status"
+      row={row}
+      onOpenEarlier={earlierOpener(props)}
+    />,
     <DateTimeCell
       key="updated"
       text={times.lastUpdate}
@@ -185,6 +215,7 @@ function TableRow({
       customerLabel={name ?? phone}
       onRequestConfirm={props.onRequestConfirm}
       onViewAll={props.onViewAll}
+      onOpenEarlier={earlierOpener(props)}
       onHandle={() =>
         row.deposit
           ? props.onOpenDetails(props.item.verification_id)
@@ -254,6 +285,7 @@ function CardRow(props: RowProps) {
           customerLabel={name ?? phone}
           onRequestConfirm={props.onRequestConfirm}
           onViewAll={props.onViewAll}
+          onOpenEarlier={earlierOpener(props)}
           onHandle={() =>
             row.deposit
               ? props.onOpenDetails(verificationId)

@@ -52,10 +52,12 @@ interface RowProps {
   listHref: string
   /** Where "Handle request" opens this order's change request. */
   handleHref: (verificationId: string) => string
+  /** Where an order's details open on the confirmations page. */
+  detailsHref?: (verificationId: string) => string
 }
 
 /** Everything a row and a card show, from one item. */
-function useRowView({ item, timeZone, canAct }: RowProps) {
+function useRowView({ item, timeZone, canAct, detailsHref }: RowProps) {
   const { locale } = useLocaleInfo()
   const row = useNeedsActionRow(item, timeZone, canAct)
   const name = customerDisplayName(item.customer_name)
@@ -83,16 +85,26 @@ function useRowView({ item, timeZone, canAct }: RowProps) {
       verificationId: item.verification_id,
       orderLabel: row.orderLabel,
     },
+    earlierHref:
+      detailsHref && item.duplicate_of?.verification_id
+        ? detailsHref(item.duplicate_of.verification_id)
+        : null,
   }
 }
 
 /** The status column: the table's words, with why the order waits on hover. */
 function NeedsActionStatus({
   row,
+  earlierHref = null,
+  showEarlier = false,
 }: {
   row: ReturnType<typeof useNeedsActionRow>
+  earlierHref?: string | null
+  /** The table names the earlier order beside the badge; a card writes it out. */
+  showEarlier?: boolean
 }) {
   const t = useTranslations('dashboard.changeRequest')
+  const tDuplicate = useTranslations('dashboard.duplicate')
   if (row.changeRequest)
     return (
       <span className="inline-flex max-w-full items-center gap-1.5">
@@ -105,6 +117,31 @@ function NeedsActionStatus({
             <span className="sr-only">{t('ackMissing')}</span>
           </span>
         )}
+      </span>
+    )
+  const earlierLabel = showEarlier ? row.duplicate?.earlierLabel : null
+  if (earlierLabel)
+    return (
+      <span className="inline-flex max-w-full min-w-0 items-center gap-1.5 whitespace-nowrap">
+        <StatusBadge kind={row.status.kind} icon={false} title={row.reasonText}>
+          {row.badgeText}
+        </StatusBadge>
+        <span className="text-ak-caption text-ink-muted truncate">
+          {tDuplicate.rich('of', {
+            order: earlierLabel,
+            link: (chunks) =>
+              earlierHref ? (
+                <Link
+                  href={earlierHref}
+                  className={cn(akLink, 'font-semibold')}
+                >
+                  {chunks}
+                </Link>
+              ) : (
+                <span className="text-ink font-semibold">{chunks}</span>
+              ),
+          })}
+        </span>
       </span>
     )
   return (
@@ -147,7 +184,8 @@ function NeedsActionReasonLine({
 }
 
 function TableRow(props: RowProps) {
-  const { row, name, phone, amount, times, target } = useRowView(props)
+  const { row, name, phone, amount, times, target, earlierHref } =
+    useRowView(props)
   return (
     <tr className={cn(TABLE_ROW, NEEDS_ACTION_ROW)}>
       <td className={TABLE_CELL}>
@@ -163,7 +201,7 @@ function TableRow(props: RowProps) {
         <PhoneCell phone={phone} />
       </td>
       <td className={TABLE_CELL}>
-        <NeedsActionStatus row={row} />
+        <NeedsActionStatus row={row} earlierHref={earlierHref} showEarlier />
       </td>
       <td className={TABLE_CELL}>
         <DateTimeCell text={times.lastUpdate} title={times.lastUpdateTitle} />
@@ -178,6 +216,7 @@ function TableRow(props: RowProps) {
           customerLabel={name ?? phone}
           listHref={props.listHref}
           handleHref={props.handleHref(props.item.verification_id)}
+          earlierHref={earlierHref}
           onRequestConfirm={props.onRequestConfirm}
           onRequestCancel={props.onRequestCancel}
         />
@@ -188,7 +227,8 @@ function TableRow(props: RowProps) {
 
 /** The Confirmations page's phone card, with the reason written out. */
 function CardRow(props: RowProps) {
-  const { row, name, phone, amount, times, target } = useRowView(props)
+  const { row, name, phone, amount, times, target, earlierHref } =
+    useRowView(props)
   return (
     <li
       className={cn(
@@ -214,6 +254,7 @@ function CardRow(props: RowProps) {
         customerLabel={name ?? phone}
         listHref={props.listHref}
         handleHref={props.handleHref(props.item.verification_id)}
+        earlierHref={earlierHref}
         onRequestConfirm={props.onRequestConfirm}
         onRequestCancel={props.onRequestCancel}
         layout="stacked"
@@ -247,6 +288,7 @@ export function NeedsActionCard({
   onRequestCancel,
   viewAllHref,
   handleHref,
+  detailsHref,
 }: {
   needsAction: DashboardOverview['needs_action']
   timeZone: string
@@ -255,6 +297,7 @@ export function NeedsActionCard({
   onRequestCancel: (target: ManualConfirmationTarget) => void
   viewAllHref: string
   handleHref: (verificationId: string) => string
+  detailsHref?: (verificationId: string) => string
 }) {
   const t = useTranslations('dashboard.overview.needsAction')
   const tCard = useTranslations('dashboard.standalone.needsAction')
@@ -268,6 +311,7 @@ export function NeedsActionCard({
     onRequestCancel,
     listHref: viewAllHref,
     handleHref,
+    detailsHref,
   }
 
   return (

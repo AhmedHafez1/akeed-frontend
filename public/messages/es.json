@@ -1276,6 +1276,7 @@
       "queued": "En cola",
       "sending": "Enviando…",
       "blocked": "En espera de envío",
+      "on_hold": "Posible duplicado",
       "awaiting_deposit": "Esperando depósito"
     },
     "descriptions": {
@@ -1294,7 +1295,20 @@
       "queued": "El envío comenzó y este pedido está en la fila. Su mensaje sale en unos minutos.",
       "sending": "La solicitud de confirmación se está enviando al cliente en este momento.",
       "blocked": "Aún no se envió: se agotaron las confirmaciones de tu plan o tu saldo. Akeed lo envía automáticamente cuando puedas volver a enviar, y no se cobra nada hasta entonces.",
+      "on_hold": "Aún no se envió: mismo teléfono y total que un pedido anterior de las últimas 24 horas. Envía la confirmación o cancela el pedido.",
       "awaiting_deposit": "El cliente confirmó. El pedido espera tu decisión sobre el depósito."
+    },
+    "duplicate": {
+      "send": "Enviar confirmación",
+      "sent": "Enviando la confirmación de {order}",
+      "viewEarlier": "Ver {order}",
+      "of": "de <link>{order}</link>",
+      "errors": {
+        "notOnHold": "Este pedido ya no está retenido",
+        "tryAgain": "No se pudo enviar ahora. Inténtalo de nuevo",
+        "readOnly": "Solo el propietario o un administrador puede hacerlo.",
+        "generic": "No se pudo enviar la confirmación. Inténtalo de nuevo"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -1489,6 +1503,9 @@
           "delivery_failed": "No entregado: {reason}",
           "send_failed": "Mensaje no enviado",
           "no_whatsapp": "No entregado en WhatsApp · Llama al cliente",
+          "possible_duplicate": "Mismo teléfono y total que {order}, {hours, plural, =0 {menos de una hora antes} one {# hora antes} other {# horas antes}}",
+          "possible_duplicate_untimed": "Mismo teléfono y total que {order}",
+          "possible_duplicate_fallback": "un pedido anterior",
           "auto_cancel_failed": "La cancelación automática falló",
           "late_reply_after_auto_cancel": "Confirmó tras la cancelación",
           "delivery_request": "Solicitud del cliente · {date}",
@@ -1622,13 +1639,15 @@
           "canceledByCustomer": "Por el cliente",
           "canceledNoReply": "Sin respuesta del cliente",
           "canceledNoWhatsApp": "No entregado en WhatsApp",
+          "canceledDuplicate": "Pedido duplicado",
           "canceledAutomatically": "Sin respuesta tras los intentos de confirmación",
           "canceledForNoReply": "Cancelado por falta de respuesta",
           "lateReplyAfterAutoCancel": "El cliente confirmó tras la cancelación",
           "followUpSent": "Recordatorio enviado",
           "sendsAt": "Se envía {time}",
           "callCustomer": "Llama al cliente",
-          "waitingForCapacity": "Plan o saldo agotado"
+          "waitingForCapacity": "Plan o saldo agotado",
+          "possibleDuplicate": "Mismo teléfono y total que {order}"
         },
         "tooltip": {
           "scheduledFor": "Programado para {time}",
@@ -1638,10 +1657,12 @@
           "canceledByCustomer": "Cancelado por el cliente · {time}",
           "canceledNoReply": "Cancelado: sin respuesta del cliente · {time}",
           "canceledNoWhatsApp": "Cancelado: no entregado en WhatsApp · {time}",
+          "canceledDuplicate": "Cancelado como pedido duplicado · {time}",
           "canceledAutomatically": "Cancelado automáticamente: sin respuesta · {time}",
           "canceledInStore": "Cancelado en Shopify · {time}",
           "failed": "Envío fallido: {reason}",
           "blocked": "En espera de envío: plan o saldo agotado",
+          "possibleDuplicate": "Mismo teléfono y total que {order}. No se envió nada.",
           "noReplySince": "Sin respuesta desde {time}",
           "changeRequested": "Cambio solicitado · {time}",
           "reminderAt": "Recordatorio programado para {time}",
@@ -1658,6 +1679,8 @@
           "notSent": "mensaje no enviado"
         },
         "blocked": "En espera de envío",
+        "possibleDuplicate": "Posible duplicado",
+        "duplicateFallback": "un pedido anterior",
         "reschedule": "No disponible",
         "changeAddress": "Cambiar dirección",
         "deposit": {

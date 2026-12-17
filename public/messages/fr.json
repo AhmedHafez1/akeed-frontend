@@ -1276,6 +1276,7 @@
       "queued": "En file d’attente",
       "sending": "Envoi…",
       "blocked": "En attente d’envoi",
+      "on_hold": "Doublon possible",
       "awaiting_deposit": "En attente de l’acompte"
     },
     "descriptions": {
@@ -1294,7 +1295,20 @@
       "queued": "L’envoi a commencé et cette commande est dans la file. Son message part dans quelques minutes.",
       "sending": "La demande de confirmation est en cours d’envoi au client.",
       "blocked": "Pas encore envoyé : les confirmations de votre forfait ou votre solde sont épuisés. Akeed l’envoie automatiquement dès que l’envoi redevient possible, sans frais d’ici là.",
+      "on_hold": "Pas encore envoyé : même téléphone et même total qu’une commande précédente des dernières 24 heures. Envoyez la confirmation ou annulez la commande.",
       "awaiting_deposit": "Le client a confirmé. La commande attend votre décision sur l’acompte."
+    },
+    "duplicate": {
+      "send": "Envoyer la confirmation",
+      "sent": "Envoi de la confirmation de {order}",
+      "viewEarlier": "Voir {order}",
+      "of": "de <link>{order}</link>",
+      "errors": {
+        "notOnHold": "Cette commande n’est plus en attente",
+        "tryAgain": "Envoi impossible pour le moment. Réessayez",
+        "readOnly": "Seul le propriétaire ou un administrateur peut le faire.",
+        "generic": "Impossible d’envoyer la confirmation. Réessayez"
+      }
     },
     "sources": {
       "shopify": "Shopify",
@@ -1489,6 +1503,9 @@
           "delivery_failed": "Non remis : {reason}",
           "send_failed": "Message non envoyé",
           "no_whatsapp": "Non distribué sur WhatsApp · Appelez le client",
+          "possible_duplicate": "Même téléphone et total que {order}, {hours, plural, =0 {moins d’une heure avant} one {# heure avant} other {# heures avant}}",
+          "possible_duplicate_untimed": "Même téléphone et total que {order}",
+          "possible_duplicate_fallback": "une commande précédente",
           "auto_cancel_failed": "L’annulation automatique a échoué",
           "late_reply_after_auto_cancel": "A confirmé après l’annulation",
           "delivery_request": "Demande du client · {date}",
@@ -1622,13 +1639,15 @@
           "canceledByCustomer": "Par le client",
           "canceledNoReply": "Sans réponse du client",
           "canceledNoWhatsApp": "Non distribué sur WhatsApp",
+          "canceledDuplicate": "Commande en double",
           "canceledAutomatically": "Aucune réponse après les tentatives de confirmation",
           "canceledForNoReply": "Annulée faute de réponse",
           "lateReplyAfterAutoCancel": "Le client a confirmé après l’annulation",
           "followUpSent": "Rappel envoyé",
           "sendsAt": "Envoi : {time}",
           "callCustomer": "Appelez le client",
-          "waitingForCapacity": "Forfait ou solde épuisé"
+          "waitingForCapacity": "Forfait ou solde épuisé",
+          "possibleDuplicate": "Même téléphone et total que {order}"
         },
         "tooltip": {
           "scheduledFor": "Planifié pour : {time}",
@@ -1638,10 +1657,12 @@
           "canceledByCustomer": "Annulée par le client · {time}",
           "canceledNoReply": "Annulée : sans réponse du client · {time}",
           "canceledNoWhatsApp": "Annulée : non distribué sur WhatsApp · {time}",
+          "canceledDuplicate": "Annulée comme doublon · {time}",
           "canceledAutomatically": "Annulée automatiquement : aucune réponse · {time}",
           "canceledInStore": "Annulée dans Shopify · {time}",
           "failed": "Échec de l’envoi : {reason}",
           "blocked": "En attente d’envoi : forfait ou solde épuisé",
+          "possibleDuplicate": "Même téléphone et total que {order}. Rien n’a été envoyé.",
           "noReplySince": "Sans réponse depuis le {time}",
           "changeRequested": "Modification demandée · {time}",
           "reminderAt": "Rappel planifié pour : {time}",
@@ -1658,6 +1679,8 @@
           "notSent": "message non envoyé"
         },
         "blocked": "En attente d’envoi",
+        "possibleDuplicate": "Doublon possible",
+        "duplicateFallback": "une commande précédente",
         "reschedule": "Absent",
         "changeAddress": "Changer d’adresse",
         "deposit": {

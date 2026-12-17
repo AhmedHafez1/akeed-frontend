@@ -10,6 +10,7 @@ import {
   Eye,
   MessageCircle,
   RotateCcw,
+  Send,
   Truck,
   XCircle,
 } from 'lucide-react'
@@ -65,6 +66,7 @@ export function ConfirmationRowActions({
   const LinkIcon = plan.primary === 'shipping' ? Truck : MessageCircle
   const autoCancelToggle = plan.autoCancelToggle
   const markShippingDone = handlers.onMarkShippingDone
+  const sendHeld = plan.canSendHeld ? handlers.onSendHeld : undefined
 
   const inline = layout === 'inline'
   const messages = !inline && (
@@ -117,6 +119,20 @@ export function ConfirmationRowActions({
     <div
       className={cn('flex items-center gap-2', inline ? 'justify-end' : 'pt-1')}
     >
+      {!inline && sendHeld && (
+        <button
+          type="button"
+          disabled={isAnyActing}
+          aria-busy={isActing || undefined}
+          onClick={() => sendHeld(row, orderLabel)}
+          className={cn(
+            akButton({ variant: 'tinted', size: 'md' }),
+            'min-w-0 flex-1'
+          )}
+        >
+          <span className="truncate">{t('duplicate.send')}</span>
+        </button>
+      )}
       {!inline && link && (
         <a
           href={link.url}
@@ -151,6 +167,15 @@ export function ConfirmationRowActions({
           </button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
+          {sendHeld && (
+            <DropdownMenuItem
+              disabled={isAnyActing}
+              onSelect={() => sendHeld(row, orderLabel)}
+            >
+              <Send aria-hidden="true" className="size-4 rtl:-scale-x-100" />
+              {t('duplicate.send')}
+            </DropdownMenuItem>
+          )}
           {plan.canMarkShippingDone && markShippingDone && (
             <DropdownMenuItem
               disabled={isAnyActing}

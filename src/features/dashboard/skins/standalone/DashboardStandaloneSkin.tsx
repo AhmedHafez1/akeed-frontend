@@ -217,6 +217,9 @@ export function DashboardStandaloneSkin({
             handleHref={(verificationId) =>
               confirmationsHref('change_requested', verificationId)
             }
+            detailsHref={(verificationId) =>
+              confirmationsHref('all', verificationId)
+            }
           />
           <MessageFlowCard
             funnel={overview.funnel}

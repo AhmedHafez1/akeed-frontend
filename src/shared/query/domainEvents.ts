@@ -24,6 +24,8 @@ export type DomainEvent =
   /** The merchant confirmed an order by hand from the dashboard. */
   | 'verification.confirmed'
   | 'verification.retried'
+  /** The merchant sent the confirmation for an order held as a possible duplicate. */
+  | 'verification.holdReleased'
   /** The merchant kept an order out of the automatic cancellation, or let it back in. */
   | 'verification.autoCancelChanged'
   /** The merchant asked for a failed store update to be tried again. */
@@ -95,6 +97,10 @@ const AFFECTED_QUERIES: Record<DomainEvent, ReadonlyArray<QueryKey>> = {
     queryKeys.billing.all,
   ],
   'verification.autoCancelChanged': [queryKeys.verifications.all],
+  'verification.holdReleased': [
+    queryKeys.verifications.all,
+    queryKeys.billing.summary(),
+  ],
   'verification.retried': [
     queryKeys.verifications.all,
     queryKeys.billing.summary(),
