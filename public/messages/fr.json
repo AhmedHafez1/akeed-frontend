@@ -3395,6 +3395,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, one {{formatted} message} other {{formatted} messages}}",
+      "bonusPill": "+{percent} % de bonus",
+      "bonusMessages": "{count, plural, one {+{formatted} message bonus} other {+{formatted} messages bonus}}",
+      "bonusFrom": "Dès {amount}, vous recevez un bonus de {percent} %.",
+      "bonusIncluded": "Bonus inclus",
       "title": "Recharger le solde",
       "description": "Choisissez un montant. Votre solde paie les messages WhatsApp et n’expire jamais.",
       "quantity": "Montant",

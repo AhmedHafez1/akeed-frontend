@@ -3395,6 +3395,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, one {1 پیغام} other {{formatted} پیغامات}}",
+      "bonusPill": "‎+{percent}%‎ بونس",
+      "bonusMessages": "{count, plural, one {‎+1‎ بونس پیغام} other {‎+{formatted}‎ بونس پیغامات}}",
+      "bonusFrom": "{amount} سے ‎{percent}%‎ بونس ملتا ہے۔",
+      "bonusIncluded": "بونس شامل",
       "title": "بیلنس ٹاپ اپ کریں",
       "description": "رقم منتخب کریں۔ آپ کا بیلنس واٹس ایپ پیغامات کے لیے استعمال ہوتا ہے اور کبھی ختم نہیں ہوتا۔",
       "quantity": "رقم",

@@ -7,6 +7,7 @@ import type { CreatePurchaseResponse } from './billing.types'
 import { creditsToMinor } from '@/shared/lib/balanceMoney'
 import { prefilledAmount, rememberReturnTo } from './billingReturnTo'
 import { derivePackages } from './creditPackages'
+import { bonusCreditsFor, nextBonusTier } from './topUpBonus'
 import { useBillingSummary } from './useBillingSummary'
 
 function newIdempotencyKey() {
@@ -103,10 +104,7 @@ export function useBillingPage() {
       : 0
 
   const packages = useMemo(
-    () =>
-      summary
-        ? derivePackages(summary.range, summary.price.unitPriceMinor)
-        : [],
+    () => (summary ? derivePackages(summary) : []),
     [summary]
   )
 
@@ -121,6 +119,14 @@ export function useBillingPage() {
   )
 
   const totalMinor = Number.isSafeInteger(amountMinor) ? (amountMinor ?? 0) : 0
+  const tiers = summary?.bonusTiers ?? []
+  /** Bonus displayed credits the chosen amount earns. */
+  const bonusCredits = summary
+    ? bonusCreditsFor(quantity, totalMinor, tiers, summary.price)
+    : 0
+  /** The first bonus tier, while the amount earns none. */
+  const firstBonusTier =
+    quantity > 0 && bonusCredits === 0 ? nextBonusTier(totalMinor, tiers) : null
 
   const adjustQuantity = useCallback(
     (direction: -1 | 1) => {
@@ -203,6 +209,8 @@ export function useBillingPage() {
     quantity,
     quantityError,
     totalMinor,
+    bonusCredits,
+    firstBonusTier,
     adjustQuantity,
     canPurchase,
     isLocked,

@@ -3395,6 +3395,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, other {{formatted} mesaj}}",
+      "bonusPill": "%{percent} bonus",
+      "bonusMessages": "{count, plural, other {+{formatted} bonus mesaj}}",
+      "bonusFrom": "{amount} ve üzeri yüklemelerde %{percent} bonus.",
+      "bonusIncluded": "Bonus dahil",
       "title": "Bakiye yükle",
       "description": "Bir tutar seçin. Bakiyeniz WhatsApp mesajlarını öder ve süresi dolmaz.",
       "quantity": "Tutar",

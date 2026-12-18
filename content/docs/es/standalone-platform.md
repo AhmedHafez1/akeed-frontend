@@ -69,6 +69,8 @@ En una cuenta independiente recargas tu saldo en libras egipcias y pagas por men
 
 Abre **Facturación y saldo**, elige un importe y continúa al pago. Puedes recargar entre 100 y 5.000 EGP por vez, en incrementos de 50 EGP. Por ejemplo, 500 EGP cubren 500 mensajes desde el número de Akeed. Paga por **Paymob** con tarjeta o Vodafone Cash. Se aplica el precio que aparece en la página de facturación.
 
+Las recargas más grandes suman mensajes de bono: 4 % desde 500 EGP, 8 % desde 1.000 EGP, 10 % desde 2.000 EGP y 12 % con 5.000 EGP. Por ejemplo, 1.000 EGP suman 80 mensajes de bono. La página de facturación muestra el bono antes de pagar. Si se reembolsa una recarga, también se retira su bono.
+
 Akeed nunca pide ni almacena los datos de tu tarjeta o de tu billetera. El importe se agrega a tu saldo cuando Paymob confirma el pago.
 
 > [!WARNING]

@@ -69,6 +69,8 @@ Bağımsız hesaplarda aylık plan yoktur. Mısır lirası cinsinden bakiyenize 
 
 **Faturalandırma ve bakiye** bölümünü açın, bir tutar seçip ödemeye geçin. Tek seferde 100 ile 5.000 EGP arasında, 50 EGP’lik adımlarla yükleme yapabilirsiniz. Örneğin 500 EGP, Akeed’in numarasından 500 mesajı karşılar. **Paymob** üzerinden kartla veya Vodafone Cash ile ödeyebilirsiniz. Faturalandırma sayfasındaki fiyat geçerlidir.
 
+Daha büyük yüklemeler bonus mesaj ekler: 500 EGP’den itibaren %4, 1.000 EGP’den itibaren %8, 2.000 EGP’den itibaren %10 ve 5.000 EGP’de %12. Örneğin 1.000 EGP, 80 bonus mesaj ekler. Faturalandırma sayfası bonusu ödemeden önce gösterir. Bir yükleme iade edilirse bonusu da geri alınır.
+
 Akeed kart veya cüzdan bilgilerinizi hiçbir zaman istemez ve saklamaz. Paymob ödemeyi onayladıktan sonra tutar bakiyenize eklenir.
 
 > [!WARNING]

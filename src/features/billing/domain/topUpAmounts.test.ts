@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from 'vitest'
 import { useSearchParams } from 'next/navigation'
 import { CREDIT_PRESETS } from '@/shared/config/pricing'
 import { billingPurchaseHref, prefilledAmount } from './billingReturnTo'
+import type { CreditSummary } from './billing.types'
 import { derivePackages } from './creditPackages'
 import { amountRange, useBillingPage } from './useBillingPage'
 import { useBillingSummary } from './useBillingSummary'
@@ -15,6 +16,18 @@ vi.mock('../api/billingApi', () => ({ createPurchase: vi.fn() }))
 /** The API's range at the default price: EGP 100 to 5,000 in steps of 50. */
 const range = { min: 200, max: 10_000, step: 100 }
 const UNIT = 50
+const price = { unitPriceMinor: UNIT, creditsPerMessage: 2 }
+const bonusTiers = [
+  { minTotalMinor: 50_000, percent: 4 },
+  { minTotalMinor: 100_000, percent: 8 },
+  { minTotalMinor: 200_000, percent: 10 },
+  { minTotalMinor: 500_000, percent: 12 },
+]
+const pricing = {
+  range,
+  price: price as CreditSummary['price'],
+  bonusTiers,
+}
 
 describe('amountRange', () => {
   it('states the displayed-credit range in whole pounds', () => {
@@ -23,22 +36,41 @@ describe('amountRange', () => {
 })
 
 describe('derivePackages', () => {
-  it('offers EGP 100, 250, 500 and 1,000, priced at the unit price', () => {
-    expect(derivePackages(range, UNIT)).toEqual([
-      { credits: 200, totalMinor: 10_000 },
-      { credits: 500, totalMinor: 25_000 },
-      { credits: 1000, totalMinor: 50_000 },
-      { credits: 2000, totalMinor: 100_000 },
+  it('offers EGP 100, 500, 1,000 and 2,000 with their bonus', () => {
+    expect(derivePackages(pricing)).toEqual([
+      { credits: 200, totalMinor: 10_000, bonusCredits: 0, bonusPercent: 0 },
+      { credits: 1000, totalMinor: 50_000, bonusCredits: 40, bonusPercent: 4 },
+      {
+        credits: 2000,
+        totalMinor: 100_000,
+        bonusCredits: 160,
+        bonusPercent: 8,
+      },
+      {
+        credits: 4000,
+        totalMinor: 200_000,
+        bonusCredits: 400,
+        bonusPercent: 10,
+      },
     ])
-    expect(CREDIT_PRESETS).toEqual([200, 500, 1000, 2000])
+    expect(CREDIT_PRESETS).toEqual([200, 1000, 2000, 4000])
+  })
+
+  it('offers no bonus when the server sends no tiers', () => {
+    expect(
+      derivePackages({ range, price: pricing.price }).map(
+        (item) => item.bonusCredits
+      )
+    ).toEqual([0, 0, 0, 0])
   })
 
   it('drops a preset the range would reject', () => {
     expect(
-      derivePackages({ min: 600, max: 10_000, step: 100 }, UNIT).map(
-        (item) => item.credits
-      )
-    ).toEqual([1000, 2000])
+      derivePackages({
+        ...pricing,
+        range: { min: 1200, max: 10_000, step: 100 },
+      }).map((item) => item.credits)
+    ).toEqual([2000, 4000])
   })
 })
 

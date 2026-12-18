@@ -4,7 +4,7 @@ import { useId } from 'react'
 import { useTranslations } from 'next-intl'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
 import { InfoHint, akCard } from '@/shared/ui'
-import { formatMoney } from '../../domain/billingFormatters'
+import { formatCredits, formatMoney } from '../../domain/billingFormatters'
 import { messagePrices } from '../../domain/messageCoverage'
 import type { useBillingPage } from '../../domain/useBillingPage'
 import { CreditPackageTiles } from './CreditPackageTiles'
@@ -28,6 +28,9 @@ export function RechargePanel({ state }: RechargePanelProps) {
   if (!summary || !amountRange) return null
 
   const controlsDisabled = !state.canPurchase || state.isLocked
+  const bonusMessages = Math.floor(
+    state.bonusCredits / summary.price.creditsPerMessage
+  )
   const pounds = (value: number) =>
     formatMoney(value * 100, summary.price.currency, locale)
   const range = {
@@ -50,6 +53,7 @@ export function RechargePanel({ state }: RechargePanelProps) {
           packages={state.packages}
           selected={state.selectedPackage}
           currency={summary.price.currency}
+          unitPriceMinor={summary.price.unitPriceMinor}
           akeedMessagePriceMinor={messagePrices(summary.price).akeed}
           disabled={controlsDisabled}
           onSelect={state.selectPackage}
@@ -78,6 +82,26 @@ export function RechargePanel({ state }: RechargePanelProps) {
               {t('rules', range)}
             </span>
           </div>
+          {!state.quantityError && bonusMessages > 0 && (
+            <p className="text-ak-caption text-brand-ink font-semibold">
+              {t('bonusMessages', {
+                count: bonusMessages,
+                formatted: formatCredits(bonusMessages, locale),
+              })}
+            </p>
+          )}
+          {!state.quantityError && state.firstBonusTier && (
+            <p className="text-ak-caption text-ink-muted">
+              {t('bonusFrom', {
+                amount: formatMoney(
+                  state.firstBonusTier.minTotalMinor,
+                  summary.price.currency,
+                  locale
+                ),
+                percent: state.firstBonusTier.percent,
+              })}
+            </p>
+          )}
           {state.quantityError && (
             <p
               role="alert"
