@@ -146,6 +146,6 @@ Owners and admins can also reply from the viewer within 24 hours of the customer
 
 ## Customer history
 
-Order confirmations show a High risk or Trusted badge next to a customer whose past orders show a clear pattern. High risk means the customer left at least as many orders canceled or unanswered as they confirmed. Trusted means they confirmed two or more orders and are not high risk. New customers, and customers whose earlier orders have no result yet, show no badge.
+Order confirmations show a High risk or Trusted badge next to a customer whose past orders show a clear pattern. High risk means the customer has two or more finished orders and left at least as many of them canceled or unanswered as they confirmed. Trusted means they confirmed two or more orders and are not high risk. New customers, and customers whose earlier orders have no result yet, show no badge.
 
 Open an order to see the details: how many of the customer's other orders they confirmed, canceled or left unanswered. When the customer has two or more orders at other Akeed stores, those count too, and the details say how many other stores are included. You see only these totals, never the other stores' names, products or amounts. Test orders are not counted. Customers are matched by phone number.
