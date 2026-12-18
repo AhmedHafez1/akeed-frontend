@@ -63,7 +63,7 @@ Choose the plan that matches your expected monthly COD confirmation volume.
 | Pro | Up to 1,500 | Stores with daily COD volume and automation needs. |
 | Scale | Up to 4,000 | Higher-volume COD operations. |
 
-Lite covers 150 orders a month in Algeria, Brazil, Colombia, Egypt, India, Iraq, Mexico and Türkiye, 60 in Kuwait, and 120 elsewhere. Basic and Pro cover up to 400 and 1,500 orders depending on your country. Scale includes up to 4,000 messages from Akeed’s number in Algeria, Colombia, Egypt, India and Türkiye. A Pro or Scale subscription you already have keeps at least 1,000 or 2,500 while it lasts. **Settings → Plan** shows your allowance before you subscribe. One delivered confirmation uses one message. Reminders and thank-you messages each use an additional message.
+Lite covers 150 orders a month in Algeria, Brazil, Colombia, Egypt, India, Iraq, Libya, Mexico, Türkiye and the United States, 60 in Kuwait, and 120 elsewhere. Basic and Pro cover up to 400 and 1,500 orders depending on your country. Scale includes up to 4,000 messages from Akeed’s number in Algeria, Colombia, Egypt, India and Türkiye. A Pro or Scale subscription you already have keeps at least 1,000 or 2,500 while it lasts. **Settings → Plan** shows your allowance before you subscribe. One delivered confirmation uses one message. Reminders and thank-you messages each use an additional message.
 
 Starter includes confirmations and reminders. Thank-you messages, COD deposits and your own WhatsApp number start on Basic. Shipping notifications start on Pro. If your store already had one of these features enabled on Starter, it stays available while you remain on Starter.
 
