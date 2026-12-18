@@ -69,6 +69,8 @@ Avec un compte autonome, vous rechargez votre solde en livres égyptiennes et pa
 
 Ouvrez **Facturation et solde**, choisissez un montant et passez au paiement. Vous pouvez recharger entre 100 et 5 000 EGP à la fois, par paliers de 50 EGP. Par exemple, 500 EGP couvrent 500 messages depuis le numéro d’Akeed. Payez via **Paymob** par carte ou avec Vodafone Cash. Le tarif affiché sur la page de facturation s’applique.
 
+Les recharges plus importantes ajoutent des messages bonus : 4 % dès 500 EGP, 8 % dès 1 000 EGP, 10 % dès 2 000 EGP et 12 % à 5 000 EGP. Par exemple, 1 000 EGP ajoutent 80 messages bonus. La page de facturation affiche le bonus avant le paiement. Si une recharge est remboursée, son bonus est aussi retiré.
+
 Akeed ne demande ni ne conserve jamais les données de votre carte ou de votre portefeuille électronique. Le montant est ajouté à votre solde dès que Paymob confirme le paiement.
 
 > [!WARNING]

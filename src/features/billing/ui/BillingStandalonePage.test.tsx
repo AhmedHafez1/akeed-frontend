@@ -39,6 +39,12 @@ const summary: CreditSummary = {
   },
   // EGP 100 to 5,000 in steps of 50.
   range: { min: 200, max: 10_000, step: 100 },
+  bonusTiers: [
+    { minTotalMinor: 50_000, percent: 4 },
+    { minTotalMinor: 100_000, percent: 8 },
+    { minTotalMinor: 200_000, percent: 10 },
+    { minTotalMinor: 500_000, percent: 12 },
+  ],
   canPurchase: true,
   purchaseDenialReason: null,
 }
@@ -80,7 +86,7 @@ function mockPage(
     isSummaryLoading: false,
     summaryError: null,
     refreshSummary: vi.fn(),
-    packages: derivePackages(merged.range, merged.price.unitPriceMinor),
+    packages: derivePackages(merged),
     selectedPackage: 1000,
     selectPackage: vi.fn(),
     amountInput: '500',
@@ -89,6 +95,9 @@ function mockPage(
     quantity: 1000,
     quantityError: null,
     totalMinor: 50_000,
+    // EGP 500 earns 4%: 20 messages, 40 displayed credits.
+    bonusCredits: 40,
+    firstBonusTier: null,
     adjustQuantity: vi.fn(),
     canPurchase: merged.canPurchase && merged.billingEnabled,
     isLocked: false,
@@ -160,7 +169,8 @@ describe('BillingStandalonePage (ar)', () => {
 
     const selected = screen.getByRole('radio', { checked: true })
     expect(selected.textContent).toContain('500ج.م')
-    expect(selected.textContent).toContain('500 رسالة')
+    expect(selected.textContent).toContain('520 رسالة')
+    expect(selected.textContent).toContain('مكافأة')
     expect(
       screen.getByText('من 100 ج.م إلى 5,000 ج.م، بزيادات 50 ج.م.')
     ).toBeTruthy()
@@ -168,10 +178,10 @@ describe('BillingStandalonePage (ar)', () => {
     const pay = screen.getByRole('button', { name: 'ادفع 500 ج.م' })
     expect(pay).toHaveProperty('disabled', false)
     expect(container.querySelectorAll('button.bg-brand').length).toBe(1)
-    // 301 + 1,000 displayed credits: EGP 650.5.
+    // 301 + 1,000 + 40 bonus displayed credits: EGP 670.5.
     expect(
       screen.getByText('الرصيد بعد الشحن', { exact: false }).textContent
-    ).toBe('الرصيد بعد الشحن: 650.5 ج.م')
+    ).toBe('الرصيد بعد الشحن: 670.5 ج.م')
   })
 
   it('warns once, under the card, when the balance is low', () => {
@@ -327,6 +337,50 @@ describe('BillingStandalonePage with the merchant number', () => {
   })
 })
 
+describe('Top-up bonus', () => {
+  const purchase = en.billing.purchase
+
+  it('shows each preset bonus, the bonus row and the custom-amount bonus', () => {
+    renderPage('en')
+
+    const tiles = screen.getAllByRole('radio').map((tile) => tile.textContent)
+    expect(tiles).toEqual([
+      'EGP100100 messages',
+      'EGP500520 messages+4% bonus',
+      'EGP1,0001,080 messages+8% bonus',
+      'EGP2,0002,200 messages+10% bonus',
+    ])
+    expect(screen.getByText('+20 bonus messages')).toBeTruthy()
+    expect(screen.getByText(purchase.bonusIncluded)).toBeTruthy()
+    expect(screen.getByText('+20')).toBeTruthy()
+  })
+
+  it('names the first tier below it and shows no bonus row', () => {
+    mockPage(
+      {},
+      {
+        selectedPackage: 200,
+        amountInput: '100',
+        quantity: 200,
+        totalMinor: 10_000,
+        bonusCredits: 0,
+        firstBonusTier: { minTotalMinor: 50_000, percent: 4 },
+      }
+    )
+    renderPage('en')
+
+    expect(screen.getByText('From EGP 500 you get a 4% bonus.')).toBeTruthy()
+    expect(screen.queryByText(purchase.bonusIncluded)).toBeNull()
+  })
+
+  it('prices no bonus when the server sends no tiers', () => {
+    mockPage({ bonusTiers: undefined }, { bonusCredits: 0 })
+    renderPage('en')
+
+    expect(screen.queryByText(/bonus/)).toBeNull()
+  })
+})
+
 describe('Recharge with the merchant number', () => {
   const coverage = en.billing.purchase.coverage
   const withOwnRate = {
@@ -338,10 +392,11 @@ describe('Recharge with the merchant number', () => {
     mockPage(withOwnRate)
     renderPage('en')
 
-    // EGP 500 pays for 500 messages from Akeed's number or 1,000 from yours.
+    // EGP 500 and its 4% bonus pay for 520 messages from Akeed's number
+    // or 1,040 from yours.
     expect(screen.getByText(coverage.akeed)).toBeTruthy()
     expect(screen.getByText(coverage.own)).toBeTruthy()
-    expect(screen.getAllByText('1,000').length).toBeGreaterThan(0)
+    expect(screen.getByText('1,040')).toBeTruthy()
     // The Meta billing note is help behind the rates icon, shown once.
     expect(
       screen.queryByText(en.whatsappConnect.tab.costs.creditNote)

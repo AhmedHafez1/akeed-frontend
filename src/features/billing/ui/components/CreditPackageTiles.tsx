@@ -12,6 +12,8 @@ interface CreditPackageTilesProps {
   packages: CreditPackage[]
   selected: number | null
   currency: string
+  /** One displayed credit, to price each tile's bonus. */
+  unitPriceMinor: number
   /** One message from Akeed's number, to say what each amount pays for. */
   akeedMessagePriceMinor: number
   disabled: boolean
@@ -26,6 +28,7 @@ export function CreditPackageTiles({
   packages,
   selected,
   currency,
+  unitPriceMinor,
   akeedMessagePriceMinor,
   disabled,
   onSelect,
@@ -44,7 +47,10 @@ export function CreditPackageTiles({
         const checked = item.credits === selected
         const isTabStop = checked || (selected === null && index === 0)
         const amount = formatBalanceParts(item.totalMinor, currency, locale)
-        const messages = Math.floor(item.totalMinor / akeedMessagePriceMinor)
+        const messages = Math.floor(
+          (item.totalMinor + item.bonusCredits * unitPriceMinor) /
+            akeedMessagePriceMinor
+        )
         return (
           <button
             key={item.credits}
@@ -92,6 +98,16 @@ export function CreditPackageTiles({
                 formatted: formatCredits(messages, locale),
               })}
             </span>
+            {item.bonusPercent > 0 && (
+              <span
+                className={cn(
+                  'text-brand-ink border-primary-border mt-1.5 rounded-full border px-2 text-xs leading-5 font-semibold',
+                  checked ? 'bg-surface-raised' : 'bg-brand-soft'
+                )}
+              >
+                {t('bonusPill', { percent: item.bonusPercent })}
+              </span>
+            )}
           </button>
         )
       })}

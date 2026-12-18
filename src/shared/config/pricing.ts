@@ -50,12 +50,12 @@ export const CREDIT_LOW_BALANCE_THRESHOLD = envInt(
 )
 
 /**
- * Preset recharge sizes in displayed credits: EGP 100, 250, 500 and 1,000.
+ * Preset recharge sizes in displayed credits: EGP 100, 500, 1,000 and 2,000.
  * Presentation only — the API exposes a continuous `{min, max, step}` range,
  * not packages. Shared with the in-app recharge tiles
  * so the two surfaces cannot drift.
  */
-export const CREDIT_PRESETS = [200, 500, 1000, 2000] as const
+export const CREDIT_PRESETS = [200, 1000, 2000, 4000] as const
 
 /** Displayed credits one WhatsApp message from the Akeed number uses. */
 export const CREDITS_PER_MESSAGE = 2

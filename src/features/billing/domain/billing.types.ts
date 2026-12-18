@@ -36,6 +36,12 @@ export type LedgerReasonCode =
   | 'refund_reversed'
   | 'staff_adjustment'
 
+/** A top-up of at least `minTotalMinor` earns `percent` more messages. */
+export interface BonusTier {
+  minTotalMinor: number
+  percent: number
+}
+
 export interface CreditSummary {
   billingEnabled: boolean
   /** Standalone bulk order import is switched on. Absent means off. */
@@ -69,6 +75,8 @@ export interface CreditSummary {
     currency: string
   }
   range: { min: number; max: number; step: number }
+  /** Top-up bonus tiers, ascending. Absent from an older backend. */
+  bonusTiers?: BonusTier[]
   canPurchase: boolean
   purchaseDenialReason: string | null
 }
@@ -89,6 +97,8 @@ export interface PurchaseSummary {
   status: PurchaseStatus
   disputeStatus: DisputeStatus
   quantity: number
+  /** Bonus displayed credits granted with the purchase. Absent from an older backend. */
+  bonusQuantity?: number
   unitPriceMinor: number
   totalMinor: number
   currency: string

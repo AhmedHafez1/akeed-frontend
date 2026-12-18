@@ -45,6 +45,6 @@ describe('own-number pricing config', () => {
     expect(pounds(pricing.CREDIT_PURCHASE_MIN)).toBe(100)
     expect(pounds(pricing.CREDIT_PURCHASE_MAX)).toBe(5000)
     expect(pounds(pricing.CREDIT_PURCHASE_STEP)).toBe(50)
-    expect(pricing.CREDIT_PRESETS.map(pounds)).toEqual([100, 250, 500, 1000])
+    expect(pricing.CREDIT_PRESETS.map(pounds)).toEqual([100, 500, 1000, 2000])
   })
 })

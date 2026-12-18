@@ -4617,6 +4617,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, one {1 message} other {{formatted} messages}}",
+      "bonusPill": "+{percent}% bonus",
+      "bonusMessages": "{count, plural, one {+1 bonus message} other {+{formatted} bonus messages}}",
+      "bonusFrom": "From {amount} you get a {percent}% bonus.",
+      "bonusIncluded": "Bonus included",
       "title": "Top up balance",
       "description": "Choose an amount. Your balance pays for WhatsApp messages and never expires.",
       "quantity": "Amount",
