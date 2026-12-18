@@ -146,6 +146,6 @@ Sahipler ve yöneticiler, müşterinin son mesajından sonraki 24 saat içinde b
 
 ## Müşteri geçmişi
 
-Sipariş onaylarında, önceki siparişleri net bir eğilim gösteren müşterinin yanında Yüksek risk veya Güvenilir rozeti görünür. Yüksek risk, müşterinin iptal edilen veya yanıtsız kalan siparişlerinin onayladığı siparişlere eşit ya da onlardan fazla olduğu anlamına gelir. Güvenilir, müşterinin iki veya daha fazla siparişi onayladığı ve yüksek riskli olmadığı anlamına gelir. Yeni müşterilerde ve önceki siparişleri henüz sonuçlanmamış müşterilerde rozet görünmez.
+Sipariş onaylarında, önceki siparişleri net bir eğilim gösteren müşterinin yanında Yüksek risk veya Güvenilir rozeti görünür. Yüksek risk, müşterinin iki veya daha fazla sonuçlanmış siparişi olduğu ve bunlardan iptal edilen veya yanıtsız kalanların onayladıklarına eşit ya da onlardan fazla olduğu anlamına gelir. Güvenilir, müşterinin iki veya daha fazla siparişi onayladığı ve yüksek riskli olmadığı anlamına gelir. Yeni müşterilerde ve önceki siparişleri henüz sonuçlanmamış müşterilerde rozet görünmez.
 
 Ayrıntıları görmek için siparişi açın: müşterinin diğer siparişlerinden kaçını onayladığı, kaçının iptal edildiği ve kaçının yanıtsız kaldığı. Müşterinin başka Akeed mağazalarında iki veya daha fazla siparişi varsa bunlar da sayılır ve ayrıntılar kaç başka mağazanın dahil olduğunu gösterir. Yalnızca bu toplamları görürsünüz; diğer mağazaların adlarını, ürünlerini veya tutarlarını asla görmezsiniz. Test siparişleri sayılmaz. Müşteriler telefon numarasıyla eşleştirilir.
