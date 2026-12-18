@@ -589,7 +589,7 @@
     "privacySection1Title": "1. Informations que nous collectons",
     "privacySection1Body": "Nous collectons des informations de compte (e-mail, nom, société), des données de boutique (commandes, coordonnées des clients pour la vérification) et des données d’utilisation (journaux d’accès, usage des fonctionnalités).",
     "privacySection2Title": "2. Utilisation de vos données",
-    "privacySection2Body": "Vos données servent à fournir le service de vérification des commandes, à améliorer notre plateforme et à vous informer des évolutions du service. Nous ne vendons pas vos données à des tiers.",
+    "privacySection2Body": "Vos données servent à fournir le service de vérification des commandes, à améliorer notre plateforme et à vous informer des évolutions du service. Nous ne vendons pas vos données à des tiers. Pour montrer aux boutiques avec quelle régularité un client confirme ses commandes, Akeed regroupe le nombre de résultats de commandes de ce client dans les boutiques Akeed, rapprochés grâce à une empreinte irréversible du numéro de téléphone et conservés après le départ d’une boutique d’Akeed ; les boutiques ne voient que les totaux.",
     "privacySection3Title": "3. Conservation des données",
     "privacySection3Body": "Nous conservons vos données tant que votre compte est actif. Vous pouvez demander leur suppression à tout moment en contactant l’assistance. Pour les événements WhatsApp traités avec succès, le contenu des messages est effacé de l’enregistrement technique de l’événement dès que le traitement aboutit. La suppression de ces enregistrements d’événements traités est programmée 30 jours après leur réception.",
     "privacySection4Title": "4. Reçus d’acompte",
@@ -1610,10 +1610,16 @@
       "customer": {
         "heading": "Historique du client",
         "new": "Nouveau client",
-        "repeat": "Client fidèle · {confirmed} confirmées",
-        "risk": "{unconfirmed} autres commandes sur {orders} non confirmées",
-        "returning": "Client fidèle",
-        "summary": "Autres commandes : {orders} · Confirmées : {confirmed} · Annulées : {canceled} · Sans réponse : {noReply}"
+        "risk": "Risque élevé",
+        "trusted": "Fiable",
+        "returning": "Client de retour",
+        "headline": "<strong>{confirmed} sur {orders}</strong> {n, plural, one {autre commande confirmée} other {autres commandes confirmées}}",
+        "confirmed": "Confirmées",
+        "canceled": "Annulées",
+        "noReply": "Sans réponse",
+        "newHint": "Aucune autre commande de ce numéro pour l’instant.",
+        "pendingHint": "{orders} {n, plural, one {autre commande} other {autres commandes}}, sans réponse pour l’instant.",
+        "otherStores": "Inclut des commandes de {stores} {s, plural, one {autre boutique} other {autres boutiques}} Akeed"
       },
       "export": {
         "button": "Exporter",

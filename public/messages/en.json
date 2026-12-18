@@ -1811,7 +1811,7 @@
     "privacySection1Title": "1. Information We Collect",
     "privacySection1Body": "We collect account information (email, name, company), store data (orders, customer details for verification), and usage data (access logs, feature usage).",
     "privacySection2Title": "2. How We Use Your Data",
-    "privacySection2Body": "Your data is used to provide order verification services, improve our platform, and communicate service updates. We do not sell your data to third parties.",
+    "privacySection2Body": "Your data is used to provide order verification services, improve our platform, and communicate service updates. We do not sell your data to third parties. To show stores how reliably a customer confirms orders, Akeed combines counts of that customer’s order results across Akeed stores, matched by a one-way hash of the phone number and kept after a store leaves Akeed; stores see only the totals.",
     "privacySection3Title": "3. Data Retention",
     "privacySection3Body": "We retain your data for as long as your account is active. You may request deletion of your data at any time by contacting support. For successfully processed WhatsApp events, message content is cleared from the technical event record when processing succeeds. These processed event records are scheduled for deletion 30 days after receipt.",
     "privacySection4Title": "4. Deposit Receipts",
@@ -2832,10 +2832,16 @@
       "customer": {
         "heading": "Customer history",
         "new": "New customer",
-        "repeat": "Repeat customer · {confirmed} confirmed",
-        "risk": "{unconfirmed} of {orders} other orders not confirmed",
-        "returning": "Repeat customer",
-        "summary": "Other orders: {orders} · Confirmed: {confirmed} · Canceled: {canceled} · No reply: {noReply}"
+        "risk": "High risk",
+        "trusted": "Trusted",
+        "returning": "Returning customer",
+        "headline": "<strong>Confirmed {confirmed} of {orders}</strong> other {n, plural, one {order} other {orders}}",
+        "confirmed": "Confirmed",
+        "canceled": "Canceled",
+        "noReply": "No reply",
+        "newHint": "No other orders from this number yet.",
+        "pendingHint": "{orders} other {n, plural, one {order} other {orders}}, none answered yet.",
+        "otherStores": "Includes orders at {stores} other Akeed {s, plural, one {store} other {stores}}"
       },
       "export": {
         "button": "Export",

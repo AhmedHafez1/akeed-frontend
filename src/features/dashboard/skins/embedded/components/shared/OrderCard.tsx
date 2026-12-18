@@ -1,10 +1,11 @@
 import type { ReactNode } from 'react'
 import { Badge, Icon, Text } from '@shopify/polaris'
-import { AlertCircleIcon, PersonIcon } from '@shopify/polaris-icons'
+import { PersonIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
 import { useCustomerRecordView } from '../../../../domain/useCustomerRecordView'
 import type { CustomerHistory } from '../../../../model/dashboard.model'
 import { isCardControlClick } from '../confirmations/confirmationRowView'
+import { CustomerRecordBadge } from '../confirmations/EmbeddedCustomerHistory'
 import styles from './OrderCard.module.css'
 
 /*
@@ -150,10 +151,7 @@ export function OrderCardLine({
   )
 }
 
-/**
- * The customer's record: a repeat buyer in quiet text, or one who has left
- * orders unconfirmed in the caution colour. A first order shows nothing.
- */
+/** The customer's verdict, High risk or Trusted; anyone else shows nothing. */
 export function OrderCardHistory({
   history,
 }: {
@@ -161,18 +159,10 @@ export function OrderCardHistory({
 }) {
   const view = useCustomerRecordView(history)
   if (!view?.showInList) return null
-  const isRisk = view.kind === 'risk'
-  const tone = isRisk ? 'caution' : 'subdued'
   return (
-    <OrderCardLine
-      icon={isRisk ? AlertCircleIcon : PersonIcon}
-      iconTone={tone}
-      title={view.summary}
-    >
-      <Text as="span" variant="bodySm" tone={tone}>
-        {view.label}
-      </Text>
-    </OrderCardLine>
+    <div>
+      <CustomerRecordBadge history={history} />
+    </div>
   )
 }
 

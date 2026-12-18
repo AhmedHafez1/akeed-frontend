@@ -589,7 +589,7 @@
     "privacySection1Title": "1. Información que recopilamos",
     "privacySection1Body": "Recopilamos información de la cuenta (correo electrónico, nombre, empresa), datos de la tienda (pedidos y datos de los clientes para la verificación) y datos de uso (registros de acceso, uso de funciones).",
     "privacySection2Title": "2. Cómo usamos sus datos",
-    "privacySection2Body": "Sus datos se usan para prestar los servicios de verificación de pedidos, mejorar nuestra plataforma y comunicar novedades del servicio. No vendemos sus datos a terceros.",
+    "privacySection2Body": "Sus datos se usan para prestar los servicios de verificación de pedidos, mejorar nuestra plataforma y comunicar novedades del servicio. No vendemos sus datos a terceros. Para mostrar a las tiendas con qué fiabilidad un cliente confirma sus pedidos, Akeed combina el recuento de resultados de pedidos de ese cliente en las tiendas de Akeed, emparejados mediante un hash irreversible del número de teléfono y conservados después de que una tienda deja Akeed; las tiendas solo ven los totales.",
     "privacySection3Title": "3. Conservación de los datos",
     "privacySection3Body": "Conservamos sus datos mientras su cuenta esté activa. Puede solicitar la eliminación de sus datos en cualquier momento contactando al soporte. Cuando un evento de WhatsApp se procesa correctamente, se borra el contenido de los mensajes de su registro técnico. La eliminación de estos registros de eventos procesados se programa para 30 días después de su recepción.",
     "privacySection4Title": "4. Comprobantes de depósito",
@@ -1610,10 +1610,16 @@
       "customer": {
         "heading": "Historial del cliente",
         "new": "Cliente nuevo",
-        "repeat": "Cliente recurrente · {confirmed} confirmados",
-        "risk": "{unconfirmed} de {orders} otros pedidos sin confirmar",
+        "risk": "Riesgo alto",
+        "trusted": "Confiable",
         "returning": "Cliente recurrente",
-        "summary": "Otros pedidos: {orders} · Confirmados: {confirmed} · Cancelados: {canceled} · Sin respuesta: {noReply}"
+        "headline": "<strong>Confirmó {confirmed} de {orders}</strong> {n, plural, one {otro pedido} other {otros pedidos}}",
+        "confirmed": "Confirmados",
+        "canceled": "Cancelados",
+        "noReply": "Sin respuesta",
+        "newHint": "Aún no hay otros pedidos de este número.",
+        "pendingHint": "{orders} {n, plural, one {otro pedido} other {otros pedidos}}, ninguno respondido aún.",
+        "otherStores": "Incluye pedidos de {stores} {s, plural, one {otra tienda} other {otras tiendas}} de Akeed"
       },
       "export": {
         "button": "Exportar",

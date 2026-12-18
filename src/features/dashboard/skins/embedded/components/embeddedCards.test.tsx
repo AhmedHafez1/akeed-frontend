@@ -142,9 +142,7 @@ describe('NeedsActionCard', () => {
     const card = screen.getByRole('listitem')
     expect(within(card).getByText('No name')).toBeTruthy()
     expect(within(card).getByText('+20 100 761 1456')).toBeTruthy()
-    expect(
-      within(card).getByText('2 of 3 other orders not confirmed')
-    ).toBeTruthy()
+    expect(within(card).getByText('High risk')).toBeTruthy()
     expect(card.hasAttribute('data-attention')).toBe(false)
   })
 
@@ -802,7 +800,7 @@ describe('ConfirmationsTable', () => {
     expect(text).toContain('رقم التتبع')
   })
 
-  it('offers every row its details and marks a customer who left orders unconfirmed', () => {
+  it('offers every row its details and marks a high-risk customer', () => {
     const onOpenDetails = vi.fn()
     renderEmbedded(
       <ConfirmationsTable
@@ -830,10 +828,12 @@ describe('ConfirmationsTable', () => {
         handlers={{ ...tableProps.handlers, onOpenDetails }}
       />
     )
-    // One line per row: the table shows a count, the words are its tooltip.
-    expect(
-      screen.getByText('2/3').closest('[title]')?.getAttribute('title')
-    ).toContain('2 من 3 طلبات أخرى لم تُؤكَّد')
+    // One line per row: the verdict is a badge, the counts its tooltip.
+    const risk = screen.getByText('مخاطرة عالية')
+    expect(risk.closest('.Polaris-Badge')).not.toBeNull()
+    expect(risk.closest('[title]')?.getAttribute('title')).toBe(
+      'أكّد 1 من 3 طلبات أخرى'
+    )
     expect(screen.queryByText('عميل جديد')).toBeNull()
 
     fireEvent.click(
@@ -1106,7 +1106,7 @@ describe('ConfirmationsCardList', () => {
     expect(within(failed).getByText(notes[group][key])).toBeTruthy()
   })
 
-  it('shows a repeat customer and a risky one as plain lines', () => {
+  it('marks a trusted customer and a risky one with badges', () => {
     renderCards([
       listRow({
         customer_history: {
@@ -1126,15 +1126,14 @@ describe('ConfirmationsCardList', () => {
         },
       }),
     ])
-    const [repeat, risky] = screen.getAllByRole('listitem')
-    const repeatText = within(repeat).getByText(
-      'Repeat customer · 12 confirmed'
+    const [trusted, risky] = screen.getAllByRole('listitem')
+    const trustedText = within(trusted).getByText('Trusted')
+    expect(trustedText.closest('.Polaris-Badge')).not.toBeNull()
+    expect(trustedText.closest('[title]')?.getAttribute('title')).toBe(
+      'Confirmed 12 of 12 other orders'
     )
-    expect(repeatText.closest('.Polaris-Badge')).toBeNull()
-    const riskText = within(risky).getByText(
-      '2 of 3 other orders not confirmed'
-    )
-    expect(riskText.closest('.Polaris-Badge')).toBeNull()
+    const riskText = within(risky).getByText('High risk')
+    expect(riskText.closest('.Polaris-Badge')).not.toBeNull()
   })
 })
 

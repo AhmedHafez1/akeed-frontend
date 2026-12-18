@@ -288,12 +288,17 @@ export type DashboardStatsResponse = {
   stats: DashboardStats
 }
 
-/** A customer's other real orders with this merchant, by how they ended. */
+/**
+ * A customer's other real orders, by how they ended: this store's, plus other
+ * Akeed stores' once the customer has 2+ orders there.
+ */
 export type CustomerHistory = {
   other_orders: number
   confirmed: number
   canceled: number
   no_reply: number
+  /** How many other Akeed stores the counts include; 0 for this store only. */
+  other_stores?: number
 }
 
 /** Where a row's automatic cancellation stands. */
