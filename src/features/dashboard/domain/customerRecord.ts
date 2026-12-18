@@ -3,12 +3,16 @@ import type { CustomerHistory } from '../model/dashboard.model'
 /**
  * How a customer's other orders read at a glance.
  *
- * `risk` let down at least as many orders as they confirmed; `trusted`
+ * `risk` finished at least `RISK_MIN_FINISHED` orders and let down at least as
+ * many as they confirmed; `trusted`
  * confirmed at least `TRUSTED_MIN_CONFIRMED` and is not a risk; `returning`
  * has other orders but no pattern yet; `new` has none. Only `risk` and
  * `trusted` are marked in a list.
  */
 export type CustomerRecordKind = 'new' | 'risk' | 'trusted' | 'returning'
+
+/** One unanswered or canceled order is too little to call a customer a risk. */
+export const RISK_MIN_FINISHED = 2
 
 /** One confirmed order is too little to call a customer trusted. */
 export const TRUSTED_MIN_CONFIRMED = 2
@@ -33,7 +37,9 @@ export function resolveCustomerRecord(
   const kind: CustomerRecordKind =
     history.other_orders === 0
       ? 'new'
-      : unconfirmed > 0 && unconfirmed >= history.confirmed
+      : unconfirmed > 0 &&
+          unconfirmed >= history.confirmed &&
+          unconfirmed + history.confirmed >= RISK_MIN_FINISHED
         ? 'risk'
         : history.confirmed >= TRUSTED_MIN_CONFIRMED
           ? 'trusted'

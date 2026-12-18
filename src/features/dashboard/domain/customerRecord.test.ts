@@ -42,6 +42,13 @@ describe('resolveCustomerRecord', () => {
     })
   })
 
+  it('does not flag a single canceled or unanswered order', () => {
+    expect(resolveCustomerRecord(history(1, 0, 1))?.kind).toBe('returning')
+    expect(resolveCustomerRecord(history(1, 0, 0, 1))?.kind).toBe('returning')
+    expect(resolveCustomerRecord(history(3, 0, 1))?.kind).toBe('returning')
+    expect(resolveCustomerRecord(history(2, 0, 2))?.kind).toBe('risk')
+  })
+
   it('reads other orders with no outcome yet as returning', () => {
     expect(resolveCustomerRecord(history(2, 0, 0))?.kind).toBe('returning')
   })

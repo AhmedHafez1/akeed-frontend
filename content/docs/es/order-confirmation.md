@@ -146,6 +146,6 @@ Los propietarios y administradores también pueden responder desde el visor dura
 
 ## Historial del cliente
 
-En las confirmaciones de pedidos aparece la insignia Riesgo alto o Confiable junto a un cliente cuyos pedidos anteriores muestran un patrón claro. Riesgo alto significa que el cliente dejó al menos tantos pedidos cancelados o sin respuesta como pedidos confirmó. Confiable significa que confirmó dos o más pedidos y no es de riesgo alto. Los clientes nuevos, y los que aún no tienen resultado en sus pedidos anteriores, no muestran insignia.
+En las confirmaciones de pedidos aparece la insignia Riesgo alto o Confiable junto a un cliente cuyos pedidos anteriores muestran un patrón claro. Riesgo alto significa que el cliente tiene dos o más pedidos finalizados y dejó al menos tantos cancelados o sin respuesta como pedidos confirmó. Confiable significa que confirmó dos o más pedidos y no es de riesgo alto. Los clientes nuevos, y los que aún no tienen resultado en sus pedidos anteriores, no muestran insignia.
 
 Abre un pedido para ver el detalle: cuántos de los otros pedidos del cliente confirmó, canceló o dejó sin respuesta. Si el cliente tiene dos o más pedidos en otras tiendas de Akeed, también cuentan, y el detalle indica cuántas otras tiendas se incluyen. Solo ves estos totales, nunca los nombres, productos o importes de las otras tiendas. Los pedidos de prueba no cuentan. Los clientes se identifican por número de teléfono.
