@@ -889,7 +889,32 @@
       "saveError": "No se pudo actualizar el contador. Abre los mensajes de nuevo para reintentarlo.",
       "reply": "Responder en WhatsApp",
       "external": "Usa tu cuenta de WhatsApp. Akeed no envía ni rastrea tu respuesta.",
-      "unavailable": "No se puede responder. Falta el número, no es válido o ha cambiado."
+      "unavailable": "No se puede responder. Falta el número, no es válido o ha cambiado.",
+      "windowClosed": "Puedes responder aquí durante 24 horas tras el último mensaje del cliente.",
+      "tryAgain": "Reintentar",
+      "replyStatus": {
+        "sending": "Enviando…",
+        "sent": "Enviado",
+        "delivered": "Entregado",
+        "read": "Leído",
+        "failed": "No enviado",
+        "unknown": "Sin confirmar"
+      },
+      "composer": {
+        "label": "Responder al cliente",
+        "placeholder": "Escribe una respuesta",
+        "send": "Enviar",
+        "fromAkeed": "Desde el número de Akeed · <price></price>",
+        "fromOwn": "Desde tu número · <price></price>",
+        "oneMessage": "1 mensaje",
+        "topUp": "Recargar",
+        "alert": {
+          "balance": "No hay saldo suficiente para enviar esta respuesta.",
+          "plan": "No quedan mensajes en tu plan.",
+          "sender": "Tu número de WhatsApp no puede enviar ahora.",
+          "limit": "Se alcanzó el límite diario de respuestas para este pedido."
+        }
+      }
     },
     "changeRequest": {
       "emailUnavailable": "No se pudo confirmar la notificación por correo. La solicitud sigue disponible aquí.",

@@ -889,7 +889,32 @@
       "saveError": "Mise à jour du compteur impossible. Rouvrez les messages pour réessayer.",
       "reply": "Répondre sur WhatsApp",
       "external": "Utilisez votre compte WhatsApp. Akeed ne transmet pas votre réponse et ne la suit pas.",
-      "unavailable": "Réponse indisponible. Le numéro est manquant, invalide ou a changé."
+      "unavailable": "Réponse indisponible. Le numéro est manquant, invalide ou a changé.",
+      "windowClosed": "Vous pouvez répondre ici pendant 24 heures après le dernier message du client.",
+      "tryAgain": "Réessayer",
+      "replyStatus": {
+        "sending": "Envoi…",
+        "sent": "Envoyé",
+        "delivered": "Distribué",
+        "read": "Lu",
+        "failed": "Non envoyé",
+        "unknown": "Non confirmé"
+      },
+      "composer": {
+        "label": "Répondre au client",
+        "placeholder": "Écrire une réponse",
+        "send": "Envoyer",
+        "fromAkeed": "Depuis le numéro d’Akeed · <price></price>",
+        "fromOwn": "Depuis votre numéro · <price></price>",
+        "oneMessage": "1 message",
+        "topUp": "Recharger",
+        "alert": {
+          "balance": "Solde insuffisant pour envoyer cette réponse.",
+          "plan": "Plus de messages dans votre forfait.",
+          "sender": "Votre numéro WhatsApp ne peut pas envoyer pour le moment.",
+          "limit": "Limite quotidienne de réponses atteinte pour cette commande."
+        }
+      }
     },
     "changeRequest": {
       "emailUnavailable": "L’envoi de la notification par e-mail n’a pas pu être confirmé. La demande reste disponible ici.",
