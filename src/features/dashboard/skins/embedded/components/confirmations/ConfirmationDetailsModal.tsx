@@ -2,7 +2,6 @@ import { MessageIndicator } from '@/features/dashboard/components/MessageControl
 import {
   Badge,
   BlockStack,
-  Box,
   InlineGrid,
   InlineStack,
   Modal,
@@ -12,7 +11,6 @@ import type { ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
 import { useEmbeddedDepositModal } from '@/features/deposits'
 import { useLocaleInfo } from '@/shared/hooks/useLocaleInfo'
-import { useCustomerRecordView } from '../../../../domain/useCustomerRecordView'
 import { useAutoCancelDetail } from '../../../../domain/useAutoCancelMarker'
 import { getVerificationLifecycleSteps } from '../../../../domain/verificationLifecycle'
 import {
@@ -27,6 +25,7 @@ import { resolveRowStatus } from '../../../../domain/confirmationRowStatus'
 import { BADGE_TONES } from './confirmationRowView'
 import { ConfirmationOrderDetails } from './ConfirmationOrderDetails'
 import { EmbeddedChangeRequestPanel } from './EmbeddedChangeRequestPanel'
+import { EmbeddedCustomerHistory } from './EmbeddedCustomerHistory'
 import { EmbeddedShippingSection } from './EmbeddedShippingSection'
 import { ShopifyCancellationResult } from './ShopifyCancellationResult'
 
@@ -59,7 +58,6 @@ function DetailsBody({
 }) {
   const t = useTranslations('dashboard')
   const { locale } = useLocaleInfo()
-  const customerRecord = useCustomerRecordView(verification.customer_history)
   const autoCancel = useAutoCancelDetail(verification, timeZone)
   const time = (iso: string | null | undefined) =>
     formatTooltipDateTime(iso ?? null, locale, timeZone)
@@ -115,31 +113,7 @@ function DetailsBody({
 
       <ConfirmationOrderDetails verification={verification} />
 
-      {customerRecord && (
-        <Box
-          padding="300"
-          borderRadius="200"
-          background={
-            customerRecord.kind === 'risk'
-              ? 'bg-surface-warning'
-              : 'bg-surface-secondary'
-          }
-        >
-          <BlockStack gap="100">
-            <Text as="span" variant="bodySm" tone="subdued">
-              {t('confirmations.customer.heading')}
-            </Text>
-            <Text as="span" variant="bodyMd" fontWeight="semibold">
-              {customerRecord.label}
-            </Text>
-            {customerRecord.kind !== 'new' && (
-              <Text as="span" variant="bodySm" tone="subdued">
-                {customerRecord.summary}
-              </Text>
-            )}
-          </BlockStack>
-        </Box>
-      )}
+      <EmbeddedCustomerHistory history={verification.customer_history} />
 
       <BlockStack gap="200">
         <Text as="h3" variant="headingSm">

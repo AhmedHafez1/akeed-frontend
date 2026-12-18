@@ -75,6 +75,30 @@ function base(
     platform: 'shopify',
     customer_name: index % 3 === 1 ? 'Guest' : 'Abdelghany Hafez',
     customer_phone: index % 2 ? '+201148675077' : '+201007611456',
+    // Customer history: high risk across other stores, trusted, none.
+    customer_history: [
+      {
+        other_orders: 7,
+        confirmed: 3,
+        canceled: 2,
+        no_reply: 2,
+        other_stores: 2,
+      },
+      {
+        other_orders: 6,
+        confirmed: 5,
+        canceled: 1,
+        no_reply: 0,
+        other_stores: 0,
+      },
+      {
+        other_orders: 0,
+        confirmed: 0,
+        canceled: 0,
+        no_reply: 0,
+        other_stores: 0,
+      },
+    ][index % 3],
     total_price: ['2629.95', '49.95', '2679.90', '1025.00'][index % 4],
     currency: 'USD',
     status: 'confirmed',

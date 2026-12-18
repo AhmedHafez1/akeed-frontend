@@ -414,47 +414,25 @@ export function StatusSubLine({
 }
 
 /**
- * The customer's track record with this merchant as one small chip: a repeat
- * buyer, or one who has left orders unconfirmed before (amber). A first-time
- * buyer gets no chip, so the list stays quiet.
- *
- * `compact` is the table's form: only a customer who left orders
- * unconfirmed is marked, as a count beside the name on the row's one line,
- * with the words in the tooltip.
+ * The customer's verdict beside their name: High risk or Trusted, as a word so
+ * it never rests on colour. Anyone else gets nothing, so the list stays quiet. Not a control: the row opens the details with the counts.
  */
-export function CustomerRecordChip({
+export function CustomerRecordBadge({
   history,
-  compact = false,
 }: {
   history: VerificationItem['customer_history']
-  compact?: boolean
 }) {
   const view = useCustomerRecordView(history)
   if (!view?.showInList) return null
-  if (compact && !view.compact) return null
+  const isRisk = view.kind === 'risk'
   return (
-    <span
-      title={compact ? `${view.label} — ${view.summary}` : view.summary}
-      className={cn(
-        'text-ak-label inline-flex h-5 max-w-full items-center gap-1 rounded-full px-2',
-        compact && 'shrink-0',
-        view.kind === 'risk'
-          ? 'bg-ak-warning-soft text-ak-warning'
-          : 'bg-neutral-soft text-ink-muted'
-      )}
+    <StatusBadge
+      kind={isRisk ? 'failed' : 'confirmed'}
+      icon={false}
+      title={view.summary}
     >
-      {compact ? (
-        <>
-          <TriangleAlert aria-hidden="true" className="size-3" />
-          <bdi dir="ltr" aria-hidden="true" className="tabular-nums">
-            {view.compact}
-          </bdi>
-          <span className="sr-only">{view.label}</span>
-        </>
-      ) : (
-        <span className="truncate">{view.label}</span>
-      )}
-    </span>
+      {view.label}
+    </StatusBadge>
   )
 }
 
@@ -480,15 +458,15 @@ export function CustomerCell({
   return (
     <div className="flex min-w-0 items-center gap-3">
       <div className="min-w-0">
-        <p className="text-ak-body text-ink truncate font-medium">
-          {name ? <bdi>{name}</bdi> : phoneText}
-        </p>
+        <div className="flex min-w-0 items-center gap-2">
+          <p className="text-ak-body text-ink min-w-0 truncate font-medium">
+            {name ? <bdi>{name}</bdi> : phoneText}
+          </p>
+          <CustomerRecordBadge history={history} />
+        </div>
         <p className="text-ak-caption text-ink-muted whitespace-nowrap">
           {name ? phoneText : t('confirmations.noName')}
         </p>
-        <div className="mt-1 empty:hidden">
-          <CustomerRecordChip history={history} />
-        </div>
       </div>
     </div>
   )
@@ -507,7 +485,7 @@ export function CustomerNameCell({
       <span className="text-ak-body text-ink-muted block min-w-0 truncate">
         {name ? <bdi>{name}</bdi> : t('confirmations.noName')}
       </span>
-      <CustomerRecordChip history={history} compact />
+      <CustomerRecordBadge history={history} />
     </div>
   )
 }

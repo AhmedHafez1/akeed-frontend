@@ -1,13 +1,17 @@
 import type { CustomerHistory } from '../model/dashboard.model'
 
 /**
- * How a customer's other orders with this merchant read at a glance.
+ * How a customer's other orders read at a glance.
  *
- * `risk` is a customer who let down at least as many orders as they
- * confirmed; `repeat` has confirmed before; `returning` has other orders with
- * no outcome yet. Counts only, never a judgement about the person.
+ * `risk` let down at least as many orders as they confirmed; `trusted`
+ * confirmed at least `TRUSTED_MIN_CONFIRMED` and is not a risk; `returning`
+ * has other orders but no pattern yet; `new` has none. Only `risk` and
+ * `trusted` are marked in a list.
  */
-export type CustomerRecordKind = 'new' | 'repeat' | 'risk' | 'returning'
+export type CustomerRecordKind = 'new' | 'risk' | 'trusted' | 'returning'
+
+/** One confirmed order is too little to call a customer trusted. */
+export const TRUSTED_MIN_CONFIRMED = 2
 
 export interface CustomerRecord {
   kind: CustomerRecordKind
@@ -17,6 +21,8 @@ export interface CustomerRecord {
   noReply: number
   /** Canceled plus never answered. */
   unconfirmed: number
+  /** Other Akeed stores the counts include; 0 for this store only. */
+  otherStores: number
 }
 
 export function resolveCustomerRecord(
@@ -29,8 +35,8 @@ export function resolveCustomerRecord(
       ? 'new'
       : unconfirmed > 0 && unconfirmed >= history.confirmed
         ? 'risk'
-        : history.confirmed > 0
-          ? 'repeat'
+        : history.confirmed >= TRUSTED_MIN_CONFIRMED
+          ? 'trusted'
           : 'returning'
   return {
     kind,
@@ -39,5 +45,11 @@ export function resolveCustomerRecord(
     canceled: history.canceled,
     noReply: history.no_reply,
     unconfirmed,
+    otherStores: history.other_stores ?? 0,
   }
+}
+
+/** Whether a list row carries the customer's badge. */
+export function isMarkedInList(kind: CustomerRecordKind): boolean {
+  return kind === 'risk' || kind === 'trusted'
 }

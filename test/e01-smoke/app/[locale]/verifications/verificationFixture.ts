@@ -35,6 +35,38 @@ let rows: VerificationItem[] = statuses.map((status, index) => ({
     'Abdelghany Hafez',
   ][index % 6],
   customer_phone: '+201148675077',
+  // Customer history states: high risk across other stores, trusted,
+  // returning with no outcome, and new.
+  customer_history: [
+    {
+      other_orders: 7,
+      confirmed: 3,
+      canceled: 2,
+      no_reply: 2,
+      other_stores: 2,
+    },
+    {
+      other_orders: 6,
+      confirmed: 5,
+      canceled: 1,
+      no_reply: 0,
+      other_stores: 0,
+    },
+    {
+      other_orders: 2,
+      confirmed: 0,
+      canceled: 0,
+      no_reply: 0,
+      other_stores: 0,
+    },
+    {
+      other_orders: 0,
+      confirmed: 0,
+      canceled: 0,
+      no_reply: 0,
+      other_stores: 0,
+    },
+  ][index % 4],
   total_price: `${750 + index * 100}.00`,
   currency: 'EGP',
   status,
