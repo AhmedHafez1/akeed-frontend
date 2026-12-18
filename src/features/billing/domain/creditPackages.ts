@@ -1,5 +1,6 @@
 import { CREDIT_PRESETS } from '@/shared/config/pricing'
 import type { CreditSummary } from './billing.types'
+import { bonusCreditsFor, bonusPercentFor } from './topUpBonus'
 
 /**
  * Preset sizes are a presentation layer over the server's continuous range —
@@ -16,14 +17,26 @@ export interface CreditPackage {
   /** Displayed credits, the quantity the purchase API takes. */
   credits: number
   totalMinor: number
+  /** Bonus displayed credits this amount earns. */
+  bonusCredits: number
+  bonusPercent: number
 }
 
 export function derivePackages(
-  range: CreditSummary['range'],
-  unitPriceMinor: number
+  summary: Pick<CreditSummary, 'range' | 'price' | 'bonusTiers'>
 ): CreditPackage[] {
+  const { range, price } = summary
+  const tiers = summary.bonusTiers ?? []
   return PRESET_CREDITS.filter(
     (credits) =>
       credits >= range.min && credits <= range.max && credits % range.step === 0
-  ).map((credits) => ({ credits, totalMinor: credits * unitPriceMinor }))
+  ).map((credits) => {
+    const totalMinor = credits * price.unitPriceMinor
+    return {
+      credits,
+      totalMinor,
+      bonusCredits: bonusCreditsFor(credits, totalMinor, tiers, price),
+      bonusPercent: bonusPercentFor(totalMinor, tiers),
+    }
+  })
 }

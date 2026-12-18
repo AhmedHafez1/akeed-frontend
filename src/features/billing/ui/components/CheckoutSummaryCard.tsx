@@ -49,18 +49,26 @@ export function CheckoutSummaryCard({
   const totalMinor = state.checkout?.totalMinor ?? state.totalMinor
   const isQuantityValid = !state.quantityError
   const rates = showOwnNumber ? coverageRates(summary.price) : null
-  const akeedMessages = Math.floor(
-    totalMinor / messagePrices(summary.price).akeed
-  )
+  // A started checkout states its own bonus; until then the page's estimate.
+  const bonusCredits = state.checkout?.bonusQuantity ?? state.bonusCredits
+  const bonusMinor = bonusCredits * summary.price.unitPriceMinor
+  const akeedPrice = messagePrices(summary.price).akeed
+  const akeedMessages = Math.floor((totalMinor + bonusMinor) / akeedPrice)
+  const bonusMessages = Math.floor(bonusMinor / akeedPrice)
   const coverage =
-    rates && isQuantityValid ? messageCoverage(totalMinor, rates) : null
+    rates && isQuantityValid
+      ? messageCoverage(totalMinor + bonusMinor, rates)
+      : null
   const total = formatMoney(totalMinor, currency, locale)
   const block = purchaseBlock(summary)
   // A top-up first settles what is owed, then adds to the balance.
   const balanceAfter = creditsAsMoney(
     Math.max(
       0,
-      summary.availableCredits - summary.debtCredits + state.quantity
+      summary.availableCredits -
+        summary.debtCredits +
+        state.quantity +
+        bonusCredits
     ),
     summary.price,
     locale
@@ -96,6 +104,14 @@ export function CheckoutSummaryCard({
                 className="text-brand-ink font-semibold tabular-nums"
               >
                 {formatCredits(coverage.ownNumber, locale)}
+              </dd>
+            </div>
+          )}
+          {isQuantityValid && bonusMessages > 0 && (
+            <div className="text-brand-ink flex items-baseline justify-between gap-3 py-2">
+              <dt>{t('bonusIncluded')}</dt>
+              <dd dir="ltr" className="font-semibold tabular-nums">
+                +{formatCredits(bonusMessages, locale)}
               </dd>
             </div>
           )}

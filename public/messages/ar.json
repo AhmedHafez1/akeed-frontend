@@ -4617,6 +4617,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, zero {لا رسائل} one {رسالة واحدة} two {رسالتان} few {{formatted} رسائل} many {{formatted} رسالة} other {{formatted} رسالة}}",
+      "bonusPill": "مكافأة ‎+{percent}%‎",
+      "bonusMessages": "{count, plural, one {‎+1‎ رسالة مكافأة} two {‎+2‎ رسالة مكافأة} few {‎+{formatted}‎ رسائل مكافأة} other {‎+{formatted}‎ رسالة مكافأة}}",
+      "bonusFrom": "من {amount} تحصل على مكافأة ‎{percent}%‎.",
+      "bonusIncluded": "تشمل المكافأة",
       "title": "شحن الرصيد",
       "description": "اختر المبلغ. رصيدك يُستخدم لرسائل واتساب ولا تنتهي صلاحيته.",
       "quantity": "المبلغ",

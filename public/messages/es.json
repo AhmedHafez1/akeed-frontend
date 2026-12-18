@@ -3395,6 +3395,10 @@
     },
     "purchase": {
       "tileMessages": "{count, plural, one {1 mensaje} other {{formatted} mensajes}}",
+      "bonusPill": "+{percent}% de bono",
+      "bonusMessages": "{count, plural, one {+1 mensaje de bono} other {+{formatted} mensajes de bono}}",
+      "bonusFrom": "Desde {amount} recibes un bono del {percent}%.",
+      "bonusIncluded": "Bono incluido",
       "title": "Recargar saldo",
       "description": "Elige un importe. Tu saldo paga los mensajes de WhatsApp y no vence.",
       "quantity": "Importe",

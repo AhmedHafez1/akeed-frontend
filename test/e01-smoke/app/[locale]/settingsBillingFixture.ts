@@ -85,6 +85,12 @@ function creditSummary(): CreditSummary {
       currency: 'EGP',
     },
     range: { min: 200, max: 10000, step: 100 },
+    bonusTiers: [
+      { minTotalMinor: 50_000, percent: 4 },
+      { minTotalMinor: 100_000, percent: 8 },
+      { minTotalMinor: 200_000, percent: 10 },
+      { minTotalMinor: 500_000, percent: 12 },
+    ],
     canPurchase: !suspended,
     purchaseDenialReason: suspended ? 'CREDIT_ACCOUNT_SUSPENDED' : null,
   }

@@ -69,6 +69,8 @@ Standalone accounts do not use a monthly plan. You top up a **balance** in Egypt
 
 Open **Billing & balance**, choose an amount, and continue to checkout. You can top up from EGP 100 to EGP 5,000 at a time, in steps of EGP 50. For example, EGP 500 pays for 500 messages from Akeed's number. Payment is handled by **Paymob**, the Egyptian payment provider, and you can pay by card or with Vodafone Cash. Prices are in Egyptian pounds and may change, so the price shown on the billing page is always the one that applies.
 
+Larger top-ups add bonus messages: 4% from EGP 500, 8% from EGP 1,000, 10% from EGP 2,000 and 12% at EGP 5,000. For example, EGP 1,000 adds 80 bonus messages. The billing page shows the bonus before you pay. If a top-up is refunded, its bonus is removed too.
+
 Akeed never asks for or stores your card or wallet details. The amount is added to your balance after Paymob confirms the payment.
 
 > [!WARNING]
