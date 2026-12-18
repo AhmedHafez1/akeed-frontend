@@ -89,7 +89,7 @@ export function filterAdmitsStatus(
  * server's default moves. A screenful: the list grows by Load-more, and each
  * row carries its order with it.
  */
-export const VERIFICATIONS_PAGE_SIZE = 20
+export const VERIFICATIONS_PAGE_SIZE = 30
 
 /**
  * What narrows a listing request.

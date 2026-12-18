@@ -111,6 +111,8 @@ export type DashboardSourceState = {
 }
 
 export type VerificationItem = {
+  details_version?: string
+  reuse_details?: boolean
   capabilities?: VerificationRowCapability[]
   cancellation_operation?: CommerceOutcomeOperationResult
   /** Whether the store has this row's result; null when the source has none. */

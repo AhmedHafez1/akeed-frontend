@@ -1,5 +1,6 @@
 'use client'
 
+import { AWAITING_POLL_INTERVAL_MS } from '../domain/confirmationsPolling'
 import {
   useEffect,
   useLayoutEffect,
@@ -254,7 +255,7 @@ export function CustomerMessagesViewer({
     staleTime: 0,
     retry: (failures, error) =>
       failures < 1 && (!('status' in error) || Number(error.status) >= 500),
-    refetchInterval: 30000,
+    refetchInterval: AWAITING_POLL_INTERVAL_MS,
     refetchOnWindowFocus: 'always',
   })
   // Never continue showing cached bodies after access is revoked.

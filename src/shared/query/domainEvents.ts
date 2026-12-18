@@ -141,7 +141,15 @@ export function useEmitDomainEvent() {
     (event: DomainEvent) =>
       Promise.all(
         AFFECTED_QUERIES[event].map((queryKey) =>
-          queryClient.invalidateQueries({ queryKey })
+          queryClient.invalidateQueries({
+            queryKey,
+            // A row action updates the affected item directly. Inactive views
+            // still need fresh data when the merchant opens them later.
+            ...(event.startsWith('verification.') &&
+            queryKey === queryKeys.verifications.all
+              ? { refetchType: 'none' as const }
+              : {}),
+          })
         )
       ).then(() => undefined),
     [queryClient]

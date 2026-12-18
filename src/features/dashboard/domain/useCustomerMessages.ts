@@ -1,5 +1,7 @@
 'use client'
 
+import { AWAITING_POLL_INTERVAL_MS } from './confirmationsPolling'
+import { applyProgress, reconcileRow } from '../api/verificationProgress'
 import { useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createLogger } from '@/shared/lib/logger'
@@ -23,17 +25,22 @@ export function useMessageFilter() {
         '/api/verifications/customer-messages/summary',
         { signal, cache: 'no-store' }
       ),
-    refetchInterval: 60000,
+    refetchInterval: AWAITING_POLL_INTERVAL_MS,
     refetchOnWindowFocus: 'always',
     gcTime: 0,
     retry: 1,
   })
   const previous = useRef(summary.data)
   useEffect(() => {
-    if (previous.current && previous.current !== summary.data)
+    if (
+      !mode &&
+      previous.current &&
+      summary.data &&
+      previous.current.latest_received_at !== summary.data.latest_received_at
+    )
       void client.invalidateQueries({ queryKey: keys.lists() })
     previous.current = summary.data
-  }, [client, summary.data])
+  }, [client, mode, summary.data])
   const table = () =>
     document.querySelector<HTMLElement>('[data-confirmations-scroll]')
   useEffect(() => {
@@ -110,6 +117,35 @@ export function useCustomerMessages(
           await ack()
         }
       }
+      const queryKey = keys.messageSummary
+      await client.cancelQueries({ queryKey })
+      client.setQueryData<{
+        unread_count: number
+        latest_received_at: string | null
+      }>(queryKey, (old) =>
+        old
+          ? { ...old, unread_count: Math.max(0, old.unread_count - ids.length) }
+          : old
+      )
+      applyProgress(client, {
+        data: [],
+        local: {
+          id: row.id,
+          patch: (old) =>
+            old.customer_messages
+              ? {
+                  ...old,
+                  customer_messages: {
+                    ...old.customer_messages,
+                    unread_count: Math.max(
+                      0,
+                      old.customer_messages.unread_count - ids.length
+                    ),
+                  },
+                }
+              : old,
+        },
+      })
       setOrigin((old) =>
         old?.id === row.id && old.customer_messages
           ? {
@@ -129,9 +165,9 @@ export function useCustomerMessages(
         errorName: error instanceof Error ? error.name : 'UnknownError',
       })
       setFailed(true)
-    } finally {
       void client.invalidateQueries({ queryKey: keys.messageSummary })
-      await client.invalidateQueries({ queryKey: keys.lists() })
+      await reconcileRow(client, row.id)
+    } finally {
       // Acknowledging the last message can remove the focused row.
       requestAnimationFrame(() => {
         if (

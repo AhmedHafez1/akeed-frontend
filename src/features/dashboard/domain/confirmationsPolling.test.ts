@@ -6,8 +6,10 @@ import type {
 import {
   AWAITING_POLL_INTERVAL_MS,
   SHIPPING_REPLY_POLL_INTERVAL_MS,
-  confirmationsPollInterval,
+  routinePollInterval,
   heldOrdersPollInterval,
+  pendingDepositIds,
+  DEPOSIT_SYNC_POLL_INTERVAL_MS,
 } from './confirmationsPolling'
 
 const NOW = Date.parse('2026-11-27T12:00:00Z')
@@ -33,17 +35,21 @@ function shipped(
   })
 }
 
-describe('confirmationsPollInterval', () => {
+describe('routinePollInterval', () => {
+  it('uses three minutes for ordinary checks', () => {
+    expect(AWAITING_POLL_INTERVAL_MS).toBe(180_000)
+    expect(SHIPPING_REPLY_POLL_INTERVAL_MS).toBe(180_000)
+  })
   it('refreshes a canceled reply while Shopify is verifying the cancellation', () => {
     const cancellation = { status: 'pending', reason: null } as const
     expect(
-      confirmationsPollInterval(
+      routinePollInterval(
         [row({ status: 'canceled', customer_cancellation: cancellation })],
         NOW
       )
     ).toBe(AWAITING_POLL_INTERVAL_MS)
     expect(
-      confirmationsPollInterval(
+      routinePollInterval(
         [
           row({
             status: 'canceled',
@@ -64,27 +70,23 @@ describe('confirmationsPollInterval', () => {
       reset_at: null,
     }
     expect(heldOrdersPollInterval(capacity)).toBe(5_000)
-    expect(confirmationsPollInterval([], NOW, capacity)).toBe(5_000)
+    expect(heldOrdersPollInterval({ ...capacity, blocked_count: 0 })).toBe(
+      false
+    )
     expect(
-      confirmationsPollInterval([], NOW, { ...capacity, blocked_count: 0 })
+      heldOrdersPollInterval({ ...capacity, held_orders_state: 'waiting' })
     ).toBe(false)
     expect(
-      confirmationsPollInterval([], NOW, {
-        ...capacity,
-        held_orders_state: 'waiting',
-      })
-    ).toBe(false)
-    expect(
-      confirmationsPollInterval([row({ status: 'read' })], NOW, {
+      heldOrdersPollInterval({
         ...capacity,
         held_orders_state: 'out_of_capacity',
       })
-    ).toBe(AWAITING_POLL_INTERVAL_MS)
+    ).toBe(false)
   })
 
-  it('polls every 30 s while a confirmation reply is awaited', () => {
+  it('polls every three minutes while a confirmation reply is awaited', () => {
     expect(
-      confirmationsPollInterval([row({ status: 'read' }), shipped({})], NOW)
+      routinePollInterval([row({ status: 'read' }), shipped({})], NOW)
     ).toBe(AWAITING_POLL_INTERVAL_MS)
   })
 
@@ -94,39 +96,40 @@ describe('confirmationsPollInterval', () => {
       const deposit = (syncState: 'pending' | 'synced' | 'failed') =>
         ({ state, syncState }) as NonNullable<VerificationItem['deposit']>
 
-      expect(
-        confirmationsPollInterval(
-          [row({ deposit: deposit('pending') }), row({ status: 'read' })],
-          NOW
-        )
-      ).toBe(5_000)
+      const rows = [
+        row({ id: 'a', deposit: deposit('pending') }),
+        row({ status: 'read' }),
+      ]
+      expect(pendingDepositIds(rows)).toEqual(['a'])
+      expect(DEPOSIT_SYNC_POLL_INTERVAL_MS).toBe(5_000)
+      expect(routinePollInterval(rows, NOW)).toBe(180_000)
       for (const settled of ['synced', 'failed'] as const) {
-        expect(
-          confirmationsPollInterval([row({ deposit: deposit(settled) })], NOW)
-        ).toBe(false)
+        expect(pendingDepositIds([row({ deposit: deposit(settled) })])).toEqual(
+          []
+        )
       }
     }
   )
 
-  it('polls every minute while a recent Shipped message has no reply', () => {
-    expect(confirmationsPollInterval([row({}), shipped({})], NOW)).toBe(
+  it('polls every three minutes while a recent Shipped message has no reply', () => {
+    expect(routinePollInterval([row({}), shipped({})], NOW)).toBe(
       SHIPPING_REPLY_POLL_INTERVAL_MS
     )
   })
 
   it('stops once the reply came, the message is a day old, or it never went out', () => {
     expect(
-      confirmationsPollInterval([shipped({ customer_reply: 'home' })], NOW)
+      routinePollInterval([shipped({ customer_reply: 'home' })], NOW)
     ).toBe(false)
     expect(
-      confirmationsPollInterval(
+      routinePollInterval(
         [shipped({ updated_at: '2026-11-26T11:00:00Z' })],
         NOW
       )
     ).toBe(false)
-    expect(
-      confirmationsPollInterval([shipped({ status: 'failed' })], NOW)
-    ).toBe(false)
-    expect(confirmationsPollInterval([row({})], NOW)).toBe(false)
+    expect(routinePollInterval([shipped({ status: 'failed' })], NOW)).toBe(
+      false
+    )
+    expect(routinePollInterval([row({})], NOW)).toBe(false)
   })
 })

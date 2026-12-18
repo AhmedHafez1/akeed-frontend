@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useQuery, useQueryClient } from '@tanstack/react-query'
 import { createLogger } from '@/shared/lib/logger'
-import { useEmitDomainEvent } from '@/shared/query/domainEvents'
+import { useRowEvent } from '@/features/dashboard/api/verificationProgress'
 import { queryKeys } from '@/shared/query/keys'
 import {
   decideDeposit,
@@ -23,11 +23,11 @@ const logger = createLogger('Deposits')
 
 /**
  * One order's deposit, while its details are open. While Shopify is being
- * updated it is checked every 2 seconds; when the update ends, the order
- * lists refresh so the row's status follows without a reload.
+ * updated it is checked every 2 seconds; when the update ends, the affected
+ * order is checked so the row's status follows without a reload.
  */
 export function useDeposit(verificationId: string | null) {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   const query = useQuery({
     queryKey: queryKeys.verifications.deposit(verificationId ?? ''),
     queryFn: () => fetchDeposit(verificationId as string),
@@ -46,7 +46,7 @@ export function useDeposit(verificationId: string | null) {
       hasDeposit &&
       !updating
     )
-      void emitDomainEvent('verification.depositDecided')
+      emitDomainEvent('verification.depositDecided', verificationId)
     updatingId.current = updating ? verificationId : null
   }, [emitDomainEvent, hasDeposit, updating, verificationId])
   return query
@@ -64,7 +64,7 @@ export type DepositDecisionOutcome =
  */
 export function useDepositDecision(verificationId: string) {
   const queryClient = useQueryClient()
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   const pending = useRef<{
     action: DepositAction
     revision: number
@@ -94,14 +94,17 @@ export function useDepositDecision(verificationId: string) {
           queryKeys.verifications.deposit(verificationId),
           deposit
         )
-        void emitDomainEvent('verification.depositDecided')
+        emitDomainEvent('verification.depositDecided', verificationId)
         return { ok: true, deposit }
       } catch (error) {
         if (!isTransportFailure(error)) pending.current = null
         const kind = depositDecisionError(error)
-        if (kind === 'conflict' || kind === 'gone')
-          void emitDomainEvent('verification.depositDecided')
-        else logger.error('Deposit decision failed', { action, kind })
+        if (kind === 'conflict' || kind === 'gone') {
+          void queryClient.invalidateQueries({
+            queryKey: queryKeys.verifications.deposit(verificationId),
+          })
+          emitDomainEvent('verification.depositDecided', verificationId)
+        } else logger.error('Deposit decision failed', { action, kind })
         return { ok: false, error: kind }
       } finally {
         setDeciding(null)

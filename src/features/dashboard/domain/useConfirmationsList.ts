@@ -16,7 +16,14 @@ import {
   useRetryVerificationMutation,
 } from '../api/verificationMutations'
 import { mergeOptimisticRows } from './optimisticVerification'
-import { confirmationsPollInterval } from './confirmationsPolling'
+import { useVerificationProgress } from '../api/verificationProgress'
+import {
+  AWAITING_POLL_INTERVAL_MS,
+  DEPOSIT_SYNC_POLL_INTERVAL_MS,
+  heldOrdersPollInterval,
+  routinePollInterval,
+  pendingDepositIds,
+} from './confirmationsPolling'
 import type {
   ConfirmationsTab,
   DashboardStatsDateRange,
@@ -96,11 +103,10 @@ export function useConfirmationsList({
     }),
     refetchInterval: (current) =>
       messages
-        ? 60000
-        : confirmationsPollInterval(
-            current.state.data?.pages.flatMap((page) => page.data) ?? [],
-            Date.now(),
-            current.state.data?.pages[0]?.page_context?.capacity
+        ? AWAITING_POLL_INTERVAL_MS
+        : routinePollInterval(
+            current.state.data?.pages[0]?.data ?? [],
+            Date.now()
           ),
   })
 
@@ -112,6 +118,21 @@ export function useConfirmationsList({
     () => (pages ? pages.flatMap((entry) => entry.data) : []),
     [pages]
   )
+
+  const syncing = pendingDepositIds(serverRows)
+  const releasing = heldOrdersPollInterval(page?.page_context?.capacity)
+  const blocked = releasing
+    ? serverRows
+        .filter((row) => row.status === 'blocked')
+        .slice(0, 30)
+        .map((row) => row.id)
+    : []
+  useVerificationProgress(
+    'deposits',
+    syncing,
+    syncing.length ? DEPOSIT_SYNC_POLL_INTERVAL_MS : false
+  )
+  useVerificationProgress('capacity', blocked, releasing)
 
   // Orders the merchant just created are layered on at read time, never
   // written into the cache, and only where a new pending order would appear:

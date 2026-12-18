@@ -1,5 +1,6 @@
 'use client'
 
+import { AWAITING_POLL_INTERVAL_MS } from '../domain/confirmationsPolling'
 import { useCallback, useMemo } from 'react'
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { useStartupReady } from '@/shared/hooks/useStartupPerformance'
@@ -11,8 +12,6 @@ import type {
   VerificationItem,
   VerificationStatusFilter,
 } from '../model/dashboard.model'
-
-const AWAITING_POLL_INTERVAL_MS = 30_000
 
 function getErrorMessage(error: unknown, fallback: string): string {
   if (error instanceof Error) return error.message
@@ -40,9 +39,7 @@ function flattenPages(
  *
  * Verification outcomes arrive over a WhatsApp webhook, not from anything the
  * merchant did in this tab, so the list re-reads when the tab regains focus and
- * polls slowly while at least one loaded row is still awaiting an outcome. A
- * refetch reloads every page already loaded, so paging further in no longer
- * has to switch background refresh off to keep the merchant's rows in place.
+ * polls slowly while at least one loaded row is still awaiting an outcome.
  */
 export function useDashboardData(
   statusFilter: VerificationStatusFilter,
@@ -56,8 +53,8 @@ export function useDashboardData(
       importBatchId
     ),
     refetchInterval: (current) =>
-      current.state.data?.pages.some((page) =>
-        page.data.some((row) => isAwaitingOutcome(row.status))
+      current.state.data?.pages[0]?.data.some((row) =>
+        isAwaitingOutcome(row.status)
       )
         ? AWAITING_POLL_INTERVAL_MS
         : false,
