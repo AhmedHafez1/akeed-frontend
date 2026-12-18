@@ -143,3 +143,9 @@ Shopify, talep açıkken Akeed: Change Requested etiketini alır. Talep çözül
 Sipariş onaylarında Mesajlar ile tüm tarihlerdeki okunmamış mesajları bulun. Siparişteki toplam sayı yeşilse okunmamış mesaj vardır. Müşterinin metin mesajlarını görmek için sayıyı seçin. Müşteri önceki bir siparişin mesajını yanıtlamadıkça mesaj en son siparişinde görünür. Kapatınca görüntülenen mesajlar tüm mağaza için okundu olarak işaretlenir. WhatsApp üzerinden yanıtla kendi hesabınızı açar. Göndermeden önce taslağı kontrol edin.
 
 Sahipler ve yöneticiler, müşterinin son mesajından sonraki 24 saat içinde buradan da yanıt verebilir. Yanıt, müşterinin yazdığı numaradan gider; Akeed numarasından giden yanıt mağazanızın adıyla başlar. Her yanıt bir mesaj sayılır: bağımsız sürümde Akeed numarasından EGP 1, kendi numaranızdan EGP 0.50. WhatsApp’ın reddettiği yanıt ücretlendirilmez. Yanıt göndermek siparişin mesajlarını okundu yapar. 24 saatten sonra WhatsApp üzerinden yanıtla seçeneğini kullanın.
+
+## Müşteri geçmişi
+
+Sipariş onaylarında, önceki siparişleri net bir eğilim gösteren müşterinin yanında Yüksek risk veya Güvenilir rozeti görünür. Yüksek risk, müşterinin iptal edilen veya yanıtsız kalan siparişlerinin onayladığı siparişlere eşit ya da onlardan fazla olduğu anlamına gelir. Güvenilir, müşterinin iki veya daha fazla siparişi onayladığı ve yüksek riskli olmadığı anlamına gelir. Yeni müşterilerde ve önceki siparişleri henüz sonuçlanmamış müşterilerde rozet görünmez.
+
+Ayrıntıları görmek için siparişi açın: müşterinin diğer siparişlerinden kaçını onayladığı, kaçının iptal edildiği ve kaçının yanıtsız kaldığı. Müşterinin başka Akeed mağazalarında iki veya daha fazla siparişi varsa bunlar da sayılır ve ayrıntılar kaç başka mağazanın dahil olduğunu gösterir. Yalnızca bu toplamları görürsünüz; diğer mağazaların adlarını, ürünlerini veya tutarlarını asla görmezsiniz. Test siparişleri sayılmaz. Müşteriler telefon numarasıyla eşleştirilir.

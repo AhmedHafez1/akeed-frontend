@@ -18,7 +18,6 @@ import {
 } from '../../../../domain/verificationRow'
 import { useStatusTooltip } from '../../../../domain/useStatusTooltip'
 import { useAutoCancelMarker } from '../../../../domain/useAutoCancelMarker'
-import { useCustomerRecordView } from '../../../../domain/useCustomerRecordView'
 import { isAckMissing } from '../../../../domain/changeRequestView'
 import {
   shippingCellKind,
@@ -34,6 +33,7 @@ import {
 } from '../../../../lib/orderDisplay'
 import type { VerificationItem } from '../../../../model/dashboard.model'
 import type { ConfirmationRowActionHandlers } from './ConfirmationRowActions'
+import { CustomerRecordBadge } from './EmbeddedCustomerHistory'
 import {
   isShopifyNoReplyCancellation,
   shopifyStoreOutcome,
@@ -242,27 +242,6 @@ export function StatusCell({
       )}
       {layout === 'card' && badge}
     </InlineStack>
-  )
-}
-
-/**
- * The table's mark for a customer who left orders unconfirmed before: an amber
- * count with the words in the tooltip. Nobody else is marked.
- */
-export function CustomerRecordBadge({
-  history,
-}: {
-  history: VerificationItem['customer_history']
-}) {
-  const view = useCustomerRecordView(history)
-  if (!view?.showInList || !view.compact) return null
-  const tone = view.kind === 'risk' ? 'warning' : undefined
-  return (
-    <span title={`${view.label} — ${view.summary}`}>
-      <Badge tone={tone} toneAndProgressLabelOverride={view.label}>
-        {view.compact}
-      </Badge>
-    </span>
   )
 }
 

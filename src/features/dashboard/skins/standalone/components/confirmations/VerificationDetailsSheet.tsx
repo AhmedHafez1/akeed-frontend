@@ -13,7 +13,6 @@ import {
   DialogTitle,
 } from '@/shared/ui'
 import { cancellationMessageKey } from '@/features/dashboard/domain/cancellation'
-import { useCustomerRecordView } from '@/features/dashboard/domain/useCustomerRecordView'
 import { useAutoCancelDetail } from '@/features/dashboard/domain/useAutoCancelMarker'
 import { getVerificationLifecycleSteps } from '@/features/dashboard/domain/verificationLifecycle'
 import {
@@ -26,6 +25,7 @@ import {
 import { orderSourceLabelKey } from '@/features/dashboard/lib/orderDisplay'
 import type { VerificationItem } from '@/features/dashboard/model/dashboard.model'
 import { ChangeRequestPanel } from './ChangeRequestPanel'
+import { CustomerHistoryPanel } from './CustomerHistoryPanel'
 import { ShippingSection } from './ShippingSection'
 import { StoreSyncSection } from './StoreSyncSection'
 import { VerificationOrderDetails } from './VerificationOrderDetails'
@@ -95,7 +95,6 @@ function DetailsBody({
   const { locale } = useLocaleInfo()
   const unavailableKey = cancellationMessageKey(verification)
   const sourceKey = orderSourceLabelKey(verification.platform)
-  const customerRecord = useCustomerRecordView(verification.customer_history)
   const autoCancel = useAutoCancelDetail(verification, timeZone)
   const orderTitle = formatOrderTitle(
     verification,
@@ -163,26 +162,7 @@ function DetailsBody({
 
         <VerificationOrderDetails verification={verification} />
 
-        {customerRecord && (
-          <div
-            className={cn(
-              'rounded-xl border px-4 py-3 text-sm',
-              customerRecord.kind === 'risk'
-                ? 'border-warning-border bg-warning-subtle text-warning-subtle-foreground'
-                : 'border-border text-foreground'
-            )}
-          >
-            <p className="text-xs opacity-80">
-              {t('confirmations.customer.heading')}
-            </p>
-            <p className="mt-1 font-semibold">{customerRecord.label}</p>
-            {customerRecord.kind !== 'new' && (
-              <p className="mt-0.5 text-xs opacity-80">
-                {customerRecord.summary}
-              </p>
-            )}
-          </div>
-        )}
+        <CustomerHistoryPanel history={verification.customer_history} />
 
         <section aria-labelledby="verification-history-title">
           <h3

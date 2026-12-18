@@ -589,7 +589,7 @@
     "privacySection1Title": "1. Topladığımız Bilgiler",
     "privacySection1Body": "Hesap bilgilerini (e-posta, ad, şirket), mağaza verilerini (siparişler, doğrulama için müşteri bilgileri) ve kullanım verilerini (erişim kayıtları, özellik kullanımı) toplarız.",
     "privacySection2Title": "2. Verilerinizi Nasıl Kullanırız",
-    "privacySection2Body": "Verileriniz sipariş doğrulama hizmetlerini sunmak, platformumuzu geliştirmek ve hizmet güncellemelerini bildirmek için kullanılır. Verilerinizi üçüncü taraflara satmayız.",
+    "privacySection2Body": "Verileriniz sipariş doğrulama hizmetlerini sunmak, platformumuzu geliştirmek ve hizmet güncellemelerini bildirmek için kullanılır. Verilerinizi üçüncü taraflara satmayız. Akeed, müşterinin siparişlerini ne kadar düzenli onayladığını mağazalara göstermek için bu müşterinin Akeed mağazalarındaki sipariş sonuçlarının sayılarını telefon numarasının tek yönlü özetiyle eşleştirerek birleştirir ve bir mağaza Akeed’den ayrıldıktan sonra da bu sayıları saklar; mağazalar yalnızca toplamları görür.",
     "privacySection3Title": "3. Verilerin Saklanması",
     "privacySection3Body": "Verilerinizi hesabınız etkin olduğu sürece saklarız. Destek ekibiyle iletişime geçerek verilerinizin silinmesini dilediğiniz zaman talep edebilirsiniz. WhatsApp olayları başarıyla işlendiğinde mesaj içeriği teknik olay kaydından temizlenir. İşlenmiş bu olay kayıtları, alındıkları tarihten 30 gün sonra silinmek üzere planlanır.",
     "privacySection4Title": "4. Kapora Dekontları",
@@ -1610,10 +1610,16 @@
       "customer": {
         "heading": "Müşteri geçmişi",
         "new": "Yeni müşteri",
-        "repeat": "Tekrar gelen müşteri · {confirmed} onaylı",
-        "risk": "Diğer {orders} siparişten {unconfirmed} tanesi onaylanmadı",
+        "risk": "Yüksek risk",
+        "trusted": "Güvenilir",
         "returning": "Tekrar gelen müşteri",
-        "summary": "Diğer siparişler: {orders} · Onaylanan: {confirmed} · İptal edilen: {canceled} · Yanıt yok: {noReply}"
+        "headline": "Diğer {orders} {n, plural, one {siparişten} other {siparişten}} <strong>{confirmed} tanesi onaylandı</strong>",
+        "confirmed": "Onaylanan",
+        "canceled": "İptal edilen",
+        "noReply": "Yanıt yok",
+        "newHint": "Bu numaradan henüz başka sipariş yok.",
+        "pendingHint": "Diğer {orders} {n, plural, one {sipariş} other {sipariş}}, henüz hiçbiri yanıtlanmadı.",
+        "otherStores": "{stores} başka Akeed {s, plural, one {mağazasındaki} other {mağazasındaki}} siparişler dahil"
       },
       "export": {
         "button": "Dışa aktar",
