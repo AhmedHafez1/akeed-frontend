@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { api } from '@/shared/lib/auth'
 import { ApiError } from '@/shared/lib/http'
-import { useEmitDomainEvent } from '@/shared/query/domainEvents'
+import { outcomeChange, useRowEvent } from './verificationProgress'
 import type {
   CancelOrderResponse,
   OutcomeSyncRetryResponse,
@@ -24,24 +24,30 @@ export interface SendTestVerificationResponse {
  */
 
 export function useCancelVerificationMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (verificationId: string) =>
       api.post<CancelOrderResponse>(
         `/api/verifications/${verificationId}/cancel`
       ),
-    onSuccess: () => {
-      void emitDomainEvent('verification.canceled')
+    onSettled: (result, _error, target) => {
+      emitDomainEvent(
+        'verification.canceled',
+        target,
+        result?.status === 'canceled' && !result.alreadyCanceled
+          ? outcomeChange(target, result.status, result.operation)
+          : undefined
+      )
     },
   })
 }
 
 /**
  * Keeps one order out of the automatic cancellation (`exclude`), or lets it
- * back in (`include`). The list is refreshed whatever the answer.
+ * back in (`include`). Only that row is checked whatever the answer.
  */
 export function useAutoCancelExclusionMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: ({
       verificationId,
@@ -53,43 +59,75 @@ export function useAutoCancelExclusionMutation() {
       api.post<{ verificationId: string; excluded: boolean }>(
         `/api/verifications/${encodeURIComponent(verificationId)}/auto-cancel/${action}`
       ),
-    onSettled: () => {
-      void emitDomainEvent('verification.autoCancelChanged')
+    onSettled: (result, _error, target) => {
+      emitDomainEvent(
+        'verification.autoCancelChanged',
+        target.verificationId,
+        result?.excluded
+          ? {
+              id: target.verificationId,
+              patch: (old) => ({
+                ...old,
+                auto_cancel: {
+                  state: 'stopped',
+                  scheduled_for: null,
+                  reason: null,
+                  excluded: true,
+                  late_reply: false,
+                },
+              }),
+            }
+          : undefined
+      )
     },
   })
 }
 
 export function useRetryVerificationMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     // Retry is addressed to the order, not the verification: the backend
     // reopens the failed verification rather than creating a second one.
     mutationFn: (orderId: string) => retryManualOrderVerification(orderId),
-    onSuccess: () => {
-      void emitDomainEvent('verification.retried')
+    onSettled: (result) => {
+      emitDomainEvent(
+        'verification.retried',
+        result?.verificationId ??
+          result?.lifecycle?.verification_id ??
+          undefined
+      )
     },
   })
 }
 
 /**
  * Asks the server to tell the store again about a result it failed to take.
- * The list is refreshed whatever the answer: a refused retry still says why.
+ * The row is checked even after a refusal so it can show the reason.
  */
 export function useRetryOutcomeSyncMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (verificationId: string) =>
       api.post<OutcomeSyncRetryResponse>(
         `/api/verifications/${encodeURIComponent(verificationId)}/outcome-sync/retry`
       ),
-    onSettled: () => {
-      void emitDomainEvent('verification.storeSyncRetried')
+    onSettled: (result, _error, target) => {
+      emitDomainEvent(
+        'verification.storeSyncRetried',
+        target,
+        result
+          ? {
+              id: target,
+              patch: (old) => ({ ...old, remote_sync: result.remote_sync }),
+            }
+          : undefined
+      )
     },
   })
 }
 
 export function useSendTestVerificationMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (customerPhone: string) =>
       api.post<SendTestVerificationResponse>('/api/verifications/test', {
@@ -114,14 +152,20 @@ export interface ConfirmVerificationResponse {
  * customer's confirm reply, so the store gets the same tag.
  */
 export function useConfirmVerificationMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (verificationId: string) =>
       api.post<ConfirmVerificationResponse>(
         `/api/verifications/${encodeURIComponent(verificationId)}/confirm`
       ),
-    onSuccess: () => {
-      void emitDomainEvent('verification.confirmed')
+    onSettled: (result, _error, target) => {
+      emitDomainEvent(
+        'verification.confirmed',
+        target,
+        result?.status === 'confirmed' && !result.alreadyConfirmed
+          ? outcomeChange(target, result.status)
+          : undefined
+      )
     },
   })
 }
@@ -138,14 +182,14 @@ export interface ReleaseHeldOrderResponse {
  * follows the normal send rules (send delay, quiet hours, capacity).
  */
 export function useReleaseHeldOrderMutation() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (verificationId: string) =>
       api.post<ReleaseHeldOrderResponse>(
         `/api/verifications/${encodeURIComponent(verificationId)}/hold/release`
       ),
-    onSettled: () => {
-      void emitDomainEvent('verification.holdReleased')
+    onSettled: (_result, _error, target) => {
+      emitDomainEvent('verification.holdReleased', target)
     },
   })
 }
