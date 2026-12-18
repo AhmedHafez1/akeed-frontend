@@ -109,6 +109,28 @@ function base(
 
 /** Customer messages for the first three rows; reading marks them read. */
 const readMessages = new Set<string>()
+// Replies the merchant sent from the panel, newest last.
+const sentReplies = new Map<
+  string,
+  { id: string; body: string; received_at: string }[]
+>()
+
+function standalonePage() {
+  return !window.location.pathname.endsWith('/embedded-dashboard')
+}
+
+/** `?scenario=reply-closed` puts every conversation past its 24 hours. */
+function replyAvailability(index: number) {
+  const open = index === 0 && scenario() !== 'reply-closed'
+  return {
+    window_open: open,
+    window_closes_at: open ? at(-20) : at(20),
+    can_send: open && canWrite(),
+    cost: standalonePage()
+      ? { unit: 'credit', amount: 2 }
+      : { unit: 'message', amount: 1 },
+  }
+}
 function messageHistory(id: string) {
   const index = Number(id.replace('embedded-', ''))
   const count = [4, 1, 2][index] ?? 0
@@ -128,12 +150,41 @@ function messageHistory(id: string) {
       received_at: at(index + 1 + (count - 1 - i) * 13),
       merchant_read_at: unreadItem ? null : at(index + 1),
     }
-  }).reverse()
+  })
+  const replies = (sentReplies.get(id) ?? []).map((reply) => ({
+    ...reply,
+    direction: 'out' as const,
+    merchant_read_at: null,
+    status: 'delivered',
+  }))
+  const thread = [
+    ...data.map((message) => ({ ...message, direction: 'in' as const })),
+    ...(index === 0
+      ? [
+          {
+            id: `${id}-r0`,
+            direction: 'out' as const,
+            body: 'أكيد، تم تعديل العنوان.',
+            received_at: at(index + 1 + 12),
+            merchant_read_at: null,
+            status: 'read',
+          },
+        ]
+      : []),
+    ...replies,
+  ]
+    .sort((a, b) => a.received_at.localeCompare(b.received_at))
+    .reverse()
   return {
-    data,
+    data: thread,
     unread_count: data.filter((m) => !m.merchant_read_at).length,
     next_cursor: null,
-    reply: { phone: '+201007611456', language: 'ar', shared: false },
+    reply: {
+      phone: '+201007611456',
+      language: 'ar',
+      shared: true,
+      ...replyAvailability(index),
+    },
   }
 }
 
@@ -837,6 +888,22 @@ export async function embeddedDashboardRequest<T>(
     )
   if (messages && method === 'GET' && !messages[2])
     return messageHistory(messages[1]) as T
+  const replyPost =
+    /^\/api\/verifications\/([^/]+)\/customer-messages\/replies$/.exec(
+      url.pathname
+    )
+  if (replyPost && method === 'POST') {
+    const text = (body as { body: string }).body
+    if (text.includes('fail')) throw new Error('Synthetic send failure')
+    const list = sentReplies.get(replyPost[1]) ?? []
+    list.push({
+      id: `${replyPost[1]}-sent${list.length}`,
+      body: text,
+      received_at: new Date(now).toISOString(),
+    })
+    sentReplies.set(replyPost[1], list)
+    return { ...list.at(-1), direction: 'out', status: 'sent' } as T
+  }
   if (messages && method === 'POST' && messages[2]) {
     for (const id of (body as { message_ids: string[] }).message_ids)
       readMessages.add(id)
