@@ -11,7 +11,7 @@ import {
 import { useInfiniteQuery } from '@tanstack/react-query'
 import { createTranslator, useTranslations } from 'next-intl'
 import drafts from '../lib/customerMessageDrafts.json'
-import { ExternalLink, X } from 'lucide-react'
+import { Check, CheckCheck, ExternalLink, X } from 'lucide-react'
 import { api } from '@/shared/lib/auth'
 import { queryKeys } from '@/shared/query/keys'
 import { getFormatLocale } from '@/shared/lib/locale'
@@ -31,19 +31,46 @@ import {
 } from '../lib/orderDisplay'
 import { formatOrderTitle } from '../domain/verificationRow'
 import type { VerificationItem } from '../model/dashboard.model'
+import {
+  useCustomerReply,
+  type PendingReply,
+  type ReplyCost,
+} from '../domain/useCustomerReply'
+import { CustomerReplyComposer } from './CustomerReplyComposer'
 
+type ReplyStatus =
+  | 'sending'
+  | 'sent'
+  | 'delivered'
+  | 'read'
+  | 'failed'
+  | 'unknown'
 type Message = {
   id: string
+  /** `out` is a reply sent from Akeed; older responses carry no direction. */
+  direction?: 'in' | 'out'
   body: string
   received_at: string
   merchant_read_at: string | null
+  status?: ReplyStatus | null
 }
 type History = {
   data: Message[]
   unread_count: number
   next_cursor: string | null
-  reply: { phone: string; language: string | null; shared: boolean } | null
+  reply: {
+    phone: string
+    language: string | null
+    shared: boolean
+    window_open?: boolean
+    window_closes_at?: string | null
+    can_send?: boolean
+    cost?: ReplyCost | null
+  } | null
 }
+
+const isUnread = (item: Message) =>
+  item.direction !== 'out' && !item.merchant_read_at
 
 // Only the dispatched template language determines the customer's greeting.
 export function replyLink(row: VerificationItem, reply: History['reply']) {
@@ -120,6 +147,76 @@ function MessageBubble({
   )
 }
 
+function ReplyBubble({
+  body,
+  status,
+  sentAt,
+  timeZone,
+  onRetry,
+}: {
+  body: string
+  status: ReplyStatus
+  sentAt?: string
+  timeZone: string
+  onRetry?: () => void
+}) {
+  const { locale } = useLocaleInfo()
+  const m = useTranslations('dashboard.customerMessages')
+  const failed = status === 'failed'
+  return (
+    <article
+      data-reply-status={status}
+      className={
+        'relative ms-auto w-fit max-w-[85%] min-w-24 rounded-2xl rounded-se-md border px-3.5 py-2.5 ' +
+        (failed
+          ? 'bg-destructive-subtle border-destructive-border'
+          : 'bg-primary-subtle border-primary-border') +
+        (status === 'sending' ? ' opacity-70' : '')
+      }
+    >
+      <p
+        dir="auto"
+        className="leading-relaxed wrap-anywhere whitespace-pre-wrap"
+      >
+        {body}
+      </p>
+      <span
+        className={
+          'mt-1 flex items-center justify-end gap-1.5 text-xs ' +
+          (failed ? 'text-destructive-subtle-foreground' : 'opacity-75')
+        }
+      >
+        {(status === 'delivered' || status === 'read') && (
+          <CheckCheck
+            aria-hidden
+            size={14}
+            className={status === 'read' ? 'text-info' : undefined}
+          />
+        )}
+        {status === 'sent' && <Check aria-hidden size={14} />}
+        <span>{m(`replyStatus.${status}`)}</span>
+        {failed && onRetry && (
+          <>
+            <span aria-hidden>·</span>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="ak-focus font-semibold underline"
+            >
+              {m('tryAgain')}
+            </button>
+          </>
+        )}
+        {sentAt && status !== 'sending' && !failed && (
+          <time dateTime={sentAt}>
+            {formatClockTime(sentAt, locale, timeZone)}
+          </time>
+        )}
+      </span>
+    </article>
+  )
+}
+
 export function CustomerMessagesViewer({
   row,
   timeZone,
@@ -181,7 +278,10 @@ export function CustomerMessagesViewer({
   const needsOlder =
     !!first &&
     query.hasNextPage &&
-    items.filter((item) => !item.merchant_read_at).length < first.unread_count
+    items.filter(isUnread).length < first.unread_count
+  const reply = first?.reply
+  const composer = useCustomerReply(row.id, reply?.cost ?? null)
+  const pendingCount = composer.pending.length
   const { fetchNextPage, isFetching, isError } = query
   useEffect(() => {
     if (needsOlder && !isFetching && !isError) void fetchNextPage()
@@ -219,6 +319,13 @@ export function CustomerMessagesViewer({
       document.removeEventListener('visibilitychange', schedule)
     }
   }, [items, isError, isFetching, needsOlder])
+  const sentCount = useRef(pendingCount)
+  useEffect(() => {
+    const root = scroll.current
+    if (root && pendingCount > sentCount.current)
+      root.scrollTop = root.scrollHeight
+    sentCount.current = pendingCount
+  }, [pendingCount])
   const link =
     first && items.length && !isError && !needsOlder
       ? replyLink(row, first.reply)
@@ -228,7 +335,11 @@ export function CustomerMessagesViewer({
     dateStyle: 'medium',
   })
   const label = formatOrderTitle(row, t('table.orderFallbackPrefix'))
-  const firstUnreadId = items.find((item) => !item.merchant_read_at)?.id
+  const firstUnreadId = items.find(isUnread)?.id
+  const canReply = !!reply?.can_send && !isError && !needsOlder
+  // Inside the 24 hours, but the number the customer wrote to cannot send.
+  const senderDown =
+    !!reply?.window_open && !reply.can_send && reply.cost === null && !!link
   const loadOlder = () => {
     const root = scroll.current
     if (root && positioned.current)
@@ -355,12 +466,62 @@ export function CustomerMessagesViewer({
                     <span aria-hidden className="bg-unread-line h-px flex-1" />
                   </div>
                 )}
-                <MessageBubble item={item} timeZone={timeZone} />
+                {item.direction === 'out' ? (
+                  <ReplyBubble
+                    body={item.body}
+                    status={item.status ?? 'sent'}
+                    sentAt={item.received_at}
+                    timeZone={timeZone}
+                    onRetry={
+                      canReply && !composer.text
+                        ? () => composer.setText(item.body)
+                        : undefined
+                    }
+                  />
+                ) : (
+                  <MessageBubble item={item} timeZone={timeZone} />
+                )}
               </div>
             )
           })}
+          {composer.pending.map((item: PendingReply) => (
+            <ReplyBubble
+              key={item.key}
+              body={item.body}
+              status={item.status}
+              timeZone={timeZone}
+              onRetry={() => composer.retry(item.key)}
+            />
+          ))}
         </div>
-        {items.length > 0 && !needsOlder && (
+        {items.length > 0 && !needsOlder && canReply && reply && (
+          <footer className="border-t border-current/10 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <CustomerReplyComposer
+              shared={reply.shared}
+              cost={reply.cost ?? null}
+              text={composer.text}
+              onText={composer.setText}
+              onSend={composer.send}
+              busy={composer.busy}
+              alert={composer.alert}
+            />
+            {link && (
+              <a
+                className={
+                  akButton({ variant: 'tinted', size: 'row' }) +
+                  ' mt-2.5 w-full'
+                }
+                href={link}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {m('reply')}
+                <ExternalLink aria-hidden size={15} />
+              </a>
+            )}
+          </footer>
+        )}
+        {items.length > 0 && !needsOlder && !canReply && (
           <footer className="space-y-2 border-t border-current/10 px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
             {link ? (
               <a
@@ -384,8 +545,22 @@ export function CustomerMessagesViewer({
                 {m('reply')}
               </button>
             )}
+            {senderDown && (
+              <p
+                role="alert"
+                className="bg-destructive-subtle text-destructive-subtle-foreground rounded-lg px-2.5 py-2 text-xs"
+              >
+                {m('composer.alert.sender')}
+              </p>
+            )}
             <p className="text-center text-xs leading-relaxed opacity-80">
-              {link ? m('external') : isError ? m('error') : m('unavailable')}
+              {!link
+                ? isError
+                  ? m('error')
+                  : m('unavailable')
+                : reply?.window_open === false
+                  ? m('windowClosed')
+                  : m('external')}
             </p>
           </footer>
         )}

@@ -141,3 +141,5 @@ Shopify receives the Akeed: Change Requested tag while the request is open. Reso
 ## Customer messages
 
 In Order confirmations, select Messages to find unread messages from any order date. The number on each order counts all messages. Green means some are unread. Open it to see the customer’s text messages. A message goes to the customer’s latest order unless they reply to an earlier order’s message. Closing the viewer marks visible messages as read for the whole store. Reply on WhatsApp opens your own account. Review the draft before sending.
+
+Owners and admins can also reply from the viewer within 24 hours of the customer’s last message. The reply goes from the number the customer wrote to, and from Akeed’s number it starts with your store name. Each reply costs one message: on standalone EGP 1 from Akeed’s number and EGP 0.50 from your own number. A reply that WhatsApp refuses is not charged. Sending a reply marks the order’s messages as read. After 24 hours, use Reply on WhatsApp.

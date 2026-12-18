@@ -889,7 +889,32 @@
       "saveError": "Okunmamış mesaj sayısı güncellenemedi. Yeniden denemek için mesajları tekrar açın.",
       "reply": "WhatsApp üzerinden yanıtla",
       "external": "Kendi WhatsApp hesabınızı kullanın. Akeed yanıtınızı göndermez veya takip etmez.",
-      "unavailable": "Telefon numarası eksik, geçersiz veya değişmiş olduğundan yanıt verilemiyor."
+      "unavailable": "Telefon numarası eksik, geçersiz veya değişmiş olduğundan yanıt verilemiyor.",
+      "windowClosed": "Buradan, müşterinin son mesajından sonraki 24 saat içinde yanıt verebilirsiniz.",
+      "tryAgain": "Tekrar dene",
+      "replyStatus": {
+        "sending": "Gönderiliyor…",
+        "sent": "Gönderildi",
+        "delivered": "İletildi",
+        "read": "Okundu",
+        "failed": "Gönderilmedi",
+        "unknown": "Doğrulanmadı"
+      },
+      "composer": {
+        "label": "Müşteriye yanıt ver",
+        "placeholder": "Bir yanıt yazın",
+        "send": "Gönder",
+        "fromAkeed": "Akeed numarasından · <price></price>",
+        "fromOwn": "Numaranızdan · <price></price>",
+        "oneMessage": "1 mesaj",
+        "topUp": "Bakiye yükle",
+        "alert": {
+          "balance": "Bu yanıtı göndermek için bakiye yetersiz.",
+          "plan": "Planınızda mesaj kalmadı.",
+          "sender": "WhatsApp numaranız şu anda gönderim yapamıyor.",
+          "limit": "Bu sipariş için günlük yanıt sınırına ulaşıldı."
+        }
+      }
     },
     "changeRequest": {
       "emailUnavailable": "E-posta bildirimi doğrulanamadı. Bu talebe buradan erişmeye devam edebilirsiniz.",

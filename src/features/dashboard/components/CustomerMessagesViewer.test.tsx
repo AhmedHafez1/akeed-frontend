@@ -170,3 +170,120 @@ describe('Customer messages', () => {
     expect(document.querySelector('[data-unread-id]')).toBeNull()
   })
 })
+
+describe('Customer replies', () => {
+  const open = {
+    ...reply,
+    window_open: true,
+    window_closes_at: '2026-01-02T00:04:00Z',
+    can_send: true,
+    cost: { unit: 'message' as const, amount: 1 },
+  }
+  const history = (replyState: object, data = [item('in1', true)]) => ({
+    data,
+    reply: replyState,
+    unread_count: 0,
+    next_cursor: null,
+  })
+  async function openPanel() {
+    renderStandalone(<Harness />, 'en')
+    fireEvent.click(screen.getByRole('button', { name: /3 messages/ }))
+    return screen.findByRole('textbox', { name: 'Reply to the customer' })
+  }
+
+  it('shows sent replies on the other side with their status, and the price of a reply', async () => {
+    vi.spyOn(api, 'get').mockResolvedValue(
+      history(open, [
+        item('in1', true),
+        {
+          ...item('out1'),
+          direction: 'out',
+          body: 'On its way',
+          status: 'read',
+        } as ReturnType<typeof item>,
+      ])
+    )
+    await openPanel()
+    expect(
+      screen
+        .getByText('On its way')
+        .closest('[data-reply-status]')!
+        .getAttribute('data-reply-status')
+    ).toBe('read')
+    expect(screen.getByText('Read')).toBeTruthy()
+    // A sent reply is never counted as an unread customer message.
+    expect(screen.queryByText('Unread')).toBeNull()
+    expect(screen.getByText(/From Akeed’s number/).textContent).toBe(
+      'From Akeed’s number · 1 message'
+    )
+    expect(screen.getByRole('link', { name: /Reply on WhatsApp/ })).toBeTruthy()
+  })
+
+  it('sends with one key and retries a failed reply with the same key', async () => {
+    vi.spyOn(api, 'get').mockResolvedValue(history(open))
+    const post = vi
+      .spyOn(api, 'post')
+      .mockRejectedValueOnce(new ApiError('down', 503))
+      .mockResolvedValue({})
+    const box = await openPanel()
+    const send = screen.getByRole('button', { name: 'Send' })
+    expect((send as HTMLButtonElement).disabled).toBe(true)
+    fireEvent.change(box, { target: { value: '  We ship today  ' } })
+    fireEvent.click(send)
+    await screen.findByText('Not sent')
+    expect((box as HTMLTextAreaElement).value).toBe('')
+    fireEvent.click(screen.getByRole('button', { name: 'Try again' }))
+    await waitFor(() => expect(post).toHaveBeenCalledTimes(2))
+    const [first, second] = post.mock.calls
+    expect(first[0]).toBe('/api/verifications/v1/customer-messages/replies')
+    expect(first[1]).toEqual({
+      body: 'We ship today',
+      idempotency_key: expect.any(String),
+    })
+    expect(second[1]).toEqual(first[1])
+    await waitFor(() => expect(screen.queryByText('We ship today')).toBeNull())
+  })
+
+  it('keeps the text and explains a refusal', async () => {
+    vi.spyOn(api, 'get').mockResolvedValue(
+      history({ ...open, cost: { unit: 'credit', amount: 2 } })
+    )
+    vi.spyOn(api, 'post').mockRejectedValue(
+      new ApiError('no', 409, 'CUSTOMER_REPLY_BILLING_UNAVAILABLE')
+    )
+    const box = await openPanel()
+    fireEvent.change(box, { target: { value: 'Hello' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    expect((await screen.findByRole('alert')).textContent).toContain(
+      'Not enough balance to send this reply.'
+    )
+    expect(screen.getByRole('link', { name: 'Top up' })).toBeTruthy()
+    expect((box as HTMLTextAreaElement).value).toBe('Hello')
+    expect(screen.queryByText('Not sent')).toBeNull()
+  })
+
+  it('goes back to WhatsApp after 24 hours and for viewers', async () => {
+    vi.spyOn(api, 'get').mockResolvedValue(
+      history({ ...open, window_open: false, can_send: false })
+    )
+    renderStandalone(<Harness />, 'en')
+    fireEvent.click(screen.getByRole('button', { name: /3 messages/ }))
+    await screen.findByText(
+      'Replies here are possible for 24 hours after the customer’s last message.'
+    )
+    expect(screen.queryByRole('textbox')).toBeNull()
+    expect(screen.getByRole('link', { name: /Reply on WhatsApp/ })).toBeTruthy()
+  })
+
+  it('says when the store number cannot send inside the 24 hours', async () => {
+    vi.spyOn(api, 'get').mockResolvedValue(
+      history({ ...open, can_send: false, cost: null })
+    )
+    renderStandalone(<Harness />, 'en')
+    fireEvent.click(screen.getByRole('button', { name: /3 messages/ }))
+    expect((await screen.findByRole('alert')).textContent).toBe(
+      'Your WhatsApp number can’t send right now.'
+    )
+    expect(screen.queryByRole('textbox')).toBeNull()
+  })
+})

@@ -141,3 +141,5 @@ Shopify recibe la etiqueta Akeed: Change Requested mientras la solicitud está a
 ## Mensajes del cliente
 
 En las confirmaciones de pedidos, selecciona Mensajes para ver los mensajes sin leer de cualquier fecha. El total del pedido aparece en verde si hay mensajes sin leer. Ábrelo para ver los mensajes de texto del cliente. Cada mensaje se asigna a su pedido más reciente, salvo que responda al mensaje de un pedido anterior. Al cerrar, los mensajes visibles se marcan como leídos para toda la tienda. Responder en WhatsApp abre tu propia cuenta. Revisa el borrador antes de enviarlo.
+
+Los propietarios y administradores también pueden responder desde el visor durante las 24 horas posteriores al último mensaje del cliente. La respuesta sale del número al que escribió el cliente y, desde el número de Akeed, empieza con el nombre de tu tienda. Cada respuesta cuenta como un mensaje: en la versión independiente, EGP 1 desde el número de Akeed y EGP 0.50 desde tu propio número. Una respuesta que WhatsApp rechaza no se cobra. Enviar una respuesta marca como leídos los mensajes del pedido. Pasadas 24 horas, usa Responder en WhatsApp.
