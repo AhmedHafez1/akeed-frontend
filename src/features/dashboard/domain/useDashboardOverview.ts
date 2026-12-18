@@ -2,6 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useStartupReady } from '@/shared/hooks/useStartupPerformance'
+import { useVerificationProgress } from '../api/verificationProgress'
 import { verificationOverviewOptions } from '../api/verificationQueries'
 import {
   AWAITING_POLL_INTERVAL_MS,
@@ -19,14 +20,16 @@ export function useDashboardOverview(dateRange: DashboardStatsDateRange) {
     ...verificationOverviewOptions(dateRange),
     refetchInterval: (current) => {
       const overview = current.state.data?.overview
-      return (
-        heldOrdersPollInterval(overview?.capacity) ||
-        ((overview?.funnel.no_reply_yet ?? 0) > 0
-          ? AWAITING_POLL_INTERVAL_MS
-          : false)
-      )
+      return (overview?.funnel.no_reply_yet ?? 0) > 0
+        ? AWAITING_POLL_INTERVAL_MS
+        : false
     },
   })
+  useVerificationProgress(
+    'capacity',
+    [],
+    heldOrdersPollInterval(query.data?.capacity)
+  )
   useStartupReady('dashboard-overview-ready', query.isSuccess)
 
   return {

@@ -7,13 +7,13 @@ import { isShippingSent } from './shippingStatus'
 import { isAwaitingOutcome } from './verificationLifecycle'
 
 /** While a customer may still answer the confirmation. */
-export const AWAITING_POLL_INTERVAL_MS = 30_000
+export const AWAITING_POLL_INTERVAL_MS = 180_000
 /** While a recent Shipped message may still get a reply. */
-export const SHIPPING_REPLY_POLL_INTERVAL_MS = 60_000
+export const SHIPPING_REPLY_POLL_INTERVAL_MS = AWAITING_POLL_INTERVAL_MS
 /** How long after a Shipped message a reply is still watched for. */
 export const SHIPPING_REPLY_WINDOW_MS = 24 * 60 * 60 * 1000
 const HELD_ORDERS_POLL_INTERVAL_MS = 5_000
-const DEPOSIT_SYNC_POLL_INTERVAL_MS = 5_000
+export const DEPOSIT_SYNC_POLL_INTERVAL_MS = 5_000
 
 export function heldOrdersPollInterval(capacity?: CapacitySummary | null) {
   return capacity?.held_orders_state === 'sending' && capacity.blocked_count > 0
@@ -32,19 +32,18 @@ function awaitsShippingReply(row: VerificationItem, now: number): boolean {
   )
 }
 
-/**
- * Refreshes fast while a deposit syncs or held orders are sending, and
- * more slowly while waiting for replies. Hidden tabs do not poll.
- */
-export function confirmationsPollInterval(
+export function pendingDepositIds(rows: VerificationItem[]) {
+  return rows
+    .filter((row) => isDepositSyncPending(row.deposit))
+    .slice(0, 30)
+    .map((row) => row.id)
+}
+
+/** Ordinary polling remains independent of five-second progress checks. */
+export function routinePollInterval(
   rows: VerificationItem[],
-  now: number,
-  capacity?: CapacitySummary | null
+  now: number
 ): number | false {
-  const heldOrdersInterval = heldOrdersPollInterval(capacity)
-  if (heldOrdersInterval) return heldOrdersInterval
-  if (rows.some((row) => isDepositSyncPending(row.deposit)))
-    return DEPOSIT_SYNC_POLL_INTERVAL_MS
   if (
     rows.some(
       (row) =>

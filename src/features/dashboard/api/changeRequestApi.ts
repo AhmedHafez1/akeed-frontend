@@ -2,7 +2,7 @@
 
 import { useMutation } from '@tanstack/react-query'
 import { api } from '@/shared/lib/auth'
-import { useEmitDomainEvent } from '@/shared/query/domainEvents'
+import { outcomeChange, useRowEvent } from './verificationProgress'
 import type { CommerceOutcomeOperationResult } from '@/shared/types/commerce-outcome.model'
 
 /** The request a page showed, so a stale page is refused, not applied. */
@@ -43,13 +43,26 @@ export function fetchChangeRequest(verificationId: string) {
 }
 
 /**
- * The merchant's three outcomes. Each refreshes the lists whatever the
+ * The merchant's three outcomes. Each reconciles that row whatever the
  * answer: a refusal usually means the customer answered first.
  */
 export function useChangeRequestMutations() {
-  const emitDomainEvent = useEmitDomainEvent()
-  const settle = () => {
-    void emitDomainEvent('verification.changeRequestChanged')
+  const emitDomainEvent = useRowEvent()
+  const settle = (
+    result:
+      | ChangeRequestResolutionResponse
+      | { reconfirmation: unknown }
+      | undefined,
+    _error: unknown,
+    target: ChangeRequestTarget
+  ) => {
+    emitDomainEvent(
+      'verification.changeRequestChanged',
+      target.verificationId,
+      result && 'status' in result
+        ? outcomeChange(target.verificationId, result.status, result.operation)
+        : undefined
+    )
   }
   const confirm = useMutation({
     mutationFn: (target: ChangeRequestTarget) =>

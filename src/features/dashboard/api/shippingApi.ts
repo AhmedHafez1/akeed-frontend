@@ -3,7 +3,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { api } from '@/shared/lib/auth'
 import { ApiError } from '@/shared/lib/http'
-import { useEmitDomainEvent } from '@/shared/query/domainEvents'
+import { useRowEvent } from './verificationProgress'
 
 export interface ShippingResolveResponse {
   resolvedAt: string
@@ -32,13 +32,33 @@ export function shippingResolveErrorKey(
   return 'generic'
 }
 
-/** Marks a delivery request or an unreached customer done; lists refresh either way. */
+/** Marks a delivery request or an unreached customer done; only that row is checked. */
 export function useResolveShipping() {
-  const emitDomainEvent = useEmitDomainEvent()
+  const emitDomainEvent = useRowEvent()
   return useMutation({
     mutationFn: (verificationId: string) => resolveShipping(verificationId),
-    onSettled: () => {
-      void emitDomainEvent('verification.shippingResolved')
+    onSettled: (result, _error, target) => {
+      emitDomainEvent(
+        'verification.shippingResolved',
+        target,
+        result
+          ? {
+              id: target,
+              resolved: true,
+              patch: (old) => ({
+                ...old,
+                action_reason: null,
+                shipping: old.shipping
+                  ? {
+                      ...old.shipping,
+                      delivery_request: false,
+                      resolved_at: result.resolvedAt,
+                    }
+                  : old.shipping,
+              }),
+            }
+          : undefined
+      )
     },
   })
 }

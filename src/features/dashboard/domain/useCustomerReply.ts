@@ -55,8 +55,6 @@ export function useCustomerReply(
         '/api/verifications/' + verificationId + '/customer-messages/replies',
         { body: reply.body, idempotency_key: reply.key }
       )
-      void client.invalidateQueries({ queryKey: keys.messageSummary })
-      void client.invalidateQueries({ queryKey: keys.lists() })
       await client.invalidateQueries({ queryKey: history })
       setPending((list) => list.filter((item) => item.key !== reply.key))
     } catch (error) {
