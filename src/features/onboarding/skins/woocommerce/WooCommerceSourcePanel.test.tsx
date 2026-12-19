@@ -360,7 +360,7 @@ describe('WooCommerceSourcePanel', () => {
 
       expect(await screen.findByText('Disabled by your store')).toBeTruthy()
       expect(button('Re-enable order notifications')).toBeTruthy()
-      expect(onChanged).toHaveBeenCalledTimes(1)
+      await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1))
     })
 
     it('says so when the check itself could not run', async () => {
@@ -441,7 +441,7 @@ describe('WooCommerceSourcePanel', () => {
         'delete any webhook whose name starts with Akeed'
       )
       expect(button('Reconnect WooCommerce').disabled).toBe(false)
-      expect(onChanged).toHaveBeenCalledTimes(1)
+      await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1))
     })
 
     it.each([
