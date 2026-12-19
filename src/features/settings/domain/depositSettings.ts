@@ -9,6 +9,8 @@ import type { OnboardingDepositSettingsPayload } from '@/features/onboarding'
 export const DEPOSIT_OVERDUE_HOURS = [6, 12, 24, 48] as const
 export type DepositOverdueHours = (typeof DEPOSIT_OVERDUE_HOURS)[number]
 export type DepositAmountType = 'fixed' | 'percent'
+/** Who is asked for a deposit: every order, or Risky customers only. */
+export type DepositAppliesTo = 'all' | 'risky_only'
 
 /** Mirrors the backend limits in `deposit-settings.policy.ts`. */
 export const DEPOSIT_HOLDER_MAX_LENGTH = 60
@@ -34,6 +36,8 @@ export interface DepositSettingsView {
   autoCancelRestock: boolean
   autoCancelNotifyCustomer: boolean
   discountOrder: boolean
+  /** Absent on older APIs, read as every order. */
+  appliesTo?: DepositAppliesTo
 }
 
 /** What the PATCH and the preview send. An absent field keeps its saved value. */
@@ -55,6 +59,7 @@ export interface DepositFormValues {
   autoCancelRestock: boolean
   autoCancelNotifyCustomer: boolean
   discountOrder: boolean
+  appliesTo: DepositAppliesTo
 }
 
 export function depositFormFromView(
@@ -76,6 +81,7 @@ export function depositFormFromView(
     autoCancelRestock: view.autoCancelRestock,
     autoCancelNotifyCustomer: view.autoCancelNotifyCustomer,
     discountOrder: view.discountOrder,
+    appliesTo: view.appliesTo ?? 'all',
   }
 }
 
@@ -142,6 +148,7 @@ export function depositPayloadFromForm(
     autoCancelRestock: form.autoCancelRestock,
     autoCancelNotifyCustomer: form.autoCancelNotifyCustomer,
     discountOrder: form.discountOrder,
+    appliesTo: form.appliesTo,
   }
 }
 

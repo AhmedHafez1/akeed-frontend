@@ -52,6 +52,7 @@ Order confirmation helps reduce both.
 | Waiting to send | Your plan’s confirmations or your balance ran out, so the message wasn’t sent. Nothing is charged for it. | Upgrade or top up. Akeed then sends it automatically. |
 | Failed | Send failed or was blocked. | Check phone quality, plan usage or balance, and settings. |
 | Possible duplicate | The customer placed another order with the same phone and total in the last 24 hours. Akeed held this one: nothing was sent or charged. | Check it against the earlier order, then send the confirmation or cancel the order. |
+| Risky customer | The customer has the Risky badge and your store holds their orders. Akeed held this one: nothing was sent or charged. | Send the confirmation, ask for a deposit (Shopify) or cancel the order. |
 
 ## Practical Merchant Workflow
 
@@ -125,6 +126,10 @@ On a paid Shopify plan, the banner also offers **Renew {plan} now**, named after
 ### What is a possible duplicate?
 
 When a new order has the same phone number and the same total as another order in your store from the last 24 hours, Akeed holds it as **Possible duplicate** instead of messaging the customer twice. Nothing is sent or charged. You find it in **Needs action**, with the earlier order’s number beside it. Choose **Send confirmation** to send it as usual, or **Cancel order** to cancel it. It stays held until you choose. Orders from a file import are not held, because the import already shows possible duplicates before you send.
+
+### What can I do with a Risky customer’s order?
+
+Before its message is sent, open the order’s **⋯** menu. **Hold** keeps it in **Needs your action** as **Risky customer**: nothing is sent or charged until you choose. On Shopify, **Ask for deposit** asks the customer for a deposit when they confirm. To hold every new order from a Risky customer, turn on **Hold orders from Risky customers** in **Settings › Timing & follow-up**. A held order waits until you choose **Send confirmation**, **Ask for deposit** or **Cancel order**. Akeed never cancels an order because of the badge alone. Orders you send yourself and test orders are not held.
 
 ### Where do I tune timing and follow-up?
 

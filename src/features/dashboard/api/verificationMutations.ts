@@ -194,6 +194,66 @@ export function useReleaseHeldOrderMutation() {
   })
 }
 
+export interface HoldUnsentOrderResponse {
+  success: true
+  verificationId: string
+  status: 'on_hold'
+}
+
+/** Holds an order not sent yet: nothing is sent until the merchant decides. */
+export function useHoldUnsentOrderMutation() {
+  const emitDomainEvent = useRowEvent()
+  return useMutation({
+    mutationFn: (verificationId: string) =>
+      api.post<HoldUnsentOrderResponse>(
+        `/api/verifications/${encodeURIComponent(verificationId)}/hold`
+      ),
+    onSettled: (_result, _error, target) => {
+      emitDomainEvent('verification.held', target)
+    },
+  })
+}
+
+export interface RequestDepositResponse {
+  success: true
+  verificationId: string
+  /** `pending` keeps its send time; a held order is sent now. */
+  status: string
+}
+
+/**
+ * Asks the customer for a deposit when they confirm. A held order is sent
+ * now; an order waiting for its send time keeps it.
+ */
+export function useRequestDepositMutation() {
+  const emitDomainEvent = useRowEvent()
+  return useMutation({
+    mutationFn: (verificationId: string) =>
+      api.post<RequestDepositResponse>(
+        `/api/verifications/${encodeURIComponent(verificationId)}/deposit/request`
+      ),
+    onSettled: (_result, _error, target) => {
+      emitDomainEvent('verification.holdReleased', target)
+    },
+  })
+}
+
+/** Which message a refused Hold or Ask for deposit shows. */
+export function riskyActionErrorKey(
+  error: unknown
+): 'alreadySent' | 'depositUnavailable' | 'tryAgain' | 'readOnly' | 'generic' {
+  if (!(error instanceof ApiError)) return 'generic'
+  if (
+    error.code === 'VERIFICATION_NOT_HOLDABLE' ||
+    error.code === 'VERIFICATION_ALREADY_SENT'
+  )
+    return 'alreadySent'
+  if (error.code === 'DEPOSIT_REQUEST_UNAVAILABLE') return 'depositUnavailable'
+  if (error.code === 'VERIFICATION_HOLD_RELEASE_FAILED') return 'tryAgain'
+  if (error.status === 403) return 'readOnly'
+  return 'generic'
+}
+
 /** Which message a refused release shows. */
 export function releaseHeldErrorKey(
   error: unknown

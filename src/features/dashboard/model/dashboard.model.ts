@@ -59,8 +59,12 @@ export type VerificationRowAction =
   | 'retry_verification'
   | 'merchant_manual_confirmation'
   | 'auto_cancel_exclusion'
-  /** Send the confirmation for an order held as a possible duplicate. */
+  /** Send a held order (a possible duplicate or a Risky customer). */
   | 'send_held_duplicate'
+  /** Hold an order not sent yet (send delay or quiet hours). */
+  | 'hold_unsent_order'
+  /** Ask for a deposit on an order not sent yet. */
+  | 'request_deposit'
 
 /** The earlier order a held order may duplicate. */
 export type DuplicateOfSummary = {
@@ -114,6 +118,8 @@ export type VerificationItem = {
   details_version?: string
   reuse_details?: boolean
   capabilities?: VerificationRowCapability[]
+  /** The merchant asked for a deposit on this order. */
+  deposit_requested?: true
   cancellation_operation?: CommerceOutcomeOperationResult
   /** Whether the store has this row's result; null when the source has none. */
   remote_sync?: RemoteSync | null
@@ -393,6 +399,8 @@ export type NeedsActionReason =
   | 'late_reply_after_auto_cancel'
   /** Same phone and total as an earlier order: held, nothing sent. */
   | 'possible_duplicate'
+  /** Held because the customer is Risky: nothing sent. */
+  | 'risky_customer'
   | 'no_whatsapp'
   | 'delivery_failed'
   | 'send_failed'
@@ -461,6 +469,8 @@ export type NeedsActionItem = {
   deposit?: DepositSummary
   /** Set for `possible_duplicate`. */
   duplicate_of?: DuplicateOfSummary | null
+  /** The merchant asked for a deposit on this order. */
+  deposit_requested?: true
 }
 
 export type UsageState = 'ok' | 'warning' | 'exhausted'

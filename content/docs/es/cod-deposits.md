@@ -21,6 +21,8 @@ Akeed no cobra ni verifica dinero. Comprueba siempre que el depósito llegó a t
 6. Revisa la **Vista previa del mensaje**: es el mensaje exacto que recibe el cliente.
 7. Haz clic en **Guardar**.
 
+En **Pedir un depósito a**, elige **Todos los pedidos** o **Solo clientes de riesgo**. Con **Solo clientes de riesgo**, los clientes con la etiqueta Confiable o sin etiqueta confirman sin depósito. Aun así, puedes pedir un depósito en cualquier pedido que no se haya enviado, desde su menú **⋯**.
+
 ## Revisa un comprobante
 
 Cuando el cliente envía un comprobante, el pedido aparece como **Comprobante por revisar** en **Requieren tu acción**. Haz clic en **Comprobantes por revisar** para ver solo esos pedidos y luego en **Revisar** en un pedido.

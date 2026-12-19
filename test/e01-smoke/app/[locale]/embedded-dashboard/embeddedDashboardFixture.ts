@@ -21,6 +21,8 @@ import type { DepositDetail } from '@/features/deposits'
  * show an unclaimed Starter), `race` (the customer
  * settles every change request before the merchant's action lands).
  * `deposit` and `deposit-viewer` show an EGP order with a synthetic receipt.
+ * `risky` adds a Risky customer's unsent order (Hold, Ask for deposit in its
+ * menu) and a held Risky order in needs action (Send, Ask for deposit, Cancel).
  *
  * `extra=` makes the shop a Pro store on Shopify's plan page and picks its
  * extra-message state: `offer` (80% used, off), `off` (used up, 12 orders
@@ -221,6 +223,101 @@ function changeRequest(
     reconfirmation: { state: null, scheduled_for: null, last_error: null },
     ...overrides,
   }
+}
+
+const riskyHistory = { confirmed: 1, refused: 2, no_reply: 1, other_stores: 0 }
+
+/** The `risky` scenario's two orders: one not sent yet, one held. */
+function riskyRows(): VerificationItem[] {
+  const unsent = {
+    last_sent_at: null,
+    delivered_at: null,
+    read_at: null,
+    confirmed_at: null,
+    customer_messages: undefined,
+    customer_history: riskyHistory,
+    currency: 'EGP',
+  }
+  return [
+    base(40, {
+      ...unsent,
+      id: 'risky-pending',
+      order_number: '1201',
+      customer_name: 'Hany Samir',
+      customer_phone: '+201023337788',
+      total_price: '1450.00',
+      status: 'pending',
+      created_at: at(0.2),
+      updated_at: at(0.2),
+      capabilities: [
+        { action: 'hold_unsent_order', supported: true },
+        { action: 'request_deposit', supported: true },
+      ],
+    }),
+    base(41, {
+      ...unsent,
+      id: 'risky-held',
+      order_number: '1200',
+      customer_name: 'Omar Khaled',
+      customer_phone: '+201099998877',
+      total_price: '2100.00',
+      status: 'on_hold',
+      created_at: at(0.5),
+      updated_at: at(0.5),
+      action_reason: 'risky_customer',
+      capabilities: [
+        { action: 'send_held_duplicate', supported: true },
+        { action: 'request_deposit', supported: true },
+        { action: 'merchant_no_reply_cancellation', supported: true },
+      ],
+    }),
+  ]
+}
+
+/** Hold, Ask for deposit, Send and Cancel on the `risky` scenario's rows. */
+function riskyAction(method: string, pathname: string): unknown {
+  if (method !== 'POST') return undefined
+  const match =
+    /^\/api\/verifications\/(risky-[^/]+)\/(hold|hold\/release|deposit\/request|cancel)$/.exec(
+      pathname
+    )
+  if (!match) return undefined
+  const [, id, action] = match
+  const stamp = new Date(now).toISOString()
+  rows = rows.map((current) => {
+    if (current.id !== id) return current
+    const row = { ...current, updated_at: stamp }
+    if (action === 'hold')
+      return {
+        ...row,
+        status: 'on_hold',
+        action_reason: 'risky_customer',
+        capabilities: [
+          { action: 'send_held_duplicate', supported: true },
+          { action: 'request_deposit', supported: true },
+          { action: 'merchant_no_reply_cancellation', supported: true },
+        ],
+      }
+    if (action === 'cancel')
+      return {
+        ...row,
+        status: 'canceled',
+        canceled_at: stamp,
+        cancellation_source: 'merchant_risky_customer',
+        action_reason: null,
+        capabilities: [],
+      }
+    const sent = row.status === 'on_hold'
+    return {
+      ...row,
+      status: sent ? 'sent' : row.status,
+      last_sent_at: sent ? stamp : row.last_sent_at,
+      action_reason: null,
+      deposit_requested: action === 'deposit/request' ? true : undefined,
+      capabilities: [],
+    }
+  })
+  return { success: true, verificationId: id }
 }
 
 function buildRows(): VerificationItem[] {
@@ -441,7 +538,12 @@ function ensureScenario() {
   const key = `${selected}|${extraParam()}`
   if (loadedScenario === key) return
   loadedScenario = key
-  rows = selected === 'empty' ? [] : buildRows()
+  rows =
+    selected === 'empty'
+      ? []
+      : selected === 'risky'
+        ? [...riskyRows(), ...buildRows()]
+        : buildRows()
   extraState = initialExtraMessages()
   deposit = null
   syncCompletesAt = null
@@ -959,6 +1061,16 @@ export async function embeddedDashboardRequest<T>(
       change[1],
       change[2]
     ) as T
+  const risky = riskyAction(method, url.pathname)
+  if (
+    method === 'GET' &&
+    url.pathname === '/api/verifications/progress' &&
+    url.searchParams.get('kind') === 'row'
+  ) {
+    const ids = (url.searchParams.get('ids') ?? '').split(',')
+    return { data: rows.filter((row) => ids.includes(row.id)) } as T
+  }
+  if (risky) return risky as T
   const confirmMatch = /^\/api\/verifications\/([^/]+)\/confirm$/.exec(
     url.pathname
   )

@@ -1354,6 +1354,20 @@
         "generic": "Onay gönderilemedi. Tekrar deneyin"
       }
     },
+    "risky": {
+      "hold": "Beklet",
+      "requestDeposit": "Kapora iste",
+      "held": "{order} bekletiliyor. Hiçbir şey gönderilmeyecek",
+      "depositSent": "{order} için onay gönderiliyor. Kapora istenecek",
+      "depositScheduled": "{order} için kapora istenecek",
+      "errors": {
+        "alreadySent": "Bu sipariş zaten gönderildi",
+        "depositUnavailable": "Bu mağaza için kapora ayarlanmamış",
+        "tryAgain": "Şu anda gönderilemedi. Tekrar deneyin",
+        "readOnly": "Bunu yalnızca mağaza sahibi veya bir yönetici yapabilir.",
+        "generic": "Sipariş güncellenemedi. Tekrar deneyin"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "Akeed’de eklendi",
@@ -1550,6 +1564,7 @@
           "possible_duplicate": "{order} ile aynı telefon ve tutar, {hours, plural, =0 {bir saatten kısa süre önce} other {# saat önce}}",
           "possible_duplicate_untimed": "{order} ile aynı telefon ve tutar",
           "possible_duplicate_fallback": "önceki bir sipariş",
+          "risky_customer": "Riskli müşteri, hiçbir şey gönderilmedi",
           "auto_cancel_failed": "Otomatik iptal başarısız oldu",
           "late_reply_after_auto_cancel": "İptalden sonra onayladı",
           "delivery_request": "Müşteri talebi · {date}",
@@ -1683,6 +1698,7 @@
           "canceledNoReply": "Müşteriden yanıt yok",
           "canceledNoWhatsApp": "WhatsApp iletilemedi",
           "canceledDuplicate": "Kopya sipariş",
+          "canceledRiskyCustomer": "Riskli müşteri",
           "canceledAutomatically": "Onay denemelerinden sonra yanıt yok",
           "canceledForNoReply": "Yanıt gelmediği için iptal edildi",
           "lateReplyAfterAutoCancel": "Müşteri iptalden sonra onayladı",
@@ -1690,7 +1706,8 @@
           "sendsAt": "Gönderim: {time}",
           "callCustomer": "Müşteriyi arayın",
           "waitingForCapacity": "Plan veya bakiye bitti",
-          "possibleDuplicate": "{order} ile aynı telefon ve tutar"
+          "possibleDuplicate": "{order} ile aynı telefon ve tutar",
+          "riskyCustomer": "Hiçbir şey gönderilmedi"
         },
         "tooltip": {
           "scheduledFor": "Planlanan zaman: {time}",
@@ -1701,11 +1718,13 @@
           "canceledNoReply": "İptal edildi: müşteriden yanıt yok · {time}",
           "canceledNoWhatsApp": "İptal edildi: WhatsApp iletilemedi · {time}",
           "canceledDuplicate": "Kopya sipariş olarak iptal edildi · {time}",
+          "canceledRiskyCustomer": "Riskli müşteri olarak iptal edildi · {time}",
           "canceledAutomatically": "Otomatik iptal edildi: yanıt yok · {time}",
           "canceledInStore": "Shopify’da iptal edildi · {time}",
           "failed": "Gönderilemedi: {reason}",
           "blocked": "Gönderim bekliyor: plan veya bakiye bitti",
           "possibleDuplicate": "{order} ile aynı telefon ve tutar. Hiçbir şey gönderilmedi.",
+          "riskyCustomer": "Müşteri riskli olduğu için bekletildi. Hiçbir şey gönderilmedi.",
           "noReplySince": "{time} tarihinden beri yanıt yok",
           "changeRequested": "Değişiklik istendi · {time}",
           "reminderAt": "Hatırlatma zamanı: {time}",
@@ -1723,6 +1742,7 @@
         },
         "blocked": "Gönderim bekliyor",
         "possibleDuplicate": "Olası kopya",
+        "riskyCustomer": "Riskli müşteri",
         "duplicateFallback": "önceki bir sipariş",
         "reschedule": "Müsait değil",
         "changeAddress": "Adresi değiştir",
@@ -2671,6 +2691,9 @@
         "quietHeading": "Sessiz saatler",
         "quietDescription": "Gece mesaj gönderilmez. Sessiz saatlere denk gelen mesajlar, sessiz saatler bitince gönderilir.",
         "quietLabel": "Sessiz saatlerde gönderimi duraklat",
+        "riskyHeading": "Riskli müşteriler",
+        "riskyLabel": "Riskli müşterilerin siparişlerini beklet",
+        "riskyHelp": "«İşlem bekleyenler» bölümünde beklerler. Siz ne yapacağınızı seçene kadar hiçbir şey gönderilmez ve mesaj kullanılmaz.",
         "quietOff": "Kapalı. Müşterilere gece mesaj göndermemek için açın.",
         "quietFrom": "Başlangıç",
         "quietTo": "Bitiş",
@@ -2762,6 +2785,9 @@
         "mainDescription": "Onaylanan kapıda ödeme siparişlerinden göndermeden önce kapora isteyin.",
         "enableLabel": "Müşteri onayladıktan sonra kapora iste",
         "enableHelp": "Sipariş onaylanmadan önce incelemenizi bekler.",
+        "appliesToTitle": "Kapora istenecekler",
+        "appliesToAll": "Tüm siparişler",
+        "appliesToRisky": "Yalnızca riskli müşteriler",
         "amountTitle": "Tutar",
         "amountDescription": "Alt sınırın altındaki siparişler kaporasız onaylanır.",
         "fixed": "Sabit tutar",

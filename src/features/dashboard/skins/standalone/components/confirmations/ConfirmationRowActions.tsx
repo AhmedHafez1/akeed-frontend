@@ -2,6 +2,7 @@
 
 import { MessageIndicator } from '@/features/dashboard/components/MessageControls'
 import {
+  Banknote,
   CalendarCheck,
   CalendarX,
   CheckCircle2,
@@ -9,6 +10,7 @@ import {
   Ellipsis,
   Eye,
   MessageCircle,
+  PauseCircle,
   RotateCcw,
   Send,
   Truck,
@@ -67,6 +69,10 @@ export function ConfirmationRowActions({
   const autoCancelToggle = plan.autoCancelToggle
   const markShippingDone = handlers.onMarkShippingDone
   const sendHeld = plan.canSendHeld ? handlers.onSendHeld : undefined
+  const requestDeposit = plan.canRequestDeposit
+    ? handlers.onRequestDeposit
+    : undefined
+  const hold = plan.canHold ? handlers.onHold : undefined
 
   const inline = layout === 'inline'
   const messages = !inline && (
@@ -235,6 +241,24 @@ export function ConfirmationRowActions({
                 <CalendarCheck aria-hidden="true" className="size-4" />
               )}
               {t(`confirmations.autoCancel.actions.${autoCancelToggle}`)}
+            </DropdownMenuItem>
+          )}
+          {requestDeposit && (
+            <DropdownMenuItem
+              disabled={isAnyActing}
+              onSelect={() => requestDeposit(row, orderLabel)}
+            >
+              <Banknote aria-hidden="true" className="size-4" />
+              {t('risky.requestDeposit')}
+            </DropdownMenuItem>
+          )}
+          {hold && (
+            <DropdownMenuItem
+              disabled={isAnyActing}
+              onSelect={() => hold(row, orderLabel)}
+            >
+              <PauseCircle aria-hidden="true" className="size-4" />
+              {t('risky.hold')}
             </DropdownMenuItem>
           )}
           {plan.canCancel && (

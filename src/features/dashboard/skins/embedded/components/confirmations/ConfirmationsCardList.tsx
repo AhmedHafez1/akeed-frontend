@@ -44,6 +44,7 @@ const EXPLAINED_ON_CARD: ReadonlySet<string> = new Set([
   'scheduled',
   'confirmedAfterCancel',
   'possibleDuplicate',
+  'riskyCustomer',
 ])
 
 function StatusNote({

@@ -108,6 +108,10 @@ Saat dilimi, sessiz saatlerin nasıl uygulanacağını belirler.
 
 Saat dilimini ana operasyon ekibinizin ve müşterilerinizin kullandığı saat dilimine ayarlayın.
 
+## Kural 6: Riskli Müşteriler
+
+**Riskli müşterilerin siparişlerini beklet**, Riskli rozetli müşterilerin yeni siparişlerini **İşlem bekleyenler** bölümünde tutar. Siz onayı gönderene, kapora isteyene veya siparişi iptal edene kadar hiçbir şey gönderilmez ve mesaj kullanılmaz. Varsayılan olarak kapalıdır.
+
 ## Pratik Yapılandırma Örnekleri
 
 | Mağaza Tipi | İlk Gecikme | Hatırlatma | Yanıt Yok İşaretleme | Sessiz Saatler |

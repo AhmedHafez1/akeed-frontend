@@ -61,6 +61,9 @@ export function useNeedsActionReason(
       isCritical: false,
     }
   }
+  if (reason.type === 'risky_customer') {
+    return { text: t('risky_customer'), isCritical: false }
+  }
   if (reason.type === 'no_whatsapp') {
     return { text: t('no_whatsapp'), isCritical: true }
   }

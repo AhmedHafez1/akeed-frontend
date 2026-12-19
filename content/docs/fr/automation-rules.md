@@ -108,6 +108,10 @@ Le fuseau horaire détermine comment s’appliquent les heures de silence.
 
 Choisissez le fuseau horaire de votre équipe opérationnelle principale et de votre clientèle.
 
+## Règle 6 : clients à risque
+
+**Mettre en attente les commandes des clients à risque** garde les nouvelles commandes des clients portant le badge À risque dans **À traiter par vous**. Rien n’est envoyé et aucun message n’est utilisé tant que vous n’avez pas envoyé la confirmation, demandé un acompte ou annulé la commande. L’option est désactivée par défaut.
+
 ## Modèles de configuration pratiques
 
 | Profil de boutique | Délai initial | Relance | Escalade | Heures de silence |

@@ -21,6 +21,8 @@ Akeed n’encaisse ni ne vérifie l’argent. Vérifiez toujours que l’acompte
 6. Vérifiez l’**Aperçu du message** : c’est le message exact que reçoit le client.
 7. Cliquez sur **Enregistrer**.
 
+Sous **Demander un acompte à**, choisissez **Toutes les commandes** ou **Clients à risque uniquement**. Avec **Clients à risque uniquement**, les clients portant le badge Fiable ou sans badge confirment sans acompte. Vous pouvez toujours demander un acompte pour une commande pas encore envoyée, depuis son menu **⋯**.
+
 ## Vérifier un reçu
 
 Quand le client envoie un reçu, la commande affiche **Reçu à vérifier** dans **À traiter par vous**. Cliquez sur **Reçus à vérifier** pour ne voir que ces commandes, puis sur **Vérifier** sur une commande.

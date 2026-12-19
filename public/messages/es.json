@@ -1354,6 +1354,20 @@
         "generic": "No se pudo enviar la confirmación. Inténtalo de nuevo"
       }
     },
+    "risky": {
+      "hold": "Retener",
+      "requestDeposit": "Pedir depósito",
+      "held": "{order} está retenido. No se enviará nada",
+      "depositSent": "Enviando la confirmación de {order}. Se pedirá un depósito",
+      "depositScheduled": "Se pedirá un depósito para {order}",
+      "errors": {
+        "alreadySent": "Este pedido ya se envió",
+        "depositUnavailable": "Los depósitos no están configurados en esta tienda",
+        "tryAgain": "No se pudo enviar ahora. Inténtalo de nuevo",
+        "readOnly": "Solo el propietario o un administrador puede hacerlo.",
+        "generic": "No se pudo actualizar el pedido. Inténtalo de nuevo"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "Agregado en Akeed",
@@ -1550,6 +1564,7 @@
           "possible_duplicate": "Mismo teléfono y total que {order}, {hours, plural, =0 {menos de una hora antes} one {# hora antes} other {# horas antes}}",
           "possible_duplicate_untimed": "Mismo teléfono y total que {order}",
           "possible_duplicate_fallback": "un pedido anterior",
+          "risky_customer": "Cliente de riesgo, no se envió nada",
           "auto_cancel_failed": "La cancelación automática falló",
           "late_reply_after_auto_cancel": "Confirmó tras la cancelación",
           "delivery_request": "Solicitud del cliente · {date}",
@@ -1683,6 +1698,7 @@
           "canceledNoReply": "Sin respuesta del cliente",
           "canceledNoWhatsApp": "No entregado en WhatsApp",
           "canceledDuplicate": "Pedido duplicado",
+          "canceledRiskyCustomer": "Cliente de riesgo",
           "canceledAutomatically": "Sin respuesta tras los intentos de confirmación",
           "canceledForNoReply": "Cancelado por falta de respuesta",
           "lateReplyAfterAutoCancel": "El cliente confirmó tras la cancelación",
@@ -1690,7 +1706,8 @@
           "sendsAt": "Se envía {time}",
           "callCustomer": "Llama al cliente",
           "waitingForCapacity": "Plan o saldo agotado",
-          "possibleDuplicate": "Mismo teléfono y total que {order}"
+          "possibleDuplicate": "Mismo teléfono y total que {order}",
+          "riskyCustomer": "No se envió nada"
         },
         "tooltip": {
           "scheduledFor": "Programado para {time}",
@@ -1701,11 +1718,13 @@
           "canceledNoReply": "Cancelado: sin respuesta del cliente · {time}",
           "canceledNoWhatsApp": "Cancelado: no entregado en WhatsApp · {time}",
           "canceledDuplicate": "Cancelado como pedido duplicado · {time}",
+          "canceledRiskyCustomer": "Cancelado por cliente de riesgo · {time}",
           "canceledAutomatically": "Cancelado automáticamente: sin respuesta · {time}",
           "canceledInStore": "Cancelado en Shopify · {time}",
           "failed": "Envío fallido: {reason}",
           "blocked": "En espera de envío: plan o saldo agotado",
           "possibleDuplicate": "Mismo teléfono y total que {order}. No se envió nada.",
+          "riskyCustomer": "Retenido porque el cliente es de riesgo. No se envió nada.",
           "noReplySince": "Sin respuesta desde {time}",
           "changeRequested": "Cambio solicitado · {time}",
           "reminderAt": "Recordatorio programado para {time}",
@@ -1723,6 +1742,7 @@
         },
         "blocked": "En espera de envío",
         "possibleDuplicate": "Posible duplicado",
+        "riskyCustomer": "Cliente de riesgo",
         "duplicateFallback": "un pedido anterior",
         "reschedule": "No disponible",
         "changeAddress": "Cambiar dirección",
@@ -2671,6 +2691,9 @@
         "quietHeading": "Horario de silencio",
         "quietDescription": "Sin mensajes por la noche. Los mensajes programados durante el horario de silencio se envían cuando este termina.",
         "quietLabel": "Pausar los envíos durante el horario de silencio",
+        "riskyHeading": "Clientes de riesgo",
+        "riskyLabel": "Retener los pedidos de clientes de riesgo",
+        "riskyHelp": "Esperan en «Requieren tu acción». No se envía nada ni se usa ningún mensaje hasta que decidas qué hacer.",
         "quietOff": "Desactivado. Actívalo para no escribir a los clientes por la noche.",
         "quietFrom": "Desde",
         "quietTo": "Hasta",
@@ -2762,6 +2785,9 @@
         "mainDescription": "Pide un depósito a los pedidos contra entrega confirmados antes de enviarlos.",
         "enableLabel": "Pedir un depósito después de que el cliente confirme",
         "enableHelp": "El pedido espera tu revisión antes de confirmarse.",
+        "appliesToTitle": "Pedir un depósito a",
+        "appliesToAll": "Todos los pedidos",
+        "appliesToRisky": "Solo clientes de riesgo",
         "amountTitle": "Monto",
         "amountDescription": "Los pedidos por debajo del mínimo se confirman sin depósito.",
         "fixed": "Monto fijo",

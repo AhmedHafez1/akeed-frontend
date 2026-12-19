@@ -1354,6 +1354,20 @@
         "generic": "Impossible d’envoyer la confirmation. Réessayez"
       }
     },
+    "risky": {
+      "hold": "Mettre en attente",
+      "requestDeposit": "Demander un acompte",
+      "held": "{order} est en attente. Rien ne sera envoyé",
+      "depositSent": "Envoi de la confirmation de {order}. Un acompte sera demandé",
+      "depositScheduled": "Un acompte sera demandé pour {order}",
+      "errors": {
+        "alreadySent": "Cette commande a déjà été envoyée",
+        "depositUnavailable": "Les acomptes ne sont pas configurés pour cette boutique",
+        "tryAgain": "Envoi impossible pour le moment. Réessayez",
+        "readOnly": "Seul le propriétaire ou un administrateur peut le faire.",
+        "generic": "Impossible de mettre à jour la commande. Réessayez"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "Ajoutée dans Akeed",
@@ -1550,6 +1564,7 @@
           "possible_duplicate": "Même téléphone et total que {order}, {hours, plural, =0 {moins d’une heure avant} one {# heure avant} other {# heures avant}}",
           "possible_duplicate_untimed": "Même téléphone et total que {order}",
           "possible_duplicate_fallback": "une commande précédente",
+          "risky_customer": "Client à risque, rien n’a été envoyé",
           "auto_cancel_failed": "L’annulation automatique a échoué",
           "late_reply_after_auto_cancel": "A confirmé après l’annulation",
           "delivery_request": "Demande du client · {date}",
@@ -1683,6 +1698,7 @@
           "canceledNoReply": "Sans réponse du client",
           "canceledNoWhatsApp": "Non distribué sur WhatsApp",
           "canceledDuplicate": "Commande en double",
+          "canceledRiskyCustomer": "Client à risque",
           "canceledAutomatically": "Aucune réponse après les tentatives de confirmation",
           "canceledForNoReply": "Annulée faute de réponse",
           "lateReplyAfterAutoCancel": "Le client a confirmé après l’annulation",
@@ -1690,7 +1706,8 @@
           "sendsAt": "Envoi : {time}",
           "callCustomer": "Appelez le client",
           "waitingForCapacity": "Forfait ou solde épuisé",
-          "possibleDuplicate": "Même téléphone et total que {order}"
+          "possibleDuplicate": "Même téléphone et total que {order}",
+          "riskyCustomer": "Rien n’a été envoyé"
         },
         "tooltip": {
           "scheduledFor": "Planifié pour : {time}",
@@ -1701,11 +1718,13 @@
           "canceledNoReply": "Annulée : sans réponse du client · {time}",
           "canceledNoWhatsApp": "Annulée : non distribué sur WhatsApp · {time}",
           "canceledDuplicate": "Annulée comme doublon · {time}",
+          "canceledRiskyCustomer": "Annulée pour client à risque · {time}",
           "canceledAutomatically": "Annulée automatiquement : aucune réponse · {time}",
           "canceledInStore": "Annulée dans Shopify · {time}",
           "failed": "Échec de l’envoi : {reason}",
           "blocked": "En attente d’envoi : forfait ou solde épuisé",
           "possibleDuplicate": "Même téléphone et total que {order}. Rien n’a été envoyé.",
+          "riskyCustomer": "Mise en attente car le client est à risque. Rien n’a été envoyé.",
           "noReplySince": "Sans réponse depuis le {time}",
           "changeRequested": "Modification demandée · {time}",
           "reminderAt": "Rappel planifié pour : {time}",
@@ -1723,6 +1742,7 @@
         },
         "blocked": "En attente d’envoi",
         "possibleDuplicate": "Doublon possible",
+        "riskyCustomer": "Client à risque",
         "duplicateFallback": "une commande précédente",
         "reschedule": "Absent",
         "changeAddress": "Changer d’adresse",
@@ -2671,6 +2691,9 @@
         "quietHeading": "Heures de silence",
         "quietDescription": "Pas de messages la nuit. Tout envoi prévu pendant les heures de silence part à la fin de celles-ci.",
         "quietLabel": "Suspendre les envois pendant les heures de silence",
+        "riskyHeading": "Clients à risque",
+        "riskyLabel": "Mettre en attente les commandes des clients à risque",
+        "riskyHelp": "Elles attendent dans « À traiter par vous ». Rien n’est envoyé et aucun message n’est utilisé tant que vous n’avez pas choisi quoi faire.",
         "quietOff": "Désactivées. Activez-les pour ne pas écrire aux clients la nuit.",
         "quietFrom": "De",
         "quietTo": "À",
@@ -2762,6 +2785,9 @@
         "mainDescription": "Demandez un acompte aux commandes en paiement à la livraison confirmées avant l’expédition.",
         "enableLabel": "Demander un acompte après la confirmation du client",
         "enableHelp": "La commande attend votre vérification avant d’être confirmée.",
+        "appliesToTitle": "Demander un acompte à",
+        "appliesToAll": "Toutes les commandes",
+        "appliesToRisky": "Clients à risque uniquement",
         "amountTitle": "Montant",
         "amountDescription": "Les commandes sous le minimum sont confirmées sans acompte.",
         "fixed": "Montant fixe",

@@ -80,6 +80,8 @@ export interface SettingsFormValues {
   customerCancellationMode?: IntegrationOnboardingState['customerCancellationMode']
   autoCancelRestock: boolean
   autoCancelNotifyCustomer: boolean
+  /** Absent while the backend does not offer it, so it is never sent. */
+  holdRiskyOrders?: boolean
   quietHoursEnabled: boolean
   quietHoursStart: string
   quietHoursEnd: string
@@ -136,6 +138,9 @@ export function formFromSettings(
       : { customerCancellationMode: state.customerCancellationMode }),
     autoCancelRestock: state.autoCancelRestock !== false,
     autoCancelNotifyCustomer: state.autoCancelNotifyCustomer === true,
+    ...(state.holdRiskyOrders === undefined
+      ? {}
+      : { holdRiskyOrders: state.holdRiskyOrders }),
     quietHoursEnabled: state.quietHoursEnabled,
     quietHoursStart: state.quietHoursStart ?? DEFAULT_QUIET_START,
     quietHoursEnd: state.quietHoursEnd ?? DEFAULT_QUIET_END,
@@ -264,6 +269,9 @@ export function toSettingsPayload(
     values.customerCancellationMode !== saved?.customerCancellationMode
       ? { customerCancellationMode: values.customerCancellationMode }
       : {}),
+    ...(values.holdRiskyOrders === undefined
+      ? {}
+      : { holdRiskyOrders: values.holdRiskyOrders }),
     quietHoursEnabled: values.quietHoursEnabled,
     quietHoursStart: values.quietHoursStart,
     quietHoursEnd: values.quietHoursEnd,
