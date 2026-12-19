@@ -44,6 +44,7 @@ import { lockedPlanFor } from '@/features/settings/domain/planLock'
 import { AutomationTimelineCard } from './AutomationTimelineCard'
 import { PlanLockLine } from './PlanLock'
 import { SegmentedButtons } from './SegmentedButtons'
+import { SettingsHelp } from './SettingsHelp'
 
 interface TimingTabProps {
   model: EmbeddedSettingsModel
@@ -421,6 +422,27 @@ export function TimingTab({
           </BlockStack>
         </Card>
       </Layout.AnnotatedSection>
+
+      {values.holdRiskyOrders !== undefined && (
+        <Layout.AnnotatedSection
+          id="settings-risky-customers"
+          title={t('riskyHeading')}
+        >
+          <Card>
+            <InlineStack gap="100" blockAlign="center" wrap={false}>
+              <Checkbox
+                label={t('riskyLabel')}
+                checked={values.holdRiskyOrders}
+                disabled={readOnly}
+                onChange={(checked) =>
+                  model.update({ holdRiskyOrders: checked })
+                }
+              />
+              <SettingsHelp label={t('riskyLabel')} content={t('riskyHelp')} />
+            </InlineStack>
+          </Card>
+        </Layout.AnnotatedSection>
+      )}
     </Layout>
   )
 }

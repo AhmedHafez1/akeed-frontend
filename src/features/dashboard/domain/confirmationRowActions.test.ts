@@ -45,6 +45,10 @@ describe('planConfirmationRowActions', () => {
       autoCancelToggle: null,
       canMarkShippingDone: false,
       canSendHeld: false,
+
+      canHold: false,
+
+      canRequestDeposit: false,
     })
   })
 
@@ -96,6 +100,10 @@ describe('planConfirmationRowActions', () => {
       autoCancelToggle: null,
       canMarkShippingDone: false,
       canSendHeld: false,
+
+      canHold: false,
+
+      canRequestDeposit: false,
     })
   })
 
@@ -113,6 +121,10 @@ describe('planConfirmationRowActions', () => {
       autoCancelToggle: null,
       canMarkShippingDone: false,
       canSendHeld: false,
+
+      canHold: false,
+
+      canRequestDeposit: false,
     })
   })
 })

@@ -31,6 +31,7 @@ export interface NeedsActionRowModel {
       | 'reschedule'
       | 'changeAddress'
       | 'possibleDuplicate'
+      | 'riskyCustomer'
       | `deposit.${DepositStatusKind}`
     /** The Polaris tone when it differs from the kind's. */
     embeddedTone?: 'attention' | 'warning' | 'critical'
@@ -66,15 +67,18 @@ export interface NeedsActionRowModel {
     contact: CustomerContact | null
   } | null
   /**
-   * Set for a possible duplicate: nothing was sent. The merchant sends the
-   * confirmation or cancels the order.
+   * Set for a held order (a possible duplicate or a Risky customer): nothing
+   * was sent. The merchant sends the confirmation, asks for a deposit or
+   * cancels the order.
    */
   duplicate: {
-    /** The earlier order as the row shows it ("#1041"). */
+    /** The earlier order as the row shows it ("#1041"); null for a Risky hold. */
     earlierLabel: string | null
     earlier: DuplicateOfSummary | null
     /** False for a viewer, or when the server no longer offers it. */
     canSend: boolean
+    /** Only where the store can take deposits and none was asked yet. */
+    canRequestDeposit: boolean
   } | null
 }
 
@@ -157,6 +161,28 @@ export function needsActionRowModel(
         earlier,
         canSend:
           canAct && hasCapability(item.capabilities, 'send_held_duplicate'),
+        canRequestDeposit:
+          canAct && hasCapability(item.capabilities, 'request_deposit'),
+      },
+    }
+  }
+  if (item.reason.type === 'risky_customer') {
+    return {
+      orderLabel,
+      status: { kind: 'needsAction', badge: 'riskyCustomer' },
+      chatUrl: null,
+      confirmable: false,
+      cancelable: canAct && canCancelNeedsActionItem(item),
+      changeRequest: null,
+      shipping: null,
+      deposit: null,
+      duplicate: {
+        earlierLabel: null,
+        earlier: null,
+        canSend:
+          canAct && hasCapability(item.capabilities, 'send_held_duplicate'),
+        canRequestDeposit:
+          canAct && hasCapability(item.capabilities, 'request_deposit'),
       },
     }
   }

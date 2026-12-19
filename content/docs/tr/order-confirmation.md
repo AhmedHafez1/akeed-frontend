@@ -52,6 +52,7 @@ Sipariş onayı her ikisini de azaltmaya yardımcı olur.
 | Gönderim bekliyor | Planınızın onayları veya bakiyeniz bittiği için mesaj gönderilmedi. Ücret alınmaz. | Planınızı yükseltin ya da bakiye yükleyin. Akeed mesajı otomatik olarak gönderir. |
 | Başarısız | Gönderim başarısız oldu ya da engellendi. | Telefon numarasının doğruluğunu, plan kullanımını veya bakiyeni ve ayarları kontrol edin. |
 | Olası kopya | Müşteri son 24 saatte aynı telefon ve tutarla başka bir sipariş verdi. Akeed bu siparişi bekletti: hiçbir şey gönderilmedi veya ücretlendirilmedi. | Önceki siparişle karşılaştırın, ardından onayı gönderin veya siparişi iptal edin. |
+| Riskli müşteri | Müşteride Riskli rozeti var ve mağazanız siparişlerini bekletiyor. Akeed bu siparişi bekletti: hiçbir şey gönderilmedi ve ücretlendirilmedi. | Onayı gönderin, kapora isteyin (Shopify) veya siparişi iptal edin. |
 
 ## Satıcılar İçin Pratik Akış
 
@@ -125,6 +126,10 @@ Yeni siparişler yine alınır, ancak mesajları **Gönderim bekliyor** durumund
 ### Olası kopya nedir?
 
 Yeni bir siparişin telefon numarası ve tutarı, mağazanızdaki son 24 saatteki başka bir siparişle aynıysa Akeed müşteriye iki kez yazmak yerine onu **Olası kopya** olarak bekletir. Hiçbir şey gönderilmez veya ücretlendirilmez. Siparişi, yanında önceki siparişin numarasıyla **İşlem gerekiyor** bölümünde bulursunuz. Her zamanki gibi göndermek için **Onayı gönder**, iptal etmek için **Siparişi iptal et** seçeneğini seçin. Siz seçene kadar bekletilir. Dosya içe aktarmadan gelen siparişler bekletilmez, çünkü içe aktarma olası kopyaları göndermeden önce zaten gösterir.
+
+### Riskli bir müşterinin siparişiyle ne yapabilirim?
+
+Mesajı gönderilmeden önce siparişin **⋯** menüsünü açın. **Beklet**, siparişi **İşlem bekleyenler** bölümünde **Riskli müşteri** olarak tutar: siz seçene kadar hiçbir şey gönderilmez ve ücretlendirilmez. Shopify’da **Kapora iste**, müşteri onayladığında ondan kapora ister. Riskli bir müşterinin her yeni siparişini bekletmek için **Ayarlar › Zamanlama ve takip** bölümünde **Riskli müşterilerin siparişlerini beklet** seçeneğini açın. Bekletilen sipariş, siz **Onayı gönder**, **Kapora iste** veya **Siparişi iptal et** seçeneğini seçene kadar bekler. Akeed hiçbir siparişi yalnızca rozet yüzünden iptal etmez. Kendi gönderdiğiniz siparişler ve test siparişleri bekletilmez.
 
 ### Zamanlamayı ve hatırlatmaları nereden ayarlarım?
 

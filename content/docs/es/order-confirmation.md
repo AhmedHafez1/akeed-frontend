@@ -52,6 +52,7 @@ La confirmación de pedidos ayuda a reducir ambos.
 | En espera de envío | Se agotaron las confirmaciones de tu plan o tu saldo, así que el mensaje no se envió. No se cobra nada. | Mejora tu plan o recarga el saldo. Akeed lo enviará automáticamente. |
 | Fallido | El envío falló o fue bloqueado. | Revisa la calidad del teléfono, el uso del plan o el saldo, y la configuración. |
 | Posible duplicado | El cliente hizo otro pedido con el mismo teléfono y total en las últimas 24 horas. Akeed retuvo este: no se envió ni se cobró nada. | Compáralo con el pedido anterior y luego envía la confirmación o cancela el pedido. |
+| Cliente de riesgo | El cliente tiene la etiqueta De riesgo y tu tienda retiene sus pedidos. Akeed retuvo este: no se envió ni se cobró nada. | Envía la confirmación, pide un depósito (Shopify) o cancela el pedido. |
 
 ## Flujo de trabajo práctico para el comerciante
 
@@ -125,6 +126,10 @@ En un plan de pago de Shopify, el aviso también ofrece un botón de renovación
 ### ¿Qué es un posible duplicado?
 
 Cuando un pedido nuevo tiene el mismo teléfono y el mismo total que otro pedido de tu tienda de las últimas 24 horas, Akeed lo retiene como **Posible duplicado** en lugar de escribir dos veces al cliente. No se envía ni se cobra nada. Lo encuentras en **Requieren acción**, con el número del pedido anterior al lado. Elige **Enviar confirmación** para enviarlo como siempre, o **Cancelar pedido** para cancelarlo. Queda retenido hasta que elijas. Los pedidos de una importación de archivo no se retienen, porque la importación ya muestra los posibles duplicados antes de enviar.
+
+### ¿Qué puedo hacer con el pedido de un cliente de riesgo?
+
+Antes de que se envíe su mensaje, abre el menú **⋯** del pedido. **Retener** lo deja en **Requieren tu acción** como **Cliente de riesgo**: no se envía ni se cobra nada hasta que decidas. En Shopify, **Pedir depósito** pide un depósito al cliente cuando confirme. Para retener cada pedido nuevo de un cliente de riesgo, activa **Retener los pedidos de clientes de riesgo** en **Configuración › Tiempos y recordatorio**. Un pedido retenido espera hasta que elijas **Enviar confirmación**, **Pedir depósito** o **Cancelar pedido**. Akeed nunca cancela un pedido solo por la etiqueta. Los pedidos que envías tú y los pedidos de prueba no se retienen.
 
 ### ¿Dónde se ajustan los tiempos y el recordatorio?
 

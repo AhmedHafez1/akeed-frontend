@@ -108,6 +108,10 @@ Timezone defines how Quiet Hours are applied.
 
 Set timezone to the same timezone used by your core operations team and customer base.
 
+## Rule 6: Risky customers
+
+**Hold orders from Risky customers** keeps new orders from customers with the Risky badge in **Needs your action**. Nothing is sent and no message is used until you send the confirmation, ask for a deposit or cancel the order. It is off by default.
+
 ## Practical Configuration Templates
 
 | Store Pattern | Initial Delay | Follow-Up | Escalation | Quiet Hours |

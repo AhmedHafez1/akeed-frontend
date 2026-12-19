@@ -39,6 +39,7 @@ import { useConfirmationsList } from '../../domain/useConfirmationsList'
 import { useManualConfirmation } from '../../domain/useManualConfirmation'
 import { useShippingResolve } from '../../domain/useShippingResolve'
 import { useHeldOrderRelease } from '../../domain/useHeldOrderRelease'
+import { useRiskyOrderActions } from '../../domain/useRiskyOrderActions'
 import { formatCount } from '../../lib/orderDisplay'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import type {
@@ -193,6 +194,11 @@ export function ConfirmationsEmbedded({
   })
 
   const heldRelease = useHeldOrderRelease({
+    onDone: (message) => setFeedback({ tone: 'success', message }),
+    onError: (message) => setFeedback({ tone: 'critical', message }),
+  })
+
+  const riskyActions = useRiskyOrderActions({
     onDone: (message) => setFeedback({ tone: 'success', message }),
     onError: (message) => setFeedback({ tone: 'critical', message }),
   })
@@ -384,6 +390,22 @@ export function ConfirmationsEmbedded({
               onSendHeld: (row, orderLabel) => {
                 setFeedback(null)
                 void heldRelease.release({ verificationId: row.id, orderLabel })
+              },
+              onHold: (row, orderLabel) => {
+                setFeedback(null)
+                void riskyActions.hold({
+                  verificationId: row.id,
+                  orderLabel,
+                  onHold: row.status === 'on_hold',
+                })
+              },
+              onRequestDeposit: (row, orderLabel) => {
+                setFeedback(null)
+                void riskyActions.requestDeposit({
+                  verificationId: row.id,
+                  orderLabel,
+                  onHold: row.status === 'on_hold',
+                })
               },
             }}
           />

@@ -36,6 +36,16 @@ export interface ConfirmationRowActionPlan {
    * admin only, as the server enforces.
    */
   canSendHeld: boolean
+  /**
+   * "Hold" for an order not sent yet (send delay or quiet hours). Owner and
+   * admin only, as the server enforces.
+   */
+  canHold: boolean
+  /**
+   * "Ask for deposit" for an order not sent yet, where the store can take
+   * deposits and none was asked yet.
+   */
+  canRequestDeposit: boolean
 }
 
 /** Reasons where WhatsApp is what failed, so there is no chat to offer. */
@@ -45,6 +55,7 @@ const NO_CHAT_REASONS: ReadonlySet<string> = new Set([
   'shipping_not_reachable',
   // Nothing was sent: the merchant decides first.
   'possible_duplicate',
+  'risky_customer',
 ])
 
 export function planConfirmationRowActions(
@@ -62,6 +73,8 @@ export function planConfirmationRowActions(
       autoCancelToggle: null,
       canMarkShippingDone: false,
       canSendHeld: false,
+      canHold: false,
+      canRequestDeposit: false,
     }
   }
 
@@ -75,6 +88,8 @@ export function planConfirmationRowActions(
       autoCancelToggle: null,
       canMarkShippingDone: false,
       canSendHeld: false,
+      canHold: false,
+      canRequestDeposit: false,
     }
   }
 
@@ -107,6 +122,12 @@ export function planConfirmationRowActions(
       permissions.canWrite &&
       row.status === 'on_hold' &&
       hasCapability(row.capabilities, 'send_held_duplicate'),
+    canHold:
+      permissions.canWrite &&
+      hasCapability(row.capabilities, 'hold_unsent_order'),
+    canRequestDeposit:
+      permissions.canWrite &&
+      hasCapability(row.capabilities, 'request_deposit'),
   }
 }
 
@@ -118,6 +139,10 @@ export interface ConfirmationRowActionHandlers {
   onRetry: (row: VerificationItem) => void
   /** "Send confirmation" on a held row; the item shows only when it is wired. */
   onSendHeld?: (row: VerificationItem, orderLabel: string) => void
+  /** "Hold" on an unsent row; the item shows only when it is wired. */
+  onHold?: (row: VerificationItem, orderLabel: string) => void
+  /** "Ask for deposit" on an unsent row; shows only when it is wired. */
+  onRequestDeposit?: (row: VerificationItem, orderLabel: string) => void
   onToggleAutoCancel: (
     row: VerificationItem,
     action: 'exclude' | 'include'

@@ -2576,6 +2576,20 @@
         "generic": "تعذّر إرسال التأكيد. حاول مرة أخرى"
       }
     },
+    "risky": {
+      "hold": "إيقاف",
+      "requestDeposit": "اطلب عربونًا",
+      "held": "أُوقف الطلب {order}. لن يُرسل شيء",
+      "depositSent": "جارٍ إرسال التأكيد للطلب {order}، وسيُطلب عربون",
+      "depositScheduled": "سيُطلب عربون للطلب {order}",
+      "errors": {
+        "alreadySent": "أُرسل هذا الطلب بالفعل",
+        "depositUnavailable": "العربون غير مُعدّ لهذا المتجر",
+        "tryAgain": "تعذّر الإرسال الآن. حاول مرة أخرى",
+        "readOnly": "صاحب المتجر أو المسؤول وحده يمكنه ذلك.",
+        "generic": "تعذّر تحديث الطلب. حاول مرة أخرى"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "أُضيف من أكيد",
@@ -2772,6 +2786,7 @@
           "possible_duplicate": "نفس الهاتف والإجمالي مثل {order}، {hours, plural, =0 {قبل أقل من ساعة} one {قبل ساعة} two {قبل ساعتين} few {قبل # ساعات} many {قبل # ساعة} other {قبل # ساعة}}",
           "possible_duplicate_untimed": "نفس الهاتف والإجمالي مثل {order}",
           "possible_duplicate_fallback": "طلب سابق",
+          "risky_customer": "عميل غير ملتزم، لم يُرسل شيء",
           "auto_cancel_failed": "فشل الإلغاء التلقائي",
           "late_reply_after_auto_cancel": "أكد بعد الإلغاء",
           "delivery_request": "طلب من العميل · {date}",
@@ -2905,6 +2920,7 @@
           "canceledNoReply": "لم يرد العميل",
           "canceledNoWhatsApp": "تعذّر التسليم على واتساب",
           "canceledDuplicate": "طلب مكرر",
+          "canceledRiskyCustomer": "عميل غير ملتزم",
           "canceledAutomatically": "لا رد بعد محاولات التأكيد",
           "canceledForNoReply": "أُلغي لعدم الرد",
           "lateReplyAfterAutoCancel": "أكد العميل بعد الإلغاء",
@@ -2912,7 +2928,8 @@
           "sendsAt": "يُرسل {time}",
           "callCustomer": "اتصل بالعميل",
           "waitingForCapacity": "نفدت الباقة أو الرصيد",
-          "possibleDuplicate": "نفس الهاتف والإجمالي مثل {order}"
+          "possibleDuplicate": "نفس الهاتف والإجمالي مثل {order}",
+          "riskyCustomer": "لم يُرسل شيء"
         },
         "tooltip": {
           "scheduledFor": "مجدول في {time}",
@@ -2923,11 +2940,13 @@
           "canceledNoReply": "أُلغي: لم يرد العميل · {time}",
           "canceledNoWhatsApp": "أُلغي: تعذّر التسليم على واتساب · {time}",
           "canceledDuplicate": "أُلغي كطلب مكرر · {time}",
+          "canceledRiskyCustomer": "أُلغي لعميل غير ملتزم · {time}",
           "canceledAutomatically": "أُلغي تلقائيًا: لا رد · {time}",
           "canceledInStore": "أُلغي في شوبيفاي · {time}",
           "failed": "فشل الإرسال: {reason}",
           "blocked": "بانتظار الإرسال: نفدت الباقة أو الرصيد",
           "possibleDuplicate": "نفس الهاتف والإجمالي مثل {order}. لم يُرسل شيء.",
+          "riskyCustomer": "أُوقف لأن العميل غير ملتزم. لم يُرسل شيء.",
           "noReplySince": "لا رد منذ {time}",
           "changeRequested": "طلب تعديل · {time}",
           "reminderAt": "التذكير مجدول في {time}",
@@ -2945,6 +2964,7 @@
         },
         "blocked": "بانتظار الإرسال",
         "possibleDuplicate": "طلب مكرر محتمل",
+        "riskyCustomer": "عميل غير ملتزم",
         "duplicateFallback": "طلب سابق",
         "reschedule": "غير متاح",
         "changeAddress": "تغيير العنوان",
@@ -3893,6 +3913,9 @@
         "quietHeading": "ساعات الهدوء",
         "quietDescription": "لا نرسل رسائل ليلاً. ما يحين موعده خلالها يُرسل عند انتهائها.",
         "quietLabel": "إيقاف الإرسال أثناء ساعات الهدوء",
+        "riskyHeading": "العملاء غير الملتزمين",
+        "riskyLabel": "أوقف طلبات العملاء غير الملتزمين",
+        "riskyHelp": "تنتظر في «تحتاج إجراءك». لا يُرسل شيء ولا تُستخدم رسالة حتى تختار ما تفعله.",
         "quietOff": "متوقفة. فعّلها لتجنّب مراسلة العملاء ليلًا.",
         "quietFrom": "من",
         "quietTo": "إلى",
@@ -3984,6 +4007,9 @@
         "mainDescription": "اطلب عربونًا من طلبات الدفع عند الاستلام المؤكدة قبل الشحن.",
         "enableLabel": "اطلب عربونًا بعد تأكيد العميل",
         "enableHelp": "ينتظر الطلب مراجعتك قبل أن يُؤكَّد.",
+        "appliesToTitle": "اطلب عربونًا من",
+        "appliesToAll": "كل الطلبات",
+        "appliesToRisky": "العملاء غير الملتزمين فقط",
         "amountTitle": "المبلغ",
         "amountDescription": "الطلبات الأقل من الحد الأدنى تُؤكَّد بدون عربون.",
         "fixed": "مبلغ ثابت",

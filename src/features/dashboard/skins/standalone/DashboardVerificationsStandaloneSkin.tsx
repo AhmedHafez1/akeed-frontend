@@ -24,6 +24,7 @@ import {
 import { useManualConfirmation } from '../../domain/useManualConfirmation'
 import { useShippingResolve } from '../../domain/useShippingResolve'
 import { useHeldOrderRelease } from '../../domain/useHeldOrderRelease'
+import { useRiskyOrderActions } from '../../domain/useRiskyOrderActions'
 import { useOutcomeSyncRetry } from '../../domain/useOutcomeSyncRetry'
 import type { DateRangeFilterOption } from '../../domain/dashboard.types'
 import { formatCount } from '../../lib/orderDisplay'
@@ -135,6 +136,13 @@ export function DashboardVerificationsStandaloneSkin({
   }, [dismissFeedback, feedback, t])
 
   const heldRelease = useHeldOrderRelease({
+    onDone: (message) =>
+      notify.success({ message, id: 'confirmations-row-action' }),
+    onError: (message) =>
+      notify.error({ message, id: 'confirmations-row-action' }),
+  })
+
+  const riskyActions = useRiskyOrderActions({
     onDone: (message) =>
       notify.success({ message, id: 'confirmations-row-action' }),
     onError: (message) =>
@@ -397,6 +405,18 @@ export function DashboardVerificationsStandaloneSkin({
                     void heldRelease.release({
                       verificationId: row.id,
                       orderLabel,
+                    }),
+                  onHold: (row, orderLabel) =>
+                    void riskyActions.hold({
+                      verificationId: row.id,
+                      orderLabel,
+                      onHold: false,
+                    }),
+                  onRequestDeposit: (row, orderLabel) =>
+                    void riskyActions.requestDeposit({
+                      verificationId: row.id,
+                      orderLabel,
+                      onHold: row.status === 'on_hold',
                     }),
                 }}
               />

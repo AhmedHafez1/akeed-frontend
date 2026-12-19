@@ -121,7 +121,9 @@ export function resolveRowStatus(
                   ? 'sub.canceledNoWhatsApp'
                   : row.cancellation_source === 'merchant_duplicate'
                     ? 'sub.canceledDuplicate'
-                    : 'sub.canceledByCustomer',
+                    : row.cancellation_source === 'merchant_risky_customer'
+                      ? 'sub.canceledRiskyCustomer'
+                      : 'sub.canceledByCustomer',
       }
     case 'failed':
       return {
@@ -142,8 +144,16 @@ export function resolveRowStatus(
         sub: 'sub.callCustomer',
       }
     case 'on_hold':
-      // Same phone and total as an earlier order: nothing sent until the
-      // merchant sends or cancels it.
+      // Held because the customer is Risky, or because it has the same phone
+      // and total as an earlier order: nothing sent until the merchant decides.
+      if (row.action_reason === 'risky_customer') {
+        return {
+          badge: 'riskyCustomer',
+          tone: 'warning',
+          kind: 'needsAction',
+          sub: 'sub.riskyCustomer',
+        }
+      }
       return {
         badge: 'possibleDuplicate',
         tone: 'warning',

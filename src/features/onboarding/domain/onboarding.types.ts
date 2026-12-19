@@ -142,6 +142,8 @@ export interface IntegrationOnboardingState {
   autoCancelRestock?: boolean
   /** Let the store tell the customer about the cancellation (Shopify). */
   autoCancelNotifyCustomer?: boolean
+  /** Hold orders from Risky customers in Needs action. Absent on older APIs. */
+  holdRiskyOrders?: boolean
   quietHoursEnabled: boolean
   quietHoursStart: string | null
   quietHoursEnd: string | null
@@ -267,6 +269,8 @@ export interface OnboardingDepositSettingsPayload {
   autoCancelRestock: boolean
   autoCancelNotifyCustomer: boolean
   discountOrder: boolean
+  /** Who is asked for a deposit; absent keeps the saved choice. */
+  appliesTo?: 'all' | 'risky_only'
 }
 
 export interface OnboardingSettingsPayload {
@@ -292,6 +296,7 @@ export interface OnboardingSettingsPayload {
   customerCancellationMode?: IntegrationOnboardingState['customerCancellationMode']
   autoCancelRestock?: boolean
   autoCancelNotifyCustomer?: boolean
+  holdRiskyOrders?: boolean
   quietHoursEnabled?: boolean
   quietHoursStart?: string
   quietHoursEnd?: string

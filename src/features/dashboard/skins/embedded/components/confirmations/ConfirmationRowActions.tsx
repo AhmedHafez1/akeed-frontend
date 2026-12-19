@@ -98,6 +98,23 @@ function useConfirmationRowActions({
       onAction: () => handlers.onToggleAutoCancel(row, toggle),
     })
   }
+  // An order not sent yet: ask for a deposit, or keep it from being sent.
+  const requestDeposit = handlers.onRequestDeposit
+  if (plan.canRequestDeposit && requestDeposit) {
+    items.push({
+      id: 'request-deposit',
+      content: t('risky.requestDeposit'),
+      onAction: () => requestDeposit(row, orderLabel),
+    })
+  }
+  const hold = handlers.onHold
+  if (plan.canHold && hold) {
+    items.push({
+      id: 'hold',
+      content: t('risky.hold'),
+      onAction: () => hold(row, orderLabel),
+    })
+  }
   if (plan.canCancel) {
     items.push({
       id: 'cancel',

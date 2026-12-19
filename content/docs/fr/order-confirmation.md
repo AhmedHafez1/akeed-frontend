@@ -52,6 +52,7 @@ La confirmation des commandes aide à réduire les deux.
 | En attente d’envoi | Les confirmations de votre forfait ou votre solde sont épuisés. Le message n’a pas été envoyé et rien n’est facturé. | Changez de forfait ou rechargez votre solde. Akeed enverra le message automatiquement. |
 | Échec | L’envoi a échoué ou a été bloqué. | Vérifiez la qualité du numéro, l’utilisation du forfait ou le solde, et les paramètres. |
 | Doublon possible | Le client a passé une autre commande avec le même téléphone et le même total dans les dernières 24 heures. Akeed a retenu celle-ci : rien n’a été envoyé ni facturé. | Comparez-la avec la commande précédente, puis envoyez la confirmation ou annulez la commande. |
+| Client à risque | Le client porte le badge À risque et votre boutique met ses commandes en attente. Akeed a mis celle-ci en attente : rien n’a été envoyé ni facturé. | Envoyez la confirmation, demandez un acompte (Shopify) ou annulez la commande. |
 
 ## Routine pratique pour le marchand
 
@@ -125,6 +126,10 @@ Sur un forfait Shopify payant, le bandeau propose aussi un bouton de renouvellem
 ### Qu’est-ce qu’un doublon possible ?
 
 Quand une nouvelle commande a le même numéro de téléphone et le même total qu’une autre commande de votre boutique des dernières 24 heures, Akeed la retient comme **Doublon possible** au lieu d’écrire deux fois au client. Rien n’est envoyé ni facturé. Vous la trouvez dans **À traiter**, avec le numéro de la commande précédente à côté. Choisissez **Envoyer la confirmation** pour l’envoyer comme d’habitude, ou **Annuler la commande** pour l’annuler. Elle reste retenue jusqu’à votre choix. Les commandes d’un import de fichier ne sont pas retenues, car l’import affiche déjà les doublons possibles avant l’envoi.
+
+### Que faire de la commande d’un client à risque ?
+
+Avant l’envoi de son message, ouvrez le menu **⋯** de la commande. **Mettre en attente** la garde dans **À traiter par vous** comme **Client à risque** : rien n’est envoyé ni facturé tant que vous n’avez pas choisi. Sur Shopify, **Demander un acompte** demande un acompte au client quand il confirme. Pour mettre en attente chaque nouvelle commande d’un client à risque, activez **Mettre en attente les commandes des clients à risque** dans **Paramètres › Délais et relance**. Une commande en attente patiente jusqu’à ce que vous choisissiez **Envoyer la confirmation**, **Demander un acompte** ou **Annuler la commande**. Akeed n’annule jamais une commande à cause du seul badge. Les commandes que vous envoyez vous-même et les commandes de test ne sont pas mises en attente.
 
 ### Où régler les délais et la relance ?
 

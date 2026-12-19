@@ -435,6 +435,15 @@ export const api = {
       return integratedChangeRequest<T>('POST', url, data)
     if (isEmbeddedDashboardFixture())
       return embeddedDashboardRequest<T>('POST', url, data)
+    if (isSettingsBillingFixture() && url === '/api/settings/deposit/preview')
+      return {
+        language: 'en',
+        body: 'Please send a deposit of EGP 100 for order #1201 to confirm it.',
+        button: null,
+        orderNumber: '1201',
+        orderTotal: 'EGP 1,450',
+        depositAmount: 'EGP 100',
+      } as T
     if (isOrderSyncFixture()) return orderSyncRequest<T>('POST', url, data)
     if (isVerificationFixture())
       return verificationFixtureRequest<T>('POST', url)

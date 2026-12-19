@@ -2576,6 +2576,20 @@
         "generic": "Couldn’t send the confirmation. Try again"
       }
     },
+    "risky": {
+      "hold": "Hold",
+      "requestDeposit": "Ask for deposit",
+      "held": "{order} is on hold. Nothing will be sent",
+      "depositSent": "Sending the confirmation for {order}. A deposit will be asked",
+      "depositScheduled": "{order} will ask for a deposit",
+      "errors": {
+        "alreadySent": "This order was already sent",
+        "depositUnavailable": "Deposits aren’t set up for this store",
+        "tryAgain": "Couldn’t send now. Try again",
+        "readOnly": "Only the store owner or an admin can do this.",
+        "generic": "Couldn’t update the order. Try again"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "Added in Akeed",
@@ -2772,6 +2786,7 @@
           "possible_duplicate": "Same phone and total as {order}, {hours, plural, =0 {less than an hour earlier} one {# hour earlier} other {# hours earlier}}",
           "possible_duplicate_untimed": "Same phone and total as {order}",
           "possible_duplicate_fallback": "an earlier order",
+          "risky_customer": "Risky customer, nothing was sent",
           "auto_cancel_failed": "Automatic cancellation failed",
           "late_reply_after_auto_cancel": "Confirmed after it was canceled",
           "delivery_request": "Customer request · {date}",
@@ -2905,6 +2920,7 @@
           "canceledNoReply": "No reply from the customer",
           "canceledNoWhatsApp": "WhatsApp undeliverable",
           "canceledDuplicate": "Duplicate order",
+          "canceledRiskyCustomer": "Risky customer",
           "canceledAutomatically": "No response after confirmation attempts",
           "canceledForNoReply": "Canceled for no reply",
           "lateReplyAfterAutoCancel": "Customer confirmed after it was canceled",
@@ -2912,7 +2928,8 @@
           "sendsAt": "Sends {time}",
           "callCustomer": "Call the customer",
           "waitingForCapacity": "Plan or balance used up",
-          "possibleDuplicate": "Same phone and total as {order}"
+          "possibleDuplicate": "Same phone and total as {order}",
+          "riskyCustomer": "Nothing was sent"
         },
         "tooltip": {
           "scheduledFor": "Scheduled for {time}",
@@ -2923,11 +2940,13 @@
           "canceledNoReply": "Canceled: no reply from the customer · {time}",
           "canceledNoWhatsApp": "Canceled: WhatsApp undeliverable · {time}",
           "canceledDuplicate": "Canceled as a duplicate order · {time}",
+          "canceledRiskyCustomer": "Canceled as a Risky customer · {time}",
           "canceledAutomatically": "Canceled automatically: no response · {time}",
           "canceledInStore": "Canceled in Shopify · {time}",
           "failed": "Failed to send: {reason}",
           "blocked": "Waiting to send: plan or balance used up",
           "possibleDuplicate": "Same phone and total as {order}. Nothing was sent.",
+          "riskyCustomer": "Held because this customer is Risky. Nothing was sent.",
           "noReplySince": "No reply since {time}",
           "changeRequested": "Change requested · {time}",
           "reminderAt": "Reminder scheduled for {time}",
@@ -2945,6 +2964,7 @@
         },
         "blocked": "Waiting to send",
         "possibleDuplicate": "Possible duplicate",
+        "riskyCustomer": "Risky customer",
         "duplicateFallback": "an earlier order",
         "reschedule": "Not available",
         "changeAddress": "Change address",
@@ -3893,6 +3913,9 @@
         "quietHeading": "Quiet hours",
         "quietDescription": "No messages at night. Anything due during quiet hours is sent when they end.",
         "quietLabel": "Pause sending during quiet hours",
+        "riskyHeading": "Risky customers",
+        "riskyLabel": "Hold orders from Risky customers",
+        "riskyHelp": "They wait in Needs your action. Nothing is sent and no message is used until you choose what to do.",
         "quietOff": "Off. Turn on to avoid messaging customers at night.",
         "quietFrom": "From",
         "quietTo": "To",
@@ -3984,6 +4007,9 @@
         "mainDescription": "Ask confirmed cash-on-delivery orders for a deposit before you ship.",
         "enableLabel": "Ask for a deposit after the customer confirms",
         "enableHelp": "The order waits for your review before it is confirmed.",
+        "appliesToTitle": "Ask for a deposit from",
+        "appliesToAll": "All orders",
+        "appliesToRisky": "Risky customers only",
         "amountTitle": "Amount",
         "amountDescription": "Orders below the minimum are confirmed without a deposit.",
         "fixed": "Fixed amount",

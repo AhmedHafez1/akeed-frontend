@@ -17,6 +17,7 @@ const CANCELED_TOOLTIPS: Record<string, string> = {
   'sub.canceledNoReply': 'canceledNoReply',
   'sub.canceledNoWhatsApp': 'canceledNoWhatsApp',
   'sub.canceledDuplicate': 'canceledDuplicate',
+  'sub.canceledRiskyCustomer': 'canceledRiskyCustomer',
 }
 
 /**
@@ -80,6 +81,8 @@ export function useStatusTooltip(
       return t('tooltip.possibleDuplicate', {
         order: duplicateOrderLabel(row) ?? t('duplicateFallback'),
       })
+    case 'riskyCustomer':
+      return t('tooltip.riskyCustomer')
     case 'noReply':
       return time ? t('tooltip.noReplySince', { time }) : undefined
     default:
