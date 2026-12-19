@@ -25,7 +25,10 @@ import { resolveRowStatus } from '../../../../domain/confirmationRowStatus'
 import { BADGE_TONES } from './confirmationRowView'
 import { ConfirmationOrderDetails } from './ConfirmationOrderDetails'
 import { EmbeddedChangeRequestPanel } from './EmbeddedChangeRequestPanel'
-import { EmbeddedCustomerHistory } from './EmbeddedCustomerHistory'
+import {
+  CustomerRecordBadge,
+  EmbeddedCustomerHistory,
+} from './EmbeddedCustomerHistory'
 import { EmbeddedShippingSection } from './EmbeddedShippingSection'
 import { ShopifyCancellationResult } from './ShopifyCancellationResult'
 
@@ -86,9 +89,17 @@ function DetailsBody({
 
       <InlineGrid columns={2} gap="400">
         <BlockStack gap="050">
-          <Fact label={t('table.headings.customer')}>
-            {verification.customer_name || t('table.unknownCustomer')}
-          </Fact>
+          <Text as="span" variant="bodySm" tone="subdued">
+            {t('table.headings.customer')}
+          </Text>
+          <InlineStack gap="200" blockAlign="center">
+            <Text as="span" variant="bodyMd" fontWeight="semibold">
+              <bdi>
+                {verification.customer_name || t('table.unknownCustomer')}
+              </bdi>
+            </Text>
+            <CustomerRecordBadge history={verification.customer_history} />
+          </InlineStack>
           <Text as="span" variant="bodySm" tone="subdued">
             <bdi dir="ltr">
               {verification.customer_phone || t('table.noPhone')}

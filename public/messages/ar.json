@@ -2831,17 +2831,10 @@
       "subtitle": "كل طلب دفع عند الاستلام أرسلنا له رسالة، وما حدث بعدها.",
       "customer": {
         "heading": "سجل العميل",
-        "new": "عميل جديد",
-        "risk": "مخاطرة عالية",
         "trusted": "موثوق",
-        "returning": "عميل عائد",
-        "headline": "<strong>أكّد {confirmed} من {orders}</strong> {n, plural, one {طلب آخر} two {طلبين آخرين} few {طلبات أخرى} many {طلبًا آخر} other {طلب آخر}}",
-        "confirmed": "مؤكدة",
-        "canceled": "ملغاة",
-        "noReply": "بدون رد",
-        "newHint": "لا توجد طلبات أخرى من هذا الرقم بعد.",
-        "pendingHint": "{orders} {n, plural, one {طلب آخر} two {طلبين آخرين} few {طلبات أخرى} many {طلبًا آخر} other {طلب آخر}}، لم يردّ العميل على أي منها بعد.",
-        "otherStores": "يشمل طلبات في {stores} {s, plural, one {متجر آخر} two {متجرين آخرين} few {متاجر أخرى} many {متجرًا آخر} other {متجر آخر}} على أكيد"
+        "risky": "غير ملتزم",
+        "headline": "أكّد {confirmed} من {total} {n, plural, one {طلب} two {طلبين} few {طلبات} many {طلبًا} other {طلب}}",
+        "otherStores": "يشمل طلبات في {s, plural, one {متجر آخر} two {متجرين آخرين} few {{stores} متاجر أخرى} many {{stores} متجرًا آخر} other {{stores} متجر آخر}} على أكيد"
       },
       "export": {
         "button": "تصدير",

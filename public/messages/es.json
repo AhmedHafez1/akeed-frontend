@@ -1609,17 +1609,10 @@
       "subtitle": "Cada pedido contra entrega al que escribimos y lo que pasó después.",
       "customer": {
         "heading": "Historial del cliente",
-        "new": "Cliente nuevo",
-        "risk": "Riesgo alto",
         "trusted": "Confiable",
-        "returning": "Cliente recurrente",
-        "headline": "<strong>Confirmó {confirmed} de {orders}</strong> {n, plural, one {otro pedido} other {otros pedidos}}",
-        "confirmed": "Confirmados",
-        "canceled": "Cancelados",
-        "noReply": "Sin respuesta",
-        "newHint": "Aún no hay otros pedidos de este número.",
-        "pendingHint": "{orders} {n, plural, one {otro pedido} other {otros pedidos}}, ninguno respondido aún.",
-        "otherStores": "Incluye pedidos de {stores} {s, plural, one {otra tienda} other {otras tiendas}} de Akeed"
+        "risky": "De riesgo",
+        "headline": "Confirmó {confirmed} de {total} {n, plural, one {pedido} other {pedidos}}",
+        "otherStores": "Incluye pedidos de {s, plural, one {otra tienda} other {otras {stores} tiendas}} de Akeed"
       },
       "export": {
         "button": "Exportar",

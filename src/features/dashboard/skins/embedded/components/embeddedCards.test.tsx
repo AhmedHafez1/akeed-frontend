@@ -127,9 +127,9 @@ describe('NeedsActionCard', () => {
             item({
               customer_name: null,
               customer_history: {
-                other_orders: 3,
+                other_stores: 0,
                 confirmed: 1,
-                canceled: 2,
+                refused: 2,
                 no_reply: 0,
               },
             }),
@@ -142,7 +142,7 @@ describe('NeedsActionCard', () => {
     const card = screen.getByRole('listitem')
     expect(within(card).getByText('No name')).toBeTruthy()
     expect(within(card).getByText('+20 100 761 1456')).toBeTruthy()
-    expect(within(card).getByText('High risk')).toBeTruthy()
+    expect(within(card).getByText('Risky')).toBeTruthy()
     expect(card.hasAttribute('data-attention')).toBe(false)
   })
 
@@ -800,16 +800,16 @@ describe('ConfirmationsTable', () => {
     expect(text).toContain('رقم التتبع')
   })
 
-  it('offers every row its details and marks a high-risk customer', () => {
+  it('offers every row its details and marks a risky customer', () => {
     const onOpenDetails = vi.fn()
     renderEmbedded(
       <ConfirmationsTable
         rows={[
           listRow({
             customer_history: {
-              other_orders: 3,
+              other_stores: 0,
               confirmed: 1,
-              canceled: 2,
+              refused: 2,
               no_reply: 0,
             },
           }),
@@ -817,9 +817,9 @@ describe('ConfirmationsTable', () => {
             id: 'v-new',
             order_number: '1140',
             customer_history: {
-              other_orders: 0,
+              other_stores: 0,
               confirmed: 0,
-              canceled: 0,
+              refused: 0,
               no_reply: 0,
             },
           }),
@@ -829,10 +829,10 @@ describe('ConfirmationsTable', () => {
       />
     )
     // One line per row: the verdict is a badge, the counts its tooltip.
-    const risk = screen.getByText('مخاطرة عالية')
+    const risk = screen.getByText('غير ملتزم')
     expect(risk.closest('.Polaris-Badge')).not.toBeNull()
     expect(risk.closest('[title]')?.getAttribute('title')).toBe(
-      'أكّد 1 من 3 طلبات أخرى'
+      'أكّد 1 من 3 طلبات'
     )
     expect(screen.queryByText('عميل جديد')).toBeNull()
 
@@ -1110,18 +1110,19 @@ describe('ConfirmationsCardList', () => {
     renderCards([
       listRow({
         customer_history: {
-          other_orders: 12,
+          other_stores: 0,
           confirmed: 12,
-          canceled: 0,
+          refused: 0,
           no_reply: 0,
         },
       }),
       listRow({
         id: 'v-2',
+        customer_name: 'Karim Ali',
         customer_history: {
-          other_orders: 3,
+          other_stores: 0,
           confirmed: 1,
-          canceled: 2,
+          refused: 2,
           no_reply: 0,
         },
       }),
@@ -1130,10 +1131,20 @@ describe('ConfirmationsCardList', () => {
     const trustedText = within(trusted).getByText('Trusted')
     expect(trustedText.closest('.Polaris-Badge')).not.toBeNull()
     expect(trustedText.closest('[title]')?.getAttribute('title')).toBe(
-      'Confirmed 12 of 12 other orders'
+      'Confirmed 12 of 12 orders'
     )
-    const riskText = within(risky).getByText('High risk')
-    expect(riskText.closest('.Polaris-Badge')).not.toBeNull()
+    const riskText = within(risky).getByText('Risky')
+    for (const label of [trustedText, riskText]) {
+      expect(label.closest('[title]')?.querySelector('svg')).toBeNull()
+    }
+    expect(riskText.closest('.Polaris-Badge--toneWarning')).not.toBeNull()
+    expect(trustedText.closest('.Polaris-Badge--toneSuccess')).not.toBeNull()
+    expect(
+      within(risky)
+        .getByText('Karim Ali')
+        .closest('div')
+        ?.parentElement?.contains(riskText)
+    ).toBe(true)
   })
 })
 

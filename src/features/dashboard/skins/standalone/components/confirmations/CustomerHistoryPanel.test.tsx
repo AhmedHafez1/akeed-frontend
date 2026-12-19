@@ -2,72 +2,64 @@ import { describe, expect, it } from 'vitest'
 import { screen } from '@testing-library/react'
 import { renderStandalone } from '../shared/standaloneTestUtils'
 import { CustomerHistoryPanel } from './CustomerHistoryPanel'
-import { CustomerRecordBadge } from './confirmationCells'
+import { CustomerNameCell } from './confirmationCells'
 
-const history = (
-  other_orders: number,
-  confirmed: number,
-  canceled: number,
-  no_reply: number,
-  other_stores = 0
-) => ({ other_orders, confirmed, canceled, no_reply, other_stores })
-
-describe('CustomerHistoryPanel', () => {
-  it('shows the verdict, the counts and the other Akeed stores', () => {
+const history = { confirmed: 7, refused: 2, no_reply: 3, other_stores: 2 }
+describe('customer history', () => {
+  it.each([
+    [
+      'en',
+      'Risky',
+      'Confirmed 7 of 12 orders',
+      'Includes orders at 2 other Akeed stores',
+    ],
+    [
+      'ar',
+      'غير ملتزم',
+      'أكّد 7 من 12 طلبًا',
+      'يشمل طلبات في متجرين آخرين على أكيد',
+    ],
+  ] as const)(
+    'matches the name badge title and details in %s',
+    (locale, label, headline, stores) => {
+      renderStandalone(
+        <>
+          <CustomerNameCell name="Maya" history={history} />
+          <CustomerHistoryPanel history={history} />
+        </>,
+        locale
+      )
+      const badge = screen.getByText(label).closest('[title]')
+      expect(badge?.getAttribute('title')).toBe([headline, stores].join('\n'))
+      expect(badge?.querySelector('svg')).toBeNull()
+      expect(badge?.classList.contains('bg-ak-warning-soft')).toBe(true)
+      expect(screen.getByText(headline)).toBeTruthy()
+      expect(screen.getByText(stores)).toBeTruthy()
+    }
+  )
+  it('shows the trusted label with the success tone and no store line', () => {
     renderStandalone(
-      <CustomerHistoryPanel history={history(7, 3, 2, 2, 2)} />,
+      <CustomerNameCell
+        name="Maya"
+        history={{ confirmed: 3, refused: 1, no_reply: 0, other_stores: 0 }}
+      />,
       'en'
     )
-    expect(screen.getByText('High risk')).toBeTruthy()
-    expect(
-      screen.getByRole('region', { name: 'Customer history' }).textContent
-    ).toContain('Confirmed 3 of 7 other orders')
-    expect(screen.getByText('Canceled').closest('div')?.textContent).toBe(
-      'Canceled2'
-    )
-    expect(
-      screen.getByText('Includes orders at 2 other Akeed stores')
-    ).toBeTruthy()
+    const badge = screen.getByText('Trusted').closest('[title]')
+    expect(badge?.getAttribute('title')).toBe('Confirmed 3 of 4 orders')
+    expect(badge?.querySelector('svg')).toBeNull()
+    expect(badge?.classList.contains('bg-brand-soft')).toBe(true)
   })
-
-  it('leaves out the store line for this store only, in Arabic', () => {
-    renderStandalone(<CustomerHistoryPanel history={history(6, 5, 1, 0)} />)
-    expect(screen.getByText('موثوق')).toBeTruthy()
-    expect(screen.queryByText(/أكيد$/)).toBeNull()
-  })
-
-  it('gives a new and a returning customer a short line instead', () => {
-    const { unmount } = renderStandalone(
-      <CustomerHistoryPanel history={history(0, 0, 0, 0)} />,
-      'en'
-    )
-    expect(
-      screen.getByText('No other orders from this number yet.')
-    ).toBeTruthy()
-    unmount()
+  it('shows a single outcome only in details', () => {
+    const one = { confirmed: 1, refused: 0, no_reply: 0, other_stores: 0 }
     renderStandalone(
-      <CustomerHistoryPanel history={history(2, 0, 0, 0)} />,
+      <>
+        <CustomerNameCell name="Maya" history={one} />
+        <CustomerHistoryPanel history={one} />
+      </>,
       'en'
     )
-    expect(screen.getByText('Returning customer')).toBeTruthy()
-    expect(screen.getByText('2 other orders, none answered yet.')).toBeTruthy()
-  })
-})
-
-describe('CustomerRecordBadge', () => {
-  it('marks only high risk and trusted customers', () => {
-    const { container, unmount } = renderStandalone(
-      <CustomerRecordBadge history={history(1, 1, 0, 0)} />,
-      'en'
-    )
-    expect(container.textContent).toBe('')
-    unmount()
-    renderStandalone(
-      <CustomerRecordBadge history={history(3, 2, 1, 0)} />,
-      'en'
-    )
-    expect(
-      screen.getByText('Trusted').closest('[title]')?.getAttribute('title')
-    ).toBe('Confirmed 2 of 3 other orders')
+    expect(screen.getByText('Confirmed 1 of 1 order')).toBeTruthy()
+    expect(screen.queryByText(/Trusted|Risky|Includes/)).toBeNull()
   })
 })

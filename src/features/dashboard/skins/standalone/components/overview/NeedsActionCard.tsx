@@ -195,7 +195,7 @@ function TableRow(props: RowProps) {
         <DateTimeCell text={times.orderTime} title={times.orderTimeTitle} />
       </td>
       <td className={TABLE_CELL}>
-        <CustomerNameCell name={name} />
+        <CustomerNameCell name={name} history={props.item.customer_history} />
       </td>
       <td className={TABLE_CELL}>
         <PhoneCell phone={phone} />
@@ -242,7 +242,11 @@ function CardRow(props: RowProps) {
         <OrderCell orderLabel={row.orderLabel} isTest={false} />
         <AmountText amount={amount} isCanceled={false} />
       </div>
-      <CustomerCell name={name} phone={phone} />
+      <CustomerCell
+        name={name}
+        phone={phone}
+        history={props.item.customer_history}
+      />
       <div className="flex min-w-0 flex-col items-start gap-1.5">
         <NeedsActionStatus row={row} />
         <NeedsActionReasonLine row={row} />

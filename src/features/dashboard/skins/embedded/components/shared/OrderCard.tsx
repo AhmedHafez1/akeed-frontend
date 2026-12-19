@@ -2,7 +2,6 @@ import type { ReactNode } from 'react'
 import { Badge, Icon, Text } from '@shopify/polaris'
 import { PersonIcon } from '@shopify/polaris-icons'
 import { useTranslations } from 'next-intl'
-import { useCustomerRecordView } from '../../../../domain/useCustomerRecordView'
 import type { CustomerHistory } from '../../../../model/dashboard.model'
 import { isCardControlClick } from '../confirmations/confirmationRowView'
 import { CustomerRecordBadge } from '../confirmations/EmbeddedCustomerHistory'
@@ -56,6 +55,7 @@ export function OrderCardHead({
   amount,
   isCanceled = false,
   name,
+  history,
   phone,
   status,
 }: {
@@ -64,6 +64,7 @@ export function OrderCardHead({
   amount: string
   isCanceled?: boolean
   name: string | null
+  history?: CustomerHistory | null
   phone: string
   status: ReactNode
 }) {
@@ -105,6 +106,7 @@ export function OrderCardHead({
               <bdi>{shownName}</bdi>
             </Text>
           </div>
+          <CustomerRecordBadge history={history} />
         </div>
         <div className={styles.status}>{status}</div>
       </div>
@@ -147,21 +149,6 @@ export function OrderCardLine({
         <Icon source={icon} tone={iconTone} />
       </span>
       {children}
-    </div>
-  )
-}
-
-/** The customer's verdict, High risk or Trusted; anyone else shows nothing. */
-export function OrderCardHistory({
-  history,
-}: {
-  history: CustomerHistory | null | undefined
-}) {
-  const view = useCustomerRecordView(history)
-  if (!view?.showInList) return null
-  return (
-    <div>
-      <CustomerRecordBadge history={history} />
     </div>
   )
 }

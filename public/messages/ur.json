@@ -1609,16 +1609,9 @@
       "subtitle": "ہر وہ کیش آن ڈیلیوری آرڈر جس پر ہم نے پیغام بھیجا، اور اس کے بعد کیا ہوا۔",
       "customer": {
         "heading": "گاہک کی تاریخ",
-        "new": "نیا گاہک",
-        "risk": "زیادہ خطرہ",
         "trusted": "قابلِ اعتماد",
-        "returning": "پرانا گاہک",
-        "headline": "دیگر {orders} {n, plural, one {آرڈر} other {آرڈرز}} میں سے <strong>{confirmed} تصدیق شدہ</strong>",
-        "confirmed": "تصدیق شدہ",
-        "canceled": "منسوخ",
-        "noReply": "جواب نہیں",
-        "newHint": "اس نمبر سے ابھی تک کوئی اور آرڈر نہیں۔",
-        "pendingHint": "دیگر {orders} {n, plural, one {آرڈر} other {آرڈرز}}، ابھی تک کسی کا جواب نہیں آیا۔",
+        "risky": "پُرخطر",
+        "headline": "{total} میں سے {confirmed} {n, plural, one {آرڈر} other {آرڈرز}} کی تصدیق کی",
         "otherStores": "اس میں {stores} دوسرے Akeed {s, plural, one {اسٹور} other {اسٹورز}} کے آرڈرز شامل ہیں"
       },
       "export": {
