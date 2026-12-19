@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useAkeedMode } from '@/shared/hooks/useAkeedMode'
 import { useShippingResolve } from '../../../../domain/useShippingResolve'
 import { useHeldOrderRelease } from '../../../../domain/useHeldOrderRelease'
+import { useRiskyOrderActions } from '../../../../domain/useRiskyOrderActions'
 import type { NeedsActionRowModel } from '../../../../domain/needsActionRow'
 import type { ManualConfirmationTarget } from '../../../../domain/useManualConfirmation'
 
@@ -139,8 +140,16 @@ function DuplicateRowActions({
     setIsSheetOpen(false)
     action()
   }
-  const isSending = pendingId === target.verificationId
+  const riskyActions = useRiskyOrderActions({
+    onDone: (message) => shopify?.toast.show(message),
+    onError: (message) => shopify?.toast.show(message, { isError: true }),
+  })
+  const isSending =
+    pendingId === target.verificationId ||
+    riskyActions.pendingId === target.verificationId
   const send = () => void release(target)
+  const requestDeposit = () =>
+    void riskyActions.requestDeposit({ ...target, onHold: true })
   return (
     <InlineStack gap="200" wrap={false} blockAlign="center">
       {duplicate.canSend && (
@@ -178,6 +187,15 @@ function DuplicateRowActions({
       >
         <Modal.Section>
           <BlockStack gap="200">
+            {duplicate.canRequestDeposit && (
+              <Button
+                fullWidth
+                disabled={isSending}
+                onClick={closeThen(requestDeposit)}
+              >
+                {t('risky.requestDeposit')}
+              </Button>
+            )}
             {onOpenEarlier && duplicate.earlierLabel && (
               <Button fullWidth onClick={closeThen(onOpenEarlier)}>
                 {tDuplicate('viewEarlier', { order: duplicate.earlierLabel })}

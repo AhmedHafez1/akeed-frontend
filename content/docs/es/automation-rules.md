@@ -108,6 +108,10 @@ La zona horaria define cómo se aplica el horario de silencio.
 
 Usa la misma zona horaria de tu equipo principal de operaciones y de tus clientes.
 
+## Regla 6: Clientes de riesgo
+
+**Retener los pedidos de clientes de riesgo** deja los pedidos nuevos de clientes con la etiqueta De riesgo en **Requieren tu acción**. No se envía nada ni se usa ningún mensaje hasta que envíes la confirmación, pidas un depósito o canceles el pedido. Está desactivado de forma predeterminada.
+
 ## Plantillas prácticas de configuración
 
 | Tipo de tienda | Retraso inicial | Recordatorio | Aviso | Horario de silencio |

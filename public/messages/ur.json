@@ -1354,6 +1354,20 @@
         "generic": "تصدیق نہیں بھیجی جا سکی۔ دوبارہ کوشش کریں"
       }
     },
+    "risky": {
+      "hold": "روکیں",
+      "requestDeposit": "پیشگی رقم مانگیں",
+      "held": "{order} روک دیا گیا۔ کچھ نہیں بھیجا جائے گا",
+      "depositSent": "{order} کی تصدیق بھیجی جا رہی ہے۔ پیشگی رقم مانگی جائے گی",
+      "depositScheduled": "{order} کے لیے پیشگی رقم مانگی جائے گی",
+      "errors": {
+        "alreadySent": "یہ آرڈر پہلے ہی بھیجا جا چکا ہے",
+        "depositUnavailable": "اس اسٹور کے لیے پیشگی رقم سیٹ نہیں ہے",
+        "tryAgain": "ابھی نہیں بھیجا جا سکا۔ دوبارہ کوشش کریں",
+        "readOnly": "یہ صرف اسٹور کا مالک یا ایڈمن کر سکتا ہے۔",
+        "generic": "آرڈر اپ ڈیٹ نہیں ہو سکا۔ دوبارہ کوشش کریں"
+      }
+    },
     "sources": {
       "shopify": "Shopify",
       "standalone": "Akeed میں شامل کیا گیا",
@@ -1550,6 +1564,7 @@
           "possible_duplicate": "{order} جیسا فون اور کل رقم، {hours, plural, =0 {ایک گھنٹے سے کم پہلے} one {# گھنٹہ پہلے} other {# گھنٹے پہلے}}",
           "possible_duplicate_untimed": "{order} جیسا فون اور کل رقم",
           "possible_duplicate_fallback": "ایک پچھلا آرڈر",
+          "risky_customer": "پُرخطر گاہک، کچھ نہیں بھیجا گیا",
           "auto_cancel_failed": "خودکار منسوخی ناکام رہی",
           "late_reply_after_auto_cancel": "منسوخی کے بعد تصدیق کی",
           "delivery_request": "کسٹمر کی درخواست · {date}",
@@ -1683,6 +1698,7 @@
           "canceledNoReply": "کسٹمر کا جواب نہیں آیا",
           "canceledNoWhatsApp": "واٹس ایپ پیغام نہیں پہنچا",
           "canceledDuplicate": "ڈپلیکیٹ آرڈر",
+          "canceledRiskyCustomer": "پُرخطر گاہک",
           "canceledAutomatically": "تصدیق کی کوششوں کے بعد کوئی جواب نہیں",
           "canceledForNoReply": "جواب نہ ملنے پر منسوخ",
           "lateReplyAfterAutoCancel": "منسوخی کے بعد کسٹمر نے تصدیق کی",
@@ -1690,7 +1706,8 @@
           "sendsAt": "{time} بھیجا جائے گا",
           "callCustomer": "کسٹمر کو کال کریں",
           "waitingForCapacity": "پلان یا بیلنس ختم",
-          "possibleDuplicate": "{order} جیسا فون اور کل رقم"
+          "possibleDuplicate": "{order} جیسا فون اور کل رقم",
+          "riskyCustomer": "کچھ نہیں بھیجا گیا"
         },
         "tooltip": {
           "scheduledFor": "{time} کے لیے شیڈول شدہ",
@@ -1701,11 +1718,13 @@
           "canceledNoReply": "منسوخ: کسٹمر کا جواب نہیں آیا · {time}",
           "canceledNoWhatsApp": "منسوخ: واٹس ایپ پیغام نہیں پہنچا · {time}",
           "canceledDuplicate": "ڈپلیکیٹ آرڈر کے طور پر منسوخ · {time}",
+          "canceledRiskyCustomer": "پُرخطر گاہک کے طور پر منسوخ · {time}",
           "canceledAutomatically": "خودکار منسوخ: کوئی جواب نہیں · {time}",
           "canceledInStore": "Shopify میں منسوخ ہوا · {time}",
           "failed": "بھیجنے میں ناکامی: {reason}",
           "blocked": "بھیجنے کا منتظر: پلان یا بیلنس ختم",
           "possibleDuplicate": "{order} جیسا فون اور کل رقم۔ کچھ نہیں بھیجا گیا۔",
+          "riskyCustomer": "گاہک پُرخطر ہے، اس لیے روکا گیا۔ کچھ نہیں بھیجا گیا۔",
           "noReplySince": "{time} سے کوئی جواب نہیں",
           "changeRequested": "تبدیلی کی درخواست · {time}",
           "reminderAt": "یاد دہانی {time} کے لیے شیڈول شدہ",
@@ -1723,6 +1742,7 @@
         },
         "blocked": "بھیجنے کا منتظر",
         "possibleDuplicate": "ممکنہ ڈپلیکیٹ",
+        "riskyCustomer": "پُرخطر گاہک",
         "duplicateFallback": "ایک پچھلا آرڈر",
         "reschedule": "دستیاب نہیں",
         "changeAddress": "پتہ تبدیل کریں",
@@ -2671,6 +2691,9 @@
         "quietHeading": "خاموش اوقات",
         "quietDescription": "رات کو کوئی پیغام نہیں۔ خاموش اوقات میں جو کچھ بھیجا جانا ہو وہ ان کے ختم ہوتے ہی بھیج دیا جاتا ہے۔",
         "quietLabel": "خاموش اوقات میں پیغامات روک دیں",
+        "riskyHeading": "پُرخطر گاہک",
+        "riskyLabel": "پُرخطر گاہکوں کے آرڈر روکیں",
+        "riskyHelp": "یہ «آپ کی کارروائی درکار ہے» میں انتظار کرتے ہیں۔ جب تک آپ فیصلہ نہ کریں، کچھ نہیں بھیجا جاتا اور کوئی پیغام استعمال نہیں ہوتا۔",
         "quietOff": "بند ہیں۔ رات کو کسٹمرز کو پیغام بھیجنے سے بچنے کے لیے انہیں آن کریں۔",
         "quietFrom": "سے",
         "quietTo": "تک",
@@ -2762,6 +2785,9 @@
         "mainDescription": "شپنگ سے پہلے تصدیق شدہ کیش آن ڈیلیوری آرڈرز سے پیشگی رقم مانگیں۔",
         "enableLabel": "گاہک کی تصدیق کے بعد پیشگی رقم مانگیں",
         "enableHelp": "آرڈر تصدیق سے پہلے آپ کے جائزے کا انتظار کرتا ہے۔",
+        "appliesToTitle": "پیشگی رقم کس سے مانگیں",
+        "appliesToAll": "تمام آرڈرز",
+        "appliesToRisky": "صرف پُرخطر گاہک",
         "amountTitle": "رقم",
         "amountDescription": "کم از کم سے کم آرڈرز پیشگی رقم کے بغیر تصدیق ہوتے ہیں۔",
         "fixed": "مقررہ رقم",

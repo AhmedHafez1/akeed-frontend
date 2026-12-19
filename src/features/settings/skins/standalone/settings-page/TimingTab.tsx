@@ -372,6 +372,20 @@ export function TimingTab({ model, data, readOnly }: TimingTabProps) {
             )}
           </SwitchSetting>
         </AnnotatedSection>
+
+        {values.holdRiskyOrders !== undefined && (
+          <AnnotatedSection title={t('riskyHeading')}>
+            <SwitchSetting
+              title={t('riskyLabel')}
+              help={t('riskyHelp')}
+              checked={values.holdRiskyOrders}
+              disabled={readOnly}
+              onCheckedChange={(checked) =>
+                model.update({ holdRiskyOrders: checked })
+              }
+            />
+          </AnnotatedSection>
+        )}
       </AnnotatedSections>
     </div>
   )

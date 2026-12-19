@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import {
+  Banknote,
   Check,
   CheckCircle2,
   Ellipsis,
@@ -25,6 +26,7 @@ import {
 } from '@/shared/ui'
 import { useShippingResolve } from '@/features/dashboard/domain/useShippingResolve'
 import { useHeldOrderRelease } from '@/features/dashboard/domain/useHeldOrderRelease'
+import { useRiskyOrderActions } from '@/features/dashboard/domain/useRiskyOrderActions'
 import type { NeedsActionRowModel } from '@/features/dashboard/domain/needsActionRow'
 import type { ManualConfirmationTarget } from '@/features/dashboard/domain/useManualConfirmation'
 import { ContactMenuItems } from '../confirmations/ContactMenuItems'
@@ -136,12 +138,21 @@ function DuplicateRowActions({
 }) {
   const tRow = useTranslations('dashboard.standalone.needsAction')
   const tDuplicate = useTranslations('dashboard.duplicate')
+  const tRisky = useTranslations('dashboard.risky')
   const { release, pendingId } = useHeldOrderRelease({
     onDone: (message) => notify.success({ message, id: 'duplicate-release' }),
     onError: (message) => notify.error({ message, id: 'duplicate-release' }),
   })
-  const isSending = pendingId === target.verificationId
+  const riskyActions = useRiskyOrderActions({
+    onDone: (message) => notify.success({ message, id: 'duplicate-release' }),
+    onError: (message) => notify.error({ message, id: 'duplicate-release' }),
+  })
+  const isSending =
+    pendingId === target.verificationId ||
+    riskyActions.pendingId === target.verificationId
   const send = () => void release(target)
+  const requestDeposit = () =>
+    void riskyActions.requestDeposit({ ...target, onHold: true })
   return (
     <div className={cn('flex items-center gap-2', inline && 'justify-end')}>
       {!inline && duplicate.canSend && (
@@ -177,6 +188,12 @@ function DuplicateRowActions({
             <DropdownMenuItem disabled={isSending} onSelect={send}>
               <Send aria-hidden="true" className="size-4 rtl:-scale-x-100" />
               {tDuplicate('send')}
+            </DropdownMenuItem>
+          )}
+          {duplicate.canRequestDeposit && (
+            <DropdownMenuItem disabled={isSending} onSelect={requestDeposit}>
+              <Banknote aria-hidden="true" className="size-4" />
+              {tRisky('requestDeposit')}
             </DropdownMenuItem>
           )}
           {earlierHref && duplicate.earlierLabel && (

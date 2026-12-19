@@ -21,6 +21,8 @@ Akeed does not collect or check money. Always check that the deposit reached you
 6. Check the **Message preview**: it is the exact message the customer gets.
 7. Click **Save**.
 
+Under **Ask for a deposit from**, choose **All orders** or **Risky customers only**. With **Risky customers only**, customers with the Trusted badge or no badge confirm without a deposit. You can still ask for a deposit on any order that has not been sent yet, from its **⋯** menu.
+
 ## Review a Receipt
 
 When the customer sends a receipt, the order shows **Receipt to review** under **Needs your action**. Click **Receipts to review** to see only these orders, then click **Review** on an order.

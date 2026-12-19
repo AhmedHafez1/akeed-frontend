@@ -21,6 +21,8 @@ Akeed para tahsil etmez ve kontrol etmez. Kabul etmeden önce kaporanın kendi h
 6. **Mesaj önizlemesi** bölümüne bakın: müşterinin aldığı mesajın aynısıdır.
 7. **Kaydet** düğmesine tıklayın.
 
+**Kapora istenecekler** altında **Tüm siparişler** veya **Yalnızca riskli müşteriler** seçeneğini seçin. **Yalnızca riskli müşteriler** seçiliyken Güvenilir rozetli veya rozetsiz müşteriler kapora olmadan onaylar. Henüz gönderilmemiş herhangi bir sipariş için yine de **⋯** menüsünden kapora isteyebilirsiniz.
+
 ## Dekontu inceleyin
 
 Müşteri dekont gönderdiğinde sipariş, **İşlem bekleyenler** altında **İncelenecek dekont** olarak görünür. Yalnızca bu siparişleri görmek için **İncelenecek dekontlar** düğmesine, ardından siparişteki **İncele** düğmesine tıklayın.

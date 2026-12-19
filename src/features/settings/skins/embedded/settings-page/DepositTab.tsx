@@ -161,15 +161,34 @@ export function DepositTab({ model, data, readOnly }: DepositTabProps) {
         description={t('mainDescription')}
       >
         <Card>
-          <Checkbox
-            id={DEPOSIT_FIELD_ID.depositOther}
-            label={t('enableLabel')}
-            helpText={lock ? <PlanLockLine planId={lock} /> : t('enableHelp')}
-            checked={!lock && form.enabled}
-            disabled={readOnly || lock !== null}
-            error={fieldError(errors.depositOther)}
-            onChange={(checked) => update({ enabled: checked })}
-          />
+          <BlockStack gap="400">
+            <Checkbox
+              id={DEPOSIT_FIELD_ID.depositOther}
+              label={t('enableLabel')}
+              helpText={lock ? <PlanLockLine planId={lock} /> : t('enableHelp')}
+              checked={!lock && form.enabled}
+              disabled={readOnly || lock !== null}
+              error={fieldError(errors.depositOther)}
+              onChange={(checked) => update({ enabled: checked })}
+            />
+            {form.enabled && !lock && (
+              <ChoiceList
+                name="settings-deposit-applies-to"
+                title={t('appliesToTitle')}
+                choices={[
+                  { label: t('appliesToAll'), value: 'all' },
+                  { label: t('appliesToRisky'), value: 'risky_only' },
+                ]}
+                selected={[form.appliesTo]}
+                disabled={readOnly}
+                onChange={([value]) =>
+                  update({
+                    appliesTo: value === 'risky_only' ? 'risky_only' : 'all',
+                  })
+                }
+              />
+            )}
+          </BlockStack>
         </Card>
       </Layout.AnnotatedSection>
 
