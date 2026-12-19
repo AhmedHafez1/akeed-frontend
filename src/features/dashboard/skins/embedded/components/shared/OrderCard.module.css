@@ -69,12 +69,16 @@
 /* Its basis is set inline from the name's length, so a short name stays beside
    a long status and a long one pushes the status to its own line. */
 .name {
+  display: flex;
+  align-items: center;
+  gap: var(--p-space-150);
   flex-grow: 1;
   flex-shrink: 1;
   min-width: 0;
 }
 
 .clamp {
+  min-width: 0;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;

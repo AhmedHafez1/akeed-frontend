@@ -1609,16 +1609,9 @@
       "subtitle": "Toutes les commandes en paiement à la livraison que nous avons contactées, et ce qui s’est passé ensuite.",
       "customer": {
         "heading": "Historique du client",
-        "new": "Nouveau client",
-        "risk": "Risque élevé",
         "trusted": "Fiable",
-        "returning": "Client de retour",
-        "headline": "<strong>{confirmed} sur {orders}</strong> {n, plural, one {autre commande confirmée} other {autres commandes confirmées}}",
-        "confirmed": "Confirmées",
-        "canceled": "Annulées",
-        "noReply": "Sans réponse",
-        "newHint": "Aucune autre commande de ce numéro pour l’instant.",
-        "pendingHint": "{orders} {n, plural, one {autre commande} other {autres commandes}}, sans réponse pour l’instant.",
+        "risky": "À risque",
+        "headline": "{confirmed} {n, plural, one {commande confirmée} other {commandes confirmées}} sur {total}",
         "otherStores": "Inclut des commandes de {stores} {s, plural, one {autre boutique} other {autres boutiques}} Akeed"
       },
       "export": {

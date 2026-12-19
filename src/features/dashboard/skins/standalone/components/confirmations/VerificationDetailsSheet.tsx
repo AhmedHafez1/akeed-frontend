@@ -25,6 +25,7 @@ import {
 import { orderSourceLabelKey } from '@/features/dashboard/lib/orderDisplay'
 import type { VerificationItem } from '@/features/dashboard/model/dashboard.model'
 import { ChangeRequestPanel } from './ChangeRequestPanel'
+import { CustomerRecordBadge } from './confirmationCells'
 import { CustomerHistoryPanel } from './CustomerHistoryPanel'
 import { ShippingSection } from './ShippingSection'
 import { StoreSyncSection } from './StoreSyncSection'
@@ -130,8 +131,11 @@ function DetailsBody({
             <p className="text-muted-foreground text-xs">
               {t('table.headings.customer')}
             </p>
-            <p className="text-foreground mt-1 font-semibold">
-              {verification.customer_name || t('table.unknownCustomer')}
+            <p className="text-foreground mt-1 flex flex-wrap items-center gap-2 font-semibold">
+              <bdi>
+                {verification.customer_name || t('table.unknownCustomer')}
+              </bdi>
+              <CustomerRecordBadge history={verification.customer_history} />
             </p>
             <p className="text-muted-foreground mt-0.5 text-xs">
               <bdi dir="ltr">

@@ -1609,17 +1609,10 @@
       "subtitle": "Mesaj gönderdiğimiz her kapıda ödemeli sipariş ve sonrasında olanlar.",
       "customer": {
         "heading": "Müşteri geçmişi",
-        "new": "Yeni müşteri",
-        "risk": "Yüksek risk",
         "trusted": "Güvenilir",
-        "returning": "Tekrar gelen müşteri",
-        "headline": "Diğer {orders} {n, plural, one {siparişten} other {siparişten}} <strong>{confirmed} tanesi onaylandı</strong>",
-        "confirmed": "Onaylanan",
-        "canceled": "İptal edilen",
-        "noReply": "Yanıt yok",
-        "newHint": "Bu numaradan henüz başka sipariş yok.",
-        "pendingHint": "Diğer {orders} {n, plural, one {sipariş} other {sipariş}}, henüz hiçbiri yanıtlanmadı.",
-        "otherStores": "{stores} başka Akeed {s, plural, one {mağazasındaki} other {mağazasındaki}} siparişler dahil"
+        "risky": "Riskli",
+        "headline": "{total} {n, plural, other {siparişten}} {confirmed} tanesini onayladı",
+        "otherStores": "{stores} başka Akeed {s, plural, other {mağazasındaki}} siparişler dahil"
       },
       "export": {
         "button": "Dışa aktar",

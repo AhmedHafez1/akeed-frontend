@@ -16,7 +16,6 @@ import {
   OrderCard,
   OrderCardFooter,
   OrderCardHead,
-  OrderCardHistory,
   OrderCardLine,
   OrderCardList,
   OrderCardNote,
@@ -110,6 +109,7 @@ function ConfirmationCard({
       onOpen={() => handlers.onOpenDetails(row)}
     >
       <OrderCardHead
+        history={row.customer_history}
         order={
           <OrderNumberLink
             orderNumber={row.order_number}
@@ -127,7 +127,6 @@ function ConfirmationCard({
         status={<StatusCell row={row} timeZone={timeZone} layout="card" />}
       />
       <StatusNote row={row} timeZone={timeZone} />
-      <OrderCardHistory history={row.customer_history} />
       {showShipping && showsShippingLine(row) && (
         <ShippingCardLine row={row} timeZone={timeZone} />
       )}

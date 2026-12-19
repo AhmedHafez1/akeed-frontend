@@ -2831,16 +2831,9 @@
       "subtitle": "Every cash-on-delivery order we messaged, and what happened next.",
       "customer": {
         "heading": "Customer history",
-        "new": "New customer",
-        "risk": "High risk",
         "trusted": "Trusted",
-        "returning": "Returning customer",
-        "headline": "<strong>Confirmed {confirmed} of {orders}</strong> other {n, plural, one {order} other {orders}}",
-        "confirmed": "Confirmed",
-        "canceled": "Canceled",
-        "noReply": "No reply",
-        "newHint": "No other orders from this number yet.",
-        "pendingHint": "{orders} other {n, plural, one {order} other {orders}}, none answered yet.",
+        "risky": "Risky",
+        "headline": "Confirmed {confirmed} of {total} {n, plural, one {order} other {orders}}",
         "otherStores": "Includes orders at {stores} other Akeed {s, plural, one {store} other {stores}}"
       },
       "export": {

@@ -44,7 +44,6 @@ import {
   OrderCardBox,
   OrderCardFooter,
   OrderCardHead,
-  OrderCardHistory,
   OrderCardList,
 } from '../shared/OrderCard'
 import { OrderNumberLink } from '../shared/OrderNumberLink'
@@ -195,7 +194,11 @@ function TableRow({
       text={times.orderTime}
       title={times.orderTimeTitle}
     />,
-    <CustomerNameCell key="customer" name={name} />,
+    <CustomerNameCell
+      key="customer"
+      name={name}
+      history={props.item.customer_history}
+    />,
     <PhoneCell key="phone" phone={phone} />,
     <NeedsActionStatus
       key="status"
@@ -254,6 +257,7 @@ function CardRow(props: RowProps) {
       }}
     >
       <OrderCardHead
+        history={props.item.customer_history}
         order={
           <OrderLabel
             item={props.item}
@@ -274,7 +278,6 @@ function CardRow(props: RowProps) {
       >
         {row.reasonText}
       </Text>
-      <OrderCardHistory history={props.item.customer_history} />
       <OrderCardFooter
         orderTime={times.orderTime}
         orderTimeTitle={times.orderTimeTitle}

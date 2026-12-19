@@ -413,21 +413,17 @@ export function StatusSubLine({
   )
 }
 
-/**
- * The customer's verdict beside their name: High risk or Trusted, as a word so
- * it never rests on colour. Anyone else gets nothing, so the list stays quiet. Not a control: the row opens the details with the counts.
- */
 export function CustomerRecordBadge({
   history,
 }: {
   history: VerificationItem['customer_history']
 }) {
   const view = useCustomerRecordView(history)
-  if (!view?.showInList) return null
-  const isRisk = view.kind === 'risk'
+  if (!view?.kind) return null
+  const isRisk = view.kind === 'risky'
   return (
     <StatusBadge
-      kind={isRisk ? 'failed' : 'confirmed'}
+      kind={isRisk ? 'needsAction' : 'confirmed'}
       icon={false}
       title={view.summary}
     >

@@ -3,38 +3,3 @@
   display: inline-flex;
   flex-shrink: 0;
 }
-
-.bar {
-  display: flex;
-  gap: var(--p-space-050);
-  height: 0.5rem;
-  overflow: hidden;
-  border-radius: var(--p-border-radius-full);
-  background: var(--p-color-bg-surface-secondary);
-}
-
-.fill {
-  height: 100%;
-}
-
-.swatch {
-  flex-shrink: 0;
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: var(--p-border-radius-050);
-}
-
-.fill[data-part='confirmed'],
-.swatch[data-part='confirmed'] {
-  background: var(--p-color-bg-fill-success);
-}
-
-.fill[data-part='canceled'],
-.swatch[data-part='canceled'] {
-  background: var(--p-color-bg-fill-critical);
-}
-
-.fill[data-part='noReply'],
-.swatch[data-part='noReply'] {
-  background: var(--p-color-bg-fill-caution);
-}
