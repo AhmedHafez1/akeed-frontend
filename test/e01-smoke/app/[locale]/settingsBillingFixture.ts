@@ -27,6 +27,7 @@ import { ApiError } from '@/shared/lib/http'
  *   usage=unavailable  the per-send usage read fails
  *   wa=...           the WhatsApp sender (see whatsappSenderFixture.ts)
  *   cr=unready       Request a change has no approved messages yet
+ *   deposit=on       the store is offered COD deposits (Settings › Deposit)
  *
  * Saving keeps the new values for the page's lifetime. Nothing leaves the
  * browser.
@@ -321,6 +322,31 @@ const EN_VARIANTS = [
 ]
 
 let savedState: Partial<SettingsResponse['state']> = {}
+let savedDeposit: Partial<NonNullable<SettingsResponse['deposit']>> = {}
+
+/** Deposits as a configured EGP store has them, with `deposit=on`. */
+function depositSettings(): SettingsResponse['deposit'] {
+  if (param('deposit') !== 'on') return undefined
+  return {
+    currency: 'EGP',
+    enabled: true,
+    amountType: 'fixed',
+    amountValue: 100,
+    minimumOrderTotal: null,
+    accountHolderName: 'Zam Store',
+    instapayUrl: null,
+    walletNumber: '01000000000',
+    note: null,
+    overdueHours: 24,
+    sendReplies: true,
+    autoCancelUnpaid: false,
+    autoCancelRestock: true,
+    autoCancelNotifyCustomer: false,
+    discountOrder: false,
+    appliesTo: 'all',
+    ...savedDeposit,
+  }
+}
 let savedVariants: Partial<SettingsResponse['template']['selected']> = {}
 
 function settings(): SettingsResponse {
@@ -354,6 +380,7 @@ function settings(): SettingsResponse {
       timezone: 'Africa/Cairo',
       shopTimezone: null,
       sendDelayMinutes: 0,
+      holdRiskyOrders: false,
       merchantWhatsappPhone: '+201148675077',
       testSendLanguage: 'ar',
       permissions: {
@@ -406,6 +433,7 @@ function settings(): SettingsResponse {
         tr: {},
       },
     },
+    deposit: depositSettings(),
     template: {
       languages: ['ar', 'en', 'ur', 'es', 'fr', 'tr'],
       liveLanguages: ['ar', 'en'],
@@ -507,11 +535,14 @@ export async function settingsBillingApi<T>(
     await delay(600)
     if (param('save') === 'fail')
       throw new ApiError('Synthetic save failure', 500)
-    const { codTemplateArVariant, codTemplateEnVariant, ...state } = data as {
-      codTemplateArVariant?: SettingsResponse['template']['selected']['ar']
-      codTemplateEnVariant?: SettingsResponse['template']['selected']['en']
-    } & Partial<SettingsResponse['state']>
+    const { codTemplateArVariant, codTemplateEnVariant, deposit, ...state } =
+      data as {
+        codTemplateArVariant?: SettingsResponse['template']['selected']['ar']
+        codTemplateEnVariant?: SettingsResponse['template']['selected']['en']
+        deposit?: Partial<NonNullable<SettingsResponse['deposit']>>
+      } & Partial<SettingsResponse['state']>
     savedState = { ...savedState, ...state }
+    if (deposit) savedDeposit = { ...savedDeposit, ...deposit }
     savedVariants = {
       ...savedVariants,
       ...(codTemplateArVariant && { ar: codTemplateArVariant }),
